@@ -3,12 +3,20 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 from collections import Counter
 from pathlib import Path
 from typing import Sequence
 
+from .planning import (
+    PLANNER_SYSTEM_PROMPT,
+    TaskPlanValidationError,
+    parse_task_plan,
+    plan_acceptance,
+    plan_description,
+)
 from .providers import (
     GeminiProvider,
     GenerationRequest,
@@ -21,6 +29,12 @@ from .queue import TaskQueue, TaskQueueError, VALID_STATUSES
 def _queue_from_environment() -> TaskQueue:
     path = Path(os.getenv("MUSO_QUEUE_FILE", "data/queue.json"))
     return TaskQueue(path)
+
+
+def _provider_from_name(name: str):
+    if name == "gemini":
+        return GeminiProvider.from_environment()
+    return GroqProvider.from_environment()
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -66,6 +80,24 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     ask_parser.add_argument("--max-output-tokens", type=int, default=512)
 
+    plan_parser = commands.add_parser(
+        "plan",
+        help="Gera um plano JSON validado; nunca executa os passos.",
+    )
+    plan_parser.add_argument("prompt", nargs="+")
+    plan_parser.add_argument(
+        "--provider",
+        choices=("groq", "gemini"),
+        required=True,
+        help="Provedor selecionado explicitamente.",
+    )
+    plan_parser.add_argument("--max-output-tokens", type=int, default=512)
+    plan_parser.add_argument(
+        "--enqueue",
+        action="store_true",
+        help="Salva o plano como tarefa pendente; não inicia nem executa.",
+    )
+
     return parser
 
 
@@ -73,24 +105,40 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
 
-    if args.command == "ask":
+    if args.command in {"ask", "plan"}:
         try:
-            provider = (
-                GeminiProvider.from_environment()
-                if args.provider == "gemini"
-                else GroqProvider.from_environment()
+            provider = _provider_from_name(args.provider)
+            system_prompt = (
+                PLANNER_SYSTEM_PROMPT
+                if args.command == "plan"
+                else "Você é o assistente técnico do Agente Muso. Responda de forma objetiva."
             )
             result = provider.generate(
                 GenerationRequest(
-                    system_prompt=args.system,
+                    system_prompt=system_prompt,
                     user_prompt=" ".join(args.prompt),
                     max_output_tokens=args.max_output_tokens,
                 )
             )
-            print(result.text)
+            if args.command == "ask":
+                print(result.text)
+                return 0
+
+            plan = parse_task_plan(result.text)
+            output = plan.to_dict()
+            if args.enqueue:
+                queue = _queue_from_environment()
+                task = queue.add_task(
+                    plan.title,
+                    plan_description(plan),
+                    plan_acceptance(plan),
+                )
+                output["queue_task_id"] = task["id"]
+                output["queue_status"] = task["status"]
+            print(json.dumps(output, ensure_ascii=False, indent=2))
             return 0
-        except (ProviderError, ValueError) as exc:
-            parser.exit(2, f"Erro no provedor de IA: {exc}\n")
+        except (ProviderError, TaskPlanValidationError, TaskQueueError, ValueError) as exc:
+            parser.exit(2, f"Erro no provedor/planejamento: {exc}\n")
 
     queue = _queue_from_environment()
     try:
