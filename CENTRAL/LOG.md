@@ -58,3 +58,11 @@
 - Teste de CLI usa provedor falso; nenhuma chave real nem chamada de API usada no CI.
 - Guia de configuração do Termux criado em CENTRAL/GROQ_SETUP.md.
 - Aguardando evidência final dos últimos testes GitHub Actions; primeira chamada real fica dependente da execução manual segura do smoke test por Thiago.
+
+
+## 2026-12-07 — Validação do adaptador Groq
+- GitHub Actions run 47930581432 concluído com success.
+- Saída de pytest: 23 testes aprovados (23 pontos, sem falhas).
+- O teste de CLI utilizou provedor falso; todos os testes do adaptador usaram transporte simulado.
+- Nenhuma chamada real foi feita à API Groq.
+- Primeiro smoke test fica pendente da execução segura por Thiago no Termux, conforme CENTRAL/GROQ_SETUP.md.
