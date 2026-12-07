@@ -1,0 +1,27 @@
+# Diário operacional — Agente Muso
+
+## 2026-12-07 — Fundação e primeiro ciclo
+
+### Central
+- Criados README, painel operacional, fila oficial e registro de decisões.
+- Criado o formulário GitHub Issue para novas tarefas.
+- Criada a Issue principal #2: https://github.com/thiagolucaslolba-sys/Agente-Musu/issues/2
+- Criado workflow de CI com permissões de leitura e execução de testes.
+
+### Núcleo Python
+- Implementada fila JSON sem dependências externas: src/muso/queue.py.
+- Implementados cadastro, listagem, seleção, conclusão, bloqueio e persistência atômica.
+- Testes: 7 passaram.
+- Evidência CI: run 47928021122 (success).
+- Commit principal de testes: a9e81e1b38c0018b7fc06fac65c8dcd9cf8c37ad.
+
+### Interface de comando
+- Implementado CLI python -m muso: status, list, add, next, complete e block.
+- Testes totais: 9 passaram.
+- Evidência CI: run 47928258658 (success).
+- Commit de testes do CLI: 39a86bd8fb0bd1a99cc3d6c7f7f11692207ba658.
+- Ciclo local add → next → complete → status/list executado com sucesso, sem chave de API ou chamada externa.
+
+### Próxima etapa
+- Definir uma interface de provedor de IA independente de fornecedor, sem ativar API nem inserir credenciais.
+- Depois pesquisar opções gratuitas, limites e privacidade antes de qualquer integração.
