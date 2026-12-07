@@ -21,7 +21,8 @@ Estados:
 
 - [x] Definir interface abstrata para provedores de IA, sem acoplar o núcleo a um fornecedor. (evidência: src/muso/providers/base.py e tests/test_providers.py; CI run 47928599417 success; 13 testes no total)
 - [x] Pesquisar e documentar opções gratuitas, limites e privacidade antes de implementar. (evidência: CENTRAL/PROVIDERS.md, fontes oficiais consultadas em 2026-12-07; Groq Free recomendado para piloto controlado, sem chave ou chamadas ativas.)
-- [ ] Implementar adaptador de provedor somente após aprovação da configuração e disponibilidade de credencial gratuita.
+- [ ] Implementar adaptador Groq com chamadas reais desativadas por padrão e transporte simulado nos testes; não ler credenciais nem fazer chamadas de rede durante testes.
+- [ ] Preparar ativação real do Groq somente após confirmar Free Plan, guardar chave em GitHub Secret e receber autorização explícita do fundador.
 - [ ] Criar formato de prompt e resposta estruturados com validação estrita.
 - [ ] Adicionar orçamento de tokens/execuções e limite de tentativas.
 
