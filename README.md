@@ -33,8 +33,22 @@ Construir um agente pequeno que evolui por etapas verificáveis: recebe uma tare
 
 A estrutura inicial da central está sendo instalada. O agente ainda não está autorizado a executar código arbitrário gerado por IA. Primeiro serão construídos a fila, o núcleo determinístico, os testes e os limites de segurança.
 
+## Comandos locais (opcional)
+
+O núcleo não exige chave de API. Com Python 3.11+ e pytest instalado para testes:
+
+```bash
+PYTHONPATH=src python -m muso status
+PYTHONPATH=src python -m muso add "Minha tarefa" --acceptance "Critério de conclusão"
+PYTHONPATH=src python -m muso next
+PYTHONPATH=src python -m muso list
+PYTHONPATH=src python -m muso complete ID_DA_TAREFA
+```
+
+A fila JSON fica em `data/queue.json` por padrão. Para mudar o caminho, defina `MUSO_QUEUE_FILE`.
+
 ## Trabalhar pelo celular
 
-Abra a aba **Issues** do repositório para registrar solicitações e a aba **Actions** para conferir os testes. A fila oficial também pode ser acompanhada no arquivo `CENTRAL/QUEUE.md`.
+Abra a [Central de comando (Issue #2)](https://github.com/thiagolucaslolba-sys/Agente-Musu/issues/2) para ter um ponto de entrada. Crie uma Issue usando o formulário **Nova tarefa para o Muso** para registrar solicitações. Consulte a [fila oficial](CENTRAL/QUEUE.md) e a aba **Actions** para acompanhar os testes.
 
 Repositório: https://github.com/thiagolucaslolba-sys/Agente-Musu
