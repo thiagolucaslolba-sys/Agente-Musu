@@ -19,7 +19,7 @@ Estados:
 
 ## Inteligência e integração
 
-- [ ] Definir interface abstrata para provedores de IA, sem acoplar o núcleo a um fornecedor.
+- [x] Definir interface abstrata para provedores de IA, sem acoplar o núcleo a um fornecedor. (evidência: src/muso/providers/base.py e tests/test_providers.py; CI run 47928599417 success; 13 testes no total)
 - [ ] Pesquisar e documentar opção de API gratuita, limites e privacidade antes de implementar.
 - [ ] Implementar adaptador de provedor somente após aprovação da configuração e disponibilidade de credencial gratuita.
 - [ ] Criar formato de prompt e resposta estruturados com validação estrita.
