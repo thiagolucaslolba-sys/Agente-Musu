@@ -139,3 +139,58 @@ def test_provider_configuration_is_validated():
         GroqProvider(timeout=0)
     with pytest.raises(ValueError, match="modelo"):
         GroqProvider(model="  ")
+
+
+def test_403_reports_model_permission_code_and_settings_url():
+    error_body = json.dumps(
+        {
+            "error": {
+                "message": "The model openai/gpt-oss-20b is blocked at the project level.",
+                "type": "permissions_error",
+                "code": "model_permission_blocked_project",
+            }
+        }
+    ).encode("utf-8")
+
+    def fail_with_403(_request, *, timeout):
+        raise HTTPError(API_URL, 403, "Forbidden", {}, io.BytesIO(error_body))
+
+    provider = GroqProvider(
+        enabled=True,
+        api_key="test-secret",
+        transport=fail_with_403,
+    )
+    with pytest.raises(GroqProviderError) as caught:
+        provider.generate(GenerationRequest("system", "user"))
+
+    message = str(caught.value)
+    assert "model_permission_blocked_project" in message
+    assert "settings/project/limits" in message
+    assert "openai/gpt-oss-20b" in message
+
+
+def test_error_detail_never_echoes_api_key():
+    secret = "gsk_test_do_not_echo"
+    error_body = json.dumps(
+        {
+            "error": {
+                "message": f"Rejected token {secret}",
+                "type": "permissions_error",
+                "code": "permission_denied",
+            }
+        }
+    ).encode("utf-8")
+
+    def fail_with_403(_request, *, timeout):
+        raise HTTPError(API_URL, 403, "Forbidden", {}, io.BytesIO(error_body))
+
+    provider = GroqProvider(
+        enabled=True,
+        api_key=secret,
+        transport=fail_with_403,
+    )
+    with pytest.raises(GroqProviderError) as caught:
+        provider.generate(GenerationRequest("system", "user"))
+
+    assert secret not in str(caught.value)
+    assert "[REDACTED]" in str(caught.value)
