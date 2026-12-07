@@ -54,12 +54,20 @@
 - CLI passou a aceitar --provider groq ou --provider gemini, mantendo Groq como padrão.
 - Adicionados testes simulados de transporte, limite de tokens, chave, privacidade, resposta, erro HTTP 429 e CLI.
 - Commit: ab5632cd9c90760a91ce3c142e61dc885f238b5c.
-- GitHub Actions run 47936703738: success; 35 testes aprovados (35 pontos na saída do pytest).
-- CI não usou credenciais e nenhuma chamada real foi feita durante a implementação.
-- Primeiro smoke test real, executado pelo fundador no Termux: resposta "Conexão Gemini confirmada." para uma instrução sintética com limite solicitado de 64 tokens.
+- GitHub Actions run 47936703738: success; 35 testes aprovados.
+- Primeiro smoke test real executado pelo fundador no Termux: resposta "Conexão Gemini confirmada." para prompt sintético e teto de saída de 64 tokens.
 - Resultado: autenticação, conectividade, modelo e adaptador Gemini confirmados ponta a ponta.
-- A CLI imprime a resposta, mas ainda não imprime o uso de tokens retornado pela API; custo/consumo exato dessa chamada não foi medido na saída compartilhada.
+
+### Planejamento estruturado
+- Criado `src/muso/planning.py` com esquema JSON estrito: título, objetivo, etapas, critérios, risco e necessidade de aprovação.
+- Criado comando `muso plan` com provedor selecionado explicitamente e limite local de saída.
+- Adicionado `--enqueue` opcional para gravar a proposta como tarefa pendente, sem iniciar ou executar os passos.
+- Plano de risco alto é rejeitado se não exigir aprovação.
+- O módulo não executa comandos ou código gerado por IA.
+- Testes iniciais encontraram um caso de teste mal formulado; a fixture foi corrigida no commit `8c3b616`.
+- GitHub Actions run `47939275782`: success; 45 testes aprovados.
+- Commits de implementação/correção: `4bd30d7` e `8c3b616`.
 
 ### Próxima etapa
-- Criar formato de prompt e resposta estruturados com validação estrita; o plano deve ser salvo como proposta e não executar comandos ou código por conta própria.
-- Depois adicionar orçamento local de chamadas/tokens antes de qualquer coordenação com mais de um provedor.
+- Implementar orçamento local de tokens e chamadas, com bloqueio quando atingir limite e sem retries automáticos.
+- Só depois construir coordenação explícita entre provedores.

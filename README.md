@@ -34,7 +34,7 @@ Construir um agente pequeno que evolui por etapas verificáveis: recebe uma tare
 
 ## Estado atual
 
-O núcleo de tarefas, o CLI, a interface neutra de provedores e os adaptadores opt-in Groq e Gemini estão implementados. O CI confirmou **35 testes aprovados** no run [47936703738](https://github.com/thiagolucaslolba-sys/Agente-Musu/actions/runs/47936703738). Os testes usam transportes simulados e não chamam APIs reais. Groq continua com um 403 ainda não resolvido na geração; Gemini está disponível como provedor selecionável. O agente ainda não está autorizado a executar código arbitrário gerado por IA.
+O núcleo de tarefas, o CLI, a interface neutra de provedores, os adaptadores opt-in Groq e Gemini e o planejador estruturado estão implementados. O CI confirmou **45 testes aprovados** no run [47939275782](https://github.com/thiagolucaslolba-sys/Agente-Musu/actions/runs/47939275782). Uma chamada real sintética ao Gemini foi confirmada no Termux. Groq continua com HTTP 403 na geração. O planejador produz propostas JSON validadas, sem executar código ou comandos.
 
 ## Comandos locais (opcional)
 
@@ -47,12 +47,19 @@ PYTHONPATH=src python -m muso next
 PYTHONPATH=src python -m muso list
 PYTHONPATH=src python -m muso complete ID_DA_TAREFA
 
-# Escolher o provedor explicitamente (cada chamada usa apenas um)
-PYTHONPATH=src python -m muso ask "Sua pergunta" --provider groq --max-output-tokens 64
-PYTHONPATH=src python -m muso ask "Sua pergunta" --provider gemini --max-output-tokens 64
+# Perguntar a um provedor específico
+PYTHONPATH=src python -m muso ask --provider gemini "Sua pergunta" --max-output-tokens 64
+
+# Gerar e validar um plano sem colocá-lo na fila
+PYTHONPATH=src python -m muso plan --provider gemini "Planeje uma tarefa pequena e verificável"
+
+# Colocar a proposta validada na fila como pendente (não executa os passos)
+PYTHONPATH=src python -m muso plan --provider gemini "Planeje uma tarefa pequena e verificável" --enqueue
 ```
 
-O Groq exige `MUSO_GROQ_ENABLED=1` e `GROQ_API_KEY`. O Gemini exige `MUSO_GEMINI_ENABLED=1` e `GEMINI_API_KEY` ou `GOOGLE_API_KEY`. Veja os guias de configuração antes da primeira chamada real.
+O Groq exige `MUSO_GROQ_ENABLED=1` e `GROQ_API_KEY`. O Gemini exige `MUSO_GEMINI_ENABLED=1` e `GEMINI_API_KEY` ou `GOOGLE_API_KEY`. Veja os guias de configuração antes das chamadas reais.
+
+O comando `plan` exige que o provedor seja selecionado explicitamente. Ele aceita somente JSON com seis campos definidos e valida os limites. A opção `--enqueue` grava a proposta como tarefa pendente, mas nunca executa comandos ou código. Propostas de risco alto precisam declarar aprovação do fundador.
 
 A fila JSON fica em `data/queue.json` por padrão. Para mudar o caminho, defina `MUSO_QUEUE_FILE`.
 

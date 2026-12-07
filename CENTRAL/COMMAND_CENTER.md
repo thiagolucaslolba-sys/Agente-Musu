@@ -82,6 +82,7 @@ Uma API gratuita ainda pode ter limites, restrições de privacidade ou exigir u
 - A aprovação de uma mudança de código não equivale à aprovação de um gasto ou publicação.
 - Provedores devem ser selecionados explicitamente; não há fallback automático entre eles.
 - O Gemini Free deve receber somente prompts sintéticos ou conteúdo público: o Google informa que o conteúdo do Free Tier pode ser usado para melhorar produtos. `store=false` evita o armazenamento da interação para histórico no servidor, mas não substitui as regras de uso de dados do plano.
+- O comando de planejamento aceita JSON estrito e armazena somente texto inerte. Nenhuma etapa ou código proposto é executado pelo comando.
 
 ## 7. Evidência e prestação de contas
 
@@ -108,13 +109,15 @@ A central não deve pedir confirmação para tarefas rotineiras já autorizadas.
 ## 9. Estado operacional — 07/12/2026
 
 - Núcleo Python, fila JSON, CLI e contrato neutro de provedores implementados.
-- Adaptador Groq opt-in implementado; o catálogo de modelos respondeu HTTP 200 e listou `openai/gpt-oss-20b`. A tela da organização mostrou o modelo permitido. A chamada de geração anterior ainda retornou HTTP 403; não há confirmação de inferência Groq bem-sucedida.
+- Adaptador Groq opt-in implementado; o catálogo de modelos respondeu HTTP 200 e listou `openai/gpt-oss-20b`. A tela da organização mostrou o modelo permitido. A chamada de geração anterior retornou HTTP 403; não há confirmação de inferência Groq bem-sucedida.
 - Adaptador Gemini opt-in implementado em `src/muso/providers/gemini.py`, usando a Interactions API com `store=false`, modelo padrão `gemini-3.1-flash-lite`, timeout de 20 segundos, limite local de 2.048 tokens e sem tentativas automáticas.
-- O CLI aceita `muso ask --provider groq` ou `muso ask --provider gemini`; o padrão continua Groq. Uma chamada usa apenas o provedor selecionado.
-- GitHub Actions run [47936703738](https://github.com/thiagolucaslolba-sys/Agente-Musu/actions/runs/47936703738): success; 35 testes aprovados. Nenhuma chamada de API real ocorre no CI.
-- Smoke test real do Gemini executado pelo fundador no Termux: retornou `Conexão Gemini confirmada.` para prompt sintético e teto de saída de 64 tokens. A CLI ainda não expõe a métrica de uso retornada pela API.
-- Nenhuma chave foi compartilhada nem armazenada no repositório.
-- Próxima etapa: formato de planejamento estruturado e validação estrita; salvar propostas na fila somente mediante ação explícita e sem executar comandos/código gerados.
+- O CLI aceita `muso ask --provider groq` ou `muso ask --provider gemini`; cada chamada usa somente o provedor selecionado.
+- Smoke test real do Gemini executado pelo fundador no Termux: retornou `Conexão Gemini confirmada.` para prompt sintético e teto de saída de 64 tokens.
+- O comando `muso plan --provider gemini "..." ` solicita um objeto JSON com esquema estrito. Sem `--enqueue`, somente imprime a proposta. Com `--enqueue`, grava uma tarefa `pending`; não inicia, executa código nem dispara ações externas.
+- `src/muso/planning.py` valida chaves exatas, limites de tamanho, quantidade de etapas/critério, nível de risco e aprovação obrigatória para risco alto.
+- GitHub Actions run [47939275782](https://github.com/thiagolucaslolba-sys/Agente-Musu/actions/runs/47939275782): success; 45 testes aprovados.
+- Nenhuma chave foi compartilhada ou armazenada no repositório. Testes do CI usam transporte simulado; não chamam APIs reais.
+- Próxima etapa: orçamento local de tokens, chamadas e limites diários antes de implementar coordenação entre provedores.
 - Execução autônoma de código gerado permanece bloqueada até existir isolamento adequado.
 
 ## 10. Groq: ativação controlada
