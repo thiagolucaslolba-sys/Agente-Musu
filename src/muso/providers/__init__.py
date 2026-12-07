@@ -1,4 +1,4 @@
-"""Provider-neutral interfaces; concrete integrations are added separately."""
+"""Provider-neutral interfaces and optional provider adapters."""
 
 from .base import (
     AIProvider,
@@ -8,11 +8,14 @@ from .base import (
     ProviderNotFoundError,
     ProviderRegistry,
 )
+from .groq import GroqProvider, GroqProviderError
 
 __all__ = [
     "AIProvider",
     "GenerationRequest",
     "GenerationResult",
+    "GroqProvider",
+    "GroqProviderError",
     "ProviderError",
     "ProviderNotFoundError",
     "ProviderRegistry",
