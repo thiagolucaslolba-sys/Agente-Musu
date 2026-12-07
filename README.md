@@ -34,7 +34,7 @@ Construir um agente pequeno que evolui por etapas verificáveis: recebe uma tare
 
 ## Estado atual
 
-O núcleo de tarefas, o CLI, a interface neutra de provedores, os adaptadores opt-in Groq e Gemini, o planejador estruturado e o orçamento local estão implementados. O CI confirmou **57 testes aprovados** no run [47940688677](https://github.com/thiagolucaslolba-sys/Agente-Musu/actions/runs/47940688677). Uma chamada real sintética ao Gemini foi confirmada no Termux. Groq continua com HTTP 403 na geração. O planejador produz propostas JSON validadas sem executar código ou comandos.
+O núcleo de tarefas, CLI, adaptadores opt-in Groq e Gemini, planejador estruturado, orçamento local e comando de colaboração sequencial entre dois provedores estão implementados. O CI confirmou **61 testes aprovados** no run [47941746677](https://github.com/thiagolucaslolba-sys/Agente-Musu/actions/runs/47941746677). Uma chamada real sintética ao Gemini foi confirmada no Termux. Groq ainda retorna HTTP 403 na geração; por isso, a colaboração real entre dois provedores ainda não foi validada.
 
 ## Comandos locais (opcional)
 
@@ -54,17 +54,19 @@ PYTHONPATH=src python -m muso ask --provider gemini "Sua pergunta" --max-output-
 # Gerar e validar um plano sem colocá-lo na fila
 PYTHONPATH=src python -m muso plan --provider gemini "Planeje uma tarefa pequena e verificável"
 
-# Colocar a proposta validada na fila como pendente (não executa os passos)
-PYTHONPATH=src python -m muso plan --provider gemini "Planeje uma tarefa pequena e verificável" --enqueue
+# Colaboração: um provedor analisa e outro revisa (duas chamadas no máximo)
+PYTHONPATH=src python -m muso collab --primary gemini --reviewer groq "Analise este problema público e sintético" --max-output-tokens 128
 ```
 
 O Groq exige `MUSO_GROQ_ENABLED=1` e `GROQ_API_KEY`. O Gemini exige `MUSO_GEMINI_ENABLED=1` e `GEMINI_API_KEY` ou `GOOGLE_API_KEY`. Veja os guias de configuração antes das chamadas reais.
 
 O comando `plan` exige que o provedor seja selecionado explicitamente. Ele aceita somente JSON com seis campos definidos e valida os limites. A opção `--enqueue` grava a proposta como tarefa pendente, mas nunca executa comandos ou código. Propostas de risco alto precisam declarar aprovação do fundador.
 
+O comando `collab` exige dois provedores diferentes e selecionados explicitamente: `--primary` e `--reviewer`. Ele faz uma chamada ao primeiro provedor e, somente se houver orçamento para isso, faz uma segunda chamada para revisão. Não há fallback, repetição automática, chamadas paralelas nem execução de ações. Se o orçamento bloquear a revisão ou o segundo provedor falhar, o resultado primário continua sendo exibido. A colaboração ainda não foi testada com duas APIs reais; Groq permanece com HTTP 403.
+
 ### Orçamento local
 
-Antes de cada chamada `ask` ou `plan`, o Muso reserva os limites localmente. Os padrões são:
+Antes de cada chamada `ask`, `plan` ou `collab`, o Muso reserva os limites localmente. Os padrões são:
 
 - 10 tentativas de chamada por dia UTC;
 - 12.000 tokens de entrada estimados por dia;
@@ -74,6 +76,8 @@ Antes de cada chamada `ask` ou `plan`, o Muso reserva os limites localmente. Os 
 Os limites são compartilhados entre Groq e Gemini. O comando `muso budget` mostra o estado. É possível ajustá-los por `MUSO_MAX_CALLS_PER_DAY`, `MUSO_MAX_INPUT_TOKENS_PER_DAY`, `MUSO_MAX_OUTPUT_TOKENS_PER_DAY` e `MUSO_MAX_OUTPUT_TOKENS_PER_CALL`.
 
 O registro local fica em `data/usage.json`, ignorado pelo Git. Ele armazena somente data, provedor e contadores: nunca prompts, respostas ou chaves. Tokens de entrada são estimados localmente por tamanho do texto; tokens reportados pelo provedor são guardados separadamente. A saída é reservada pelo máximo pedido, mesmo que o modelo use menos. Chamadas com falha permanecem contabilizadas de forma conservadora. Esse controle é uma proteção local, não um extrato oficial de faturamento; use uma invocação do CLI por vez.
+
+Uma chamada de colaboração pode usar até duas cotas Free e envia o conteúdo original e a resposta primária ao revisor. Use somente dados públicos/sintéticos, confira a disponibilidade das cotas e não habilite faturamento pago.
 
 A fila JSON fica em `data/queue.json` por padrão. Para mudar o caminho, defina `MUSO_QUEUE_FILE`.
 

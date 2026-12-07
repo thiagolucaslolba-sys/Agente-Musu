@@ -64,9 +64,7 @@
 - Adicionado `--enqueue` opcional para gravar a proposta como tarefa pendente, sem iniciar ou executar os passos.
 - Plano de risco alto é rejeitado se não exigir aprovação.
 - O módulo não executa comandos ou código gerado por IA.
-- Testes iniciais encontraram um caso de teste mal formulado; a fixture foi corrigida no commit `8c3b616`.
 - GitHub Actions run `47939275782`: success; 45 testes aprovados.
-- Commits de implementação/correção: `4bd30d7` e `8c3b616`.
 
 ### Controle local de orçamento
 - Criado `src/muso/budget.py` com limites compartilhados entre provedores, período diário UTC, reserva antes da chamada e persistência atômica.
@@ -76,9 +74,19 @@
 - Chamadas com falha não recebem reembolso automático da reserva, evitando repetir consumo potencialmente já iniciado.
 - Criado `.gitignore` para segredos e arquivos locais `data/*.json`, inclusive fila e ledger de uso.
 - Testes do CI: 57 passaram no run `47940688677`.
-- Commits: implementação `5b5e62e`; ajuste de fixture de teste `f5824a0`.
 - Limitação conhecida: estimativa local de tokens de entrada é aproximada, a reserva de saída é conservadora e o ledger foi projetado para invocações sequenciais do CLI.
 
+### Colaboração controlada entre provedores
+- Criado o comando `muso collab`: exige dois provedores diferentes e selecionados explicitamente por `--primary` e `--reviewer`.
+- Primeiro provedor produz a análise; segundo recebe o prompt original e a análise e devolve uma revisão independente.
+- Cada chamada passa pelo mesmo orçamento local compartilhado; teto de duas chamadas por execução.
+- Se o orçamento bloquear a segunda chamada ou o revisor falhar, o primeiro resultado é preservado e exibido.
+- Não há fallback, chamada paralela, repetição automática, persistência de prompt/resposta ou execução de ações.
+- Testes em `tests/test_cli_collab.py` verificam fluxo, escolha de provedores diferentes, bloqueio do orçamento e falha do revisor.
+- GitHub Actions run `47941746677`: success; 61 testes aprovados.
+- A colaboração real entre Groq e Gemini não foi testada porque a geração Groq ainda retorna HTTP 403. Não foi feita nenhuma chamada real nesta implementação.
+
 ### Próxima etapa
-- Observar o ledger local após atualização no Termux.
-- Em seguida, desenhar consulta cruzada explícita entre provedores com teto de duas chamadas por tarefa e sem fallback automático ou execução de código.
+- Acompanhar o uso real do ledger no Termux.
+- Resolver o 403 do Groq ou escolher um segundo provedor gratuito comprovadamente disponível antes do primeiro teste real de colaboração.
+- Depois, considerar relatórios locais de análise/revisão sem persistir conteúdo privado.

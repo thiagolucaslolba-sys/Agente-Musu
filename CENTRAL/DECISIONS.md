@@ -42,8 +42,15 @@
 **Privacidade:** o Free Tier do Gemini pode usar conteúdo enviado para melhorar produtos; usar somente dados sintéticos/públicos até que a política de dados do projeto seja verificada. Não enviar segredos, código privado ou dados pessoais.
 
 ## D-010 — Orçamento local conservador
-**Data:** 2026-12-07**  
+**Data:** 2026-12-07  
 **Decisão:** reservar localmente chamadas e tokens antes de cada inferência, com limites diários compartilhados entre todos os provedores.  
 **Padrões:** 10 chamadas/dia UTC, 12.000 tokens de entrada estimados/dia, 2.048 tokens de saída reservados/dia e 512 tokens de saída por chamada.  
 **Persistência:** guardar somente data, provedor e contadores em `data/usage.json`, ignorado pelo Git. Nunca guardar prompts, respostas ou credenciais.  
 **Limitações:** tokens de entrada são estimados por tamanho de texto; tokens reportados pelo provedor são registrados separadamente. A reserva de saída usa o máximo solicitado e não é devolvida automaticamente em erros. O ledger é para invocações sequenciais, não um medidor oficial de cobrança.
+
+## D-011 — Colaboração sequencial e explícita entre provedores
+**Data:** 2026-12-07  
+**Decisão:** permitir uma etapa de análise primária seguida de uma revisão independente por um segundo provedor, somente quando Thiago selecionar ambos explicitamente pelo comando `muso collab`.  
+**Limites:** no máximo duas chamadas por execução, sequenciais, cada uma passando pelo orçamento local compartilhado. Sem fallback, retries, paralelismo, persistência automática de conteúdo ou execução de ações.  
+**Falha parcial:** se a segunda chamada for bloqueada ou falhar, preservar e exibir a análise primária.  
+**Privacidade/custo:** enviar somente dados públicos/sintéticos; respeitar cotas Free e nunca ativar faturamento pago para contornar bloqueios.

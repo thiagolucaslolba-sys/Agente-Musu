@@ -65,7 +65,7 @@ def test_budget_blocks_when_daily_output_reservation_would_exceed_limit(tmp_path
 def test_budget_blocks_when_input_estimate_would_exceed_limit(tmp_path):
     budget = UsageBudget(
         tmp_path / "usage.json",
-        limits=BudgetLimits(10, 10, 100, 80),
+        limits=BudgetLimits(10, 20, 100, 80),
         clock=clock_for("2026-12-07T12:00:00"),
     )
     with pytest.raises(BudgetExceededError, match="tokens de entrada"):

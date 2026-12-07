@@ -86,6 +86,7 @@ Uma API gratuita ainda pode ter limites, restrições de privacidade ou exigir u
 - O orçamento local registra somente data, nome do provedor e contagens; nunca prompts, respostas ou credenciais.
 - O orçamento é compartilhado entre Groq e Gemini, reseta por dia UTC e bloqueia chamadas quando a reserva ultrapassaria os tetos. Use uma invocação do CLI por vez.
 - A estimativa de tokens de entrada é aproximada; tokens informados pela API são guardados separadamente. A reserva de saída usa o máximo solicitado mesmo se o modelo responder com menos.
+- O comando `collab` chama no máximo dois provedores diferentes, somente quando ambos foram selecionados explicitamente. O revisor recebe a solicitação original e a resposta primária. Usar apenas dados sintéticos/públicos; nenhuma coordenação em segundo plano acontece.
 
 ## 7. Evidência e prestação de contas
 
@@ -117,14 +118,11 @@ A central não deve pedir confirmação para tarefas rotineiras já autorizadas.
 - O CLI aceita `muso ask --provider groq` ou `muso ask --provider gemini`; cada chamada usa somente o provedor selecionado.
 - Smoke test real do Gemini executado pelo fundador no Termux: retornou `Conexão Gemini confirmada.` para prompt sintético e teto de saída de 64 tokens.
 - O comando `muso plan --provider gemini "..."` solicita um objeto JSON com esquema estrito. Sem `--enqueue`, somente imprime a proposta. Com `--enqueue`, grava uma tarefa `pending`; não inicia, executa código nem dispara ações externas.
-- `src/muso/planning.py` valida chaves exatas, limites de tamanho, quantidade de etapas/critério, nível de risco e aprovação obrigatória para risco alto.
-- Orçamento local implementado em `src/muso/budget.py`, integrado aos comandos `ask` e `plan`, com reserva antes da rede, contagem por provedor e tetos diários compartilhados.
-- Padrões do orçamento: 10 chamadas/dia UTC, 12.000 tokens de entrada estimados/dia, 2.048 tokens de saída reservados/dia e 512 tokens de saída reservados por chamada.
-- `muso budget` mostra o uso. O arquivo local padrão é `data/usage.json`, ignorado pelo Git. Variáveis `MUSO_MAX_CALLS_PER_DAY`, `MUSO_MAX_INPUT_TOKENS_PER_DAY`, `MUSO_MAX_OUTPUT_TOKENS_PER_DAY`, `MUSO_MAX_OUTPUT_TOKENS_PER_CALL` permitem ajustar limites.
-- O ledger não armazena prompts, respostas ou chaves; chamadas com falha permanecem contabilizadas e não há tentativas automáticas.
-- GitHub Actions run [47940688677](https://github.com/thiagolucaslolba-sys/Agente-Musu/actions/runs/47940688677): success; 57 testes aprovados.
-- Nenhuma chave foi compartilhada ou armazenada no repositório. Testes do CI usam transporte simulado; não chamam APIs reais.
-- Próxima etapa: estudar coordenação explícita entre provedores, após manter orçamento sob observação no Termux; nunca chamar ambos automaticamente nem habilitar fallback pago.
+- O orçamento local está integrado aos comandos `ask` e `plan`, com reserva antes da rede e tetos compartilhados entre provedores.
+- Comando `muso collab` implementado: seleciona provedor primário e revisor, executa sequência limitada a duas chamadas e registra ambos no mesmo orçamento.
+- CI run [47941746677](https://github.com/thiagolucaslolba-sys/Agente-Musu/actions/runs/47941746677): success; 61 testes aprovados. Os testes da colaboração usam provedores falsos; nenhuma chamada real foi executada.
+- A colaboração ainda não foi validada ponta a ponta com duas APIs reais. Groq continua com HTTP 403 na geração.
+- Não fazer chamada de teste com dois provedores até confirmar que ambas as cotas Free estão disponíveis e que nenhuma cobrança paga está habilitada.
 - Execução autônoma de código gerado permanece bloqueada até existir isolamento adequado.
 
 ## 10. Groq: ativação controlada
