@@ -66,3 +66,16 @@
 - O teste de CLI utilizou provedor falso; todos os testes do adaptador usaram transporte simulado.
 - Nenhuma chamada real foi feita à API Groq.
 - Primeiro smoke test fica pendente da execução segura por Thiago no Termux, conforme CENTRAL/GROQ_SETUP.md.
+
+
+## 2026-12-07 — Diagnóstico do HTTP 403
+- O usuário executou o smoke test no Termux e recebeu HTTP 403.
+- A documentação Groq esclarece que 403 indica restrição de permissões; restrições de modelo podem existir no nível da organização e do projeto. Fontes: https://console.groq.com/docs/errors e https://console.groq.com/docs/model-permissions.
+- O modelo openai/gpt-oss-20b existe no catálogo Groq; a existência do modelo não garante permissão no projeto do usuário.
+- Melhorado src/muso/providers/groq.py: lê o corpo JSON de erro de forma limitada, mostra message/code e orienta para as telas corretas do Console.
+- A mensagem remove a chave e padrões Bearer antes de exibir detalhes.
+- Adicionados testes para model_permission_blocked_project e redação de chave.
+- GitHub Actions run 47932398832: success; 25 testes passaram (linha de pytest: 25 pontos, sem falhas).
+- Guia CENTRAL/GROQ_SETUP.md atualizado com diagnóstico e URLs de permissões.
+- Nenhuma chamada adicional foi feita à API e nenhuma chave foi lida por esta equipe.
+- Próximo passo operacional: atualizar o clone do Termux com git pull e repetir uma única chamada de 64 tokens para receber o código de erro específico. Se aparecer model_permission_blocked_org/project, ajustar apenas a permissão correspondente no Groq Console.
