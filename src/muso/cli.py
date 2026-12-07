@@ -1,13 +1,15 @@
-"""Command-line interface for the Agente Muso task queue."""
+"""Command-line interface for the Agente Muso task queue and AI provider."""
 
 from __future__ import annotations
 
 import argparse
 import os
+import sys
 from collections import Counter
 from pathlib import Path
 from typing import Sequence
 
+from .providers import GenerationRequest, GroqProvider, ProviderError
 from .queue import TaskQueue, TaskQueueError, VALID_STATUSES
 
 
@@ -19,7 +21,7 @@ def _queue_from_environment() -> TaskQueue:
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="muso",
-        description="Central de tarefas do Agente Muso (sem API externa).",
+        description="Central de tarefas do Agente Muso (sem API externa por padrão).",
     )
     commands = parser.add_subparsers(dest="command", required=True)
 
@@ -41,14 +43,41 @@ def _build_parser() -> argparse.ArgumentParser:
     block_parser = commands.add_parser("block", help="Bloqueia uma tarefa com justificativa.")
     block_parser.add_argument("task_id")
     block_parser.add_argument("--reason", required=True)
+
+    ask_parser = commands.add_parser(
+        "ask",
+        help="Envia uma pergunta ao Groq (exige habilitação explícita e chave).",
+    )
+    ask_parser.add_argument("prompt", nargs="+")
+    ask_parser.add_argument(
+        "--system",
+        default="Você é o assistente técnico do Agente Muso. Responda de forma objetiva.",
+    )
+    ask_parser.add_argument("--max-output-tokens", type=int, default=512)
+
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
-    queue = _queue_from_environment()
 
+    if args.command == "ask":
+        try:
+            provider = GroqProvider.from_environment()
+            result = provider.generate(
+                GenerationRequest(
+                    system_prompt=args.system,
+                    user_prompt=" ".join(args.prompt),
+                    max_output_tokens=args.max_output_tokens,
+                )
+            )
+            print(result.text)
+            return 0
+        except (ProviderError, ValueError) as exc:
+            parser.exit(2, f"Erro no provedor de IA: {exc}\n")
+
+    queue = _queue_from_environment()
     try:
         if args.command == "status":
             tasks = queue.list_tasks()
@@ -91,7 +120,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 0
 
     except TaskQueueError as exc:
-        parser.exit(2, f"Erro: {exc}\n")
+        parser.exit(2, f"Erro na fila: {exc}\n")
 
     parser.error("Comando não reconhecido.")
     return 2
