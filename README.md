@@ -11,6 +11,7 @@ Construir um agente pequeno que evolui por etapas verificáveis: recebe uma tare
 - [Painel e regras operacionais](CENTRAL/COMMAND_CENTER.md)
 - [Fila oficial de trabalho](CENTRAL/QUEUE.md)
 - [Registro de decisões](CENTRAL/DECISIONS.md)
+- [Avaliação de provedores gratuitos](CENTRAL/PROVIDERS.md)
 
 ## Como o trabalho avança
 
@@ -31,7 +32,7 @@ Construir um agente pequeno que evolui por etapas verificáveis: recebe uma tare
 
 ## Estado atual
 
-A central, a fila JSON, o CLI e a interface neutra de provedores já estão implementados. O CI do GitHub confirmou 13 testes aprovados. Nenhuma API ou chave foi conectada. O agente ainda não está autorizado a executar código arbitrário gerado por IA; a próxima fase é pesquisar opções gratuitas e documentar limites e privacidade.
+A central, a fila JSON, o CLI e a interface neutra de provedores já estão implementados. O CI do GitHub confirmou 13 testes aprovados. A avaliação de provedores gratuitos foi documentada; Groq Free é o candidato para piloto, ainda sem chave ou chamadas. O agente ainda não está autorizado a executar código arbitrário gerado por IA.
 
 ## Comandos locais (opcional)
 
