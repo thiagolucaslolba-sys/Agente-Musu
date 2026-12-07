@@ -19,14 +19,17 @@ Estados:
 
 ## Inteligência e integração
 
-- [x] Definir interface abstrata para provedores de IA, sem acoplar o núcleo a um fornecedor. (evidência: src/muso/providers/base.py e tests/test_providers.py; CI run 47928599417 success; 13 testes no total)
-- [x] Pesquisar e documentar opções gratuitas, limites e privacidade antes de implementar. (evidência: CENTRAL/PROVIDERS.md, fontes oficiais consultadas em 2026-12-07; Groq Free recomendado para piloto controlado, sem chave ou chamadas ativas.)
-- [x] Implementar adaptador Groq com chamadas reais desativadas por padrão, transporte simulado e sem dependências adicionais. (evidência: src/muso/providers/groq.py; tests/test_groq_provider.py; GitHub Actions run 47930581432 (success; 23 testes))
-- [x] Adicionar comando muso ask com opção explícita de habilitação e limite local de saída. (evidência: src/muso/cli.py; tests/test_cli_groq.py; GitHub Actions run 47930581432 (success; 23 testes))
-- [!] Primeira chamada real: aguarda novo diagnóstico HTTP 403 no Termux após `git pull`, ou ajuste das permissões do modelo no Console Groq. Não colar chave no chat nem no repositório.
-- [x] Melhorar diagnóstico dos erros HTTP 401/403 sem expor credenciais. (evidência: códigos/mensagens Groq extraídos com redação de chave; testes simulados; Actions run 47932398832 success)
+- [x] Definir interface abstrata para provedores de IA, sem acoplar o núcleo a um fornecedor. (evidência: `src/muso/providers/base.py` e `tests/test_providers.py`; CI run 47928599417 success; 13 testes no total)
+- [x] Pesquisar e documentar opções gratuitas, limites e privacidade antes de implementar. (evidência: `CENTRAL/PROVIDERS.md`, fontes oficiais consultadas em 2026-12-07)
+- [x] Implementar adaptador Groq com chamadas reais desativadas por padrão, transporte simulado e sem dependências adicionais. (evidência: `src/muso/providers/groq.py`; `tests/test_groq_provider.py`; CI run 47930581432 success)
+- [x] Adicionar comando `muso ask` com seleção explícita do Groq e limite local de saída. (evidência: `src/muso/cli.py`; `tests/test_cli_groq.py`)
+- [!] Primeira chamada real do Groq: API de modelos respondeu HTTP 200 e listou `openai/gpt-oss-20b`; a tela da organização mostrou o modelo permitido, mas a chamada de geração anterior retornou HTTP 403. Não bloquear a integração Gemini por esse diagnóstico pendente.
+- [x] Melhorar diagnóstico dos erros HTTP 401/403 sem expor credenciais. (evidência: testes simulados; Actions run 47932398832 success)
+- [x] Integrar Gemini como segundo adaptador opt-in, sem dependências adicionais, com seleção explícita no CLI e sem fallback automático. (evidência: `src/muso/providers/gemini.py`, `tests/test_gemini_provider.py`, `tests/test_cli_gemini.py`; commit `ab5632c`; Actions run 47936703738 success, 35 testes)
+- [ ] Validar uma única chamada real, com prompt sintético e até 64 tokens, pelo Gemini no Termux. Não enviar dados privados; registrar status e consumo informado pela API.
 - [ ] Criar formato de prompt e resposta estruturados com validação estrita.
-- [ ] Adicionar orçamento de tokens/execuções e limite de tentativas.
+- [ ] Adicionar orçamento local de tokens/execuções e limites de tentativas.
+- [ ] Planejar uma opção explícita de consulta cruzada entre provedores, somente depois do orçamento; nunca chamar os dois automaticamente nem criar fallback pago.
 
 ## Segurança e evolução
 

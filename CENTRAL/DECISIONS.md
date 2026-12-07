@@ -29,9 +29,14 @@
 **Data:** 2026-12-07  
 **Decisão:** manter o núcleo independente de fornecedor por meio de GenerationRequest, GenerationResult, AIProvider e ProviderRegistry. Nenhum provedor concreto é ativado sem verificação de custo, privacidade e aprovação quando exigir credenciais.
 
-
 ## D-008 — Primeiro candidato de provedor
 **Data:** 2026-12-07  
 **Decisão:** Groq Free é o candidato inicial para um piloto de API, ainda não integrado.  
 **Motivo:** a documentação atual informa plano Free por modelo e não retenção padrão de dados de inferência, com exceções documentadas.  
 **Condições:** validar limites na organização, permanecer no plano Free, nunca configurar método de pagamento/Developer Tier, habilitar ZDR quando disponível e usar apenas dados sintéticos no teste inicial. Não fazer chamadas reais sem autorização do fundador.
+
+## D-009 — Gemini como segundo provedor selecionável
+**Data:** 2026-12-07  
+**Decisão:** adicionar Gemini como adaptador independente, opt-in e selecionado explicitamente no CLI, preservando Groq como padrão. Não executar fallback nem consultas paralelas automáticas.  
+**Implementação:** Interactions API em modo sem estado (`store=false`), modelo padrão `gemini-3.1-flash-lite`, chave lida somente após `MUSO_GEMINI_ENABLED=1`, limite local de 2.048 tokens e sem retries.  
+**Privacidade:** o Free Tier do Gemini pode usar conteúdo enviado para melhorar produtos; usar somente dados sintéticos/públicos até que a política de dados do projeto seja verificada. Não enviar segredos, código privado ou dados pessoais.

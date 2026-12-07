@@ -51,7 +51,7 @@ Um ciclo deve produzir uma melhoria pequena e verificável, não uma reescrita a
 - Pesquisar ferramentas gratuitas e documentação oficial.
 
 ### Exige aprovação de Thiago
-- Qualquer contratação, assinatura, crédito pago ou consumo de API.
+- Qualquer contratação, assinatura, crédito pago ou consumo de API além de cotas Free já autorizadas.
 - Criar, alterar ou compartilhar segredos e credenciais.
 - Alterar permissões, integrações, contas ou configurações administrativas.
 - Acessar ou modificar outros repositórios.
@@ -80,6 +80,8 @@ Uma API gratuita ainda pode ter limites, restrições de privacidade ou exigir u
 - Não executar automaticamente código arbitrário produzido por um modelo.
 - Código gerado só poderá ser executado em ambiente isolado, sem segredos, com limites de tempo e permissões mínimas.
 - A aprovação de uma mudança de código não equivale à aprovação de um gasto ou publicação.
+- Provedores devem ser selecionados explicitamente; não há fallback automático entre eles.
+- O Gemini Free deve receber somente prompts sintéticos ou conteúdo público: o Google informa que o conteúdo do Free Tier pode ser usado para melhorar produtos. `store=false` evita o armazenamento da interação para histórico no servidor, mas não substitui as regras de uso de dados do plano.
 
 ## 7. Evidência e prestação de contas
 
@@ -103,21 +105,29 @@ A rotina recorrente consulta, uma vez por hora, as Issues abertas com título in
 
 A central não deve pedir confirmação para tarefas rotineiras já autorizadas. Deve solicitar aprovação somente nos limites definidos na seção 4.
 
-## 9. Estado operacional
+## 9. Estado operacional — 07/12/2026
 
-- Repositório: central, fila JSON, CLI e contrato neutro de provedores implementados.
-- Validação: 13 testes aprovados no GitHub Actions (run 47928599417).
-- Execução autônoma de código de IA: bloqueada até existir isolamento adequado.
-- Integração Groq: adaptador opt-in implementado e testado; primeiro request real retornou HTTP 403. Diagnóstico melhorado; aguarda confirmar permissões do modelo no Console.
-- Testes mais recentes: run 47932398832, success; 25 testes aprovados.
-- Nenhuma chave é armazenada no repositório; nenhuma nova chamada real é executada pelo CI.
-- Próximo passo: identificar código de permissão 403 e corrigir somente o acesso necessário.
+- Núcleo Python, fila JSON, CLI e contrato neutro de provedores implementados.
+- Adaptador Groq opt-in implementado; o catálogo de modelos respondeu HTTP 200 e listou `openai/gpt-oss-20b`. A tela da organização mostrou o modelo permitido. A chamada de geração anterior ainda retornou HTTP 403; não há confirmação de inferência Groq bem-sucedida.
+- Adaptador Gemini opt-in implementado em `src/muso/providers/gemini.py`, usando a Interactions API com `store=false`, modelo padrão `gemini-3.1-flash-lite`, timeout de 20 segundos, limite local de 2.048 tokens e sem tentativas automáticas.
+- O CLI aceita `muso ask --provider groq` ou `muso ask --provider gemini`; o padrão continua Groq. Uma chamada usa apenas o provedor selecionado.
+- GitHub Actions run [47936703738](https://github.com/thiagolucaslolba-sys/Agente-Musu/actions/runs/47936703738): success; 35 testes aprovados.
+- Todos os testes dos provedores usam transporte simulado; nenhuma chave foi acessada pelo CI e nenhuma chamada real foi feita nesta implementação.
+- Próxima validação externa: uma única chamada sintética de até 64 tokens ao Gemini no Termux, usando a chave já configurada localmente.
+- Execução autônoma de código gerado permanece bloqueada até existir isolamento adequado.
 
-
-## Groq: ativação controlada
-- Adaptador opt-in em src/muso/providers/groq.py.
-- Habilitação exige MUSO_GROQ_ENABLED=1 e GROQ_API_KEY.
+## 10. Groq: ativação controlada
+- Adaptador opt-in em `src/muso/providers/groq.py`.
+- Habilitação exige `MUSO_GROQ_ENABLED=1` e `GROQ_API_KEY`.
 - Testes devem usar transporte simulado; nunca fazer chamadas reais no CI.
-- Comando python -m muso ask faz uma chamada real e consome cota; saída padrão limitada a 512 tokens.
+- Saída padrão limitada a 512 tokens; limite local do adaptador: 2.048 tokens.
 - Chave não deve ser enviada ao chat ou commitada.
-- Primeira chamada real deve ser feita manualmente pelo fundador no Termux, seguindo CENTRAL/GROQ_SETUP.md.
+- Configuração: `CENTRAL/GROQ_SETUP.md`.
+
+## 11. Gemini: ativação controlada
+- Adaptador opt-in em `src/muso/providers/gemini.py`.
+- Habilitação exige `MUSO_GEMINI_ENABLED=1` e `GEMINI_API_KEY` ou `GOOGLE_API_KEY`.
+- Modelo padrão: `gemini-3.1-flash-lite`; variável opcional `GEMINI_MODEL`.
+- O pedido usa `store=false`, limite local de 2.048 tokens e timeout padrão de 20 segundos.
+- Não enviar segredos, informações pessoais ou código privado na camada Free do Gemini.
+- Configuração: `CENTRAL/GEMINI_SETUP.md`.

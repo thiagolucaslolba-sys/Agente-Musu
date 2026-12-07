@@ -13,6 +13,7 @@ Construir um agente pequeno que evolui por etapas verificáveis: recebe uma tare
 - [Registro de decisões](CENTRAL/DECISIONS.md)
 - [Avaliação de provedores gratuitos](CENTRAL/PROVIDERS.md)
 - [Configuração segura do Groq](CENTRAL/GROQ_SETUP.md)
+- [Configuração segura do Gemini](CENTRAL/GEMINI_SETUP.md)
 
 ## Como o trabalho avança
 
@@ -33,11 +34,11 @@ Construir um agente pequeno que evolui por etapas verificáveis: recebe uma tare
 
 ## Estado atual
 
-A central, a fila JSON, o CLI, a interface neutra de provedores e o adaptador opt-in do Groq já estão implementados. O CI do GitHub confirmou 23 testes aprovados (run 47930581432). A avaliação de provedores gratuitos foi documentada; Groq Free é o candidato para piloto; o adaptador está pronto e nenhuma chamada real foi registrada. O agente ainda não está autorizado a executar código arbitrário gerado por IA.
+O núcleo de tarefas, o CLI, a interface neutra de provedores e os adaptadores opt-in Groq e Gemini estão implementados. O CI confirmou **35 testes aprovados** no run [47936703738](https://github.com/thiagolucaslolba-sys/Agente-Musu/actions/runs/47936703738). Os testes usam transportes simulados e não chamam APIs reais. Groq continua com um 403 ainda não resolvido na geração; Gemini está disponível como provedor selecionável. O agente ainda não está autorizado a executar código arbitrário gerado por IA.
 
 ## Comandos locais (opcional)
 
-O núcleo de tarefas e os testes não exigem chave de API. O adaptador Groq é opcional e fica desativado por padrão. Com Python 3.11+ e pytest instalado para testes:
+O núcleo de tarefas e os testes não exigem chave de API. Os provedores ficam desativados por padrão. Com Python 3.11+ e pytest instalado para testes:
 
 ```bash
 PYTHONPATH=src python -m muso status
@@ -46,9 +47,12 @@ PYTHONPATH=src python -m muso next
 PYTHONPATH=src python -m muso list
 PYTHONPATH=src python -m muso complete ID_DA_TAREFA
 
-# Perguntar ao Groq (somente com MUSO_GROQ_ENABLED=1 e GROQ_API_KEY configurada)
-PYTHONPATH=src python -m muso ask "Sua pergunta" --max-output-tokens 512
+# Escolher o provedor explicitamente (cada chamada usa apenas um)
+PYTHONPATH=src python -m muso ask "Sua pergunta" --provider groq --max-output-tokens 64
+PYTHONPATH=src python -m muso ask "Sua pergunta" --provider gemini --max-output-tokens 64
 ```
+
+O Groq exige `MUSO_GROQ_ENABLED=1` e `GROQ_API_KEY`. O Gemini exige `MUSO_GEMINI_ENABLED=1` e `GEMINI_API_KEY` ou `GOOGLE_API_KEY`. Veja os guias de configuração antes da primeira chamada real.
 
 A fila JSON fica em `data/queue.json` por padrão. Para mudar o caminho, defina `MUSO_QUEUE_FILE`.
 
