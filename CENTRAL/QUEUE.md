@@ -1,0 +1,44 @@
+# Fila oficial — Agente Muso
+
+Esta é a única fila oficial do projeto. Trabalhar na primeira tarefa pendente e desbloqueada. Uma tarefa por ciclo.
+
+Estados:
+- `[ ]` pendente
+- `[~]` em andamento
+- `[x]` concluída com evidência
+- `[!]` bloqueada; explicar o motivo
+
+## Fundação da central
+
+- [x] Criar o repositório e estabelecer este documento como fila oficial.
+- [x] Definir regras de autonomia, aprovações e segurança.
+- [ ] Criar núcleo Python determinístico para cadastrar, listar, selecionar e concluir tarefas.
+- [ ] Criar testes automatizados para o núcleo de tarefas.
+- [ ] Criar interface de terminal simples: status, listar e concluir tarefa.
+- [ ] Fazer o primeiro ciclo completo sem API externa.
+
+## Inteligência e integração
+
+- [ ] Definir interface abstrata para provedores de IA, sem acoplar o núcleo a um fornecedor.
+- [ ] Pesquisar e documentar opção de API gratuita, limites e privacidade antes de implementar.
+- [ ] Implementar adaptador de provedor somente após aprovação da configuração e disponibilidade de credencial gratuita.
+- [ ] Criar formato de prompt e resposta estruturados com validação estrita.
+- [ ] Adicionar orçamento de tokens/execuções e limite de tentativas.
+
+## Segurança e evolução
+
+- [ ] Separar geração de código de execução de código.
+- [ ] Projetar ambiente de testes isolado, sem segredos e com permissões mínimas.
+- [ ] Criar revisão de diff e aprovação explícita antes de mudanças no próprio agente.
+- [ ] Registrar memória útil, curta, datada e ligada a evidências.
+- [ ] Criar relatório de execução e histórico por tarefa.
+
+## Critérios para marcar uma tarefa como concluída
+
+1. A alteração está no repositório.
+2. O teste relevante passou no GitHub Actions ou em ambiente de validação documentado.
+3. O diff foi revisado.
+4. A evidência está registrada.
+5. Não houve gasto nem ampliação de permissões não autorizada.
+
+Não apagar itens concluídos. Registrar novas tarefas no final.
