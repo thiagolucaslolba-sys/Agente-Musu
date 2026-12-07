@@ -133,6 +133,8 @@ class UsageBudget:
         day = self._today()
         data = self._read()
         daily = data["days"].setdefault(day, {"providers": {}})
+        if not isinstance(daily, dict):
+            raise UsageBudgetError("Registro diário inválido; orçamento bloqueado.")
         totals = self._totals(daily)
 
         if totals["calls"] + 1 > self.limits.calls_per_day:
@@ -193,7 +195,12 @@ class UsageBudget:
         day = self._today()
         data = self._read()
         daily = data["days"].get(day, {"providers": {}})
+        if not isinstance(daily, dict):
+            raise UsageBudgetError("Registro diário inválido; orçamento bloqueado.")
         providers = daily.get("providers", {})
+        if not isinstance(providers, dict):
+            raise UsageBudgetError("Estrutura de provedores inválida; orçamento bloqueado.")
+
         provider_summary: dict[str, dict[str, int]] = {}
         for name, raw in sorted(providers.items()):
             counters = self._validate_counters(raw, name)
@@ -207,21 +214,7 @@ class UsageBudget:
             )
             provider_summary[name] = counters
 
-        totals = {
-            field: sum(item[field] for item in provider_summary.values())
-            for field in _COUNTER_FIELDS
-        }
-        totals["effective_input_tokens"] = sum(
-            item["estimated_input_tokens"] for item in provider_summary.values()
-        )
-        totals["effective_input_tokens"] = max(
-            totals["effective_input_tokens"],
-            totals["reported_input_tokens"],
-        )
-        totals["effective_output_tokens"] = max(
-            totals["reserved_output_tokens"],
-            totals["reported_output_tokens"],
-        )
+        totals = self._totals(daily)
         return {
             "date_utc": day,
             "limits": asdict(self.limits),
@@ -267,7 +260,9 @@ class UsageBudget:
             if not create:
                 raise UsageBudgetError("Reserva de orçamento não encontrada.")
             providers[provider] = {field: 0 for field in _COUNTER_FIELDS}
-        return self._validate_counters(providers[provider], provider)
+        raw = providers[provider]
+        self._validate_counters(raw, provider)
+        return raw
 
     @staticmethod
     def _totals(daily: dict[str, object]) -> dict[str, int]:

@@ -5,6 +5,8 @@ from muso.providers import GenerationResult, GeminiProviderError
 
 
 class FakeGeminiProvider:
+    name = "gemini"
+
     def generate(self, request):
         assert request.system_prompt.startswith("Você é")
         assert request.user_prompt == "Teste sintético Gemini"
@@ -18,7 +20,8 @@ class FakeGeminiProvider:
         )
 
 
-def test_cli_ask_can_select_gemini(monkeypatch, capsys):
+def test_cli_ask_can_select_gemini(monkeypatch, capsys, tmp_path):
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "usage.json"))
     monkeypatch.setattr(
         "muso.cli.GeminiProvider.from_environment",
         lambda: FakeGeminiProvider(),

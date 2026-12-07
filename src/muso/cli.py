@@ -10,6 +10,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Sequence
 
+from .budget import UsageBudget, UsageBudgetError
 from .planning import (
     PLANNER_SYSTEM_PROMPT,
     TaskPlanValidationError,
@@ -37,6 +38,37 @@ def _provider_from_name(name: str):
     return GroqProvider.from_environment()
 
 
+def _print_budget_status(budget: UsageBudget) -> None:
+    snapshot = budget.snapshot()
+    totals = snapshot["totals"]
+    limits = snapshot["limits"]
+    print(f"Orçamento diário UTC — {snapshot['date_utc']}")
+    print(
+        f"Chamadas: {totals['calls']}/{limits['calls_per_day']} "
+        f"(falhas: {totals['failed_calls']})"
+    )
+    print(
+        "Tokens de entrada (estimativa/uso reportado): "
+        f"{totals['effective_input_tokens']}/{limits['input_tokens_per_day']}"
+    )
+    print(
+        "Tokens de saída (reserva/uso reportado): "
+        f"{totals['effective_output_tokens']}/{limits['output_tokens_per_day']}"
+    )
+    print(
+        "Limite de saída por chamada: "
+        f"{limits['output_tokens_per_call']} tokens"
+    )
+    for name, usage in snapshot["providers"].items():
+        print(
+            f"- {name}: {usage['calls']} chamadas; "
+            f"entrada estimada {usage['estimated_input_tokens']}; "
+            f"entrada reportada {usage['reported_input_tokens']}; "
+            f"saída reservada {usage['reserved_output_tokens']}; "
+            f"saída reportada {usage['reported_output_tokens']}"
+        )
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="muso",
@@ -45,6 +77,7 @@ def _build_parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command", required=True)
 
     commands.add_parser("status", help="Mostra o resumo da fila.")
+    commands.add_parser("budget", help="Mostra o orçamento local diário de chamadas e tokens.")
 
     list_parser = commands.add_parser("list", help="Lista tarefas cadastradas.")
     list_parser.add_argument("--status", choices=sorted(VALID_STATUSES))
@@ -89,7 +122,7 @@ def _build_parser() -> argparse.ArgumentParser:
         "--provider",
         choices=("groq", "gemini"),
         required=True,
-        help="Provedor selecionado explicitamente.",
+        help="Provedor de IA selecionado explicitamente.",
     )
     plan_parser.add_argument("--max-output-tokens", type=int, default=512)
     plan_parser.add_argument(
@@ -105,6 +138,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
 
+    if args.command == "budget":
+        try:
+            _print_budget_status(UsageBudget.from_environment())
+            return 0
+        except UsageBudgetError as exc:
+            parser.exit(2, f"Erro no orçamento: {exc}\n")
+
     if args.command in {"ask", "plan"}:
         try:
             provider = _provider_from_name(args.provider)
@@ -113,13 +153,36 @@ def main(argv: Sequence[str] | None = None) -> int:
                 if args.command == "plan"
                 else "Você é o assistente técnico do Agente Muso. Responda de forma objetiva."
             )
-            result = provider.generate(
-                GenerationRequest(
-                    system_prompt=system_prompt,
-                    user_prompt=" ".join(args.prompt),
-                    max_output_tokens=args.max_output_tokens,
-                )
+            request = GenerationRequest(
+                system_prompt=system_prompt,
+                user_prompt=" ".join(args.prompt),
+                max_output_tokens=args.max_output_tokens,
             )
+            budget = UsageBudget.from_environment()
+            reservation = budget.reserve(
+                provider.name,
+                request.system_prompt,
+                request.user_prompt,
+                request.max_output_tokens,
+            )
+            try:
+                result = provider.generate(request)
+            except ProviderError:
+                budget.record_failure(reservation)
+                raise
+            budget.record_result(
+                reservation,
+                input_tokens=result.input_tokens,
+                output_tokens=result.output_tokens,
+            )
+            print(
+                f"Uso registrado — {result.provider}: entrada "
+                f"{result.input_tokens if result.input_tokens is not None else 'não informado'}, "
+                f"saída {result.output_tokens if result.output_tokens is not None else 'não informado'} tokens. "
+                "A reserva solicitada permanece contabilizada no limite.",
+                file=sys.stderr,
+            )
+
             if args.command == "ask":
                 print(result.text)
                 return 0
@@ -137,8 +200,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 output["queue_status"] = task["status"]
             print(json.dumps(output, ensure_ascii=False, indent=2))
             return 0
-        except (ProviderError, TaskPlanValidationError, TaskQueueError, ValueError) as exc:
-            parser.exit(2, f"Erro no provedor/planejamento: {exc}\n")
+        except (ProviderError, TaskPlanValidationError, TaskQueueError, UsageBudgetError, ValueError) as exc:
+            parser.exit(2, f"Erro no provedor/planejamento/orçamento: {exc}\n")
 
     queue = _queue_from_environment()
     try:

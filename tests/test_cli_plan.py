@@ -17,6 +17,8 @@ PLAN = {
 
 
 class FakePlannerProvider:
+    name = "gemini"
+
     def generate(self, request):
         assert "somente um objeto JSON" in request.system_prompt
         assert request.user_prompt == "Planeje uma revisão segura"
@@ -25,12 +27,15 @@ class FakePlannerProvider:
             provider="gemini",
             model="fake-model",
             text=json.dumps(PLAN, ensure_ascii=False),
+            input_tokens=15,
+            output_tokens=24,
         )
 
 
 def test_cli_plan_validates_and_prints_without_enqueuing(monkeypatch, tmp_path, capsys):
     queue_path = tmp_path / "queue.json"
     monkeypatch.setenv("MUSO_QUEUE_FILE", str(queue_path))
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "usage.json"))
     monkeypatch.setattr(
         "muso.cli._provider_from_name",
         lambda _name: FakePlannerProvider(),
@@ -59,6 +64,7 @@ def test_cli_plan_enqueues_only_when_explicitly_requested(
 ):
     queue_path = tmp_path / "queue.json"
     monkeypatch.setenv("MUSO_QUEUE_FILE", str(queue_path))
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "usage.json"))
     monkeypatch.setattr(
         "muso.cli._provider_from_name",
         lambda _name: FakePlannerProvider(),

@@ -5,6 +5,8 @@ from muso.providers import GenerationResult, GroqProviderError
 
 
 class FakeGroqProvider:
+    name = "groq"
+
     def generate(self, request):
         assert request.system_prompt.startswith("Você é")
         assert request.user_prompt == "Responda apenas conexão confirmada"
@@ -18,7 +20,8 @@ class FakeGroqProvider:
         )
 
 
-def test_cli_ask_uses_provider_and_prints_result(monkeypatch, capsys):
+def test_cli_ask_uses_provider_and_prints_result(monkeypatch, capsys, tmp_path):
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "usage.json"))
     monkeypatch.setattr(
         "muso.cli.GroqProvider.from_environment",
         lambda: FakeGroqProvider(),
