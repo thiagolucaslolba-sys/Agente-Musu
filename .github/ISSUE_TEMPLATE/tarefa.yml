@@ -1,7 +1,6 @@
 name: Nova tarefa para o Muso
 description: Registre uma solicitação na fila da central de comando.
 title: "[TAREFA] "
-labels: ["tarefa"]
 body:
   - type: textarea
     id: objetivo
