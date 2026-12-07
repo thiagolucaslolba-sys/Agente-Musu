@@ -25,3 +25,11 @@
 ### Próxima etapa
 - Definir uma interface de provedor de IA independente de fornecedor, sem ativar API nem inserir credenciais.
 - Depois pesquisar opções gratuitas, limites e privacidade antes de qualquer integração.
+
+### Contrato de provedores
+- Criados GenerationRequest, GenerationResult, AIProvider e ProviderRegistry em src/muso/providers/.
+- Contrato sem chamadas de rede, leitura de credenciais ou consumo de API.
+- Testes totais: 13 passaram.
+- Evidência CI: run 47928599417 (success).
+- Commit dos testes: 1e6f36fb5bb1573fec6b278f20472a7af86038fc.
+- Próxima tarefa: pesquisar opções gratuitas, limites e privacidade; não implementar chamada de API ainda.
