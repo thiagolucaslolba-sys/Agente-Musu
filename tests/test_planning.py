@@ -32,8 +32,11 @@ def test_parse_task_plan_rejects_markdown_fences_and_invalid_json():
 
 
 def test_parse_task_plan_rejects_missing_and_extra_fields():
+    missing_field = json.loads(valid_plan())
+    del missing_field["acceptance_criteria"]
     with pytest.raises(TaskPlanValidationError, match="ausentes"):
-        parse_task_plan(valid_plan(acceptance_criteria=[]))
+        parse_task_plan(json.dumps(missing_field))
+
     with pytest.raises(TaskPlanValidationError, match="extras"):
         parse_task_plan(valid_plan(unexpected="not allowed"))
 
