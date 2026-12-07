@@ -21,8 +21,8 @@ Estados:
 
 - [x] Definir interface abstrata para provedores de IA, sem acoplar o núcleo a um fornecedor. (evidência: src/muso/providers/base.py e tests/test_providers.py; CI run 47928599417 success; 13 testes no total)
 - [x] Pesquisar e documentar opções gratuitas, limites e privacidade antes de implementar. (evidência: CENTRAL/PROVIDERS.md, fontes oficiais consultadas em 2026-12-07; Groq Free recomendado para piloto controlado, sem chave ou chamadas ativas.)
-- [x] Implementar adaptador Groq com chamadas reais desativadas por padrão, transporte simulado e sem dependências adicionais. (evidência: src/muso/providers/groq.py; tests/test_groq_provider.py; CI em validação)
-- [x] Adicionar comando muso ask com opção explícita de habilitação e limite local de saída. (evidência: src/muso/cli.py; tests/test_cli_groq.py; CI em validação)
+- [x] Implementar adaptador Groq com chamadas reais desativadas por padrão, transporte simulado e sem dependências adicionais. (evidência: src/muso/providers/groq.py; tests/test_groq_provider.py; GitHub Actions run 47930581432 (success; 23 testes))
+- [x] Adicionar comando muso ask com opção explícita de habilitação e limite local de saída. (evidência: src/muso/cli.py; tests/test_cli_groq.py; GitHub Actions run 47930581432 (success; 23 testes))
 - [!] Primeira chamada real: depende de Thiago configurar GROQ_API_KEY e MUSO_GROQ_ENABLED=1 em uma sessão segura do Termux e executar o smoke test documentado em CENTRAL/GROQ_SETUP.md. Não colar chave no chat nem no repositório.
 - [ ] Criar formato de prompt e resposta estruturados com validação estrita.
 - [ ] Adicionar orçamento de tokens/execuções e limite de tentativas.
