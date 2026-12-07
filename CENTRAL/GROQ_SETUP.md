@@ -67,3 +67,19 @@ Consulte os limites exatos e a política de dados atuais:
 - https://console.groq.com/docs/rate-limits
 - https://console.groq.com/docs/your-data
 - https://console.groq.com/docs/api-reference
+
+
+## Diagnóstico de HTTP 403
+
+O HTTP 403 significa que a solicitação foi negada por permissões; não confirma sozinho que a chave está errada. O Groq pode restringir modelos no nível da organização ou do projeto, independentemente da chave existente.
+
+1. Abra https://console.groq.com/settings/limits e confira se a organização usa a estratégia "Only Allow". Se usar, confirme que `openai/gpt-oss-20b` está permitido.
+2. Selecione no Console o mesmo projeto associado à chave e abra https://console.groq.com/settings/project/limits. Confira a permissão do mesmo modelo.
+3. Se a resposta informar `model_terms_required`, abra o modelo no Console e aceite os termos exigidos.
+4. Não crie outra chave como primeira tentativa; primeiro verifique permissões do modelo e projeto.
+
+A API do Groq documenta códigos específicos como `model_permission_blocked_org` e `model_permission_blocked_project`. A versão atual do adaptador mostra o código e a mensagem retornados, sem exibir a chave.
+
+Fontes:
+- https://console.groq.com/docs/model-permissions
+- https://console.groq.com/docs/errors
