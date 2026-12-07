@@ -16,7 +16,7 @@ O código lê a chave apenas quando a integração está explicitamente habilita
 
 Para manter custo e risco controlados, não habilite Developer Tier, não adicione cartão e não configure fallback pago. Confira os limites atuais no painel da sua organização antes de qualquer chamada real.
 
-## Teste local no Termux / Linux
+## Primeira chamada no Termux / Linux
 
 Abra uma sessão privada no terminal. Para não gravar a chave no histórico, leia-a silenciosamente:
 
@@ -28,7 +28,15 @@ export MUSO_GROQ_ENABLED=1
 export GROQ_MODEL="openai/gpt-oss-20b"
 ```
 
-O adaptador pode então ser construído com GroqProvider.from_environment(). Uma chamada feita por generate() consumirá a cota da sua conta. Não faça chamada real até decidir ativá-la.
+Clone o repositório e faça uma chamada pequena:
+
+```bash
+git clone https://github.com/thiagolucaslolba-sys/Agente-Musu.git
+cd Agente-Musu
+PYTHONPATH=src python -m muso ask "Responda apenas: conexão Groq confirmada." --max-output-tokens 64
+```
+
+Esse comando faz uma chamada real à API e consome a cota gratuita da sua conta. O resultado esperado é uma confirmação curta. Não compartilhe a saída se ela contiver informações privadas. Para as próximas sessões do Termux, será necessário habilitar a variável e carregar a chave novamente, a menos que configure um mecanismo de segredo local seguro.
 
 Para desativar imediatamente:
 
