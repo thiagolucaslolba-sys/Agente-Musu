@@ -45,3 +45,16 @@
 - GitHub Models descartado: serviço aposentado em 30/07/2026.
 - Nenhuma chave criada e nenhuma chamada de API realizada.
 - Próxima tarefa: implementar adaptador Groq com chamadas desativadas por padrão e testes simulados; credencial e teste real permanecem bloqueados até autorização.
+
+
+## 2026-12-07 — Adaptador Groq e primeiro comando de IA
+- Implementado src/muso/providers/groq.py com urllib da biblioteca padrão; nenhuma nova dependência.
+- Chamada desativada por padrão; habilitação explícita por MUSO_GROQ_ENABLED=1 e GROQ_API_KEY.
+- Modelo padrão configurado: openai/gpt-oss-20b (confirmar modelo ativo e limites no painel da organização).
+- Limite local de 2.048 tokens de saída, timeout padrão de 20 segundos e sem retries automáticos.
+- Tratamento de 401/403, 429, timeout, falhas HTTP e resposta inválida sem imprimir segredo ou corpo de resposta.
+- Testes simulados adicionados em tests/test_groq_provider.py; não realizam chamadas externas.
+- Comando CLI muso ask criado, com limite padrão de 512 tokens.
+- Teste de CLI usa provedor falso; nenhuma chave real nem chamada de API usada no CI.
+- Guia de configuração do Termux criado em CENTRAL/GROQ_SETUP.md.
+- Aguardando evidência final dos últimos testes GitHub Actions; primeira chamada real fica dependente da execução manual segura do smoke test por Thiago.
