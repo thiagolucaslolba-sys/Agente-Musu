@@ -108,8 +108,10 @@ A central não deve pedir confirmação para tarefas rotineiras já autorizadas.
 - Repositório: central, fila JSON, CLI e contrato neutro de provedores implementados.
 - Validação: 13 testes aprovados no GitHub Actions (run 47928599417).
 - Execução autônoma de código de IA: bloqueada até existir isolamento adequado.
-- Integração de modelo via API: não configurada; nenhuma chave foi solicitada ou presumida.
-- Objetivo imediato: pesquisar e documentar APIs gratuitas, limites e privacidade antes de qualquer adaptador real.
+- Integração Groq: adaptador opt-in implementado e testado; primeiro request real retornou HTTP 403. Diagnóstico melhorado; aguarda confirmar permissões do modelo no Console.
+- Testes mais recentes: run 47932398832, success; 25 testes aprovados.
+- Nenhuma chave é armazenada no repositório; nenhuma nova chamada real é executada pelo CI.
+- Próximo passo: identificar código de permissão 403 e corrigir somente o acesso necessário.
 
 
 ## Groq: ativação controlada
