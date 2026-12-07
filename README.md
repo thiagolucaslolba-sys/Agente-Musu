@@ -49,6 +49,6 @@ A fila JSON fica em `data/queue.json` por padrão. Para mudar o caminho, defina 
 
 ## Trabalhar pelo celular
 
-Abra a [Central de comando (Issue #2)](https://github.com/thiagolucaslolba-sys/Agente-Musu/issues/2) para ter um ponto de entrada. Crie uma Issue usando o formulário **Nova tarefa para o Muso** para registrar solicitações. Consulte a [fila oficial](CENTRAL/QUEUE.md) e a aba **Actions** para acompanhar os testes.
+Abra a [Central de comando (Issue #2)](https://github.com/thiagolucaslolba-sys/Agente-Musu/issues/2) para ter um ponto de entrada. Crie uma Issue usando o formulário **Nova tarefa para o Muso** para registrar solicitações. A rotina recorrente consulta essas Issues uma vez por hora e, quando não há solicitações novas, avança a fila interna. Consulte a [fila oficial](CENTRAL/QUEUE.md) e a aba **Actions** para acompanhar os testes. Isso é execução horária, não um processo 24 horas por dia.
 
 Repositório: https://github.com/thiagolucaslolba-sys/Agente-Musu
