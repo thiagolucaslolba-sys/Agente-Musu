@@ -8,12 +8,15 @@ from .base import (
     ProviderNotFoundError,
     ProviderRegistry,
 )
+from .gemini import GeminiProvider, GeminiProviderError
 from .groq import GroqProvider, GroqProviderError
 
 __all__ = [
     "AIProvider",
     "GenerationRequest",
     "GenerationResult",
+    "GeminiProvider",
+    "GeminiProviderError",
     "GroqProvider",
     "GroqProviderError",
     "ProviderError",

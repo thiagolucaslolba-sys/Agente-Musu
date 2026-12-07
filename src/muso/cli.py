@@ -1,4 +1,4 @@
-"""Command-line interface for the Agente Muso task queue and AI provider."""
+"""Command-line interface for the Agente Muso task queue and AI providers."""
 
 from __future__ import annotations
 
@@ -9,7 +9,12 @@ from collections import Counter
 from pathlib import Path
 from typing import Sequence
 
-from .providers import GenerationRequest, GroqProvider, ProviderError
+from .providers import (
+    GeminiProvider,
+    GenerationRequest,
+    GroqProvider,
+    ProviderError,
+)
 from .queue import TaskQueue, TaskQueueError, VALID_STATUSES
 
 
@@ -46,9 +51,15 @@ def _build_parser() -> argparse.ArgumentParser:
 
     ask_parser = commands.add_parser(
         "ask",
-        help="Envia uma pergunta ao Groq (exige habilitação explícita e chave).",
+        help="Envia uma pergunta a um provedor selecionado (exige habilitação explícita e chave).",
     )
     ask_parser.add_argument("prompt", nargs="+")
+    ask_parser.add_argument(
+        "--provider",
+        choices=("groq", "gemini"),
+        default="groq",
+        help="Provedor de IA (padrão: groq).",
+    )
     ask_parser.add_argument(
         "--system",
         default="Você é o assistente técnico do Agente Muso. Responda de forma objetiva.",
@@ -64,7 +75,11 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.command == "ask":
         try:
-            provider = GroqProvider.from_environment()
+            provider = (
+                GeminiProvider.from_environment()
+                if args.provider == "gemini"
+                else GroqProvider.from_environment()
+            )
             result = provider.generate(
                 GenerationRequest(
                     system_prompt=args.system,
