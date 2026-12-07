@@ -14,8 +14,8 @@ Estados:
 - [x] Definir regras de autonomia, aprovações e segurança.
 - [x] Criar núcleo Python determinístico para cadastrar, listar, selecionar e concluir tarefas. (evidência: `src/muso/queue.py`, commit `38f7047`; sete testes passaram)
 - [x] Criar testes automatizados para o núcleo de tarefas. (evidência: `tests/test_queue.py`, commit `a9e81e1`; GitHub Actions run `47928021122` concluído com sucesso)
-- [ ] Criar interface de terminal simples: status, listar e concluir tarefa.
-- [ ] Fazer o primeiro ciclo completo sem API externa.
+- [x] Criar interface de terminal simples: status, listar, adicionar, iniciar, bloquear e concluir tarefa. (evidência: src/muso/cli.py, commit 39a86bd; nove testes no CI)
+- [x] Fazer o primeiro ciclo completo sem API externa. (evidência: CLI add → next → complete → status/list, executado localmente sem chave ou API)
 
 ## Inteligência e integração
 
