@@ -12,6 +12,7 @@ Construir um agente pequeno que evolui por etapas verificáveis: recebe uma tare
 - [Fila oficial de trabalho](CENTRAL/QUEUE.md)
 - [Registro de decisões](CENTRAL/DECISIONS.md)
 - [Avaliação de provedores gratuitos](CENTRAL/PROVIDERS.md)
+- [Configuração segura do Groq](CENTRAL/GROQ_SETUP.md)
 
 ## Como o trabalho avança
 
@@ -32,11 +33,11 @@ Construir um agente pequeno que evolui por etapas verificáveis: recebe uma tare
 
 ## Estado atual
 
-A central, a fila JSON, o CLI e a interface neutra de provedores já estão implementados. O CI do GitHub confirmou 13 testes aprovados. A avaliação de provedores gratuitos foi documentada; Groq Free é o candidato para piloto, ainda sem chave ou chamadas. O agente ainda não está autorizado a executar código arbitrário gerado por IA.
+A central, a fila JSON, o CLI, a interface neutra de provedores e o adaptador opt-in do Groq já estão implementados. O CI do GitHub confirmou 13 testes aprovados. A avaliação de provedores gratuitos foi documentada; Groq Free é o candidato para piloto, ainda sem chave ou chamadas. O agente ainda não está autorizado a executar código arbitrário gerado por IA.
 
 ## Comandos locais (opcional)
 
-O núcleo não exige chave de API. Com Python 3.11+ e pytest instalado para testes:
+O núcleo de tarefas e os testes não exigem chave de API. O adaptador Groq é opcional e fica desativado por padrão. Com Python 3.11+ e pytest instalado para testes:
 
 ```bash
 PYTHONPATH=src python -m muso status
@@ -44,6 +45,9 @@ PYTHONPATH=src python -m muso add "Minha tarefa" --acceptance "Critério de conc
 PYTHONPATH=src python -m muso next
 PYTHONPATH=src python -m muso list
 PYTHONPATH=src python -m muso complete ID_DA_TAREFA
+
+# Perguntar ao Groq (somente com MUSO_GROQ_ENABLED=1 e GROQ_API_KEY configurada)
+PYTHONPATH=src python -m muso ask "Sua pergunta" --max-output-tokens 512
 ```
 
 A fila JSON fica em `data/queue.json` por padrão. Para mudar o caminho, defina `MUSO_QUEUE_FILE`.
