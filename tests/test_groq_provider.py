@@ -1,0 +1,141 @@
+import io
+import json
+from urllib.error import HTTPError
+
+import pytest
+
+from muso.providers import GenerationRequest
+from muso.providers.groq import (
+    API_URL,
+    DEFAULT_MODEL,
+    GroqProvider,
+    GroqProviderError,
+)
+
+
+class FakeResponse:
+    def __init__(self, payload):
+        self.payload = json.dumps(payload).encode("utf-8")
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_args):
+        return False
+
+    def read(self):
+        return self.payload
+
+
+def completion_payload(text="resposta simulada"):
+    return {
+        "model": DEFAULT_MODEL,
+        "choices": [{"message": {"role": "assistant", "content": text}}],
+        "usage": {"prompt_tokens": 12, "completion_tokens": 7},
+    }
+
+
+def test_provider_is_disabled_by_default_even_with_api_key(monkeypatch):
+    monkeypatch.setenv("GROQ_API_KEY", "must-not-be-used")
+    monkeypatch.delenv("MUSO_GROQ_ENABLED", raising=False)
+    provider = GroqProvider.from_environment()
+
+    with pytest.raises(GroqProviderError, match="desativada"):
+        provider.generate(GenerationRequest("system", "user"))
+
+
+def test_enabled_provider_requires_api_key(monkeypatch):
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    with pytest.raises(GroqProviderError, match="GROQ_API_KEY"):
+        GroqProvider(enabled=True)
+
+
+def test_successful_request_uses_expected_endpoint_headers_and_caps():
+    calls = []
+
+    def fake_transport(request, *, timeout):
+        calls.append((request, timeout))
+        return FakeResponse(completion_payload())
+
+    provider = GroqProvider(
+        enabled=True,
+        api_key="test-secret",
+        transport=fake_transport,
+        timeout=11,
+    )
+    result = provider.generate(GenerationRequest("You are helpful.", "hello", 256))
+
+    request, timeout = calls[0]
+    payload = json.loads(request.data.decode("utf-8"))
+    assert request.full_url == API_URL
+    assert request.get_header("Authorization") == "Bearer test-secret"
+    assert payload["model"] == DEFAULT_MODEL
+    assert payload["max_completion_tokens"] == 256
+    assert payload["stream"] is False
+    assert timeout == 11
+    assert result.text == "resposta simulada"
+    assert result.provider == "groq"
+    assert result.input_tokens == 12
+    assert result.output_tokens == 7
+    assert "test-secret" not in repr(result)
+
+
+def test_provider_never_retries_a_rate_limit_error():
+    calls = []
+
+    def fail_with_429(_request, *, timeout):
+        calls.append(timeout)
+        raise HTTPError(API_URL, 429, "Too Many Requests", {}, io.BytesIO(b"private"))
+
+    provider = GroqProvider(
+        enabled=True,
+        api_key="test-secret",
+        transport=fail_with_429,
+    )
+    with pytest.raises(GroqProviderError, match="HTTP 429"):
+        provider.generate(GenerationRequest("system", "user"))
+    assert len(calls) == 1
+
+
+def test_output_token_limit_is_enforced_before_network():
+    calls = []
+
+    def fake_transport(_request, *, timeout):
+        calls.append(timeout)
+        return FakeResponse(completion_payload())
+
+    provider = GroqProvider(
+        enabled=True,
+        api_key="test-secret",
+        transport=fake_transport,
+    )
+    with pytest.raises(GroqProviderError, match="no máximo 2048"):
+        provider.generate(GenerationRequest("system", "user", 2049))
+    assert calls == []
+
+
+def test_invalid_provider_response_is_rejected():
+    provider = GroqProvider(
+        enabled=True,
+        api_key="test-secret",
+        transport=lambda *_args, **_kwargs: FakeResponse({"choices": []}),
+    )
+    with pytest.raises(GroqProviderError, match="Resposta do Groq inválida"):
+        provider.generate(GenerationRequest("system", "user"))
+
+
+def test_empty_provider_response_is_rejected():
+    provider = GroqProvider(
+        enabled=True,
+        api_key="test-secret",
+        transport=lambda *_args, **_kwargs: FakeResponse(completion_payload("  ")),
+    )
+    with pytest.raises(GroqProviderError, match="resposta vazia"):
+        provider.generate(GenerationRequest("system", "user"))
+
+
+def test_provider_configuration_is_validated():
+    with pytest.raises(ValueError, match="timeout"):
+        GroqProvider(timeout=0)
+    with pytest.raises(ValueError, match="modelo"):
+        GroqProvider(model="  ")
