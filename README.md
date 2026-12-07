@@ -33,7 +33,7 @@ Construir um agente pequeno que evolui por etapas verificáveis: recebe uma tare
 
 ## Estado atual
 
-A central, a fila JSON, o CLI, a interface neutra de provedores e o adaptador opt-in do Groq já estão implementados. O CI do GitHub confirmou 13 testes aprovados. A avaliação de provedores gratuitos foi documentada; Groq Free é o candidato para piloto, ainda sem chave ou chamadas. O agente ainda não está autorizado a executar código arbitrário gerado por IA.
+A central, a fila JSON, o CLI, a interface neutra de provedores e o adaptador opt-in do Groq já estão implementados. O CI do GitHub confirmou 23 testes aprovados (run 47930581432). A avaliação de provedores gratuitos foi documentada; Groq Free é o candidato para piloto; o adaptador está pronto e nenhuma chamada real foi registrada. O agente ainda não está autorizado a executar código arbitrário gerado por IA.
 
 ## Comandos locais (opcional)
 
