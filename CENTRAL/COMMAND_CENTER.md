@@ -103,7 +103,8 @@ A central não deve pedir confirmação para tarefas rotineiras já autorizadas.
 
 ## 9. Estado operacional
 
-- Repositório: estrutura inicial em implantação.
+- Repositório: central, fila JSON, CLI e contrato neutro de provedores implementados.
+- Validação: 13 testes aprovados no GitHub Actions (run 47928599417).
 - Execução autônoma de código de IA: bloqueada até existir isolamento adequado.
 - Integração de modelo via API: não configurada; nenhuma chave foi solicitada ou presumida.
-- Objetivo imediato: criar núcleo determinístico, fila estruturada e testes automáticos.
+- Objetivo imediato: pesquisar e documentar APIs gratuitas, limites e privacidade antes de qualquer adaptador real.
