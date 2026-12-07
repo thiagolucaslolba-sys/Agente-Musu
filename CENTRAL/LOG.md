@@ -68,6 +68,17 @@
 - GitHub Actions run `47939275782`: success; 45 testes aprovados.
 - Commits de implementação/correção: `4bd30d7` e `8c3b616`.
 
+### Controle local de orçamento
+- Criado `src/muso/budget.py` com limites compartilhados entre provedores, período diário UTC, reserva antes da chamada e persistência atômica.
+- Padrões: 10 chamadas/dia, 12.000 tokens de entrada estimados/dia, 2.048 tokens de saída reservados/dia e 512 tokens de saída por chamada.
+- Adicionado comando `muso budget`; `ask` e `plan` consultam e reservam o orçamento antes de chamar o provedor.
+- Tokens reportados pela API são contabilizados; prompts, respostas e credenciais não são persistidos.
+- Chamadas com falha não recebem reembolso automático da reserva, evitando repetir consumo potencialmente já iniciado.
+- Criado `.gitignore` para segredos e arquivos locais `data/*.json`, inclusive fila e ledger de uso.
+- Testes do CI: 57 passaram no run `47940688677`.
+- Commits: implementação `5b5e62e`; ajuste de fixture de teste `f5824a0`.
+- Limitação conhecida: estimativa local de tokens de entrada é aproximada, a reserva de saída é conservadora e o ledger foi projetado para invocações sequenciais do CLI.
+
 ### Próxima etapa
-- Implementar orçamento local de tokens e chamadas, com bloqueio quando atingir limite e sem retries automáticos.
-- Só depois construir coordenação explícita entre provedores.
+- Observar o ledger local após atualização no Termux.
+- Em seguida, desenhar consulta cruzada explícita entre provedores com teto de duas chamadas por tarefa e sem fallback automático ou execução de código.

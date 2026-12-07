@@ -83,6 +83,9 @@ Uma API gratuita ainda pode ter limites, restrições de privacidade ou exigir u
 - Provedores devem ser selecionados explicitamente; não há fallback automático entre eles.
 - O Gemini Free deve receber somente prompts sintéticos ou conteúdo público: o Google informa que o conteúdo do Free Tier pode ser usado para melhorar produtos. `store=false` evita o armazenamento da interação para histórico no servidor, mas não substitui as regras de uso de dados do plano.
 - O comando de planejamento aceita JSON estrito e armazena somente texto inerte. Nenhuma etapa ou código proposto é executado pelo comando.
+- O orçamento local registra somente data, nome do provedor e contagens; nunca prompts, respostas ou credenciais.
+- O orçamento é compartilhado entre Groq e Gemini, reseta por dia UTC e bloqueia chamadas quando a reserva ultrapassaria os tetos. Use uma invocação do CLI por vez.
+- A estimativa de tokens de entrada é aproximada; tokens informados pela API são guardados separadamente. A reserva de saída usa o máximo solicitado mesmo se o modelo responder com menos.
 
 ## 7. Evidência e prestação de contas
 
@@ -113,11 +116,15 @@ A central não deve pedir confirmação para tarefas rotineiras já autorizadas.
 - Adaptador Gemini opt-in implementado em `src/muso/providers/gemini.py`, usando a Interactions API com `store=false`, modelo padrão `gemini-3.1-flash-lite`, timeout de 20 segundos, limite local de 2.048 tokens e sem tentativas automáticas.
 - O CLI aceita `muso ask --provider groq` ou `muso ask --provider gemini`; cada chamada usa somente o provedor selecionado.
 - Smoke test real do Gemini executado pelo fundador no Termux: retornou `Conexão Gemini confirmada.` para prompt sintético e teto de saída de 64 tokens.
-- O comando `muso plan --provider gemini "..." ` solicita um objeto JSON com esquema estrito. Sem `--enqueue`, somente imprime a proposta. Com `--enqueue`, grava uma tarefa `pending`; não inicia, executa código nem dispara ações externas.
+- O comando `muso plan --provider gemini "..."` solicita um objeto JSON com esquema estrito. Sem `--enqueue`, somente imprime a proposta. Com `--enqueue`, grava uma tarefa `pending`; não inicia, executa código nem dispara ações externas.
 - `src/muso/planning.py` valida chaves exatas, limites de tamanho, quantidade de etapas/critério, nível de risco e aprovação obrigatória para risco alto.
-- GitHub Actions run [47939275782](https://github.com/thiagolucaslolba-sys/Agente-Musu/actions/runs/47939275782): success; 45 testes aprovados.
+- Orçamento local implementado em `src/muso/budget.py`, integrado aos comandos `ask` e `plan`, com reserva antes da rede, contagem por provedor e tetos diários compartilhados.
+- Padrões do orçamento: 10 chamadas/dia UTC, 12.000 tokens de entrada estimados/dia, 2.048 tokens de saída reservados/dia e 512 tokens de saída reservados por chamada.
+- `muso budget` mostra o uso. O arquivo local padrão é `data/usage.json`, ignorado pelo Git. Variáveis `MUSO_MAX_CALLS_PER_DAY`, `MUSO_MAX_INPUT_TOKENS_PER_DAY`, `MUSO_MAX_OUTPUT_TOKENS_PER_DAY`, `MUSO_MAX_OUTPUT_TOKENS_PER_CALL` permitem ajustar limites.
+- O ledger não armazena prompts, respostas ou chaves; chamadas com falha permanecem contabilizadas e não há tentativas automáticas.
+- GitHub Actions run [47940688677](https://github.com/thiagolucaslolba-sys/Agente-Musu/actions/runs/47940688677): success; 57 testes aprovados.
 - Nenhuma chave foi compartilhada ou armazenada no repositório. Testes do CI usam transporte simulado; não chamam APIs reais.
-- Próxima etapa: orçamento local de tokens, chamadas e limites diários antes de implementar coordenação entre provedores.
+- Próxima etapa: estudar coordenação explícita entre provedores, após manter orçamento sob observação no Termux; nunca chamar ambos automaticamente nem habilitar fallback pago.
 - Execução autônoma de código gerado permanece bloqueada até existir isolamento adequado.
 
 ## 10. Groq: ativação controlada

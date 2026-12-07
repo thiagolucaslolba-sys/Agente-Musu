@@ -40,3 +40,10 @@
 **Decisão:** adicionar Gemini como adaptador independente, opt-in e selecionado explicitamente no CLI, preservando Groq como padrão. Não executar fallback nem consultas paralelas automáticas.  
 **Implementação:** Interactions API em modo sem estado (`store=false`), modelo padrão `gemini-3.1-flash-lite`, chave lida somente após `MUSO_GEMINI_ENABLED=1`, limite local de 2.048 tokens e sem retries.  
 **Privacidade:** o Free Tier do Gemini pode usar conteúdo enviado para melhorar produtos; usar somente dados sintéticos/públicos até que a política de dados do projeto seja verificada. Não enviar segredos, código privado ou dados pessoais.
+
+## D-010 — Orçamento local conservador
+**Data:** 2026-12-07**  
+**Decisão:** reservar localmente chamadas e tokens antes de cada inferência, com limites diários compartilhados entre todos os provedores.  
+**Padrões:** 10 chamadas/dia UTC, 12.000 tokens de entrada estimados/dia, 2.048 tokens de saída reservados/dia e 512 tokens de saída por chamada.  
+**Persistência:** guardar somente data, provedor e contadores em `data/usage.json`, ignorado pelo Git. Nunca guardar prompts, respostas ou credenciais.  
+**Limitações:** tokens de entrada são estimados por tamanho de texto; tokens reportados pelo provedor são registrados separadamente. A reserva de saída usa o máximo solicitado e não é devolvida automaticamente em erros. O ledger é para invocações sequenciais, não um medidor oficial de cobrança.

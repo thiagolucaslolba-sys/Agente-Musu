@@ -28,7 +28,7 @@ Estados:
 - [x] Integrar Gemini como segundo adaptador opt-in, sem dependências adicionais, com seleção explícita no CLI e sem fallback automático. (evidência: `src/muso/providers/gemini.py`, `tests/test_gemini_provider.py`, `tests/test_cli_gemini.py`; commit `ab5632c`; Actions run 47936703738 success, 35 testes)
 - [x] Validar uma chamada real sintética de até 64 tokens pelo Gemini no Termux. (evidência fornecida pelo fundador em 2026-12-07: comando `PYTHONPATH=src python -m muso ask --provider gemini "Responda apenas: conexão Gemini confirmada." --max-output-tokens 64`; resposta observada: `Conexão Gemini confirmada.`; chave nunca compartilhada.)
 - [x] Criar formato de planejamento JSON com validação estrita e gravação opcional na fila. (evidência: `src/muso/planning.py`, `tests/test_planning.py`, `tests/test_cli_plan.py`; commits `4bd30d7` e correção do teste `8c3b616`; Actions run `47939275782` success, 45 testes.)
-- [ ] Adicionar orçamento local de tokens/execuções e limites de tentativas.
+- [x] Adicionar orçamento local de tokens/execuções com bloqueio antes da rede. (evidência: `src/muso/budget.py`, integração do CLI e `tests/test_budget.py`/`tests/test_cli_budget.py`; commit `5b5e62e`, ajuste de fixture `f5824a0`; Actions run `47940688677` success, 57 testes.)
 - [ ] Planejar uma opção explícita de consulta cruzada entre provedores, somente depois do orçamento; nunca chamar os dois automaticamente nem criar fallback pago.
 
 ## Segurança e evolução
