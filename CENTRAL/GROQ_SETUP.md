@@ -21,8 +21,11 @@ Para manter custo e risco controlados, não habilite Developer Tier, não adicio
 Abra uma sessão privada no terminal. Para não gravar a chave no histórico, leia-a silenciosamente:
 
 ```bash
-read -s -p "Cole sua chave Groq: " GROQ_API_KEY
-echo
+printf "Cole sua chave Groq (entrada oculta): "
+stty -echo
+IFS= read -r GROQ_API_KEY
+stty echo
+printf "\\n"
 export GROQ_API_KEY
 export MUSO_GROQ_ENABLED=1
 export GROQ_MODEL="openai/gpt-oss-20b"
