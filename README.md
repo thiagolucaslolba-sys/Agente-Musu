@@ -31,7 +31,7 @@ Construir um agente pequeno que evolui por etapas verificáveis: recebe uma tare
 
 ## Estado atual
 
-A estrutura inicial da central está sendo instalada. O agente ainda não está autorizado a executar código arbitrário gerado por IA. Primeiro serão construídos a fila, o núcleo determinístico, os testes e os limites de segurança.
+A central, a fila JSON, o CLI e a interface neutra de provedores já estão implementados. O CI do GitHub confirmou 13 testes aprovados. Nenhuma API ou chave foi conectada. O agente ainda não está autorizado a executar código arbitrário gerado por IA; a próxima fase é pesquisar opções gratuitas e documentar limites e privacidade.
 
 ## Comandos locais (opcional)
 
