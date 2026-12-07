@@ -1,0 +1,11 @@
+[project]
+name = "agente-muso"
+version = "0.1.0"
+description = "Núcleo inicial e econômico do Agente Muso"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
