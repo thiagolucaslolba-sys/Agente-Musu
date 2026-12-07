@@ -33,3 +33,15 @@
 - Evidência CI: run 47928599417 (success).
 - Commit dos testes: 1e6f36fb5bb1573fec6b278f20472a7af86038fc.
 - Próxima tarefa: pesquisar opções gratuitas, limites e privacidade; não implementar chamada de API ainda.
+
+
+## 2026-12-07 — Avaliação de provedores gratuitos
+- Consultadas documentações oficiais de Groq, OpenRouter, Gemini API, Cloudflare Workers AI e GitHub Models.
+- Criado CENTRAL/PROVIDERS.md com comparação, riscos, fontes e condições de segurança.
+- Recomendação: Groq Free como primeiro candidato, ainda não integrado.
+- Gemini Free não recomendado para dados privados porque a tabela de preços informa uso de conteúdo para melhoria de produtos.
+- OpenRouter :free é alternativa para protótipos com dados públicos/sintéticos; variantes :free têm limite publicado de 50 requests/dia.
+- Cloudflare Workers AI tem franquia de 10.000 Neurons/dia; upgrade pode gerar cobrança.
+- GitHub Models descartado: serviço aposentado em 30/07/2026.
+- Nenhuma chave criada e nenhuma chamada de API realizada.
+- Próxima tarefa: implementar adaptador Groq com chamadas desativadas por padrão e testes simulados; credencial e teste real permanecem bloqueados até autorização.
