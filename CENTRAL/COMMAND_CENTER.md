@@ -99,6 +99,8 @@ O fundador pode registrar uma nova solicitação:
 - criando uma Issue no GitHub; ou
 - adicionando uma tarefa ao fim de `CENTRAL/QUEUE.md`.
 
+A rotina recorrente consulta, uma vez por hora, as Issues abertas com título iniciado por [TAREFA], em ordem de criação, ignorando a Issue #2 do painel. Depois consulta a fila interna. Ao concluir uma Issue, registra comentário com commit e testes e fecha a solicitação; se houver bloqueio, mantém aberta e explica o motivo.
+
 A central não deve pedir confirmação para tarefas rotineiras já autorizadas. Deve solicitar aprovação somente nos limites definidos na seção 4.
 
 ## 9. Estado operacional
