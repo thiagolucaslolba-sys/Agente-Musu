@@ -1,0 +1,31 @@
+name: Nova tarefa para o Muso
+description: Registre uma solicitação na fila da central de comando.
+title: "[TAREFA] "
+labels: ["tarefa"]
+body:
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: O que precisa ser feito?
+      description: Descreva o resultado desejado, não precisa explicar como programar.
+      placeholder: Quero que o Muso...
+    validations:
+      required: true
+  - type: textarea
+    id: criterio
+    attributes:
+      label: Como saberemos que terminou?
+      description: Informe o resultado que deve ser demonstrado.
+      placeholder: A tarefa estará pronta quando...
+    validations:
+      required: true
+  - type: dropdown
+    id: impacto
+    attributes:
+      label: Nível de impacto
+      options:
+        - Rotineiro, sem custo e reversível
+        - Pode afetar dados ou outros projetos
+        - Envolve credenciais, gastos ou publicação
+    validations:
+      required: true
