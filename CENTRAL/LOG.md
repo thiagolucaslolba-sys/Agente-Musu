@@ -19,7 +19,6 @@
 - Implementado CLI python -m muso: status, list, add, next, complete e block.
 - Testes totais: 9 passaram.
 - Evidência CI: run 47928258658 (success).
-- Commit de testes do CLI: 39a86bd8fb0bd1a99cc3d6c7f7f11692207ba658.
 - Ciclo local add → next → complete → status/list executado com sucesso, sem chave de API ou chamada externa.
 
 ### Contrato de provedores
@@ -33,7 +32,7 @@
 - Consultadas documentações oficiais de Groq, OpenRouter, Gemini API, Cloudflare Workers AI e GitHub Models.
 - Criado CENTRAL/PROVIDERS.md com comparação, riscos, fontes e condições.
 - Groq Free escolhido como primeiro candidato.
-- Gemini Free identificado como útil para prompts públicos/sintéticos; o conteúdo do Free Tier pode ser usado para melhorar produtos.
+- Gemini Free identificado como útil para prompts públicos/sintéticos; o conteúdo do Free Tier pode ser usado para melhoria de produtos.
 - OpenRouter :free é alternativa futura para dados públicos/sintéticos.
 - GitHub Models descartado após aposentadoria em 30/07/2026.
 
@@ -47,7 +46,7 @@
 - GitHub Actions run 47930581432: success; 23 testes aprovados.
 - Diagnóstico posterior: GET /models respondeu HTTP 200, listou openai/gpt-oss-20b, e a tela da organização mostrou o modelo permitido; geração continua retornando HTTP 403. Nenhuma inferência Groq bem-sucedida foi confirmada.
 
-### Adaptador Gemini — 07/12/2026
+### Adaptador Gemini
 - Implementado src/muso/providers/gemini.py usando a Interactions API do Google e apenas a biblioteca padrão do Python.
 - Opt-in por MUSO_GEMINI_ENABLED=1; lê GEMINI_API_KEY ou GOOGLE_API_KEY somente após habilitação.
 - Modelo padrão gemini-3.1-flash-lite; limite local 2.048 tokens; timeout 20 segundos; sem retries.
@@ -56,5 +55,11 @@
 - Adicionados testes simulados de transporte, limite de tokens, chave, privacidade, resposta, erro HTTP 429 e CLI.
 - Commit: ab5632cd9c90760a91ce3c142e61dc885f238b5c.
 - GitHub Actions run 47936703738: success; 35 testes aprovados (35 pontos na saída do pytest).
-- CI não usou credenciais e nenhuma chamada real às APIs foi feita durante a implementação.
-- Próxima validação: uma chamada sintética de até 64 tokens ao Gemini feita pelo usuário no Termux.
+- CI não usou credenciais e nenhuma chamada real foi feita durante a implementação.
+- Primeiro smoke test real, executado pelo fundador no Termux: resposta "Conexão Gemini confirmada." para uma instrução sintética com limite solicitado de 64 tokens.
+- Resultado: autenticação, conectividade, modelo e adaptador Gemini confirmados ponta a ponta.
+- A CLI imprime a resposta, mas ainda não imprime o uso de tokens retornado pela API; custo/consumo exato dessa chamada não foi medido na saída compartilhada.
+
+### Próxima etapa
+- Criar formato de prompt e resposta estruturados com validação estrita; o plano deve ser salvo como proposta e não executar comandos ou código por conta própria.
+- Depois adicionar orçamento local de chamadas/tokens antes de qualquer coordenação com mais de um provedor.

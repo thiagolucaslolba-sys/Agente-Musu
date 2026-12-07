@@ -23,10 +23,10 @@ Estados:
 - [x] Pesquisar e documentar opções gratuitas, limites e privacidade antes de implementar. (evidência: `CENTRAL/PROVIDERS.md`, fontes oficiais consultadas em 2026-12-07)
 - [x] Implementar adaptador Groq com chamadas reais desativadas por padrão, transporte simulado e sem dependências adicionais. (evidência: `src/muso/providers/groq.py`; `tests/test_groq_provider.py`; CI run 47930581432 success)
 - [x] Adicionar comando `muso ask` com seleção explícita do Groq e limite local de saída. (evidência: `src/muso/cli.py`; `tests/test_cli_groq.py`)
-- [!] Primeira chamada real do Groq: API de modelos respondeu HTTP 200 e listou `openai/gpt-oss-20b`; a tela da organização mostrou o modelo permitido, mas a chamada de geração anterior retornou HTTP 403. Não bloquear a integração Gemini por esse diagnóstico pendente.
+- [!] Primeira chamada real do Groq: API de modelos respondeu HTTP 200 e listou `openai/gpt-oss-20b`; a tela da organização mostrou o modelo permitido, mas a chamada de geração anterior retornou HTTP 403. Manter como diagnóstico pendente; não bloquear o restante do projeto.
 - [x] Melhorar diagnóstico dos erros HTTP 401/403 sem expor credenciais. (evidência: testes simulados; Actions run 47932398832 success)
 - [x] Integrar Gemini como segundo adaptador opt-in, sem dependências adicionais, com seleção explícita no CLI e sem fallback automático. (evidência: `src/muso/providers/gemini.py`, `tests/test_gemini_provider.py`, `tests/test_cli_gemini.py`; commit `ab5632c`; Actions run 47936703738 success, 35 testes)
-- [ ] Validar uma única chamada real, com prompt sintético e até 64 tokens, pelo Gemini no Termux. Não enviar dados privados; registrar status e consumo informado pela API.
+- [x] Validar uma chamada real sintética de até 64 tokens pelo Gemini no Termux. (evidência fornecida pelo fundador em 2026-12-07: comando `PYTHONPATH=src python -m muso ask --provider gemini "Responda apenas: conexão Gemini confirmada." --max-output-tokens 64`; resposta observada: `Conexão Gemini confirmada.`; nenhuma chave foi compartilhada. A CLI ainda não exibe contagem de tokens/consumo, portanto essa métrica não foi registrada.)
 - [ ] Criar formato de prompt e resposta estruturados com validação estrita.
 - [ ] Adicionar orçamento local de tokens/execuções e limites de tentativas.
 - [ ] Planejar uma opção explícita de consulta cruzada entre provedores, somente depois do orçamento; nunca chamar os dois automaticamente nem criar fallback pago.

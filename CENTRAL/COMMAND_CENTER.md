@@ -111,9 +111,10 @@ A central não deve pedir confirmação para tarefas rotineiras já autorizadas.
 - Adaptador Groq opt-in implementado; o catálogo de modelos respondeu HTTP 200 e listou `openai/gpt-oss-20b`. A tela da organização mostrou o modelo permitido. A chamada de geração anterior ainda retornou HTTP 403; não há confirmação de inferência Groq bem-sucedida.
 - Adaptador Gemini opt-in implementado em `src/muso/providers/gemini.py`, usando a Interactions API com `store=false`, modelo padrão `gemini-3.1-flash-lite`, timeout de 20 segundos, limite local de 2.048 tokens e sem tentativas automáticas.
 - O CLI aceita `muso ask --provider groq` ou `muso ask --provider gemini`; o padrão continua Groq. Uma chamada usa apenas o provedor selecionado.
-- GitHub Actions run [47936703738](https://github.com/thiagolucaslolba-sys/Agente-Musu/actions/runs/47936703738): success; 35 testes aprovados.
-- Todos os testes dos provedores usam transporte simulado; nenhuma chave foi acessada pelo CI e nenhuma chamada real foi feita nesta implementação.
-- Próxima validação externa: uma única chamada sintética de até 64 tokens ao Gemini no Termux, usando a chave já configurada localmente.
+- GitHub Actions run [47936703738](https://github.com/thiagolucaslolba-sys/Agente-Musu/actions/runs/47936703738): success; 35 testes aprovados. Nenhuma chamada de API real ocorre no CI.
+- Smoke test real do Gemini executado pelo fundador no Termux: retornou `Conexão Gemini confirmada.` para prompt sintético e teto de saída de 64 tokens. A CLI ainda não expõe a métrica de uso retornada pela API.
+- Nenhuma chave foi compartilhada nem armazenada no repositório.
+- Próxima etapa: formato de planejamento estruturado e validação estrita; salvar propostas na fila somente mediante ação explícita e sem executar comandos/código gerados.
 - Execução autônoma de código gerado permanece bloqueada até existir isolamento adequado.
 
 ## 10. Groq: ativação controlada
