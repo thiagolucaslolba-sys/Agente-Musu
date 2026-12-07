@@ -28,3 +28,10 @@
 ## D-007 — Contrato neutro de provedores
 **Data:** 2026-12-07  
 **Decisão:** manter o núcleo independente de fornecedor por meio de GenerationRequest, GenerationResult, AIProvider e ProviderRegistry. Nenhum provedor concreto é ativado sem verificação de custo, privacidade e aprovação quando exigir credenciais.
+
+
+## D-008 — Primeiro candidato de provedor
+**Data:** 2026-12-07  
+**Decisão:** Groq Free é o candidato inicial para um piloto de API, ainda não integrado.  
+**Motivo:** a documentação atual informa plano Free por modelo e não retenção padrão de dados de inferência, com exceções documentadas.  
+**Condições:** validar limites na organização, permanecer no plano Free, nunca configurar método de pagamento/Developer Tier, habilitar ZDR quando disponível e usar apenas dados sintéticos no teste inicial. Não fazer chamadas reais sem autorização do fundador.
