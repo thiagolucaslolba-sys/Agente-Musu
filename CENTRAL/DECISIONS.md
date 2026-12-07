@@ -24,3 +24,7 @@
 ## D-006 — Central recorrente
 **Data:** 2026-12-07  
 **Decisão:** usar a central do repositório como fonte de verdade e uma rotina recorrente de orquestração para avançar trabalho sem depender de novas mensagens do fundador. A frequência e o sucesso de cada execução precisam ser observados; não prometer operação 24/7.
+
+## D-007 — Contrato neutro de provedores
+**Data:** 2026-12-07  
+**Decisão:** manter o núcleo independente de fornecedor por meio de GenerationRequest, GenerationResult, AIProvider e ProviderRegistry. Nenhum provedor concreto é ativado sem verificação de custo, privacidade e aprovação quando exigir credenciais.
