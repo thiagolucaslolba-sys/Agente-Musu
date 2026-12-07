@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from typing import Any, Callable
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -18,6 +19,34 @@ API_URL = "https://api.groq.com/openai/v1/chat/completions"
 DEFAULT_MODEL = "openai/gpt-oss-20b"
 MAX_OUTPUT_TOKENS = 2048
 DEFAULT_TIMEOUT_SECONDS = 20
+
+
+def _safe_error_details(exc: HTTPError, api_key: str | None) -> tuple[str | None, str | None]:
+    """Read a bounded JSON error body without exposing credentials."""
+    try:
+        raw_body = exc.read(4096)
+        payload = json.loads(raw_body.decode("utf-8"))
+        error = payload.get("error", {}) if isinstance(payload, dict) else {}
+        if not isinstance(error, dict):
+            return None, None
+        message = error.get("message")
+        code = error.get("code")
+        if isinstance(message, str):
+            message = " ".join(message.split())[:400]
+            if api_key:
+                message = message.replace(api_key, "[REDACTED]")
+            message = re.sub(
+                r"(?i)\\bBearer\\s+[^\\s,;]+",
+                "Bearer [REDACTED]",
+                message,
+            )
+        else:
+            message = None
+        if not isinstance(code, str):
+            code = None
+        return message, code
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError, AttributeError):
+        return None, None
 
 
 class GroqProviderError(ProviderError):
@@ -123,16 +152,31 @@ class GroqProvider:
             with self._transport(http_request, timeout=self.timeout) as response:
                 raw_response = response.read()
         except HTTPError as exc:
+            detail, error_code = _safe_error_details(exc, self._api_key)
+            suffix = f" Detalhe Groq: {detail}" if detail else ""
+            code_suffix = f" Código: {error_code}." if error_code else ""
             if exc.code == 429:
                 raise GroqProviderError(
-                    "Groq recusou a chamada por limite de uso (HTTP 429). Nenhuma nova tentativa automática foi feita."
+                    f"Groq recusou a chamada por limite de uso (HTTP 429).{code_suffix}{suffix} Nenhuma nova tentativa automática foi feita."
                 ) from None
-            if exc.code in (401, 403):
+            if exc.code == 401:
                 raise GroqProviderError(
-                    f"Groq recusou a autenticação/permissão (HTTP {exc.code}). Confira a chave e o projeto."
+                    f"Groq não aceitou as credenciais (HTTP 401). Confira se GROQ_API_KEY está completa, ativa e pertence ao projeto esperado.{code_suffix}{suffix}"
+                ) from None
+            if exc.code == 403:
+                if error_code == "model_permission_blocked_org":
+                    hint = "O modelo está bloqueado nas permissões da organização. Confira https://console.groq.com/settings/limits."
+                elif error_code == "model_permission_blocked_project":
+                    hint = "O modelo está bloqueado nas permissões do projeto selecionado. Confira https://console.groq.com/settings/project/limits."
+                elif error_code == "model_terms_required":
+                    hint = "O projeto precisa aceitar os termos exigidos para este modelo no Console Groq."
+                else:
+                    hint = "HTTP 403 indica restrição de permissão; verifique organização, projeto, chave e permissões do modelo."
+                raise GroqProviderError(
+                    f"Groq negou a solicitação (HTTP 403). {hint}{code_suffix}{suffix}"
                 ) from None
             raise GroqProviderError(
-                f"Falha HTTP do Groq (status {exc.code}). Nenhuma nova tentativa automática foi feita."
+                f"Falha HTTP do Groq (status {exc.code}).{code_suffix}{suffix} Nenhuma nova tentativa automática foi feita."
             ) from None
         except (TimeoutError, URLError):
             raise GroqProviderError(
