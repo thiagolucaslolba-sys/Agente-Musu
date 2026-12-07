@@ -69,6 +69,14 @@ def _print_budget_status(budget: UsageBudget) -> None:
         )
 
 
+def _record_usage(budget, reservation, result) -> None:
+    budget.record_result(
+        reservation,
+        input_tokens=result.input_tokens,
+        output_tokens=result.output_tokens,
+    )
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="muso",
@@ -131,7 +139,106 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Salva o plano como tarefa pendente; não inicia nem executa.",
     )
 
+    collab_parser = commands.add_parser(
+        "collab",
+        help="Executa uma análise e uma revisão entre dois provedores escolhidos explicitamente.",
+    )
+    collab_parser.add_argument("prompt", nargs="+")
+    collab_parser.add_argument("--primary", choices=("groq", "gemini"), required=True)
+    collab_parser.add_argument("--reviewer", choices=("groq", "gemini"), required=True)
+    collab_parser.add_argument(
+        "--max-output-tokens",
+        type=int,
+        default=128,
+        help="Reserva máxima de saída para cada uma das duas chamadas (padrão: 128).",
+    )
+
     return parser
+
+
+def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
+    if args.primary == args.reviewer:
+        parser.error("Escolha dois provedores diferentes para a colaboração.")
+
+    original_prompt = " ".join(args.prompt)
+    primary_system = (
+        "Você é o analista principal do Agente Muso. "
+        "Produza uma análise objetiva, verificável e curta. "
+        "Não execute ações nem afirme que algo foi executado."
+    )
+    review_system = (
+        "Você é o revisor independente do Agente Muso. "
+        "Revise criticamente a análise recebida: identifique erros, lacunas, "
+        "riscos e melhorias. Diferencie fatos de hipóteses. "
+        "Não execute ações nem invente validações."
+    )
+
+    try:
+        budget = UsageBudget.from_environment()
+        primary_provider = _provider_from_name(args.primary)
+        primary_request = GenerationRequest(
+            system_prompt=primary_system,
+            user_prompt=original_prompt,
+            max_output_tokens=args.max_output_tokens,
+        )
+        primary_reservation = budget.reserve(
+            primary_provider.name,
+            primary_request.system_prompt,
+            primary_request.user_prompt,
+            primary_request.max_output_tokens,
+        )
+        try:
+            primary_result = primary_provider.generate(primary_request)
+        except ProviderError:
+            budget.record_failure(primary_reservation)
+            raise
+        _record_usage(budget, primary_reservation, primary_result)
+    except (ProviderError, UsageBudgetError, ValueError) as exc:
+        parser.exit(2, f"Colaboração interrompida antes da revisão: {exc}\n")
+
+    reviewer_prompt = (
+        "Solicitação original:\n"
+        f"{original_prompt}\n\n"
+        "Análise do primeiro provedor:\n"
+        f"{primary_result.text}\n\n"
+        "Faça uma revisão independente da análise acima."
+    )
+    reviewer_request = GenerationRequest(
+        system_prompt=review_system,
+        user_prompt=reviewer_prompt,
+        max_output_tokens=args.max_output_tokens,
+    )
+    try:
+        reviewer_provider = _provider_from_name(args.reviewer)
+        reviewer_reservation = budget.reserve(
+            reviewer_provider.name,
+            reviewer_request.system_prompt,
+            reviewer_request.user_prompt,
+            reviewer_request.max_output_tokens,
+        )
+    except (ProviderError, UsageBudgetError, ValueError) as exc:
+        print(f"ANÁLISE PRIMÁRIA ({primary_result.provider})\n{primary_result.text}")
+        print(f"REVISÃO NÃO EXECUTADA: {exc}", file=sys.stderr)
+        return 3
+
+    try:
+        reviewer_result = reviewer_provider.generate(reviewer_request)
+    except ProviderError as exc:
+        budget.record_failure(reviewer_reservation)
+        print(f"ANÁLISE PRIMÁRIA ({primary_result.provider})\n{primary_result.text}")
+        print(f"REVISÃO FALHOU ({reviewer_provider.name}): {exc}", file=sys.stderr)
+        return 3
+
+    _record_usage(budget, reviewer_reservation, reviewer_result)
+    print(f"ANÁLISE PRIMÁRIA ({primary_result.provider})\n{primary_result.text}")
+    print(f"\nREVISÃO INDEPENDENTE ({reviewer_result.provider})\n{reviewer_result.text}")
+    print(
+        "\nUso registrado: "
+        f"{primary_result.provider} entrada={primary_result.input_tokens} saída={primary_result.output_tokens}; "
+        f"{reviewer_result.provider} entrada={reviewer_result.input_tokens} saída={reviewer_result.output_tokens}.",
+        file=sys.stderr,
+    )
+    return 0
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -144,6 +251,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 0
         except UsageBudgetError as exc:
             parser.exit(2, f"Erro no orçamento: {exc}\n")
+
+    if args.command == "collab":
+        return _run_collaboration(args, parser)
 
     if args.command in {"ask", "plan"}:
         try:
@@ -170,11 +280,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             except ProviderError:
                 budget.record_failure(reservation)
                 raise
-            budget.record_result(
-                reservation,
-                input_tokens=result.input_tokens,
-                output_tokens=result.output_tokens,
-            )
+            _record_usage(budget, reservation, result)
             print(
                 f"Uso registrado — {result.provider}: entrada "
                 f"{result.input_tokens if result.input_tokens is not None else 'não informado'}, "
