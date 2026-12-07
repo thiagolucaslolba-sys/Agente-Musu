@@ -20,7 +20,7 @@ Estados:
 ## Inteligência e integração
 
 - [x] Definir interface abstrata para provedores de IA, sem acoplar o núcleo a um fornecedor. (evidência: src/muso/providers/base.py e tests/test_providers.py; CI run 47928599417 success; 13 testes no total)
-- [ ] Pesquisar e documentar opção de API gratuita, limites e privacidade antes de implementar.
+- [x] Pesquisar e documentar opções gratuitas, limites e privacidade antes de implementar. (evidência: CENTRAL/PROVIDERS.md, fontes oficiais consultadas em 2026-12-07; Groq Free recomendado para piloto controlado, sem chave ou chamadas ativas.)
 - [ ] Implementar adaptador de provedor somente após aprovação da configuração e disponibilidade de credencial gratuita.
 - [ ] Criar formato de prompt e resposta estruturados com validação estrita.
 - [ ] Adicionar orçamento de tokens/execuções e limite de tentativas.
