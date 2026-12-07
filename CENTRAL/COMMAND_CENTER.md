@@ -110,3 +110,12 @@ A central não deve pedir confirmação para tarefas rotineiras já autorizadas.
 - Execução autônoma de código de IA: bloqueada até existir isolamento adequado.
 - Integração de modelo via API: não configurada; nenhuma chave foi solicitada ou presumida.
 - Objetivo imediato: pesquisar e documentar APIs gratuitas, limites e privacidade antes de qualquer adaptador real.
+
+
+## Groq: ativação controlada
+- Adaptador opt-in em src/muso/providers/groq.py.
+- Habilitação exige MUSO_GROQ_ENABLED=1 e GROQ_API_KEY.
+- Testes devem usar transporte simulado; nunca fazer chamadas reais no CI.
+- Comando python -m muso ask faz uma chamada real e consome cota; saída padrão limitada a 512 tokens.
+- Chave não deve ser enviada ao chat ou commitada.
+- Primeira chamada real deve ser feita manualmente pelo fundador no Termux, seguindo CENTRAL/GROQ_SETUP.md.
