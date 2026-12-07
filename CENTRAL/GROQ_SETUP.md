@@ -71,15 +71,33 @@ Consulte os limites exatos e a política de dados atuais:
 
 ## Diagnóstico de HTTP 403
 
-O HTTP 403 significa que a solicitação foi negada por permissões; não confirma sozinho que a chave está errada. O Groq pode restringir modelos no nível da organização ou do projeto, independentemente da chave existente.
+O HTTP 403 significa que a solicitação foi negada por uma regra de permissão ou política; não confirma sozinho que a chave está errada. O Groq documenta que permissões de modelo podem ser aplicadas à organização e ao projeto. As regras da organização prevalecem e as restrições valem independentemente da chave utilizada.
 
-1. Abra https://console.groq.com/settings/limits e confira se a organização usa a estratégia "Only Allow". Se usar, confirme que `openai/gpt-oss-20b` está permitido.
-2. Selecione no Console o mesmo projeto associado à chave e abra https://console.groq.com/settings/project/limits. Confira a permissão do mesmo modelo.
-3. Se a resposta informar `model_terms_required`, abra o modelo no Console e aceite os termos exigidos.
-4. Não crie outra chave como primeira tentativa; primeiro verifique permissões do modelo e projeto.
+### Comparar com a integração Groq do site Eloísa
 
-A API do Groq documenta códigos específicos como `model_permission_blocked_org` e `model_permission_blocked_project`. A versão atual do adaptador mostra o código e a mensagem retornados, sem exibir a chave.
+Como o Groq já funciona no site Eloísa, a primeira hipótese a verificar no Muso é a diferença entre **modelo**, **chave** e **projeto** usados pelas duas aplicações.
 
-Fontes:
-- https://console.groq.com/docs/model-permissions
-- https://console.groq.com/docs/errors
+1. Consulte no código/configuração do backend da Eloísa o identificador exato do modelo (por exemplo, o valor da variável GROQ_MODEL ou do campo model). Não confunda o identificador técnico com o nome comercial exibido na interface.
+2. O padrão do Muso é openai/gpt-oss-20b. Para usar no Muso o mesmo modelo da Eloísa, configure no terminal o identificador exato encontrado com:
+   export GROQ_MODEL="IDENTIFICADOR_EXATO_DO_MODELO_DA_ELOISA"
+3. Confira se a chave carregada no Muso pertence ao projeto Groq esperado. O site e o Muso podem estar usando chaves de projetos diferentes. Não copie a chave para o repositório, para screenshots ou para esta conversa.
+4. A resposta HTTP 200 de GET /models confirma que a chave foi autenticada para consultar o catálogo; não garante que a geração esteja permitida para cada modelo listado.
+5. Antes de fazer uma nova geração, confirme no Console Groq que o identificador escolhido está permitido nas configurações da organização e do projeto.
+
+### Como interpretar o erro
+
+- model_permission_blocked_org: o modelo foi bloqueado na organização. A configuração da organização prevalece sobre a do projeto.
+- model_permission_blocked_project: o modelo foi bloqueado no projeto associado à chave.
+- Outro HTTP 403: examine a mensagem retornada, sem compartilhar credenciais. O adaptador agora preserva detalhes de respostas JSON e texto simples, ocultando chaves e tokens Bearer.
+- O parâmetro max_completion_tokens enviado pelo Muso é compatível com a referência atual da API Groq; não o troque por max_tokens como tentativa aleatória.
+
+### Configurações oficiais
+
+1. Organização: https://console.groq.com/settings/limits
+2. Projeto: https://console.groq.com/settings/project/limits
+3. Permissões de modelos: https://console.groq.com/docs/model-permissions
+4. Projetos e chaves por projeto: https://console.groq.com/docs/projects
+5. Referência de geração: https://console.groq.com/docs/text-chat
+6. Códigos de erro: https://console.groq.com/docs/errors
+
+Não faça upgrade, não cadastre cartão e não habilite faturamento para contornar o bloqueio. A próxima chamada real só deve ocorrer depois de confirmar o modelo e o projeto; use um prompt sintético curto e o orçamento local.

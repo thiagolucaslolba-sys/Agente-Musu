@@ -90,3 +90,13 @@
 - Acompanhar o uso real do ledger no Termux.
 - Resolver o 403 do Groq ou escolher um segundo provedor gratuito comprovadamente disponível antes do primeiro teste real de colaboração.
 - Depois, considerar relatórios locais de análise/revisão sem persistir conteúdo privado.
+
+### Diagnóstico adicional do Groq — comparação com o site Eloísa
+- O fundador informou que o Groq já funciona no site Eloísa; isso comprova uso bem-sucedido no contexto do site, mas ainda não confirma que o Muso utiliza a mesma chave, projeto e identificador de modelo.
+- A configuração padrão do Muso permanece openai/gpt-oss-20b; GROQ_MODEL já permite selecionar outro identificador sem alterar código.
+- A documentação oficial do Groq confirma que modelos bloqueados por regras da organização/projeto podem retornar HTTP 403; permissões da organização prevalecem sobre as do projeto.
+- A referência atual da geração Groq documenta max_completion_tokens, parâmetro já enviado pelo adaptador. Não há evidência para atribuir o 403 a esse campo.
+- Corrigido o parser de erros em src/muso/providers/groq.py: agora preserva mensagens JSON e texto simples, limita o conteúdo lido e mascara a chave ativa e tokens Bearer.
+- Adicionados testes simulados para corpo não JSON e remoção de tokens Bearer; nenhuma API real foi chamada nesta alteração.
+- Próxima verificação segura: identificar o model exato e o projeto/chave usados pelo backend da Eloísa; configurar GROQ_MODEL no Muso para o mesmo identificador e só então considerar uma chamada sintética curta dentro da cota Free.
+- Referências oficiais: https://console.groq.com/docs/model-permissions ; https://console.groq.com/docs/projects ; https://console.groq.com/docs/text-chat

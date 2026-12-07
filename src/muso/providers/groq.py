@@ -22,30 +22,52 @@ DEFAULT_TIMEOUT_SECONDS = 20
 
 
 def _safe_error_details(exc: HTTPError, api_key: str | None) -> tuple[str | None, str | None]:
-    """Read a bounded JSON error body without exposing credentials."""
+    """Read a bounded API error body (JSON or plain text) without exposing credentials."""
     try:
         raw_body = exc.read(4096)
-        payload = json.loads(raw_body.decode("utf-8"))
-        error = payload.get("error", {}) if isinstance(payload, dict) else {}
-        if not isinstance(error, dict):
+        decoded = raw_body.decode("utf-8", errors="replace").strip()
+        if not decoded:
             return None, None
-        message = error.get("message")
-        code = error.get("code")
-        if isinstance(message, str):
-            message = " ".join(message.split())[:400]
-            if api_key:
-                message = message.replace(api_key, "[REDACTED]")
-            message = re.sub(
-                r"(?i)\\bBearer\\s+[^\\s,;]+",
-                "Bearer [REDACTED]",
-                message,
-            )
-        else:
-            message = None
-        if not isinstance(code, str):
-            code = None
-        return message, code
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError, AttributeError):
+
+        try:
+            payload = json.loads(decoded)
+        except json.JSONDecodeError:
+            payload = None
+
+        message: str | None = None
+        code: str | None = None
+        if isinstance(payload, dict):
+            error = payload.get("error", payload)
+            if isinstance(error, dict):
+                candidate_message = (
+                    error.get("message")
+                    or error.get("detail")
+                    or error.get("error_description")
+                    or payload.get("message")
+                )
+                candidate_code = error.get("code") or payload.get("code")
+                if isinstance(candidate_message, str):
+                    message = candidate_message
+                if isinstance(candidate_code, str):
+                    code = candidate_code
+        if message is None:
+            message = decoded
+
+        message = " ".join(message.split())[:400]
+        if api_key:
+            message = message.replace(api_key, "[REDACTED]")
+        message = re.sub(
+            r"(?i)\bBearer\s+[^\s,;]+",
+            "Bearer [REDACTED]",
+            message,
+        )
+        message = re.sub(
+            r"(?i)\bgsk_[A-Za-z0-9_-]{8,}\b",
+            "[REDACTED]",
+            message,
+        )
+        return message or None, code
+    except (OSError, UnicodeDecodeError, AttributeError):
         return None, None
 
 

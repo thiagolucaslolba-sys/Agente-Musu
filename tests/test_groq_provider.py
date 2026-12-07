@@ -194,3 +194,44 @@ def test_error_detail_never_echoes_api_key():
 
     assert secret not in str(caught.value)
     assert "[REDACTED]" in str(caught.value)
+
+
+def test_plain_text_error_body_is_reported_without_exposing_api_key():
+    secret = "gsk_test_sensitive_key_123456"
+    error_body = f"Access denied by project policy for {secret}".encode("utf-8")
+
+    def fail_with_403(_request, *, timeout):
+        raise HTTPError(API_URL, 403, "Forbidden", {}, io.BytesIO(error_body))
+
+    provider = GroqProvider(
+        enabled=True,
+        api_key=secret,
+        transport=fail_with_403,
+    )
+    with pytest.raises(GroqProviderError) as caught:
+        provider.generate(GenerationRequest("system", "user"))
+
+    message = str(caught.value)
+    assert "project policy" in message
+    assert secret not in message
+    assert "[REDACTED]" in message
+
+
+def test_bearer_token_in_json_error_body_is_redacted():
+    error_body = json.dumps(
+        {"error": {"message": "Access denied: Bearer unrelated-sensitive-token"}}
+    ).encode("utf-8")
+
+    def fail_with_403(_request, *, timeout):
+        raise HTTPError(API_URL, 403, "Forbidden", {}, io.BytesIO(error_body))
+
+    provider = GroqProvider(
+        enabled=True,
+        api_key="test-secret",
+        transport=fail_with_403,
+    )
+    with pytest.raises(GroqProviderError) as caught:
+        provider.generate(GenerationRequest("system", "user"))
+
+    assert "Bearer [REDACTED]" in str(caught.value)
+    assert "unrelated-sensitive-token" not in str(caught.value)
