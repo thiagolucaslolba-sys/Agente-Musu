@@ -1,6 +1,6 @@
 # Fila oficial — Agente Muso
 
-Esta é a única fila operacional oficial do projeto. Uma tarefa só é autorizada quando Thiago inicia um ciclo e aponta a primeira tarefa pendente e desbloqueada. Uma tarefa por ciclo.
+Esta é a única fila operacional oficial do projeto. Uma tarefa pode ser iniciada em ciclo manual indicado por Thiago ou por automação externa explicitamente configurada/autorizada por ele. A automação externa seleciona a primeira tarefa pendente e desbloqueada, dentro do escopo já autorizado; não libera ações reservadas a Thiago. Se não houver tarefa desbloqueada ou se o próximo passo exigir aprovação específica, parar e solicitar a decisão. Uma tarefa por ciclo.
 
 `data/queue.json` é estado local auxiliar do CLI; não alimenta esta fila, não autoriza trabalho e não substitui seus estados. `muso complete` altera apenas a fila JSON local e não comprova conclusão oficial.
 
@@ -35,24 +35,26 @@ Estados:
 - [x] Adicionar prévia offline de orçamento aos comandos ask/plan, sem provedor, rede, reserva, escrita no ledger ou enqueue. (evidência: PR #3, merge `eb769a7`; Tests #69, run `47954572525`, success; 73 testes.)
 - [x] Alertar no comando budget quando chamadas, tokens de entrada ou tokens de saída atingirem 80% do teto diário. (evidência: `src/muso/cli.py`, testes em `tests/test_cli_budget.py`; PR #4, merge `3f9d4d1`; Tests #76, run `47955616704`, success; 81 testes.)
 - [x] Implementar colaboração sequencial explícita entre dois provedores diferentes. (evidência: comando `muso collab` em `src/muso/cli.py`, testes `tests/test_cli_collab.py`; commit `7e41c4c`; Actions run `47941746677` success, 61 testes. O fluxo exige seleção de provedor primário e revisor, usa o orçamento antes de cada chamada, não faz fallback ou retries e preserva a primeira análise se a revisão não puder ocorrer.)
-- [ ] Validar a colaboração com duas APIs reais dentro das cotas gratuitas, após resolver a permissão de geração Groq ou disponibilizar outro segundo provedor gratuito. Não fazer essa validação com faturamento pago.
+- [!] Validar a colaboração com duas APIs reais — bloqueada: a geração Groq continua com HTTP 403, nenhum segundo provedor Free alternativo foi confirmado e `muso collab` não tem `--dry-run`; o fluxo envia o prompt original e a análise primária ao segundo provedor. Não fazer chamadas reais até resolver o 403 ou selecionar outro provedor, confirmar cotas Free e ausência de cobrança paga, e obter autorização específica para usar somente dados sintéticos/públicos.
 - [ ] Evoluir a colaboração para relatórios persistidos de análise/revisão, sem gravar prompts privados por padrão.
 
 ## Segurança e evolução
 
-- [~] Separar geração de código de execução de código — PR #8 aberto; revisão independente entregue por Muse na PONTE-20261208-032, sem bloqueadores; Tests #108, run 47960935259, success no head e58de4e290c9d3f43d4ebf9dea35c752dbba1f63. Aguarda decisão de merge humano. PR #6 é uma proposta anterior substituída e deve ser encerrado como tal após confirmar que #8 permanece íntegro.
+- [~] Adicionar artefato de texto inerte e método de recusa de execução — PR #8 aberto. `CodeExecutionGate.execute()` recusa sua própria chamada, mas não está conectado a `ask`/`plan`/`collab` e não constitui barreira global contra outros caminhos ou subclasses. A revisão Muse PONTE-032 e Tests #108/#109 referem-se ao head anterior `e58de4e`; após correção documental indicada pela auditoria adversarial Grok, o novo head do #8 precisa de CI e revisão independentes próprios antes de qualquer decisão de merge. PR #6 permanece substituído, sem fechamento automático.
 - [ ] Projetar ambiente de testes isolado, sem segredos e com permissões mínimas.
 - [ ] Criar revisão de diff e aprovação explícita antes de mudanças no próprio agente.
-- [ ] Governança: encerrar PR #6 como substituído pelo #8 após a integração do #8; não integrar #8 sem aprovação de Thiago. A revisão independente já foi concluída (PONTE-20261208-032). Não implementar o outbox nesta tarefa.
+- [ ] Governança: não integrar PR #8 sem revisão independente atualizada do head corrigido, CI verde nesse mesmo head e aprovação de Thiago. Qualquer encerramento do PR #6 após eventual integração do #8 exige ação humana explícita. Não implementar o outbox nesta tarefa.
 - [x] Registrar memória útil, curta, datada e ligada a evidências. (evidência: `CENTRAL/MEMORY.md`, registros M-20261207-001, M-20261208-001 e M-20261208-002; `tests/test_memory.py`; PR #4, merge `3f9d4d1`; Tests #76, run `47955616704`, success; 81 testes.)
 - [x] Criar relatório de execução e histórico por tarefa. (evidência: PR #5, head `b8e0bd0`; squash merge `bf8ba22`; Tests #95 run `47959092384` success, 107 testes; Tests #96 pós-merge run `47959274928` success, 107 testes; comandos `muso report --task ID` e `--summary`, somente leitura.)
 
 ## Critérios para marcar uma tarefa como concluída
 
-1. A alteração está no repositório.
-2. O teste relevante passou no GitHub Actions ou em ambiente de validação documentado.
-3. O diff foi revisado.
-4. A evidência está registrada.
+1. O diff foi revisado e aprovado por Thiago.
+2. O PR foi integrado por merge humano; commits apenas em branch ou PR aberto continuam em validação (`[~]`).
+3. O workflow `Tests` passou no commit de merge que está na `main`; registrar SHA do commit de merge, número da run e resultado em `CENTRAL/MEMORY.md`.
+4. A evidência identifica os arquivos/testes relevantes e não reutiliza CI de um head anterior.
 5. Não houve gasto nem ampliação de permissões não autorizada.
+
+Esta regra é prospectiva. Itens `[x]` históricos preservam o status e as evidências aceitos na época; não os reclassificar retroativamente sem auditoria específica.
 
 Não apagar itens concluídos. Registrar novas tarefas no final.
