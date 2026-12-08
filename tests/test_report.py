@@ -215,8 +215,8 @@ def test_memory_report_does_not_modify_any_source_file(tmp_path):
 
 def test_multiline_memory_field_fails_closed(tmp_path):
     malformed = _memory_record().replace(
-        "- Objetivo: Produzir um resumo rastreável.\\n",
-        "- Objetivo: Produzir um resumo rastreável.\\n  continuação que não pode ser ignorada\\n",
+        "- Objetivo: Produzir um resumo rastreável.\n",
+        "- Objetivo: Produzir um resumo rastreável.\n  continuação que não pode ser ignorada\n",
     )
     root, _ = _project(tmp_path, malformed)
 
@@ -225,9 +225,9 @@ def test_multiline_memory_field_fails_closed(tmp_path):
 
 
 def test_unrelated_malformed_memory_record_blocks_valid_report(tmp_path):
-    malformed = _memory_record() + "\\n" + _memory_record(
+    malformed = _memory_record() + "\n" + _memory_record(
         task_id="M-20261208-010"
-    ).replace("- Status: concluído\\n", "")
+    ).replace("- Status: concluído\n", "")
     root, _ = _project(tmp_path, malformed)
 
     with pytest.raises(TaskReportError, match="Campos ausentes"):
