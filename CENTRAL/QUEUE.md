@@ -1,6 +1,14 @@
 # Fila oficial — Agente Muso
 
-Esta é a única fila oficial do projeto. Trabalhar na primeira tarefa pendente e desbloqueada. Uma tarefa por ciclo.
+Esta é a única fila operacional oficial do projeto. Uma tarefa só é autorizada quando Thiago inicia um ciclo e aponta a primeira tarefa pendente e desbloqueada. Uma tarefa por ciclo.
+
+`data/queue.json` é estado local auxiliar do CLI; não alimenta esta fila, não autoriza trabalho e não substitui seus estados. `muso complete` altera apenas a fila JSON local e não comprova conclusão oficial.
+
+Estados:
+- `[ ]` pendente
+- `[~]` PR aberto/em validação; incluir o número do PR
+- `[x]` concluída somente após merge humano e CI verde no commit de merge, com evidência registrada em MEMORY.md
+- `[!]` bloqueada; explicar o motivo
 
 Estados:
 - `[ ]` pendente
@@ -37,9 +45,10 @@ Estados:
 
 ## Segurança e evolução
 
-- [ ] Separar geração de código de execução de código.
+- [~] Separar geração de código de execução de código — PR #8 aberto; CI no head atual foi confirmado, mas aguarda revisão independente e decisão de merge humano. PR #6 é uma proposta anterior substituída e deve ser encerrado como tal após confirmar que #8 permanece íntegro.
 - [ ] Projetar ambiente de testes isolado, sem segredos e com permissões mínimas.
 - [ ] Criar revisão de diff e aprovação explícita antes de mudanças no próprio agente.
+- [ ] Governança: encerrar PR #6 como substituído pelo #8; não integrar #8 até revisão independente do head atual e aprovação de Thiago. Não implementar o outbox nesta tarefa.
 - [x] Registrar memória útil, curta, datada e ligada a evidências. (evidência: `CENTRAL/MEMORY.md`, registros M-20261207-001, M-20261208-001 e M-20261208-002; `tests/test_memory.py`; PR #4, merge `3f9d4d1`; Tests #76, run `47955616704`, success; 81 testes.)
 - [x] Criar relatório de execução e histórico por tarefa. (evidência: PR #5, head `b8e0bd0`; squash merge `bf8ba22`; Tests #95 run `47959092384` success, 107 testes; Tests #96 pós-merge run `47959274928` success, 107 testes; comandos `muso report --task ID` e `--summary`, somente leitura.)
 
