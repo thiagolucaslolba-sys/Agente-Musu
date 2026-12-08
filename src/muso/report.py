@@ -119,6 +119,7 @@ def _read_queue_tasks(queue_path: Path) -> list[dict[str, Any]]:
             not isinstance(task_id, str)
             or not task_id
             or not isinstance(title, str)
+            or not isinstance(status, str)
             or status not in _QUEUE_STATUSES
             or not isinstance(task["created_at"], str)
             or not isinstance(task["updated_at"], str)
