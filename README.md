@@ -35,7 +35,7 @@ Construir um agente pequeno que evolui por etapas verificáveis: recebe uma tare
 
 ## Estado atual
 
-O núcleo de tarefas, CLI, adaptadores opt-in Groq e Gemini, planejador estruturado, orçamento local, modo offline --dry-run em ask/plan e colaboração sequencial estão implementados. O PR #3 foi integrado no commit eb769a7; o GitHub Actions Tests #69 (run 47954572525) concluiu com sucesso, com 73 testes aprovados no log. Uma chamada real sintética ao Gemini foi confirmada no Termux. Groq ainda retorna HTTP 403 na geração; por isso, a colaboração real entre dois provedores ainda não foi validada.
+A main inclui o modo offline --dry-run em ask/plan (PR #3, merge eb769a7); o CI pós-merge Tests #70 concluiu com sucesso. A etapa seguinte (alerta de 80% e memória operacional) está no PR #4: Tests #71 concluiu com sucesso, com 80 testes no log, aguardando revisão independente e integração. Uma chamada real sintética ao Gemini foi confirmada no Termux. Groq ainda retorna HTTP 403 na geração; por isso, a colaboração real entre dois provedores ainda não foi validada.
 
 ## Comandos locais (opcional)
 
