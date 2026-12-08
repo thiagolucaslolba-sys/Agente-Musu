@@ -18,13 +18,17 @@ from .planning import (
     plan_acceptance,
     plan_description,
 )
-from .providers import (
-    GeminiProvider,
-    GenerationRequest,
-    GroqProvider,
-    ProviderError,
-)
 from .queue import TaskQueue, TaskQueueError, VALID_STATUSES
+from .report import TaskReportError, render_task_report
+
+
+def __getattr__(name: str):
+    """Load provider classes only when legacy imports or provider commands need them."""
+    if name in {"GeminiProvider", "GroqProvider", "GenerationRequest", "ProviderError"}:
+        from . import providers
+
+        return getattr(providers, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 def _queue_from_environment() -> TaskQueue:
@@ -33,6 +37,8 @@ def _queue_from_environment() -> TaskQueue:
 
 
 def _provider_from_name(name: str):
+    from .providers import GeminiProvider, GroqProvider
+
     if name == "gemini":
         return GeminiProvider.from_environment()
     return GroqProvider.from_environment()
@@ -131,6 +137,14 @@ def _build_parser() -> argparse.ArgumentParser:
     commands.add_parser("status", help="Mostra o resumo da fila.")
     commands.add_parser("budget", help="Mostra o orçamento local diário de chamadas e tokens.")
 
+    report_parser = commands.add_parser(
+        "report", help="Mostra um relatório local e somente leitura de uma tarefa."
+    )
+    report_parser.add_argument("--task", dest="task_id", required=True)
+    report_parser.add_argument(
+        "--summary", action="store_true", help="Exibe somente status, bloqueios e próximo passo."
+    )
+
     list_parser = commands.add_parser("list", help="Lista tarefas cadastradas.")
     list_parser.add_argument("--status", choices=sorted(VALID_STATUSES))
 
@@ -211,6 +225,8 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
+    from .providers import GenerationRequest, ProviderError
+
     if args.primary == args.reviewer:
         parser.error("Escolha dois provedores diferentes para a colaboração.")
 
@@ -299,6 +315,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
 
+    if args.command == "report":
+        try:
+            print(render_task_report(args.task_id, summary=args.summary))
+            return 0
+        except TaskReportError as exc:
+            print(f"Erro no relatório: {exc}", file=sys.stderr)
+            return 2
+
     if args.command == "budget":
         try:
             _print_budget_status(UsageBudget.from_environment())
@@ -310,6 +334,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _run_collaboration(args, parser)
 
     if args.command in {"ask", "plan"}:
+        from .providers import GenerationRequest, ProviderError
+
         try:
             system_prompt = (
                 PLANNER_SYSTEM_PROMPT

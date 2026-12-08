@@ -53,6 +53,10 @@ PYTHONPATH=src python -m muso next
 PYTHONPATH=src python -m muso list
 PYTHONPATH=src python -m muso complete ID_DA_TAREFA
 
+# Consultar histórico local sem rede, provedor ou gravação
+PYTHONPATH=src python -m muso report --task M-20261208-002
+PYTHONPATH=src python -m muso report --task M-20261208-002 --summary
+
 # Perguntar a um provedor específico
 PYTHONPATH=src python -m muso ask --provider gemini "Sua pergunta" --max-output-tokens 64
 
@@ -85,6 +89,18 @@ O registro local fica em `data/usage.json`, ignorado pelo Git. Ele armazena some
 Uma chamada de colaboração pode usar até duas cotas Free e envia o conteúdo original e a resposta primária ao revisor. Use somente dados públicos/sintéticos, confira a disponibilidade das cotas e não habilite faturamento pago.
 
 A fila JSON fica em `data/queue.json` por padrão. Para mudar o caminho, defina `MUSO_QUEUE_FILE`.
+
+
+### Relatórios locais por tarefa
+
+O comando `muso report --task ID` é somente leitura: consulta arquivos locais, não importa/inicializa provedores, não acessa a rede e não grava arquivos. Use `--summary` para mostrar apenas status, bloqueios e próximo passo.
+
+- IDs de memória seguem `M-AAAAMMDD-NNN` e são resolvidos exclusivamente em `CENTRAL/MEMORY.md`.
+- IDs da fila são exatamente dez caracteres hexadecimais minúsculos, gerados por `TaskQueue`, e são resolvidos em `data/queue.json` (ou no caminho definido por `MUSO_QUEUE_FILE`). O prefixo `M-` é reservado aos registros da memória.
+- Cada um dos oito campos de um registro da memória deve ocupar uma única linha.
+- O relatório valida a fonte inteira antes de resolver o ID. Uma entrada malformada ou duplicada, mesmo não relacionada à tarefa solicitada, interrompe o relatório (comportamento *fail-closed*), para evitar resultados parciais enganosos.
+- `CENTRAL/LOG.md` e `CENTRAL/DECISIONS.md` não são lidos nem reproduzidos pelo relatório; permanecem referências manuais para contexto narrativo.
+
 
 ## Trabalhar pelo celular
 

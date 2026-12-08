@@ -4,7 +4,7 @@ Este arquivo é um índice curto e versionado de ciclos e tarefas concluídos ou
 
 ## Formato de cada registro
 
-Cada registro usa oito campos: Data (UTC), Ciclo/Tarefa, Objetivo, Decisão, Status, Evidências, Bloqueios e Próximo passo. Manter aproximadamente dez linhas por registro. Registrar um item por ciclo/tarefa concluída ou bloqueada; atualizar o registro existente quando o mesmo ciclo mudar de status, sem duplicá-lo.
+Cada registro usa oito campos: Data (UTC), Ciclo/Tarefa, Objetivo, Decisão, Status, Evidências, Bloqueios e Próximo passo. Cada campo deve ocupar uma única linha; não usar quebras de linha dentro de valores. Manter aproximadamente dez linhas por registro. Registrar um item por ciclo/tarefa concluída ou bloqueada; atualizar o registro existente quando o mesmo ciclo mudar de status, sem duplicá-lo.
 
 Não incluir prompts, respostas de modelos, chaves, tokens, credenciais, dados pessoais ou conteúdo privado. Incluir somente resumos, IDs, caminhos, commits, testes e URLs públicas do projeto. A memória é escrita durante o fechamento do ciclo; comandos ask, plan e collab não escrevem nela nem fazem chamadas adicionais.
 
@@ -38,4 +38,4 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Status: concluído
 - Evidências: PR #4; branch feat/budget-warning-memory; head final 64d002a; merge 3f9d4d1; Tests #75 run 47955492412 success no PR e Tests #76 run 47955616704 success na main; 81 testes no log; tests/test_cli_budget.py e tests/test_memory.py
 - Bloqueios: parecer final independente do Muse não chegou na thread antes da integração; revisão técnica do diff e CI passaram. Groq HTTP 403 permanece como bloqueio separado para colaboração real entre provedores.
-- Próximo passo: implementar relatório de execução/histórico por tarefa lendo MEMORY.md, LOG.md e DECISIONS.md, sem salvar prompts ou respostas
+- Próximo passo: implementar relatório local/histórico por tarefa consultando MEMORY.md e a fila JSON; manter LOG.md e DECISIONS.md como referências manuais, sem reproduzir conteúdo narrativo, prompts ou respostas
