@@ -337,3 +337,25 @@ def test_budget_does_not_warn_below_80_percent_daily_usage(
     output = capsys.readouterr().out
     assert result == 0
     assert "AVISO:" not in output
+
+
+
+def test_budget_command_does_not_modify_usage_ledger(
+    monkeypatch, tmp_path, capsys
+):
+    ledger = tmp_path / "usage.json"
+    budget = UsageBudget(
+        ledger,
+        limits=BudgetLimits(10, 100, 100, 10),
+    )
+    reservation = budget.reserve("gemini", "system", "initial request", 10)
+    budget.record_result(reservation, input_tokens=8, output_tokens=4)
+    before = ledger.read_bytes()
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(ledger))
+
+    result = main(["budget"])
+
+    output = capsys.readouterr().out
+    assert result == 0
+    assert "Orçamento diário UTC" in output
+    assert ledger.read_bytes() == before
