@@ -56,6 +56,6 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Objetivo: manter códigos gerados como dados inertes e negar sua execução até que outro ciclo aprove e valide isolamento real
 - Decisão: adicionar GeneratedCodeArtifact tipado e CodeExecutionGate que sempre rejeita execução; nenhum subprocesso, shell, rede, filesystem ou runner foi introduzido
 - Status: em validação
-- Evidências: PR #8; branch feat/code-execution-boundary-v2; base main 9b2b798e97ee42d670d1be42ad28b1f7f1f050ab; head avaliado pelo CI 3aa8058245ecefc10fa700cddfeef845df902d94; Tests #104 run 47960577591 success (112 testes) no merge ref dd264e0; head documental atual f941c93408c5267a65a098d7b74648955e99e674 contém somente correções de referência PR #7 para PR #8 em MEMORY.md e QUEUE.md; PR #6 Tests #87 run 47958170244 failure por evidência incompleta
+- Evidências: PR #8; branch feat/code-execution-boundary-v2; base main 9b2b798e97ee42d670d1be42ad28b1f7f1f050ab; snapshot avaliado pelo CI 3aa8058245ecefc10fa700cddfeef845df902d94; Tests #104 run 47960577591 success (112 testes) no merge ref dd264e0; após a run, ocorreram somente atualizações documentais em MEMORY.md, QUEUE.md e LOG.md, sem alterações em src/muso/execution.py ou tests/test_execution.py; PR #6 Tests #87 run 47958170244 failure por evidência incompleta
 - Bloqueios: PR #6 obsoleto permanece sem integração; revisão independente do novo head e CI verde pendentes
 - Próximo passo: validar CI e revisão independente; depois fechar PR #6 obsoleto se PR #8 ficar verde; manter o gate fechado
