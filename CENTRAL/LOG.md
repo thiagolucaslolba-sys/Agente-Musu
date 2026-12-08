@@ -128,3 +128,12 @@
 - PR #4, branch feat/budget-warning-memory, adiciona os avisos de 80%, CENTRAL/MEMORY.md e testes de estrutura/privacidade.
 - GitHub Actions Tests #71, run 47955110009: success; log mostra 80 testes concluídos.
 - Registro M-20261208-002 criado com status em validação, pois revisão independente e merge continuam pendentes.
+
+
+### Integração final do P2 e da memória operacional
+- PR #4 integrado à main por squash no commit 3f9d4d10df3428fc8eea8f726495d32426b3f9bd.
+- A branch incluiu teste adicional provando que o comando budget não altera bytes do ledger existente.
+- GitHub Actions Tests #75 no PR: run 47955492412, success; 81 testes no log.
+- GitHub Actions Tests #76 pós-merge na main: run 47955616704, success; 81 testes no log.
+- Atualizada CENTRAL/MEMORY.md com M-20261208-002 como concluído e CENTRAL/QUEUE.md com P2/memória [x].
+- A revisão final independente do Muse para PR #4 não chegou na thread antes da integração; a revisão técnica do diff e a validação CI foram realizadas. A ressalva está em MEMORY.md e COMMAND_CENTER.md.
