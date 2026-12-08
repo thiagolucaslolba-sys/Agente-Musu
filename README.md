@@ -90,6 +90,18 @@ Uma chamada de colaboração pode usar até duas cotas Free e envia o conteúdo 
 
 A fila JSON fica em `data/queue.json` por padrão. Para mudar o caminho, defina `MUSO_QUEUE_FILE`.
 
+
+### Relatórios locais por tarefa
+
+O comando `muso report --task ID` é somente leitura: consulta arquivos locais, não importa/inicializa provedores, não acessa a rede e não grava arquivos. Use `--summary` para mostrar apenas status, bloqueios e próximo passo.
+
+- IDs de memória seguem `M-AAAAMMDD-NNN` e são resolvidos exclusivamente em `CENTRAL/MEMORY.md`.
+- IDs da fila são exatamente dez caracteres hexadecimais minúsculos, gerados por `TaskQueue`, e são resolvidos em `data/queue.json` (ou no caminho definido por `MUSO_QUEUE_FILE`). O prefixo `M-` é reservado aos registros da memória.
+- Cada um dos oito campos de um registro da memória deve ocupar uma única linha.
+- O relatório valida a fonte inteira antes de resolver o ID. Uma entrada malformada ou duplicada, mesmo não relacionada à tarefa solicitada, interrompe o relatório (comportamento *fail-closed*), para evitar resultados parciais enganosos.
+- `CENTRAL/LOG.md` e `CENTRAL/DECISIONS.md` não são lidos nem reproduzidos pelo relatório; permanecem referências manuais para contexto narrativo.
+
+
 ## Trabalhar pelo celular
 
 Abra a [Central de comando (Issue #2)](https://github.com/thiagolucaslolba-sys/Agente-Musu/issues/2) para ter um ponto de entrada. Crie uma Issue usando o formulário **Nova tarefa para o Muso** para registrar solicitações. A rotina recorrente consulta essas Issues uma vez por hora e, quando não há solicitações novas, avança a fila interna. Consulte a [fila oficial](CENTRAL/QUEUE.md) e a aba **Actions** para acompanhar os testes. Isso é execução horária, não um processo 24 horas por dia.
