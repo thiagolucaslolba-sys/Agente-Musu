@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -44,7 +45,10 @@ def _default_project_root() -> Path:
 
 def _safe_value(value: str, *, limit: int = 600) -> str:
     """Bound field output and redact common credential formats."""
-    clean = value.strip()
+    clean = "".join(
+        character for character in value.strip()
+        if unicodedata.category(character) not in {"Cc", "Cf", "Cs"}
+    )
     clean = _SECRET_ASSIGNMENT.sub(r"\1=[redigido]", clean)
     clean = _BEARER.sub("Bearer [redigido]", clean)
     clean = _SECRET_PREFIX.sub("[segredo redigido]", clean)
@@ -207,11 +211,15 @@ def render_task_report(
     against the local JSON task queue. Ambiguous or malformed records fail closed.
     """
     clean_id = task_id.strip() if isinstance(task_id, str) else ""
-    if not clean_id or len(clean_id) > 80 or any(char.isspace() for char in clean_id):
-        raise TaskReportError("Informe um ID de tarefa válido, sem espaços.")
+    is_memory_id = bool(re.fullmatch(r"M-\\d{8}-\\d{3}", clean_id))
+    is_queue_id = bool(re.fullmatch(r"[0-9a-f]{10}", clean_id))
+    if not (is_memory_id or is_queue_id):
+        raise TaskReportError(
+            "ID inválido. Use M-AAAAMMDD-NNN (memória) ou 10 caracteres hexadecimais (fila)."
+        )
 
     root = Path(project_root).expanduser().resolve() if project_root else _default_project_root()
-    if clean_id.startswith("M-"):
+    if is_memory_id:
         records, known_ids = _read_memory_records(root / "CENTRAL" / "MEMORY.md")
         matches = [record for record in records if record["id"] == clean_id]
         if len(matches) > 1:
