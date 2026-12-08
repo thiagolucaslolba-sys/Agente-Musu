@@ -72,14 +72,21 @@ def _read_memory_records(memory_path: Path) -> tuple[list[dict[str, Any]], list[
         section = content[match.end():end]
         fields: dict[str, str] = {}
         for line in section.splitlines():
-            field_match = _FIELD_LINE.match(line.strip())
-            if field_match:
-                field, value = field_match.groups()
-                if field in fields:
-                    raise TaskReportError(
-                        f"Campo duplicado em {match.group(1)}: {field}."
-                    )
-                fields[field] = value
+            stripped = line.strip()
+            if not stripped:
+                continue
+            field_match = _FIELD_LINE.match(stripped)
+            if not field_match:
+                raise TaskReportError(
+                    f"Conteúdo extra ou campo multilinha em {match.group(1)}; "
+                    "cada campo da memória deve ocupar uma única linha."
+                )
+            field, value = field_match.groups()
+            if field in fields:
+                raise TaskReportError(
+                    f"Campo duplicado em {match.group(1)}: {field}."
+                )
+            fields[field] = value
         missing_fields = sorted(set(_MEMORY_FIELDS).difference(fields))
         if missing_fields:
             missing = ", ".join(missing_fields)
@@ -207,8 +214,12 @@ def render_task_report(
 ) -> str:
     """Return a mobile-friendly report without writing files or calling providers.
 
-    M-YYYYMMDD-NNN IDs resolve against CENTRAL/MEMORY.md. Other IDs resolve
-    against the local JSON task queue. Ambiguous or malformed records fail closed.
+    M-YYYYMMDD-NNN IDs are reserved for CENTRAL/MEMORY.md. Queue task IDs use
+    exactly ten lowercase hexadecimal characters, as produced by TaskQueue.
+    Both source files are validated in full before resolving an ID: an unrelated
+    malformed or duplicate record aborts the report (fail-closed behavior).
+    Memory fields must each occupy one line. LOG.md and DECISIONS.md are never
+    read or reproduced; their narrative content remains a manual reference.
     """
     clean_id = task_id.strip() if isinstance(task_id, str) else ""
     is_memory_id = bool(re.fullmatch(r"M-\d{8}-\d{3}", clean_id))
