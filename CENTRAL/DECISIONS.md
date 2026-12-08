@@ -54,3 +54,13 @@
 **Limites:** no máximo duas chamadas por execução, sequenciais, cada uma passando pelo orçamento local compartilhado. Sem fallback, retries, paralelismo, persistência automática de conteúdo ou execução de ações.  
 **Falha parcial:** se a segunda chamada for bloqueada ou falhar, preservar e exibir a análise primária.  
 **Privacidade/custo:** enviar somente dados públicos/sintéticos; respeitar cotas Free e nunca ativar faturamento pago para contornar bloqueios.
+
+
+## D-012 — Memória operacional versionada
+**Data:** 2026-12-08  
+**Decisão:** manter CENTRAL/MEMORY.md como índice curto, versionado e vinculado a evidências; manter o diário narrativo em CENTRAL/LOG.md. Um registro por ciclo/tarefa, com data, objetivo, decisão, status, evidências, bloqueios e próximo passo.  
+**Privacidade e retenção:** não incluir prompts, respostas, chaves, tokens, credenciais ou dados pessoais. Arquivar ao alcançar 200 registros ou 50 KB, mantendo os últimos 12 meses e bloqueios ativos. Nenhum comando CLI escreve automaticamente na memória.
+
+## D-013 — Aviso preventivo de orçamento
+**Data:** 2026-12-08  
+**Decisão:** o comando muso budget deve avisar quando chamadas, tokens de entrada ou tokens de saída atingirem pelo menos 80% do respectivo teto diário. O aviso é informativo; não altera limites nem faz chamadas externas.
