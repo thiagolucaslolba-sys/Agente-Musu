@@ -106,17 +106,14 @@ class UsageBudget:
         path = os.getenv("MUSO_USAGE_FILE", "data/usage.json")
         return cls(path, limits=limits)
 
-    def reserve(
-        self,
-        provider: str,
-        system_prompt: str,
-        user_prompt: str,
-        max_output_tokens: int,
-    ) -> UsageReservation:
-        """Persist the call/token reservation before any provider network call."""
+    @staticmethod
+    def _clean_provider(provider: str) -> str:
         clean_provider = provider.strip().lower() if isinstance(provider, str) else ""
         if not clean_provider or len(clean_provider) > 40:
             raise UsageBudgetError("Nome do provedor inválido.")
+        return clean_provider
+
+    def _validate_max_output_tokens(self, max_output_tokens: int) -> None:
         if (
             isinstance(max_output_tokens, bool)
             or not isinstance(max_output_tokens, int)
@@ -129,6 +126,67 @@ class UsageBudget:
                 f"{self.limits.output_tokens_per_call} tokens de saída."
             )
 
+    def _daily_budget_error(
+        self,
+        totals: dict[str, int],
+        estimated_input: int,
+        max_output_tokens: int,
+    ) -> BudgetExceededError | None:
+        """Return the first daily-limit violation without changing the ledger."""
+        if totals["calls"] + 1 > self.limits.calls_per_day:
+            return BudgetExceededError(
+                f"Orçamento diário atingido: máximo de {self.limits.calls_per_day} chamadas."
+            )
+        if (
+            totals["effective_input_tokens"] + estimated_input
+            > self.limits.input_tokens_per_day
+        ):
+            return BudgetExceededError(
+                "Orçamento diário de tokens de entrada atingido; chamada bloqueada."
+            )
+        if (
+            totals["effective_output_tokens"] + max_output_tokens
+            > self.limits.output_tokens_per_day
+        ):
+            return BudgetExceededError(
+                "Orçamento diário de tokens de saída atingido; chamada bloqueada."
+            )
+        return None
+
+    def preview(
+        self,
+        provider: str,
+        system_prompt: str,
+        user_prompt: str,
+        max_output_tokens: int,
+    ) -> dict[str, object]:
+        """Preview a request against today's budget without reserving or writing usage."""
+        clean_provider = self._clean_provider(provider)
+        self._validate_max_output_tokens(max_output_tokens)
+        estimated_input = estimate_input_tokens(system_prompt, user_prompt)
+        snapshot = self.snapshot()
+        totals = snapshot["totals"]
+        error = self._daily_budget_error(totals, estimated_input, max_output_tokens)
+        return {
+            "provider": clean_provider,
+            "estimated_input_tokens": estimated_input,
+            "max_output_tokens": max_output_tokens,
+            "snapshot": snapshot,
+            "allowed": error is None,
+            "reason": str(error) if error is not None else None,
+        }
+
+    def reserve(
+        self,
+        provider: str,
+        system_prompt: str,
+        user_prompt: str,
+        max_output_tokens: int,
+    ) -> UsageReservation:
+        """Persist the call/token reservation before any provider network call."""
+        clean_provider = self._clean_provider(provider)
+        self._validate_max_output_tokens(max_output_tokens)
+
         estimated_input = estimate_input_tokens(system_prompt, user_prompt)
         day = self._today()
         data = self._read()
@@ -136,25 +194,9 @@ class UsageBudget:
         if not isinstance(daily, dict):
             raise UsageBudgetError("Registro diário inválido; orçamento bloqueado.")
         totals = self._totals(daily)
-
-        if totals["calls"] + 1 > self.limits.calls_per_day:
-            raise BudgetExceededError(
-                f"Orçamento diário atingido: máximo de {self.limits.calls_per_day} chamadas."
-            )
-        if (
-            totals["effective_input_tokens"] + estimated_input
-            > self.limits.input_tokens_per_day
-        ):
-            raise BudgetExceededError(
-                "Orçamento diário de tokens de entrada atingido; chamada bloqueada."
-            )
-        if (
-            totals["effective_output_tokens"] + max_output_tokens
-            > self.limits.output_tokens_per_day
-        ):
-            raise BudgetExceededError(
-                "Orçamento diário de tokens de saída atingido; chamada bloqueada."
-            )
+        error = self._daily_budget_error(totals, estimated_input, max_output_tokens)
+        if error is not None:
+            raise error
 
         entry = self._provider_entry(daily, clean_provider)
         entry["calls"] += 1
