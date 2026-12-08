@@ -132,6 +132,8 @@ A central não deve pedir confirmação para tarefas rotineiras já autorizadas.
 - A colaboração ainda não foi validada ponta a ponta com duas APIs reais. Groq continua com HTTP 403 na geração.
 - Não fazer chamada de teste com dois provedores até confirmar que ambas as cotas Free estão disponíveis e que nenhuma cobrança paga está habilitada.
 - Execução autônoma de código gerado permanece bloqueada até existir isolamento adequado.
+- PR #5 integrado no commit `bf8ba22`: `muso report --task ID` e `--summary` consultam memória e fila local sem provedor, rede ou escrita. Tests #95 no PR e Tests #96 pós-merge (run `47959274928`) passaram com 107 testes; a revisão formal do Muse cobriu o head `3585ef5`, e os ajustes finais foram revisados tecnicamente e validados no CI #95.
+- Próximo foco: separar geração de execução e projetar isolamento de testes antes de habilitar qualquer execução de código gerado.
 
 ## 10. Groq: ativação controlada
 - Adaptador opt-in em `src/muso/providers/groq.py`.
