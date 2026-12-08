@@ -27,6 +27,7 @@ _SECRET_ASSIGNMENT = re.compile(
 )
 _BEARER = re.compile(r"(?i)\bBearer\s+\S+")
 _SECRET_PREFIX = re.compile(r"\b(?:sk|gsk|AIza)[-_][A-Za-z0-9_-]{8,}\b")
+_QUEUE_ID = re.compile(r"[0-9a-f]{10}")
 _QUEUE_STATUSES = {
     "pending": "pendente",
     "in_progress": "em andamento",
@@ -132,7 +133,7 @@ def _read_queue_tasks(queue_path: Path) -> list[dict[str, Any]]:
         status = task["status"]
         if (
             not isinstance(task_id, str)
-            or not task_id
+            or not _QUEUE_ID.fullmatch(task_id)
             or not isinstance(title, str)
             or not isinstance(status, str)
             or status not in _QUEUE_STATUSES
