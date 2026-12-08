@@ -40,10 +40,10 @@ Estados:
 
 ## Segurança e evolução
 
-- [~] Separar geração de código de execução de código — PR #8 aberto; CI no head atual foi confirmado, mas aguarda revisão independente e decisão de merge humano. PR #6 é uma proposta anterior substituída e deve ser encerrado como tal após confirmar que #8 permanece íntegro.
+- [~] Separar geração de código de execução de código — PR #8 aberto; revisão independente entregue por Muse na PONTE-20261208-032, sem bloqueadores; Tests #108, run 47960935259, success no head e58de4e290c9d3f43d4ebf9dea35c752dbba1f63. Aguarda decisão de merge humano. PR #6 é uma proposta anterior substituída e deve ser encerrado como tal após confirmar que #8 permanece íntegro.
 - [ ] Projetar ambiente de testes isolado, sem segredos e com permissões mínimas.
 - [ ] Criar revisão de diff e aprovação explícita antes de mudanças no próprio agente.
-- [ ] Governança: encerrar PR #6 como substituído pelo #8; não integrar #8 até revisão independente do head atual e aprovação de Thiago. Não implementar o outbox nesta tarefa.
+- [ ] Governança: encerrar PR #6 como substituído pelo #8 após a integração do #8; não integrar #8 sem aprovação de Thiago. A revisão independente já foi concluída (PONTE-20261208-032). Não implementar o outbox nesta tarefa.
 - [x] Registrar memória útil, curta, datada e ligada a evidências. (evidência: `CENTRAL/MEMORY.md`, registros M-20261207-001, M-20261208-001 e M-20261208-002; `tests/test_memory.py`; PR #4, merge `3f9d4d1`; Tests #76, run `47955616704`, success; 81 testes.)
 - [x] Criar relatório de execução e histórico por tarefa. (evidência: PR #5, head `b8e0bd0`; squash merge `bf8ba22`; Tests #95 run `47959092384` success, 107 testes; Tests #96 pós-merge run `47959274928` success, 107 testes; comandos `muso report --task ID` e `--summary`, somente leitura.)
 
