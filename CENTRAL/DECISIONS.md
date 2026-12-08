@@ -64,3 +64,10 @@
 ## D-013 — Aviso preventivo de orçamento
 **Data:** 2026-12-08  
 **Decisão:** o comando muso budget deve avisar quando chamadas, tokens de entrada ou tokens de saída atingirem pelo menos 80% do respectivo teto diário. O aviso é informativo; não altera limites nem faz chamadas externas.
+
+
+## D-014 — Relatório de tarefa estritamente local e somente leitura
+**Data:** 2026-12-08  
+**Decisão:** disponibilizar `muso report --task ID` e `--summary` com consulta local a CENTRAL/MEMORY.md e à fila JSON; IDs da memória usam `M-AAAAMMDD-NNN` e IDs da fila usam exatamente dez caracteres hexadecimais minúsculos.  
+**Segurança:** o comando não importa provedores, não acessa rede, não instancia orçamento e não grava arquivos. A fonte inteira é validada antes da consulta; campos multilinha, IDs duplicados/não canônicos e registros/JSON malformados bloqueiam o relatório. LOG.md e DECISIONS.md não são lidos nem reproduzidos. Descrições, critérios e motivos textuais de bloqueio da fila são omitidos.  
+**Evidência:** PR #5, merge `bf8ba22`; Tests #95 run `47959092384` e Tests #96 run `47959274928`, ambos success com 107 testes.
