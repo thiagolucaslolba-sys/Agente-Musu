@@ -167,3 +167,5 @@
 - Ampliados os testes para validar campos não textuais, limites de tamanho, artefato inerte e recusa de execução.
 - O registro do ciclo usa M-20261208-004; a falha anterior Tests #87 run 47958170244 é identificada como falha histórica por evidência incompleta, não como validação positiva.
 - Status: em validação; aguardar CI verde e parecer independente sobre o head novo antes de integrar ou encerrar o PR #6 antigo.
+- Validação remota: Tests #104 run 47960577591 concluiu success com 112 testes no merge ref dd264e0 (branch snapshot head 3aa8058). Depois dessa run, somente os rótulos PR #7 foram corrigidos para PR #8 nos documentos MEMORY.md e QUEUE.md; o head documental resultante é f941c93408c5267a65a098d7b74648955e99e674, sem alteração de código ou testes. A run #104 não é apresentada como CI do SHA f941c93.
+- Muse informou na PONTE-028 que sua validação local isolada do rebase a98c042 passou com 111 testes; o número difere porque o head desta branch acrescenta um quinto teste de validação de tipos/limites.
