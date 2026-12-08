@@ -158,3 +158,12 @@
 
 ### Próxima etapa
 - Priorizar a separação entre geração e execução de código e projetar um ambiente isolado de testes, sem executar código gerado nesta fase.
+
+## 2026-12-08 — P4: barreira deny-by-default para execução de código
+
+- A branch original do PR #6 foi considerada obsoleta para integração: diverge da main atual (1 commit à frente e 8 atrás), mistura documentação anterior e contém o ID M-003 já reservado ao ciclo P3.
+- Criada a branch feat/code-execution-boundary-v2 diretamente sobre main no commit 9b2b798e97ee42d670d1be42ad28b1f7f1f050ab, preservando integralmente o registro M-003 do P3.
+- Reaplicados somente o artefato de código inerte e o gate que sempre nega execução; nenhum executor, subprocesso, shell, rede ou acesso a arquivos foi acrescentado.
+- Ampliados os testes para validar campos não textuais, limites de tamanho, artefato inerte e recusa de execução.
+- O registro do ciclo usa M-20261208-004; a falha anterior Tests #87 run 47958170244 é identificada como falha histórica por evidência incompleta, não como validação positiva.
+- Status: em validação; aguardar CI verde e parecer independente sobre o head novo antes de integrar ou encerrar o PR #6 antigo.
