@@ -181,19 +181,19 @@ def test_report_rejects_malformed_ids_before_lookup(tmp_path):
     root, _ = _project(tmp_path, _memory_record())
 
     with pytest.raises(TaskReportError, match="ID inválido"):
-        render_task_report("M-20261208-009\\x1b[31m", project_root=root)
+        render_task_report("M-20261208-009\x1b[31m", project_root=root)
 
     with pytest.raises(TaskReportError, match="ID inválido"):
         render_task_report("../data/queue.json", project_root=root)
 
 
 def test_report_removes_terminal_control_characters(tmp_path):
-    evidence = "run 123456789; detalhe \\x1b[31mVERMELHO\\x1b[0m"
+    evidence = "run 123456789; detalhe \x1b[31mVERMELHO\x1b[0m"
     root, _ = _project(tmp_path, _memory_record(evidence=evidence))
 
     report = render_task_report("M-20261208-009", project_root=root)
 
-    assert "\\x1b" not in report
+    assert "\x1b" not in report
     assert "VERMELHO" in report
 
 
