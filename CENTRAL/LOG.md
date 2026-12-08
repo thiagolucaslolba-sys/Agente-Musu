@@ -100,3 +100,31 @@
 - Adicionados testes simulados para corpo não JSON e remoção de tokens Bearer; nenhuma API real foi chamada nesta alteração.
 - Próxima verificação segura: identificar o model exato e o projeto/chave usados pelo backend da Eloísa; configurar GROQ_MODEL no Muso para o mesmo identificador e só então considerar uma chamada sintética curta dentro da cota Free.
 - Referências oficiais: https://console.groq.com/docs/model-permissions ; https://console.groq.com/docs/projects ; https://console.groq.com/docs/text-chat
+
+
+## 2026-12-08 — Prévia offline, alerta de orçamento e memória
+
+### P1 — Prévia offline do orçamento
+- Implementado UsageBudget.preview() e opção --dry-run em ask/plan.
+- O caminho retorna antes de construir o provedor, reservar tokens, acessar a rede ou enfileirar tarefas.
+- Excesso do teto por chamada retorna um resultado bloqueado na prévia; valores inválidos continuam sendo rejeitados.
+- PR #3 integrado por squash no commit eb769a773ab6840b1716832ba6ab1e0412fbe7f8.
+- GitHub Actions Tests #69, run 47954572525: success; 73 testes aprovados no log.
+
+### P2 — Aviso de proximidade do orçamento
+- O comando budget agora avisa a partir de 80% de qualquer teto diário: chamadas, tokens de entrada e tokens de saída.
+- Testes cobrem exatamente 80% e um uso abaixo do limite de aviso.
+- Nenhuma chamada real a provedor ou mudança nos limites de orçamento foi feita.
+
+### Memória operacional
+- Criado CENTRAL/MEMORY.md como índice curto, datado, versionado e ligado a evidências.
+- Registros iniciais: M-20261207-001 (diagnóstico do CICLO 001) e M-20261208-001 (P1).
+- Política de retenção: arquivar aos 200 registros ou 50 KB, preservar 12 meses e bloqueios ativos.
+- tests/test_memory.py valida campos, IDs, evidências, privacidade e tamanho.
+- Prompts, respostas, chaves, tokens e dados pessoais não são persistidos.
+
+
+### Validação do PR #4
+- PR #4, branch feat/budget-warning-memory, adiciona os avisos de 80%, CENTRAL/MEMORY.md e testes de estrutura/privacidade.
+- GitHub Actions Tests #71, run 47955110009: success; log mostra 80 testes concluídos.
+- Registro M-20261208-002 criado com status em validação, pois revisão independente e merge continuam pendentes.

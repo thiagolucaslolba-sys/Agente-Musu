@@ -59,6 +59,23 @@ def _print_budget_status(budget: UsageBudget) -> None:
         "Limite de saída por chamada: "
         f"{limits['output_tokens_per_call']} tokens"
     )
+    monitored_limits = (
+        ("chamadas", totals["calls"], limits["calls_per_day"]),
+        (
+            "tokens de entrada",
+            totals["effective_input_tokens"],
+            limits["input_tokens_per_day"],
+        ),
+        (
+            "tokens de saída",
+            totals["effective_output_tokens"],
+            limits["output_tokens_per_day"],
+        ),
+    )
+    for label, used, limit in monitored_limits:
+        if used * 100 >= limit * 80:
+            percentage = used * 100 // limit
+            print(f"AVISO: {label}: {used}/{limit} ({percentage}%) do limite diário.")
     for name, usage in snapshot["providers"].items():
         print(
             f"- {name}: {usage['calls']} chamadas; "

@@ -286,3 +286,76 @@ def test_dry_run_rejects_non_positive_output_limit_without_provider_or_write(
     assert exc.value.code == 2
     assert "max_output_tokens deve ficar entre 1 e 8192" in captured.err
     assert not ledger.exists()
+
+
+
+def test_budget_warns_when_daily_usage_reaches_80_percent(
+    monkeypatch, tmp_path, capsys
+):
+    ledger = tmp_path / "usage.json"
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(ledger))
+    monkeypatch.setenv("MUSO_MAX_CALLS_PER_DAY", "10")
+    monkeypatch.setenv("MUSO_MAX_INPUT_TOKENS_PER_DAY", "100")
+    monkeypatch.setenv("MUSO_MAX_OUTPUT_TOKENS_PER_DAY", "100")
+    monkeypatch.setenv("MUSO_MAX_OUTPUT_TOKENS_PER_CALL", "10")
+
+    budget = UsageBudget(
+        ledger,
+        limits=BudgetLimits(10, 100, 100, 10),
+    )
+    for _ in range(8):
+        budget.reserve("gemini", "s" * 15, "u" * 15, 10)
+
+    result = main(["budget"])
+
+    output = capsys.readouterr().out
+    assert result == 0
+    assert "AVISO: chamadas: 8/10 (80%)" in output
+    assert "AVISO: tokens de entrada: 80/100 (80%)" in output
+    assert "AVISO: tokens de saída: 80/100 (80%)" in output
+
+
+def test_budget_does_not_warn_below_80_percent_daily_usage(
+    monkeypatch, tmp_path, capsys
+):
+    ledger = tmp_path / "usage.json"
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(ledger))
+    monkeypatch.setenv("MUSO_MAX_CALLS_PER_DAY", "100")
+    monkeypatch.setenv("MUSO_MAX_INPUT_TOKENS_PER_DAY", "1000")
+    monkeypatch.setenv("MUSO_MAX_OUTPUT_TOKENS_PER_DAY", "1000")
+    monkeypatch.setenv("MUSO_MAX_OUTPUT_TOKENS_PER_CALL", "10")
+
+    budget = UsageBudget(
+        ledger,
+        limits=BudgetLimits(100, 1000, 1000, 10),
+    )
+    for _ in range(79):
+        budget.reserve("gemini", "s" * 15, "u" * 15, 10)
+
+    result = main(["budget"])
+
+    output = capsys.readouterr().out
+    assert result == 0
+    assert "AVISO:" not in output
+
+
+
+def test_budget_command_does_not_modify_usage_ledger(
+    monkeypatch, tmp_path, capsys
+):
+    ledger = tmp_path / "usage.json"
+    budget = UsageBudget(
+        ledger,
+        limits=BudgetLimits(10, 100, 100, 10),
+    )
+    reservation = budget.reserve("gemini", "system", "initial request", 10)
+    budget.record_result(reservation, input_tokens=8, output_tokens=4)
+    before = ledger.read_bytes()
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(ledger))
+
+    result = main(["budget"])
+
+    output = capsys.readouterr().out
+    assert result == 0
+    assert "Orçamento diário UTC" in output
+    assert ledger.read_bytes() == before
