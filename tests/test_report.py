@@ -92,7 +92,7 @@ def test_duplicate_memory_id_fails_instead_of_merging(tmp_path):
 
 
 def test_incomplete_memory_record_fails_closed(tmp_path):
-    incomplete = "\\n".join(
+    incomplete = "\n".join(
         line for line in _memory_record().splitlines()
         if not line.startswith("- Próximo passo:")
     )
