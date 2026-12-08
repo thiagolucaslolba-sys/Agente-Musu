@@ -24,17 +24,17 @@ Este documento é o contrato operacional da central. Ele reduz a necessidade de 
 
 Esses papéis são sessões sob demanda, não processos autônomos permanentes. Agentes externos não têm acesso automático uns aos outros. A Issue #7 e os artefatos versionados servem como registro assíncrono; não existe comunicação em tempo real entre modelos.
 
-## 3. Ciclo de trabalho manual
+## 3. Ciclo de trabalho
 
-Um ciclo só começa quando Thiago abre uma sessão de trabalho e aponta explicitamente a primeira tarefa pendente e desbloqueada de `CENTRAL/QUEUE.md`. A sessão deve:
+Um ciclo pode começar por instrução manual de Thiago ou por uma automação externa que ele tenha configurado/autorizado expressamente. A agenda externa não é implementada nem garantida por este repositório. No ciclo manual, Thiago indica a tarefa. Em uma execução externa previamente autorizada, a automação seleciona a primeira tarefa pendente e desbloqueada de `CENTRAL/QUEUE.md`, registra a escolha e sua justificativa, e atua somente dentro do escopo concedido. A sessão deve:
 
 1. Ler este documento, a fila, as decisões e o estado mais recente do repositório.
-2. Confirmar com Thiago qual tarefa será trabalhada; executar somente essa tarefa.
-3. Conferir dependências, impacto e critério de aceitação.
+2. Executar somente a tarefa indicada por Thiago ou selecionada pela automação externa autorizada; não pedir confirmação repetida para passos reversíveis já incluídos no escopo concedido.
+3. Conferir dependências, impacto e critério de aceitação. Tarefas bloqueadas, que exijam gasto, credenciais, permissões, deploy, execução de código ou outra decisão reservada não são desbloqueadas pela automação.
 4. Implementar somente o escopo autorizado, em branch própria.
 5. Adicionar ou atualizar testes quando aplicável.
 6. Conferir o diff e executar os testes disponíveis.
-7. Registrar evidências, limitações e arquivos alterados no PR; atualizar a memória somente no fechamento aprovado.
+7. Registrar evidências, limitações e arquivos alterados no PR; atualizar a memória no fechamento aprovado.
 8. Abrir PR e aguardar CI e revisão humana; não fazer merge nem marcar a tarefa concluída.
 9. Parar diante de gasto, credenciais, permissões, dados sensíveis, alteração irreversível ou mudança de rumo.
 
