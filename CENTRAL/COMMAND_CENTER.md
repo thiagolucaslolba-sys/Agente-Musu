@@ -33,7 +33,7 @@ Em cada ciclo de trabalho:
 4. Implementar somente o escopo da tarefa.
 5. Adicionar ou atualizar testes.
 6. Conferir o diff e executar os testes disponíveis.
-7. Registrar evidências, limitações e arquivos alterados.
+7. Registrar evidências, limitações e arquivos alterados; criar ou atualizar um registro curto em CENTRAL/MEMORY.md com ID de ciclo e links para as evidências. Detalhes narrativos longos ficam em CENTRAL/LOG.md.
 8. Atualizar a fila.
 9. Parar diante de gasto, credenciais, permissões, dados sensíveis, alteração irreversível ou mudança de rumo.
 
@@ -84,6 +84,8 @@ Uma API gratuita ainda pode ter limites, restrições de privacidade ou exigir u
 - O Gemini Free deve receber somente prompts sintéticos ou conteúdo público: o Google informa que o conteúdo do Free Tier pode ser usado para melhorar produtos. `store=false` evita o armazenamento da interação para histórico no servidor, mas não substitui as regras de uso de dados do plano.
 - O comando de planejamento aceita JSON estrito e armazena somente texto inerte. Nenhuma etapa ou código proposto é executado pelo comando.
 - O orçamento local registra somente data, nome do provedor e contagens; nunca prompts, respostas ou credenciais.
+- Os comandos ask e plan oferecem --dry-run, que somente lê o ledger e calcula uma estimativa; não inicializa provedor, não acessa a rede, não reserva consumo, não altera o ledger e não faz enqueue.
+- O comando budget emite aviso quando chamadas ou tokens de entrada/saída atingem 80% ou mais do respectivo limite diário.
 - O orçamento é compartilhado entre Groq e Gemini, reseta por dia UTC e bloqueia chamadas quando a reserva ultrapassaria os tetos. Use uma invocação do CLI por vez.
 - A estimativa de tokens de entrada é aproximada; tokens informados pela API são guardados separadamente. A reserva de saída usa o máximo solicitado mesmo se o modelo responder com menos.
 - O comando `collab` chama no máximo dois provedores diferentes, somente quando ambos foram selecionados explicitamente. O revisor recebe a solicitação original e a resposta primária. Usar apenas dados sintéticos/públicos; nenhuma coordenação em segundo plano acontece.
@@ -96,7 +98,8 @@ Cada tarefa concluída precisa registrar:
 - arquivos alterados;
 - testes executados e resultado;
 - commit/PR relacionado;
-- limitações ainda conhecidas.
+- limitações ainda conhecidas;
+- ID do registro em CENTRAL/MEMORY.md.
 
 Se não houver evidência, o estado permanece **em validação**, não concluído.
 
@@ -110,7 +113,7 @@ A rotina recorrente consulta, uma vez por hora, as Issues abertas com título in
 
 A central não deve pedir confirmação para tarefas rotineiras já autorizadas. Deve solicitar aprovação somente nos limites definidos na seção 4.
 
-## 9. Estado operacional — 07/12/2026
+## 9. Estado operacional — 08/12/2026
 
 - Núcleo Python, fila JSON, CLI e contrato neutro de provedores implementados.
 - Adaptador Groq opt-in implementado; o catálogo de modelos respondeu HTTP 200 e listou `openai/gpt-oss-20b`. A tela da organização mostrou o modelo permitido. A chamada de geração anterior retornou HTTP 403; não há confirmação de inferência Groq bem-sucedida.
@@ -119,6 +122,9 @@ A central não deve pedir confirmação para tarefas rotineiras já autorizadas.
 - Smoke test real do Gemini executado pelo fundador no Termux: retornou `Conexão Gemini confirmada.` para prompt sintético e teto de saída de 64 tokens.
 - O comando `muso plan --provider gemini "..."` solicita um objeto JSON com esquema estrito. Sem `--enqueue`, somente imprime a proposta. Com `--enqueue`, grava uma tarefa `pending`; não inicia, executa código nem dispara ações externas.
 - O orçamento local está integrado aos comandos `ask` e `plan`, com reserva antes da rede e tetos compartilhados entre provedores.
+- Os comandos `ask` e `plan` oferecem `--dry-run` para prévia offline, sem inicialização de provedor ou escrita no ledger; PR #3 integrado no commit `eb769a7`.
+- `muso budget` sinaliza chamadas, tokens de entrada e tokens de saída a partir de 80% dos limites diários.
+- GitHub Actions Tests #69 (run `47954572525`) confirmou o P1 com sucesso; 73 testes aprovados no log.
 - Comando `muso collab` implementado: seleciona provedor primário e revisor, executa sequência limitada a duas chamadas e registra ambos no mesmo orçamento.
 - CI run [47941746677](https://github.com/thiagolucaslolba-sys/Agente-Musu/actions/runs/47941746677): success; 61 testes aprovados. Os testes da colaboração usam provedores falsos; nenhuma chamada real foi executada.
 - A colaboração ainda não foi validada ponta a ponta com duas APIs reais. Groq continua com HTTP 403 na geração.
@@ -140,3 +146,15 @@ A central não deve pedir confirmação para tarefas rotineiras já autorizadas.
 - O pedido usa `store=false`, limite local de 2.048 tokens e timeout padrão de 20 segundos.
 - Não enviar segredos, informações pessoais ou código privado na camada Free do Gemini.
 - Configuração: `CENTRAL/GEMINI_SETUP.md`.
+
+
+## 12. Memória operacional e retenção
+
+- CENTRAL/MEMORY.md é o índice versionado de ciclos/tarefas concluídos ou bloqueados; CENTRAL/LOG.md permanece como diário narrativo.
+- Cada registro tem oito campos: data UTC, ciclo/tarefa, objetivo, decisão, status, evidências, bloqueios e próximo passo.
+- Criar um registro por ciclo/tarefa; atualizar o mesmo registro quando o status mudar em vez de duplicar.
+- Manter aproximadamente dez linhas por registro. Guardar somente resumo, IDs, caminhos, commits, testes e URLs públicas do projeto.
+- Nunca incluir prompts, respostas de modelos, chaves, tokens, credenciais ou dados pessoais.
+- Os comandos ask, plan e collab não escrevem na memória nem fazem chamadas extras; a memória é atualizada no fechamento do ciclo.
+- Ao atingir 200 registros ou 50 KB, arquivar registros antigos em CENTRAL/MEMORY-ARCHIVE-AAAA.md. Manter no índice principal os últimos 12 meses e todos os bloqueios ativos.
+- A memória é dado; um futuro relatório por tarefa deve apenas lê-la, sem acoplar sua escrita ao CLI.
