@@ -30,7 +30,7 @@ Estados:
 - [x] Criar formato de planejamento JSON com validação estrita e gravação opcional na fila. (evidência: `src/muso/planning.py`, `tests/test_planning.py`, `tests/test_cli_plan.py`; commits `4bd30d7` e correção `8c3b616`; Actions run `47939275782` success, 45 testes.)
 - [x] Adicionar orçamento local de tokens/execuções com bloqueio antes da rede. (evidência: `src/muso/budget.py`, integração do CLI e testes de orçamento; commits `5b5e62e`, `f5824a0`; Actions run `47940688677` success, 57 testes.)
 - [x] Adicionar prévia offline de orçamento aos comandos ask/plan, sem provedor, rede, reserva, escrita no ledger ou enqueue. (evidência: PR #3, merge `eb769a7`; Tests #69, run `47954572525`, success; 73 testes.)
-- [~] Alertar no comando budget quando chamadas, tokens de entrada ou tokens de saída atingirem 80% do teto diário. (em validação nesta alteração.)
+- [~] Alertar no comando budget quando chamadas, tokens de entrada ou tokens de saída atingirem 80% do teto diário. (evidência preliminar: PR #4, Tests #71, run 47955110009 success; 80 testes; aguardando revisão e merge.)
 - [x] Implementar colaboração sequencial explícita entre dois provedores diferentes. (evidência: comando `muso collab` em `src/muso/cli.py`, testes `tests/test_cli_collab.py`; commit `7e41c4c`; Actions run `47941746677` success, 61 testes. O fluxo exige seleção de provedor primário e revisor, usa o orçamento antes de cada chamada, não faz fallback ou retries e preserva a primeira análise se a revisão não puder ocorrer.)
 - [ ] Validar a colaboração com duas APIs reais dentro das cotas gratuitas, após resolver a permissão de geração Groq ou disponibilizar outro segundo provedor gratuito. Não fazer essa validação com faturamento pago.
 - [ ] Evoluir a colaboração para relatórios persistidos de análise/revisão, sem gravar prompts privados por padrão.
@@ -40,7 +40,7 @@ Estados:
 - [ ] Separar geração de código de execução de código.
 - [ ] Projetar ambiente de testes isolado, sem segredos e com permissões mínimas.
 - [ ] Criar revisão de diff e aprovação explícita antes de mudanças no próprio agente.
-- [~] Registrar memória útil, curta, datada e ligada a evidências. (CENTRAL/MEMORY.md criada; testes em tests/test_memory.py; em validação.)
+- [~] Registrar memória útil, curta, datada e ligada a evidências. (CENTRAL/MEMORY.md criada com M-20261207-001, M-20261208-001 e M-20261208-002; tests/test_memory.py; PR #4 Tests #71 success; aguardando revisão e merge.)
 - [ ] Criar relatório de execução e histórico por tarefa.
 
 ## Critérios para marcar uma tarefa como concluída
