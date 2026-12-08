@@ -131,3 +131,6 @@ Até que essas decisões sejam respondidas com evidência, a resposta operaciona
 Este documento autoriza somente discussão e revisão do desenho. Implementação do worker, habilitação de execução, instalação de ferramentas, mudança de sandbox, acesso a arquivos/rede, uso de serviços pagos ou execução de qualquer código gerado exigem aprovação específica de Thiago e revisão de segurança separada.
 
 **Resultado esperado desta etapa:** especificação versionada e criticável; nenhum novo caminho de execução; custo e uso de provedores iguais a zero.
+
+
+**Rastreabilidade da fronteira atual:** o PR #8 (`feat/code-execution-boundary-v2`, registro M-20261208-004) adiciona `GeneratedCodeArtifact` e `CodeExecutionGate.execute()`, que recusa localmente a execução de artefatos tipados. Esse gate não está conectado a `ask`/`plan`/`collab`, não é uma barreira global e não substitui o worker isolado proposto aqui. A existência ou eventual integração do PR #8 não autoriza executar código gerado nem reduz os critérios deste desenho.
