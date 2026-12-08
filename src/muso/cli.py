@@ -22,6 +22,15 @@ from .queue import TaskQueue, TaskQueueError, VALID_STATUSES
 from .report import TaskReportError, render_task_report
 
 
+def __getattr__(name: str):
+    """Load provider classes only when legacy imports or provider commands need them."""
+    if name in {"GeminiProvider", "GroqProvider", "GenerationRequest", "ProviderError"}:
+        from . import providers
+
+        return getattr(providers, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
 def _queue_from_environment() -> TaskQueue:
     path = Path(os.getenv("MUSO_QUEUE_FILE", "data/queue.json"))
     return TaskQueue(path)
