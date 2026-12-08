@@ -49,3 +49,13 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #5; head final `b8e0bd0f4fb4b52c8de269de698cf2c6b760fa1e`; squash merge `bf8ba22a5faba0e9626011aa2651aa147f597abd`; Tests #95 run 47959092384 success (107 testes); Tests #96 pós-merge run 47959274928 success (107 testes); `src/muso/report.py`, `tests/test_report.py`, `tests/test_cli_report.py`
 - Bloqueios: nenhum bloqueio para P3; Muse revisou o head `3585ef5` sem bloqueadores e recomendou integração; as correções finais posteriores foram revisadas tecnicamente e passaram no CI #95. Groq HTTP 403 permanece como bloqueio separado.
 - Próximo passo: projetar a separação entre geração e execução de código e um ambiente de teste isolado, sem executar código gerado nesta etapa.
+
+## M-20261208-004 — CICLO P4: barreira deny-by-default para execução de código
+- Data (UTC): 2026-12-08
+- Ciclo/Tarefa: P4 / separar geração de código de execução de código
+- Objetivo: manter códigos gerados como dados inertes e negar sua execução até que outro ciclo aprove e valide isolamento real
+- Decisão: adicionar GeneratedCodeArtifact tipado e CodeExecutionGate que sempre rejeita execução; nenhum subprocesso, shell, rede, filesystem ou runner foi introduzido
+- Status: em validação
+- Evidências: PR #7; transplante limpo sobre main a partir de 9b2b798e97ee42d670d1be42ad28b1f7f1f050ab; PR #6 Tests #87 run 47958170244 failure por evidência incompleta (não aprovação); CI da branch v2 pendente
+- Bloqueios: PR #6 obsoleto permanece sem integração; revisão independente do novo head e CI verde pendentes
+- Próximo passo: validar CI e revisão independente; depois fechar PR #6 obsoleto se PR #7 ficar verde; manter o gate fechado
