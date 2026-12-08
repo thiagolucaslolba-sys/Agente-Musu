@@ -58,7 +58,7 @@ def _read_memory_records(memory_path: Path) -> tuple[list[dict[str, Any]], list[
         raise TaskReportError(f"Arquivo de memória não encontrado: {memory_path.name}.")
     try:
         content = memory_path.read_text(encoding="utf-8")
-    except OSError as exc:
+    except (OSError, UnicodeError) as exc:
         raise TaskReportError("Não foi possível ler CENTRAL/MEMORY.md.") from exc
 
     matches = list(_MEMORY_HEADER.finditer(content))
@@ -76,6 +76,10 @@ def _read_memory_records(memory_path: Path) -> tuple[list[dict[str, Any]], list[
                         f"Campo duplicado em {match.group(1)}: {field}."
                     )
                 fields[field] = value
+        missing_fields = sorted(set(_MEMORY_FIELDS).difference(fields))
+        if missing_fields:
+            missing = ", ".join(missing_fields)
+            raise TaskReportError(f"Campos ausentes em {match.group(1)}: {missing}.")
         records.append(
             {
                 "id": match.group(1),
@@ -100,7 +104,7 @@ def _read_queue_tasks(queue_path: Path) -> list[dict[str, Any]]:
         return []
     try:
         raw = json.loads(queue_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         raise TaskReportError("Arquivo local da fila ausente ou com JSON inválido.") from exc
 
     if not isinstance(raw, list):
