@@ -35,7 +35,7 @@ Construir um agente pequeno que evolui por etapas verificáveis: recebe uma tare
 
 ## Estado atual
 
-A main inclui o modo offline --dry-run em ask/plan (PR #3, merge eb769a7), os avisos de orçamento a partir de 80% e a memória operacional versionada (PR #4, merge 3f9d4d1). O CI pós-merge Tests #76 (run 47955616704) concluiu com sucesso, com 81 testes no log. Uma chamada real sintética ao Gemini foi confirmada no Termux. Groq ainda retorna HTTP 403 na geração; por isso, a colaboração real entre dois provedores ainda não foi validada.
+A main inclui o modo offline --dry-run em ask/plan (PR #3, merge eb769a7), os avisos de orçamento a partir de 80% e a memória operacional versionada (PR #4, merge 3f9d4d1), além do relatório local somente leitura por tarefa (PR #5, merge bf8ba22). O CI pós-merge Tests #96 (run 47959274928) concluiu com sucesso, com 107 testes no log. O comando `muso report --task ID` aceita IDs da memória e da fila; `--summary` oferece leitura rápida. Uma chamada real sintética ao Gemini foi confirmada no Termux. Groq ainda retorna HTTP 403 na geração; por isso, a colaboração real entre dois provedores ainda não foi validada.
 
 ## Comandos locais (opcional)
 
