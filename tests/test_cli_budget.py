@@ -193,3 +193,96 @@ def test_dry_run_handles_corrupted_usage_file_without_traceback(
     assert "Arquivo local de orçamento inválido" in captured.err
     assert "Traceback" not in captured.err
     assert ledger.read_text(encoding="utf-8") == "{invalid json"
+
+
+
+def test_dry_run_shows_blocked_summary_when_output_exceeds_per_call_limit(
+    monkeypatch, tmp_path, capsys
+):
+    ledger = tmp_path / "usage.json"
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(ledger))
+    monkeypatch.setattr(
+        "muso.cli._provider_from_name",
+        lambda _name: pytest.fail("dry-run não deve instanciar o provedor"),
+    )
+
+    result = main([
+        "ask",
+        "solicitação",
+        "--dry-run",
+        "--max-output-tokens",
+        "1000",
+    ])
+
+    output = capsys.readouterr().out
+    assert result == 2
+    assert "DRY-RUN" in output
+    assert "BLOQUEADO" in output
+    assert "limite por chamada" in output
+    assert not ledger.exists()
+
+
+def test_preview_does_not_change_existing_usage_ledger(tmp_path):
+    ledger = tmp_path / "usage.json"
+    budget = UsageBudget(
+        ledger,
+        limits=BudgetLimits(10, 12000, 2048, 512),
+        clock=lambda: datetime.now(timezone.utc),
+    )
+    reservation = budget.reserve("gemini", "system", "first request", 40)
+    budget.record_result(reservation, input_tokens=8, output_tokens=12)
+    before = ledger.read_bytes()
+
+    preview = budget.preview("gemini", "system", "next request", 32)
+
+    assert preview["allowed"] is True
+    assert preview["snapshot"]["totals"]["calls"] == 1
+    assert preview["snapshot"]["totals"]["effective_output_tokens"] == 40
+    assert ledger.read_bytes() == before
+
+
+def test_preview_blocks_when_daily_call_limit_is_already_reached(tmp_path):
+    ledger = tmp_path / "usage.json"
+    budget = UsageBudget(
+        ledger,
+        limits=BudgetLimits(1, 100, 100, 20),
+        clock=lambda: datetime.now(timezone.utc),
+    )
+    budget.reserve("gemini", "s", "u", 1)
+
+    preview = budget.preview("gemini", "s", "next", 1)
+
+    assert preview["allowed"] is False
+    assert "máximo de 1 chamadas" in preview["reason"]
+
+
+def test_preview_blocks_one_token_over_daily_output_limit(tmp_path):
+    budget = UsageBudget(
+        tmp_path / "usage.json",
+        limits=BudgetLimits(10, 100, 8, 10),
+        clock=lambda: datetime.now(timezone.utc),
+    )
+
+    preview = budget.preview("gemini", "s", "u", 9)
+
+    assert preview["allowed"] is False
+    assert "tokens de saída" in preview["reason"]
+
+
+def test_dry_run_rejects_non_positive_output_limit_without_provider_or_write(
+    monkeypatch, tmp_path, capsys
+):
+    ledger = tmp_path / "usage.json"
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(ledger))
+    monkeypatch.setattr(
+        "muso.cli._provider_from_name",
+        lambda _name: pytest.fail("dry-run não deve instanciar o provedor"),
+    )
+
+    with pytest.raises(SystemExit) as exc:
+        main(["ask", "prompt", "--dry-run", "--max-output-tokens", "0"])
+
+    captured = capsys.readouterr()
+    assert exc.value.code == 2
+    assert "max_output_tokens deve ser um inteiro positivo" in captured.err
+    assert not ledger.exists()
