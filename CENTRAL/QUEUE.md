@@ -37,7 +37,7 @@ Estados:
 
 ## Segurança e evolução
 
-- [ ] Separar geração de código de execução de código.
+- [~] Separar geração de código de execução de código — PR #7 em validação; artefato inerte e execução sempre negada.
 - [ ] Projetar ambiente de testes isolado, sem segredos e com permissões mínimas.
 - [ ] Criar revisão de diff e aprovação explícita antes de mudanças no próprio agente.
 - [x] Registrar memória útil, curta, datada e ligada a evidências. (evidência: `CENTRAL/MEMORY.md`, registros M-20261207-001, M-20261208-001 e M-20261208-002; `tests/test_memory.py`; PR #4, merge `3f9d4d1`; Tests #76, run `47955616704`, success; 81 testes.)
