@@ -91,6 +91,20 @@ def test_duplicate_memory_id_fails_instead_of_merging(tmp_path):
         render_task_report("M-20261208-009", project_root=root)
 
 
+
+def test_unrelated_duplicate_memory_id_blocks_valid_report(tmp_path):
+    duplicated = (
+        _memory_record()
+        + "\n"
+        + _memory_record(task_id="M-20261208-010")
+        + _memory_record(task_id="M-20261208-010")
+    )
+    root, _ = _project(tmp_path, duplicated)
+
+    with pytest.raises(TaskReportError, match="ID duplicado na memória"):
+        render_task_report("M-20261208-009", project_root=root)
+
+
 def test_incomplete_memory_record_fails_closed(tmp_path):
     incomplete = "\n".join(
         line for line in _memory_record().splitlines()
