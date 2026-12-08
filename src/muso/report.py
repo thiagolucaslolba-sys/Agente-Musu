@@ -101,6 +101,11 @@ def _read_memory_records(memory_path: Path) -> tuple[list[dict[str, Any]], list[
         )
 
     known_ids = [record["id"] for record in records]
+    seen_ids: set[str] = set()
+    for record_id in known_ids:
+        if record_id in seen_ids:
+            raise TaskReportError(f"ID duplicado na memória: {record_id}.")
+        seen_ids.add(record_id)
     return records, known_ids
 
 
