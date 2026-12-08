@@ -284,5 +284,5 @@ def test_dry_run_rejects_non_positive_output_limit_without_provider_or_write(
 
     captured = capsys.readouterr()
     assert exc.value.code == 2
-    assert "max_output_tokens deve ser um inteiro positivo" in captured.err
+    assert "max_output_tokens deve ficar entre 1 e 8192" in captured.err
     assert not ledger.exists()
