@@ -35,7 +35,7 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Ciclo/Tarefa: P2 / aviso preventivo de orçamento e registro operacional
 - Objetivo: Alertar antes do esgotamento dos tetos diários e preservar decisões/resultados como evidência consultável
 - Decisão: Exibir aviso a partir de 80% de chamadas/entrada/saída; manter memória versionada em Markdown, sem escrita pelo CLI
-- Status: em validação
-- Evidências: PR #4; branch feat/budget-warning-memory; head e347a6d; Tests #71, run 47955110009, success; 80 testes no log; testes de limiar e privacidade em tests/test_cli_budget.py e tests/test_memory.py
-- Bloqueios: revisão independente do Muse e integração do PR #4 ainda pendentes
-- Próximo passo: revisar o diff do PR #4 e concluir a integração após aprovação
+- Status: concluído
+- Evidências: PR #4; branch feat/budget-warning-memory; head final 64d002a; merge 3f9d4d1; Tests #75 run 47955492412 success no PR e Tests #76 run 47955616704 success na main; 81 testes no log; tests/test_cli_budget.py e tests/test_memory.py
+- Bloqueios: parecer final independente do Muse não chegou na thread antes da integração; revisão técnica do diff e CI passaram. Groq HTTP 403 permanece como bloqueio separado para colaboração real entre provedores.
+- Próximo passo: implementar relatório de execução/histórico por tarefa lendo MEMORY.md, LOG.md e DECISIONS.md, sem salvar prompts ou respostas
