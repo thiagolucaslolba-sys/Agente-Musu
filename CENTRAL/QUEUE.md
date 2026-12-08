@@ -10,11 +10,6 @@ Estados:
 - `[x]` concluída somente após merge humano e CI verde no commit de merge, com evidência registrada em MEMORY.md
 - `[!]` bloqueada; explicar o motivo
 
-Estados:
-- `[ ]` pendente
-- `[~]` em andamento
-- `[x]` concluída com evidência
-- `[!]` bloqueada; explicar o motivo
 
 ## Fundação da central
 
