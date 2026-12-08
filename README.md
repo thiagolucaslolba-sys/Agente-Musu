@@ -11,6 +11,7 @@ Construir um agente pequeno que evolui por etapas verificáveis: recebe uma tare
 - [Painel e regras operacionais](CENTRAL/COMMAND_CENTER.md)
 - [Fila oficial de trabalho](CENTRAL/QUEUE.md)
 - [Registro de decisões](CENTRAL/DECISIONS.md)
+- [Memória operacional e evidências por ciclo](CENTRAL/MEMORY.md)
 - [Avaliação de provedores gratuitos](CENTRAL/PROVIDERS.md)
 - [Configuração segura do Groq](CENTRAL/GROQ_SETUP.md)
 - [Configuração segura do Gemini](CENTRAL/GEMINI_SETUP.md)
@@ -34,7 +35,7 @@ Construir um agente pequeno que evolui por etapas verificáveis: recebe uma tare
 
 ## Estado atual
 
-O núcleo de tarefas, CLI, adaptadores opt-in Groq e Gemini, planejador estruturado, orçamento local e comando de colaboração sequencial entre dois provedores estão implementados. O CI confirmou **61 testes aprovados** no run [47941746677](https://github.com/thiagolucaslolba-sys/Agente-Musu/actions/runs/47941746677). Uma chamada real sintética ao Gemini foi confirmada no Termux. Groq ainda retorna HTTP 403 na geração; por isso, a colaboração real entre dois provedores ainda não foi validada.
+O núcleo de tarefas, CLI, adaptadores opt-in Groq e Gemini, planejador estruturado, orçamento local, modo offline --dry-run em ask/plan e colaboração sequencial estão implementados. O PR #3 foi integrado no commit eb769a7; o GitHub Actions Tests #69 (run 47954572525) concluiu com sucesso, com 73 testes aprovados no log. Uma chamada real sintética ao Gemini foi confirmada no Termux. Groq ainda retorna HTTP 403 na geração; por isso, a colaboração real entre dois provedores ainda não foi validada.
 
 ## Comandos locais (opcional)
 
@@ -43,6 +44,10 @@ O núcleo de tarefas e os testes não exigem chave de API. Os provedores ficam d
 ```bash
 PYTHONPATH=src python -m muso status
 PYTHONPATH=src python -m muso budget
+
+# Conferir limites de ask/plan sem credenciais, rede ou alteração do ledger
+PYTHONPATH=src python -m muso ask --dry-run --provider gemini "Sua pergunta sintética" --max-output-tokens 64
+PYTHONPATH=src python -m muso plan --dry-run --provider gemini "Planeje uma tarefa pequena"
 PYTHONPATH=src python -m muso add "Minha tarefa" --acceptance "Critério de conclusão"
 PYTHONPATH=src python -m muso next
 PYTHONPATH=src python -m muso list
@@ -73,7 +78,7 @@ Antes de cada chamada `ask`, `plan` ou `collab`, o Muso reserva os limites local
 - 2.048 tokens de saída reservados por dia;
 - 512 tokens de saída reservados por chamada.
 
-Os limites são compartilhados entre Groq e Gemini. O comando `muso budget` mostra o estado. É possível ajustá-los por `MUSO_MAX_CALLS_PER_DAY`, `MUSO_MAX_INPUT_TOKENS_PER_DAY`, `MUSO_MAX_OUTPUT_TOKENS_PER_DAY` e `MUSO_MAX_OUTPUT_TOKENS_PER_CALL`.
+Os limites são compartilhados entre Groq e Gemini. O comando `muso budget` mostra o estado e avisa quando chamadas, tokens de entrada ou tokens de saída atingem 80% ou mais do respectivo teto diário. `ask --dry-run` e `plan --dry-run` simulam a reserva local sem inicializar provedores, fazer chamadas de rede, gravar o ledger ou enfileirar planos. É possível ajustá-los por `MUSO_MAX_CALLS_PER_DAY`, `MUSO_MAX_INPUT_TOKENS_PER_DAY`, `MUSO_MAX_OUTPUT_TOKENS_PER_DAY` e `MUSO_MAX_OUTPUT_TOKENS_PER_CALL`.
 
 O registro local fica em `data/usage.json`, ignorado pelo Git. Ele armazena somente data, provedor e contadores: nunca prompts, respostas ou chaves. Tokens de entrada são estimados localmente por tamanho do texto; tokens reportados pelo provedor são guardados separadamente. A saída é reservada pelo máximo pedido, mesmo que o modelo use menos. Chamadas com falha permanecem contabilizadas de forma conservadora. Esse controle é uma proteção local, não um extrato oficial de faturamento; use uma invocação do CLI por vez.
 
