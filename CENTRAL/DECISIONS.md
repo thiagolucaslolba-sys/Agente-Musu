@@ -84,7 +84,7 @@
 **Status:** aprovada por Thiago.  
 **Decisão:** `CENTRAL/QUEUE.md` é a única fila operacional de trabalho. `data/queue.json` permanece como estado local auxiliar do CLI; não autoriza trabalho, não alimenta o ciclo manual e não comprova conclusão oficial. Uma tarefa só é concluída após merge humano, CI verde no commit de merge e evidência registrada.
 
-## D-017 — Sem rotina horária não implementada
+## D-017 — Sem dispatcher automático implementado no repositório
 **Data:** 2026-12-08  
 **Status:** aprovada por Thiago.  
-**Decisão:** não existe rotina horária ou dispatcher automático no repositório. Um ciclo começa manualmente quando Thiago aponta a primeira tarefa pendente e desbloqueada de `CENTRAL/QUEUE.md`. Issues [TAREFA] só entram na fila após revisão humana e cópia explícita para o arquivo. Documentação futura não pode afirmar automação que não esteja implementada e comprovada.
+**Decisão:** não existe rotina horária nem dispatcher automático implementado neste repositório; os workflows não definem `schedule`, e o código não consulta Issues nem avança a fila por conta própria. Automações agendadas configuradas em plataformas externas (como ChatGPT) podem existir fora do repositório; sua agenda, autorização e escopo são governados na plataforma correspondente e não constituem funcionalidade deste código. Um ciclo pode começar manualmente por instrução de Thiago ou por automação externa expressamente configurada/autorizada por ele, sempre dentro dos limites documentados. Issues [TAREFA] são entrada de solicitações e só entram na fila oficial após revisão/cópia conforme o processo definido. A documentação não pode atribuir ao repositório automação que não esteja implementada e comprovada.
