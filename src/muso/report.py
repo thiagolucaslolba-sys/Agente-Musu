@@ -211,7 +211,7 @@ def render_task_report(
     against the local JSON task queue. Ambiguous or malformed records fail closed.
     """
     clean_id = task_id.strip() if isinstance(task_id, str) else ""
-    is_memory_id = bool(re.fullmatch(r"M-\\d{8}-\\d{3}", clean_id))
+    is_memory_id = bool(re.fullmatch(r"M-\d{8}-\d{3}", clean_id))
     is_queue_id = bool(re.fullmatch(r"[0-9a-f]{10}", clean_id))
     if not (is_memory_id or is_queue_id):
         raise TaskReportError(
