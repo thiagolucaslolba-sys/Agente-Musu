@@ -212,6 +212,69 @@ def test_memory_report_does_not_modify_any_source_file(tmp_path):
     assert {path: path.read_bytes() for path in source_paths} == before
 
 
+
+def test_multiline_memory_field_fails_closed(tmp_path):
+    malformed = _memory_record().replace(
+        "- Objetivo: Produzir um resumo rastreável.\\n",
+        "- Objetivo: Produzir um resumo rastreável.\\n  continuação que não pode ser ignorada\\n",
+    )
+    root, _ = _project(tmp_path, malformed)
+
+    with pytest.raises(TaskReportError, match="campo multilinha"):
+        render_task_report("M-20261208-009", project_root=root)
+
+
+def test_unrelated_malformed_memory_record_blocks_valid_report(tmp_path):
+    malformed = _memory_record() + "\\n" + _memory_record(
+        task_id="M-20261208-010"
+    ).replace("- Status: concluído\\n", "")
+    root, _ = _project(tmp_path, malformed)
+
+    with pytest.raises(TaskReportError, match="Campos ausentes"):
+        render_task_report("M-20261208-009", project_root=root)
+
+
+def test_unrelated_malformed_queue_record_blocks_valid_report(tmp_path):
+    malformed = _queue_task(task_id="0123456789")
+    malformed["status"] = "unexpected"
+    root, queue_path = _project(tmp_path, _memory_record(), [_queue_task(), malformed])
+
+    with pytest.raises(TaskReportError, match="Campos inválidos"):
+        render_task_report("abc123def0", project_root=root, queue_path=queue_path)
+
+
+def test_missing_memory_file_returns_clear_error(tmp_path):
+    root = tmp_path / "project"
+    (root / "CENTRAL").mkdir(parents=True)
+
+    with pytest.raises(TaskReportError, match="Arquivo de memória não encontrado"):
+        render_task_report("M-20261208-009", project_root=root)
+
+
+def test_missing_queue_file_is_treated_as_empty_and_lists_memory_ids(tmp_path):
+    root, queue_path = _project(tmp_path, _memory_record())
+
+    with pytest.raises(TaskReportError, match="Sem registro") as exc:
+        render_task_report(
+            "ffffffffff",
+            project_root=root,
+            queue_path=queue_path.with_name("missing-queue.json"),
+        )
+
+    assert "M-20261208-009" in str(exc.value)
+
+
+def test_report_truncates_long_memory_fields_for_mobile_output(tmp_path):
+    evidence = "E" * 700
+    root, _ = _project(tmp_path, _memory_record(evidence=evidence))
+
+    report = render_task_report("M-20261208-009", project_root=root)
+    evidence_line = next(line for line in report.splitlines() if line.startswith("Evidências:"))
+
+    assert len(evidence_line.removeprefix("Evidências: ")) <= 600
+    assert evidence_line.endswith("…")
+
+
 def test_report_redacts_common_secret_shapes(tmp_path):
     evidence = "run 123456789; API_KEY=secret123456; Bearer abcdefghijkl; gsk-1234567890"
     root, _ = _project(tmp_path, _memory_record(evidence=evidence))
