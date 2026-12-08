@@ -69,6 +69,33 @@ def _print_budget_status(budget: UsageBudget) -> None:
         )
 
 
+def _print_dry_run(preview: dict[str, object], *, enqueue_requested: bool = False) -> None:
+    """Display a read-only budget preview for ask/plan."""
+    snapshot = preview["snapshot"]
+    totals = snapshot["totals"]
+    limits = snapshot["limits"]
+
+    print("DRY-RUN — nenhuma chamada de rede foi realizada.")
+    print(f"Provedor selecionado (credenciais não verificadas): {preview['provider']}")
+    print(f"Entrada estimada: {preview['estimated_input_tokens']} tokens (estimativa local)")
+    print(f"Saída máxima solicitada: {preview['max_output_tokens']} tokens")
+    print(
+        f"Orçamento diário UTC ({snapshot['date_utc']}): "
+        f"chamadas {totals['calls']}/{limits['calls_per_day']}; "
+        f"entrada {totals['effective_input_tokens']}/"
+        f"{limits['input_tokens_per_day']}; "
+        f"saída {totals['effective_output_tokens']}/"
+        f"{limits['output_tokens_per_day']}."
+    )
+    print(f"Limite de saída por chamada: {limits['output_tokens_per_call']} tokens")
+    if preview["allowed"]:
+        print("Resultado: dentro dos limites atuais; a chamada real não foi executada.")
+    else:
+        print(f"Resultado: BLOQUEADO — {preview['reason']}")
+    if enqueue_requested:
+        print("Observação: --enqueue não tem efeito no dry-run; nenhum plano foi gerado ou enfileirado.")
+
+
 def _record_usage(budget, reservation, result) -> None:
     budget.record_result(
         reservation,
@@ -120,6 +147,11 @@ def _build_parser() -> argparse.ArgumentParser:
         default="Você é o assistente técnico do Agente Muso. Responda de forma objetiva.",
     )
     ask_parser.add_argument("--max-output-tokens", type=int, default=512)
+    ask_parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Simula a verificação do orçamento sem rede nem gravação de uso.",
+    )
 
     plan_parser = commands.add_parser(
         "plan",
@@ -133,6 +165,11 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Provedor de IA selecionado explicitamente.",
     )
     plan_parser.add_argument("--max-output-tokens", type=int, default=512)
+    plan_parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Simula a verificação do orçamento sem rede nem gravação de uso.",
+    )
     plan_parser.add_argument(
         "--enqueue",
         action="store_true",
@@ -257,7 +294,6 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.command in {"ask", "plan"}:
         try:
-            provider = _provider_from_name(args.provider)
             system_prompt = (
                 PLANNER_SYSTEM_PROMPT
                 if args.command == "plan"
@@ -269,6 +305,23 @@ def main(argv: Sequence[str] | None = None) -> int:
                 max_output_tokens=args.max_output_tokens,
             )
             budget = UsageBudget.from_environment()
+
+            # This branch intentionally precedes provider construction: a dry-run
+            # must work without provider credentials, feature flags, network or writes.
+            if args.dry_run:
+                preview = budget.preview(
+                    args.provider,
+                    request.system_prompt,
+                    request.user_prompt,
+                    request.max_output_tokens,
+                )
+                _print_dry_run(
+                    preview,
+                    enqueue_requested=(args.command == "plan" and args.enqueue),
+                )
+                return 0 if preview["allowed"] else 2
+
+            provider = _provider_from_name(args.provider)
             reservation = budget.reserve(
                 provider.name,
                 request.system_prompt,
