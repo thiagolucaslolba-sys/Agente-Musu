@@ -40,6 +40,8 @@ Estados:
 
 ## Segurança e evolução
 
+- [~] Corrigir o encaminhamento de `--system` em `muso ask` — PR #10 aberto; `ask` passa a usar `args.system`, com testes de regressão para valor personalizado, `--dry-run` e prompt vazio. Tests #116, run `47966283087`, success no head `34218c4ce3defd463144c3c052722e95936525b7` (110 testes). Aguarda revisão independente e decisão de merge humano.
+
 - [~] Adicionar artefato de texto inerte e método de recusa de execução — PR #8 aberto. `CodeExecutionGate.execute()` recusa sua própria chamada, mas não está conectado a `ask`/`plan`/`collab` e não constitui barreira global contra outros caminhos ou subclasses. A revisão Muse PONTE-032 e Tests #108/#109 referem-se ao head anterior `e58de4e`; após correção documental indicada pela auditoria adversarial Grok, o novo head do #8 precisa de CI e revisão independentes próprios antes de qualquer decisão de merge. PR #6 permanece substituído, sem fechamento automático.
 - [ ] Projetar ambiente de testes isolado, sem segredos e com permissões mínimas.
 - [ ] Criar revisão de diff e aprovação explícita antes de mudanças no próprio agente.
