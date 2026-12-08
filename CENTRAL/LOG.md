@@ -137,3 +137,24 @@
 - GitHub Actions Tests #76 pós-merge na main: run 47955616704, success; 81 testes no log.
 - Atualizada CENTRAL/MEMORY.md com M-20261208-002 como concluído e CENTRAL/QUEUE.md com P2/memória [x].
 - A revisão final independente do Muse para PR #4 não chegou na thread antes da integração; a revisão técnica do diff e a validação CI foram realizadas. A ressalva está em MEMORY.md e COMMAND_CENTER.md.
+
+
+## 2026-12-08 — P3: relatório local de execução por tarefa
+
+### Implementação
+- Adicionado `muso report --task ID` para consultar registros `M-AAAAMMDD-NNN` de CENTRAL/MEMORY.md e IDs canônicos de dez caracteres hexadecimais da fila JSON.
+- Adicionada a opção `--summary` para exibir somente status, bloqueios e próximo passo.
+- O relatório é somente leitura: não inicializa provedores, não acessa a rede, não instancia UsageBudget e não grava arquivos.
+- O parser falha de forma segura diante de campos ausentes/duplicados, registros multilinha, IDs duplicados ou não canônicos e JSON malformado; conteúdo de descrição, critérios e motivo textual de bloqueio da fila é omitido.
+- CENTRAL/LOG.md e CENTRAL/DECISIONS.md permanecem referências manuais; o relatório não lê nem reproduz narrativa desses arquivos.
+
+### Revisão e validação
+- Muse revisou independentemente o head `3585ef59` e informou ausência de bloqueadores, recomendando liberar o PR #5. O parecer está documentado no Gmail sob PONTE-20261208-021.
+- Após a revisão, foram incorporados os ajustes O1–O5 do Muse e uma validação adicional de duplicidade global de IDs na memória; o head final foi `b8e0bd0f4fb4b52c8de269de698cf2c6b760fa1e`.
+- PR #5 integrado por squash no commit `bf8ba22a5faba0e9626011aa2651aa147f597abd`.
+- GitHub Actions Tests #95, run `47959092384`: success; 107 testes no head final do PR.
+- GitHub Actions Tests #96 pós-merge, run `47959274928`: success; 107 testes na main.
+- Transparência da revisão: o parecer formal do Muse foi emitido sobre o head `3585ef59`; as alterações finais posteriores foram revisadas tecnicamente pelo ChatGPT e validadas no CI #95. Não foi recebido novo parecer do Muse sobre o SHA final antes da integração.
+
+### Próxima etapa
+- Priorizar a separação entre geração e execução de código e projetar um ambiente isolado de testes, sem executar código gerado nesta fase.
