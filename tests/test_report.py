@@ -144,6 +144,15 @@ def test_malformed_queue_status_fails_closed(tmp_path):
         render_task_report("abc123def0", project_root=root, queue_path=queue_path)
 
 
+
+def test_queue_record_rejects_noncanonical_id(tmp_path):
+    malformed = _queue_task(task_id="M-20261208-009")
+    root, queue_path = _project(tmp_path, _memory_record(), [malformed])
+
+    with pytest.raises(TaskReportError, match="Campos inválidos"):
+        render_task_report("abc123def0", project_root=root, queue_path=queue_path)
+
+
 def test_duplicate_queue_id_fails_closed(tmp_path):
     root, queue_path = _project(tmp_path, _memory_record(), [_queue_task(), _queue_task()])
 
