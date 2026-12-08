@@ -162,11 +162,23 @@ class UsageBudget:
     ) -> dict[str, object]:
         """Preview a request against today's budget without reserving or writing usage."""
         clean_provider = self._clean_provider(provider)
-        self._validate_max_output_tokens(max_output_tokens)
+        if (
+            isinstance(max_output_tokens, bool)
+            or not isinstance(max_output_tokens, int)
+            or max_output_tokens < 1
+        ):
+            raise UsageBudgetError("max_output_tokens deve ser um inteiro positivo.")
+
         estimated_input = estimate_input_tokens(system_prompt, user_prompt)
         snapshot = self.snapshot()
         totals = snapshot["totals"]
-        error = self._daily_budget_error(totals, estimated_input, max_output_tokens)
+        if max_output_tokens > self.limits.output_tokens_per_call:
+            error = BudgetExceededError(
+                "Orçamento bloqueou a chamada: limite por chamada é "
+                f"{self.limits.output_tokens_per_call} tokens de saída."
+            )
+        else:
+            error = self._daily_budget_error(totals, estimated_input, max_output_tokens)
         return {
             "provider": clean_provider,
             "estimated_input_tokens": estimated_input,
