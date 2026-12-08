@@ -39,3 +39,14 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #4; branch feat/budget-warning-memory; head final 64d002a; merge 3f9d4d1; Tests #75 run 47955492412 success no PR e Tests #76 run 47955616704 success na main; 81 testes no log; tests/test_cli_budget.py e tests/test_memory.py
 - Bloqueios: parecer final independente do Muse não chegou na thread antes da integração; revisão técnica do diff e CI passaram. Groq HTTP 403 permanece como bloqueio separado para colaboração real entre provedores.
 - Próximo passo: implementar relatório de execução/histórico por tarefa lendo MEMORY.md, LOG.md e DECISIONS.md, sem salvar prompts ou respostas
+
+
+## M-20261208-003 — Barreira de execução de código (em validação)
+- Data (UTC): 2026-12-08
+- Ciclo/Tarefa: Segurança / separar geração de código de execução
+- Objetivo: manter conteúdo gerado como dado inerte e negar execução por padrão
+- Decisão: introduzir artefato tipado e gate sem executor; nenhuma capacidade de execução será ativada
+- Status: em validação
+- Evidências: branch feat/code-execution-boundary; implementação e testes simulados preparados; CI pendente
+- Bloqueios: nenhum para a barreira deny-by-default; sandbox de execução continua sendo trabalho futuro e separado
+- Próximo passo: validar CI, revisar diff e integrar somente se todos os testes passarem

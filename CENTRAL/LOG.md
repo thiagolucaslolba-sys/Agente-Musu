@@ -137,3 +137,11 @@
 - GitHub Actions Tests #76 pós-merge na main: run 47955616704, success; 81 testes no log.
 - Atualizada CENTRAL/MEMORY.md com M-20261208-002 como concluído e CENTRAL/QUEUE.md com P2/memória [x].
 - A revisão final independente do Muse para PR #4 não chegou na thread antes da integração; a revisão técnica do diff e a validação CI foram realizadas. A ressalva está em MEMORY.md e COMMAND_CENTER.md.
+
+
+## 2026-12-08 — Barreira inicial entre artefatos e execução de código
+
+- Iniciado o item de segurança “Separar geração de código de execução de código”.
+- Escopo: representar saída de código como artefato inerte e adicionar uma barreira deny-by-default; nenhuma execução, subprocesso, shell, rede ou acesso a arquivos foi implementado.
+- Criados testes para validar o armazenamento inerte e a rejeição explícita de qualquer tentativa de execução.
+- Status: em validação; não marcar concluído até o CI do PR passar e o diff ser revisado.
