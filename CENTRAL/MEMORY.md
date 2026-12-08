@@ -29,3 +29,13 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #3; branch feat/cli-dry-run-budget; head b156ecc; merge commit eb769a7; Tests #69, run 47954572525, success; 73 testes aprovados no log
 - Bloqueios: Groq HTTP 403 permanece sem resolução; nenhuma chamada real de provedor foi feita neste ciclo
 - Próximo passo: Alertar quando qualquer limite diário atingir 80% e manter a memória operacional atualizada
+
+## M-20261208-002 — CICLO P2: aviso de orçamento e memória operacional
+- Data (UTC): 2026-12-08
+- Ciclo/Tarefa: P2 / aviso preventivo de orçamento e registro operacional
+- Objetivo: Alertar antes do esgotamento dos tetos diários e preservar decisões/resultados como evidência consultável
+- Decisão: Exibir aviso a partir de 80% de chamadas/entrada/saída; manter memória versionada em Markdown, sem escrita pelo CLI
+- Status: em validação
+- Evidências: PR #4; branch feat/budget-warning-memory; head e347a6d; Tests #71, run 47955110009, success; 80 testes no log; testes de limiar e privacidade em tests/test_cli_budget.py e tests/test_memory.py
+- Bloqueios: revisão independente do Muse e integração do PR #4 ainda pendentes
+- Próximo passo: revisar o diff do PR #4 e concluir a integração após aprovação
