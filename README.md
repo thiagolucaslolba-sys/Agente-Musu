@@ -53,6 +53,10 @@ PYTHONPATH=src python -m muso next
 PYTHONPATH=src python -m muso list
 PYTHONPATH=src python -m muso complete ID_DA_TAREFA
 
+# Consultar histórico local sem rede, provedor ou gravação
+PYTHONPATH=src python -m muso report --task M-20261208-002
+PYTHONPATH=src python -m muso report --task M-20261208-002 --summary
+
 # Perguntar a um provedor específico
 PYTHONPATH=src python -m muso ask --provider gemini "Sua pergunta" --max-output-tokens 64
 
