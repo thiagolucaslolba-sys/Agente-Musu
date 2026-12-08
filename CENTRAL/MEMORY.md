@@ -39,3 +39,13 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #4; branch feat/budget-warning-memory; head final 64d002a; merge 3f9d4d1; Tests #75 run 47955492412 success no PR e Tests #76 run 47955616704 success na main; 81 testes no log; tests/test_cli_budget.py e tests/test_memory.py
 - Bloqueios: parecer final independente do Muse não chegou na thread antes da integração; revisão técnica do diff e CI passaram. Groq HTTP 403 permanece como bloqueio separado para colaboração real entre provedores.
 - Próximo passo: implementar relatório local/histórico por tarefa consultando MEMORY.md e a fila JSON; manter LOG.md e DECISIONS.md como referências manuais, sem reproduzir conteúdo narrativo, prompts ou respostas
+
+## M-20261208-003 — CICLO P3: relatório local de execução por tarefa
+- Data (UTC): 2026-12-08
+- Ciclo/Tarefa: P3 / relatório de execução e histórico por tarefa
+- Objetivo: Consultar status, decisões e evidências de tarefas pelo celular sem custo, rede ou execução de provedores
+- Decisão: Adicionar `muso report --task ID` e `--summary`; validar integralmente MEMORY.md e queue.json, exigir IDs canônicos, rejeitar registros multilinha/duplicados/malformados e não ler nem reproduzir LOG.md/DECISIONS.md
+- Status: concluído
+- Evidências: PR #5; head final `b8e0bd0f4fb4b52c8de269de698cf2c6b760fa1e`; squash merge `bf8ba22a5faba0e9626011aa2651aa147f597abd`; Tests #95 run `47959092384` success (107 testes); Tests #96 pós-merge run `47959274928` success (107 testes); `src/muso/report.py`, `tests/test_report.py`, `tests/test_cli_report.py`
+- Bloqueios: nenhum bloqueio para P3; Muse revisou o head `3585ef5` sem bloqueadores e recomendou integração; as correções finais posteriores foram revisadas tecnicamente e passaram no CI #95. Groq HTTP 403 permanece como bloqueio separado.
+- Próximo passo: projetar a separação entre geração e execução de código e um ambiente de teste isolado, sem executar código gerado nesta etapa.
