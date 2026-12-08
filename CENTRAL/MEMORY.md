@@ -56,6 +56,6 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Objetivo: manter códigos gerados como dados inertes e negar sua execução até que outro ciclo aprove e valide isolamento real
 - Decisão: adicionar GeneratedCodeArtifact tipado e CodeExecutionGate que sempre rejeita execução; nenhum subprocesso, shell, rede, filesystem ou runner foi introduzido
 - Status: em validação
-- Evidências: PR #7; transplante limpo sobre main a partir de 9b2b798e97ee42d670d1be42ad28b1f7f1f050ab; PR #6 Tests #87 run 47958170244 failure por evidência incompleta (não aprovação); CI da branch v2 pendente
+- Evidências: PR #8; transplante limpo sobre main a partir de 9b2b798e97ee42d670d1be42ad28b1f7f1f050ab; PR #6 Tests #87 run 47958170244 failure por evidência incompleta (não aprovação); CI da branch v2 pendente
 - Bloqueios: PR #6 obsoleto permanece sem integração; revisão independente do novo head e CI verde pendentes
-- Próximo passo: validar CI e revisão independente; depois fechar PR #6 obsoleto se PR #7 ficar verde; manter o gate fechado
+- Próximo passo: validar CI e revisão independente; depois fechar PR #6 obsoleto se PR #8 ficar verde; manter o gate fechado
