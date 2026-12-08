@@ -91,6 +91,14 @@ def test_duplicate_memory_id_fails_instead_of_merging(tmp_path):
         render_task_report("M-20261208-009", project_root=root)
 
 
+def test_incomplete_memory_record_fails_closed(tmp_path):
+    incomplete = _memory_record().replace("- Próximo passo: Revisar o diff e registrar o resultado.\\n", "")
+    root, _ = _project(tmp_path, incomplete)
+
+    with pytest.raises(TaskReportError, match="Campos ausentes"):
+        render_task_report("M-20261208-009", project_root=root)
+
+
 def test_duplicate_memory_field_fails_closed(tmp_path):
     malformed = _memory_record().replace(
         "- Status: concluído\n", "- Status: concluído\n- Status: bloqueado\n"
@@ -122,6 +130,15 @@ def test_missing_queue_id_lists_known_queue_and_memory_ids(tmp_path):
 
     assert "abc123def0" in str(exc.value)
     assert "M-20261208-009" in str(exc.value)
+
+
+def test_malformed_queue_status_fails_closed(tmp_path):
+    malformed = _queue_task()
+    malformed["status"] = ["pending"]
+    root, queue_path = _project(tmp_path, _memory_record(), [malformed])
+
+    with pytest.raises(TaskReportError, match="Campos inválidos"):
+        render_task_report("abc123def0", project_root=root, queue_path=queue_path)
 
 
 def test_duplicate_queue_id_fails_closed(tmp_path):
