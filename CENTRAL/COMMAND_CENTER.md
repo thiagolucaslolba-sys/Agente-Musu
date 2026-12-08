@@ -125,7 +125,8 @@ A central não deve pedir confirmação para tarefas rotineiras já autorizadas.
 - Os comandos `ask` e `plan` oferecem `--dry-run` para prévia offline, sem inicialização de provedor ou escrita no ledger; PR #3 integrado no commit `eb769a7`.
 - `muso budget` sinaliza chamadas, tokens de entrada e tokens de saída a partir de 80% dos limites diários.
 - GitHub Actions Tests #69 (run `47954572525`) confirmou o P1 com sucesso; 73 testes aprovados no log.
-- PR #4 adiciona alerta de 80% e memória operacional; Tests #71 (run `47955110009`) concluiu com sucesso, 80 testes no log; aguarda revisão independente e integração.
+- PR #4 foi integrado no commit `3f9d4d1`; inclui alertas de 80%, memória operacional e testes de privacidade. Tests #75 no PR e Tests #76 pós-merge (run `47955616704`) concluíram com sucesso; 81 testes no log.
+- A revisão final independente do Muse para PR #4 não chegou na thread antes da integração; o diff foi revisado tecnicamente e o CI passou. O registro M-20261208-002 preserva essa ressalva.
 - Comando `muso collab` implementado: seleciona provedor primário e revisor, executa sequência limitada a duas chamadas e registra ambos no mesmo orçamento.
 - CI run [47941746677](https://github.com/thiagolucaslolba-sys/Agente-Musu/actions/runs/47941746677): success; 61 testes aprovados. Os testes da colaboração usam provedores falsos; nenhuma chamada real foi executada.
 - A colaboração ainda não foi validada ponta a ponta com duas APIs reais. Groq continua com HTTP 403 na geração.
