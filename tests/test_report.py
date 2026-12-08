@@ -92,7 +92,10 @@ def test_duplicate_memory_id_fails_instead_of_merging(tmp_path):
 
 
 def test_incomplete_memory_record_fails_closed(tmp_path):
-    incomplete = _memory_record().replace("- Próximo passo: Revisar o diff e registrar o resultado.\\n", "")
+    incomplete = "\\n".join(
+        line for line in _memory_record().splitlines()
+        if not line.startswith("- Próximo passo:")
+    )
     root, _ = _project(tmp_path, incomplete)
 
     with pytest.raises(TaskReportError, match="Campos ausentes"):
