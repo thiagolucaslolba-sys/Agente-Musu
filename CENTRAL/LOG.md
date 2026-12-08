@@ -122,3 +122,9 @@
 - Política de retenção: arquivar aos 200 registros ou 50 KB, preservar 12 meses e bloqueios ativos.
 - tests/test_memory.py valida campos, IDs, evidências, privacidade e tamanho.
 - Prompts, respostas, chaves, tokens e dados pessoais não são persistidos.
+
+
+### Validação do PR #4
+- PR #4, branch feat/budget-warning-memory, adiciona os avisos de 80%, CENTRAL/MEMORY.md e testes de estrutura/privacidade.
+- GitHub Actions Tests #71, run 47955110009: success; log mostra 80 testes concluídos.
+- Registro M-20261208-002 criado com status em validação, pois revisão independente e merge continuam pendentes.
