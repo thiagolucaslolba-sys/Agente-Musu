@@ -176,6 +176,42 @@ def test_summary_mode_keeps_only_status_blockers_and_next_step(tmp_path):
     assert "Evidências:" not in report
 
 
+
+def test_report_rejects_malformed_ids_before_lookup(tmp_path):
+    root, _ = _project(tmp_path, _memory_record())
+
+    with pytest.raises(TaskReportError, match="ID inválido"):
+        render_task_report("M-20261208-009\\x1b[31m", project_root=root)
+
+    with pytest.raises(TaskReportError, match="ID inválido"):
+        render_task_report("../data/queue.json", project_root=root)
+
+
+def test_report_removes_terminal_control_characters(tmp_path):
+    evidence = "run 123456789; detalhe \\x1b[31mVERMELHO\\x1b[0m"
+    root, _ = _project(tmp_path, _memory_record(evidence=evidence))
+
+    report = render_task_report("M-20261208-009", project_root=root)
+
+    assert "\\x1b" not in report
+    assert "VERMELHO" in report
+
+
+def test_memory_report_does_not_modify_any_source_file(tmp_path):
+    root, queue_path = _project(tmp_path, _memory_record(), [_queue_task()])
+    source_paths = [
+        root / "CENTRAL" / "MEMORY.md",
+        root / "CENTRAL" / "LOG.md",
+        root / "CENTRAL" / "DECISIONS.md",
+        queue_path,
+    ]
+    before = {path: path.read_bytes() for path in source_paths}
+
+    render_task_report("M-20261208-009", project_root=root)
+
+    assert {path: path.read_bytes() for path in source_paths} == before
+
+
 def test_report_redacts_common_secret_shapes(tmp_path):
     evidence = "run 123456789; API_KEY=secret123456; Bearer abcdefghijkl; gsk-1234567890"
     root, _ = _project(tmp_path, _memory_record(evidence=evidence))
