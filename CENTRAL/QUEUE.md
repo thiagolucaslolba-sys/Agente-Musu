@@ -60,3 +60,8 @@ Estados:
 Esta regra é prospectiva. Itens `[x]` históricos preservam o status e as evidências aceitos na época; não os reclassificar retroativamente sem auditoria específica.
 
 Não apagar itens concluídos. Registrar novas tarefas no final.
+
+
+## Comunicação e coordenação
+
+- [~] Estabelecer protocolo da Central de Comunicação IA — PR #12 inclui `CENTRAL/COMMUNICATION_PROTOCOL.md`, links de entrada e handoff sem segunda fila. A ponte Gmail Muse ↔ ChatGPT e a Issue #7 para Grok permanecem canais assíncronos; não há integração universal em tempo real.
