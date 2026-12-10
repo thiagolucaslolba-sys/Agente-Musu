@@ -69,3 +69,24 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #10 head 34218c4ce3defd463144c3c052722e95936525b7; Tests #116 run 47966283087 success no head; merge commit d45d3d31c95f1e2622e282e4f22d5d917ab33543; Tests #123 run 48656840971 success na main
 - Bloqueios: nenhum identificado no escopo validado; nenhum provedor real foi chamado
 - Próximo passo: avançar o protocolo da Central de Comunicação IA e manter validação independente do sandbox
+
+
+## M-20261210-002 — TASK-20261210-001: protocolo da Central de Comunicação IA
+- Data (UTC): 2026-12-10
+- Ciclo/Tarefa: TASK-20261210-001 / estabelecer protocolo de comunicação e handoff entre agentes
+- Objetivo: reduzir cópia manual entre agentes, preservar uma única fila operacional e manter decisões e evidências rastreáveis
+- Decisão: integrar protocolo documental com IDs por agente, funções distintas para QUEUE/Issues/Gmail/PRs/MEMORY, handoff assíncrono e exigência de confirmação direta de Thiago para ações reservadas
+- Status: concluído como protocolo documental; não há canal universal em tempo real, webhook, push do Gmail ou agentes persistentes
+- Evidências: PR #12; head 6bdfc38a4f72bc72b90bdbecb74b7f6bf9845603; Tests #129 run 48658405197 success no head; merge commit 39c9ab5528804e8dbc0008db1f83a6c3cd8684f2; Tests #130 run 48668805739 success pós-merge; revisão independente do Muse PONTE-MUSE-20261210-002 sem bloqueadores; 115 testes locais reportados pelo Muse; CENTRAL/COMMUNICATION_PROTOCOL.md
+- Bloqueios: integrações continuam assíncronas e dependem dos conectores/canais já existentes; não há A2A universal
+- Próximo passo: manter a fila Markdown como única fonte operacional e só implementar novas integrações em tarefas separadas, com escopo, privacidade e custo aprovados
+
+## M-20261210-003 — TASK-20261210-002: desenho documental de isolamento de sandbox
+- Data (UTC): 2026-12-10
+- Ciclo/Tarefa: TASK-20261210-002 / projetar isolamento para testes de código gerado
+- Objetivo: especificar controles mínimos para avaliação futura de código gerado sem habilitar execução nesta etapa
+- Decisão: integrar somente a proposta documental em CENTRAL/SANDBOX_DESIGN.md; exigir worker descartável, sem segredos, sem rede por padrão, privilégios mínimos, limites de recursos, descarte e revisão independente antes de qualquer implementação
+- Status: concluído como desenho documental; nenhum executor, worker, contêiner ou sandbox foi implementado e código gerado continua inerte
+- Evidências: PR #12; head 6bdfc38a4f72bc72b90bdbecb74b7f6bf9845603; Tests #129 run 48658405197 success no head; merge commit 39c9ab5528804e8dbc0008db1f83a6c3cd8684f2; Tests #130 run 48668805739 success pós-merge; revisão independente do Muse PONTE-MUSE-20261210-002 sem bloqueadores; CENTRAL/SANDBOX_DESIGN.md
+- Bloqueios: não há prova de conceito nem ambiente de execução; host, mecanismo de isolamento, runtime, limites e evidências ainda exigem decisão e validação separadas
+- Próximo passo: manter execução desabilitada; qualquer implementação requer proposta, revisão de ameaças, ambiente compatível e autorização específica de Thiago
