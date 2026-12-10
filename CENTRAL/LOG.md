@@ -191,3 +191,6 @@
 - As VMs Cloud Agents recebem clone do repositório, dependências, segredos configurados e rede (security overview). Privacy Mode impede uso para treinamento, mas prompts e contexto de código são enviados aos provedores de modelos (`grok.com/help/security-and-privacy/privacy`).
 - Decisão operacional: não conectar contas, não instalar o Cursor GitHub App e não conceder acesso ao repositório sob o requisito R$ 0,00 e sem decisão administrativa específica.
 - Pedido de revisão adversarial publicado na Issue #7 (comment 7603569855). Custo: R$ 0,00; nenhuma integração foi habilitada.
+
+
+- Complemento da avaliação: a documentação do Cursor GitHub App lista permissões para clonar repositório/criar branches, criar PRs/comentários, Issues, checks/statuses, Actions/workflows e leitura de regras administrativas (https://docs.grok.com/build/agents-window/integrations/github). O setup requer admin do Grok Build e admin da organização GitHub. Não foi encontrada modalidade read-only isolada. Bugbot tem billing baseado em uso (https://docs.grok.com/build/agents-window/bugbot), sem cota gratuita garantida na documentação consultada. Isso reforça a decisão de não conectar sob R$ 0,00.
