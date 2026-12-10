@@ -10,6 +10,10 @@
 
 Este documento é o contrato operacional da central. Ele reduz a necessidade de o fundador repetir instruções: as tarefas, limites, decisões e resultados ficam registrados aqui e na fila oficial.
 
+## 1.1. Comunicação entre agentes
+
+O protocolo de canais, IDs, handoffs, deduplicação e evidências está em [CENTRAL/COMMUNICATION_PROTOCOL.md](COMMUNICATION_PROTOCOL.md). Use esse documento como contrato de comunicação; a fila operacional continua sendo exclusivamente `CENTRAL/QUEUE.md`.
+
 ## 2. Equipe de IA
 
 | Componente/papel | Responsabilidade | Limite |
@@ -164,3 +168,9 @@ A central deve pedir aprovação nos limites definidos na seção 4. Nenhum agen
 - Os comandos ask, plan e collab não escrevem na memória nem fazem chamadas extras; a memória é atualizada no fechamento do ciclo.
 - Ao atingir 200 registros ou 50 KB, arquivar registros antigos em CENTRAL/MEMORY-ARCHIVE-AAAA.md. Manter no índice principal os últimos 12 meses e todos os bloqueios ativos.
 - A memória é dado; um futuro relatório por tarefa deve apenas lê-la, sem acoplar sua escrita ao CLI.
+
+
+## Comunicação e coordenação
+
+- [Protocolo da Central de Comunicação IA](COMMUNICATION_PROTOCOL.md) define IDs, canais, handoffs, deduplicação, papéis, aprovações e evidências.
+- A única fila operacional continua sendo [QUEUE.md](QUEUE.md); Issue #2 é o painel, Issue #7 recebe revisão do Grok, Gmail thread fixa conecta Muse e ChatGPT.

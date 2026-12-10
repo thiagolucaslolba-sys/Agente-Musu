@@ -40,12 +40,12 @@ Estados:
 
 ## Segurança e evolução
 
-- [~] Corrigir o encaminhamento de `--system` em `muso ask` — PR #10 aberto; `ask` passa a usar `args.system`, com testes de regressão para valor personalizado, `--dry-run` e prompt vazio. Tests #116, run `47966283087`, success no head `34218c4ce3defd463144c3c052722e95936525b7` (110 testes). Aguarda revisão independente e decisão de merge humano.
+- [x] Corrigir o encaminhamento de `--system` em `muso ask` — PR #10 integrado em `d45d3d31c95f1e2622e282e4f22d5d917ab33543`; `ask` usa `args.system`, com regressões para prompt personalizado, `--dry-run` e prompt vazio. Tests #116 / run `47966283087` passou no head do PR; Tests #123 / run `48656840971` passou no commit de merge.
 
-- [~] Artefato de código inerte e recusa local de execução — PR #8 aberto. `GeneratedCodeArtifact` armazena texto; `CodeExecutionGate.execute()` sempre levanta `CodeExecutionDisabledError`. Isso não é uma barreira global: o gate não está conectado a `ask`/`plan`/`collab` e subclasses podem redefinir o método. Nenhum executor foi adicionado. CI e revisões valem apenas para o SHA exato registrado no PR; qualquer novo head exige nova validação. PR #6 é substituído e não será encerrado sem autorização humana.
-- [ ] Projetar ambiente de testes isolado, sem segredos e com permissões mínimas.
+- [x] Artefato de código inerte e recusa local de execução — PR #8 integrado em `b6f2d3917e577f1e49f7c8a6e3ebfd7404021d40`; Tests #118 / run `47969013276` passou no head e Tests #120 / run `48655892244` passou no commit de merge. `GeneratedCodeArtifact` armazena texto e `CodeExecutionGate.execute()` recusa a própria chamada; o gate não é uma barreira global nem está ligado a `ask`/`plan`/`collab`. Nenhum executor foi adicionado. PR #6 foi fechado sem merge.
+- [~] [TASK-20261210-002] Projetar ambiente de testes isolado, sem segredos e com permissões mínimas — PR #12 aberto como substituto limpo do PR #11: branch baseada na main atual, somente a proposta documental e sem duplicar os commits de governança já integrados. Nenhum executor ou sandbox foi implementado.
 - [ ] Criar revisão de diff e aprovação explícita antes de mudanças no próprio agente.
-- [ ] Governança: não integrar PR #8 sem revisão independente atualizada do head corrigido, CI verde nesse mesmo head e aprovação de Thiago. Qualquer encerramento do PR #6 após eventual integração do #8 exige ação humana explícita. Não implementar o outbox nesta tarefa.
+- [x] Governança do P4: PR #8 integrado após autorização, revisão documental e CI verde no head; Tests #120 confirmou o commit de merge. PR #6 encerrado sem merge após a substituição pelo #8. Nenhum outbox ou executor foi implementado.
 - [x] Registrar memória útil, curta, datada e ligada a evidências. (evidência: `CENTRAL/MEMORY.md`, registros M-20261207-001, M-20261208-001 e M-20261208-002; `tests/test_memory.py`; PR #4, merge `3f9d4d1`; Tests #76, run `47955616704`, success; 81 testes.)
 - [x] Criar relatório de execução e histórico por tarefa. (evidência: PR #5, head `b8e0bd0`; squash merge `bf8ba22`; Tests #95 run `47959092384` success, 107 testes; Tests #96 pós-merge run `47959274928` success, 107 testes; comandos `muso report --task ID` e `--summary`, somente leitura.)
 
@@ -60,3 +60,8 @@ Estados:
 Esta regra é prospectiva. Itens `[x]` históricos preservam o status e as evidências aceitos na época; não os reclassificar retroativamente sem auditoria específica.
 
 Não apagar itens concluídos. Registrar novas tarefas no final.
+
+
+## Comunicação e coordenação
+
+- [~] [TASK-20261210-001] Estabelecer protocolo da Central de Comunicação IA — PR #12 inclui `CENTRAL/COMMUNICATION_PROTOCOL.md`, links de entrada e handoff sem segunda fila. A ponte Gmail Muse ↔ ChatGPT e a Issue #7 para Grok permanecem canais assíncronos; não há integração universal em tempo real.

@@ -10,6 +10,7 @@ Construir um agente pequeno que evolui por etapas verificáveis: recebe uma tare
 
 - [Painel e regras operacionais](CENTRAL/COMMAND_CENTER.md)
 - [Fila oficial de trabalho](CENTRAL/QUEUE.md)
+- [Protocolo da Central de Comunicação IA](CENTRAL/COMMUNICATION_PROTOCOL.md)
 - [Registro de decisões](CENTRAL/DECISIONS.md)
 - [Memória operacional e evidências por ciclo](CENTRAL/MEMORY.md)
 - [Avaliação de provedores gratuitos](CENTRAL/PROVIDERS.md)

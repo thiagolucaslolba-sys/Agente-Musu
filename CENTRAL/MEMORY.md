@@ -51,11 +51,21 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Próximo passo: projetar a separação entre geração e execução de código e um ambiente de teste isolado, sem executar código gerado nesta etapa.
 
 ## M-20261208-004 — CICLO P4: barreira deny-by-default para execução de código
-- Data (UTC): 2026-12-08
+- Data (UTC): 2026-12-08 a 2026-12-10
 - Ciclo/Tarefa: P4 / separar geração de código de execução de código
-- Objetivo: manter códigos gerados como dados inertes e negar sua execução até que outro ciclo aprove e valide isolamento real
-- Decisão: adicionar GeneratedCodeArtifact tipado e CodeExecutionGate cujo método execute() sempre lança CodeExecutionDisabledError; nenhum executor real, subprocesso, shell, rede, filesystem ou runner foi introduzido. O gate não está conectado aos comandos ask/plan/collab e não impõe, por si só, uma barreira global contra outros caminhos de execução ou subclasses que redefinam execute().
-- Status: em validação
-- Evidências: PR #8; branch feat/code-execution-boundary-v2; base main 9b2b798e97ee42d670d1be42ad28b1f7f1f050ab; snapshot inicial 3aa8058245ecefc10fa700cddfeef845df902d94; Tests #104 run 47960577591 success (112 testes) no merge ref dd264e0, cobrindo esse snapshot; depois, Tests #108 run 47960935259 e Tests #109 run 47961038234 concluíram success no head exato e58de4e290c9d3f43d4ebf9dea35c752dbba1f63. As runs #108/#109 não cobrem commits documentais posteriores; o novo head precisará de CI próprio. PR #6 Tests #87 run 47958170244 falhou por evidência incompleta.
-- Bloqueios: PR #6 obsoleto permanece aberto e sem integração. A revisão de Muse PONTE-20261208-032 foi sem bloqueadores no head e58de4e, mas a auditoria adversarial posterior identificou documentação imprecisa sobre o CI e o alcance do gate; corrigir esses registros e obter CI e revisão independentes no novo head antes de qualquer merge.
-- Próximo passo: validar o novo head após as correções documentais, obter CI verde e nova revisão independente; somente então Thiago decide sobre merge. Manter qualquer execução de código desativada; não fechar PR #6 antes da integração humana do #8.
+- Objetivo: manter códigos gerados como dados inertes e negar sua execução até que exista isolamento real aprovado
+- Decisão: integrar apenas GeneratedCodeArtifact e CodeExecutionGate.execute(), sem executor, subprocesso, shell, rede, filesystem ou runner; o gate nega sua própria chamada, não é barreira global e não está ligado a ask/plan/collab
+- Status: concluído como limite local; execução de código gerado continua desativada
+- Evidências: PR #8 head 53cf6b5d591f40970bd653a9a92e2c9935927dff; Tests #118 run 47969013276 success no head; merge commit b6f2d3917e577f1e49f7c8a6e3ebfd7404021d40; Tests #120 run 48655892244 success na main; PR #6 fechado sem merge
+- Bloqueios: não existe executor nem sandbox; o método não bloqueia outras rotas de execução ou subclasses
+- Próximo passo: manter execução desabilitada e validar separadamente o desenho documental do sandbox no PR #12
+
+## M-20261210-001 — Correção de --system em muso ask
+- Data (UTC): 2026-12-10
+- Ciclo/Tarefa: corrigir o encaminhamento do prompt de sistema em ask
+- Objetivo: garantir que o parâmetro --system seja efetivamente usado pelo comando ask, sem alterar plan
+- Decisão: encaminhar args.system para ask; manter PLANNER_SYSTEM_PROMPT para plan; cobrir prompt personalizado, dry-run e prompt vazio com testes usando provedor falso
+- Status: concluído
+- Evidências: PR #10 head 34218c4ce3defd463144c3c052722e95936525b7; Tests #116 run 47966283087 success no head; merge commit d45d3d31c95f1e2622e282e4f22d5d917ab33543; Tests #123 run 48656840971 success na main
+- Bloqueios: nenhum identificado no escopo validado; nenhum provedor real foi chamado
+- Próximo passo: avançar o protocolo da Central de Comunicação IA e manter validação independente do sandbox
