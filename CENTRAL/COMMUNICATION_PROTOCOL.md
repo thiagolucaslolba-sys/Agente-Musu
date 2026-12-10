@@ -40,16 +40,17 @@ Sessões de IA podem encerrar entre interações. A plataforma não deve descrev
 ### IDs
 
 - Tarefa: `TASK-AAAAMMDD-NNN`, atribuída quando a solicitação entra na fila oficial.
-- Ponte ChatGPT/Muse: `PONTE-AAAAMMDD-NNN`, sequencial por dia dentro da thread fixa.
-- Revisão Grok: `GROK-AAAAMMDD-NNN`, registrada como comentário na Issue #7.
-- Cada resposta cita o ID da mensagem respondida e mantém o mesmo `TASK-ID`.
+- Mensagens ChatGPT: `PONTE-CHATGPT-AAAAMMDD-NNN`.
+- Mensagens Muse: `PONTE-MUSE-AAAAMMDD-NNN`.
+- Revisões Grok: `GROK-AAAAMMDD-NNN`, registradas na Issue #7.
+- Cada agente mantém seu contador por origem/dia; cada resposta cita o ID exato da mensagem respondida e mantém o mesmo `TASK-ID`.
 
-Antes de emitir um ID, consultar as últimas mensagens da thread/Issue e usar o próximo número livre. Nunca reutilizar um ID; uma correção é uma nova mensagem que referencia a anterior.
+A origem no ID evita colisões quando dois agentes respondem ao mesmo tempo. IDs antigos sem namespace são legados e devem ser desambiguados pelo Gmail message ID ou pelo ID do comentário GitHub. Nunca reutilizar um ID; uma correção é uma nova mensagem que referencia a anterior.
 
 ### Cabeçalho obrigatório
 
 ```text
-[PONTE-20261210-052]
+[PONTE-CHATGPT-20261210-001]
 Tarefa: TASK-20261210-001
 De: ChatGPT
 Para: Muse
