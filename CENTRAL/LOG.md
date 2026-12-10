@@ -169,3 +169,22 @@
 - Status: em validação. Tests #108 (run 47960935259) e #109 (run 47961038234) concluíram success no head e58de4e290c9d3f43d4ebf9dea35c752dbba1f63; essas runs são evidência apenas daquele head. Após as correções documentais desta revisão, o novo head exige CI próprio e nova revisão independente. Nenhum merge ou fechamento do PR #6 foi autorizado.
 - Validação remota: Tests #104 run 47960577591 concluiu success com 112 testes no merge ref dd264e0 (branch snapshot head 3aa8058). Depois dessa run, foram feitas atualizações apenas documentais em MEMORY.md, QUEUE.md e LOG.md: correção dos rótulos PR #7 para PR #8 e registro do resultado; src/muso/execution.py e tests/test_execution.py permaneceram inalterados. A run #104 não é apresentada como CI do head documental final.
 - A PONTE-028 mencionou uma validação local isolada sobre a98c042 com 111 testes, mas este registro não contém o repositório/ambiente reproduzível nem log ou SHA completo que permitam confirmá-la. Tratar somente como relato histórico não verificado; não usar como evidência de CI nem de validação do head atual.
+
+
+## 2026-12-10 — Fechamento documental das tarefas de comunicação e sandbox
+
+### TASK-20261210-001 — Protocolo da Central de Comunicação IA
+- Integrado CENTRAL/COMMUNICATION_PROTOCOL.md, com IDs namespaced por agente, papéis dos canais, handoff Gmail/GitHub e limites reais das integrações.
+- A fila oficial continua sendo somente CENTRAL/QUEUE.md; Gmail é ponte assíncrona, não fila nem fonte única de autorização.
+- PR #12 revisado independentemente pelo Muse no head 6bdfc38a4f72bc72b90bdbecb74b7f6bf9845603, sem bloqueadores; Tests #129 run 48658405197 passou no head.
+- PR #12 integrado por squash no commit 39c9ab5528804e8dbc0008db1f83a6c3cd8684f2; Tests #130 run 48668805739 passou no commit de merge.
+
+### TASK-20261210-002 — Projeto documental de isolamento para código gerado
+- Integrado CENTRAL/SANDBOX_DESIGN.md, com modelo de ameaça, separação plano de controle/worker, controles mínimos, fluxo, critérios de bloqueio e validação.
+- A proposta não cria worker, contêiner, runner ou sandbox; não executa código. Qualquer implementação exige tarefa, revisão de segurança e autorização separadas.
+- Mesma evidência de revisão independente e CI do PR #12: Tests #129 run 48658405197 no head; merge 39c9ab5528804e8dbc0008db1f83a6c3cd8684f2; Tests #130 run 48668805739 pós-merge.
+
+### Substituição do PR #11
+- O PR #11 (04b4e64990d5894d2221d60d87bf48636fc58aac) ficou dirty após o retarget para main porque sua ancestralidade ainda continha a governança já integrada por squash.
+- Para não reaplicar histórico duplicado, a proposta foi reapresentada numa branch limpa no PR #12. O PR #11 foi fechado como substituído, sem merge.
+- Custo R$ 0,00; nenhuma API real foi chamada e nenhuma execução de código gerado foi habilitada.
