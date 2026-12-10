@@ -192,7 +192,10 @@ def validate_collaboration_report(report: object) -> dict[str, Any]:
     _validate_step(report["primary"], "primary")
     _validate_step(report["reviewer"], "reviewer")
 
-    if report["failure_stage"] is not None and report["failure_stage"] not in {"primary", "reviewer"}:
+    if report["failure_stage"] is not None and (
+        not isinstance(report["failure_stage"], str)
+        or report["failure_stage"] not in {"primary", "reviewer"}
+    ):
         raise CollaborationReportError("failure_stage inválido.")
     failure_type = report["failure_type"]
     if failure_type is not None and (
