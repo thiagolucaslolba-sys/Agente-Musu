@@ -27,6 +27,7 @@ def test_collab_calls_two_explicit_providers_and_records_budget(
     monkeypatch, tmp_path, capsys
 ):
     monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "usage.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "reports"))
     monkeypatch.setenv("MUSO_MAX_CALLS_PER_DAY", "2")
     seen = []
     providers = {
@@ -78,6 +79,7 @@ def test_collab_stops_before_second_api_when_budget_is_exhausted(
     monkeypatch, tmp_path, capsys
 ):
     monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "usage.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "reports"))
     monkeypatch.setenv("MUSO_MAX_CALLS_PER_DAY", "1")
     seen = []
     providers = {
@@ -108,6 +110,7 @@ def test_collab_records_reviewer_failure_and_keeps_primary_result(
     monkeypatch, tmp_path, capsys
 ):
     monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "usage.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "reports"))
     seen = []
 
     class FailingReviewer:
