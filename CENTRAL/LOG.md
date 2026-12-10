@@ -182,3 +182,12 @@
 - O protocolo não cria integração MCP/A2A universal, webhook, push Gmail ou agentes persistentes. As comunicações atuais são assíncronas.
 - Nenhum executor, runner ou sandbox foi implementado. Nenhum código gerado foi executado. Nenhum provedor real foi chamado. Custo adicional: R$ 0,00.
 - Ressalva do CI: aviso de manutenção sobre Node.js 20 nos actions atuais; sem falha de teste e sem bloqueio para esta entrega documental.
+
+
+## 2026-12-10 — Avaliação documental de Grok Build / Cursor
+
+- Um e-mail de onboarding do Cursor/Grok Build (Gmail `1a260412b694f86e`) ofereceu conectar repositórios e usar Cloud Agents.
+- Pesquisa nas páginas oficiais constatou que Cloud Agents não estão incluídos nos planos Free/Plus, utilizam a franquia/taxa do modelo e exigem limite de gasto; a conexão GitHub requer admin do Grok Build e admin da organização GitHub. Fontes: `docs.grok.com/build/agents-window/cloud-agent` e `docs.grok.com/build/agents-window/integrations/github`.
+- As VMs Cloud Agents recebem clone do repositório, dependências, segredos configurados e rede (security overview). Privacy Mode impede uso para treinamento, mas prompts e contexto de código são enviados aos provedores de modelos (`grok.com/help/security-and-privacy/privacy`).
+- Decisão operacional: não conectar contas, não instalar o Cursor GitHub App e não conceder acesso ao repositório sob o requisito R$ 0,00 e sem decisão administrativa específica.
+- Pedido de revisão adversarial publicado na Issue #7 (comment 7603569855). Custo: R$ 0,00; nenhuma integração foi habilitada.
