@@ -49,3 +49,13 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #5; head final `b8e0bd0f4fb4b52c8de269de698cf2c6b760fa1e`; squash merge `bf8ba22a5faba0e9626011aa2651aa147f597abd`; Tests #95 run 47959092384 success (107 testes); Tests #96 pós-merge run 47959274928 success (107 testes); `src/muso/report.py`, `tests/test_report.py`, `tests/test_cli_report.py`
 - Bloqueios: nenhum bloqueio para P3; Muse revisou o head `3585ef5` sem bloqueadores e recomendou integração; as correções finais posteriores foram revisadas tecnicamente e passaram no CI #95. Groq HTTP 403 permanece como bloqueio separado.
 - Próximo passo: projetar a separação entre geração e execução de código e um ambiente de teste isolado, sem executar código gerado nesta etapa.
+
+## M-20261208-004 — CICLO P4: barreira deny-by-default para execução de código
+- Data (UTC): 2026-12-08
+- Ciclo/Tarefa: P4 / separar geração de código de execução de código
+- Objetivo: manter códigos gerados como dados inertes e negar sua execução até que outro ciclo aprove e valide isolamento real
+- Decisão: adicionar GeneratedCodeArtifact tipado e CodeExecutionGate cujo método execute() sempre lança CodeExecutionDisabledError; nenhum executor real, subprocesso, shell, rede, filesystem ou runner foi introduzido. O gate não está conectado aos comandos ask/plan/collab e não impõe, por si só, uma barreira global contra outros caminhos de execução ou subclasses que redefinam execute().
+- Status: em validação
+- Evidências: PR #8; branch feat/code-execution-boundary-v2; base main 9b2b798e97ee42d670d1be42ad28b1f7f1f050ab; snapshot inicial 3aa8058245ecefc10fa700cddfeef845df902d94; Tests #104 run 47960577591 success (112 testes) no merge ref dd264e0, cobrindo esse snapshot; depois, Tests #108 run 47960935259 e Tests #109 run 47961038234 concluíram success no head exato e58de4e290c9d3f43d4ebf9dea35c752dbba1f63. As runs #108/#109 não cobrem commits documentais posteriores; o novo head precisará de CI próprio. PR #6 Tests #87 run 47958170244 falhou por evidência incompleta.
+- Bloqueios: PR #6 obsoleto permanece aberto e sem integração. A revisão de Muse PONTE-20261208-032 foi sem bloqueadores no head e58de4e, mas a auditoria adversarial posterior identificou documentação imprecisa sobre o CI e o alcance do gate; corrigir esses registros e obter CI e revisão independentes no novo head antes de qualquer merge.
+- Próximo passo: validar o novo head após as correções documentais, obter CI verde e nova revisão independente; somente então Thiago decide sobre merge. Manter qualquer execução de código desativada; não fechar PR #6 antes da integração humana do #8.

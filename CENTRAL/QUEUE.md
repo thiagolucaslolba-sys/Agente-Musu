@@ -37,7 +37,7 @@ Estados:
 
 ## Segurança e evolução
 
-- [ ] Separar geração de código de execução de código.
+- [~] Artefato de código inerte e recusa local de execução — PR #8 aberto. `GeneratedCodeArtifact` armazena texto; `CodeExecutionGate.execute()` sempre levanta `CodeExecutionDisabledError`. Isso não é uma barreira global: o gate não está conectado a `ask`/`plan`/`collab` e subclasses podem redefinir o método. Nenhum executor foi adicionado. CI e revisões valem apenas para o SHA exato registrado no PR; qualquer novo head exige nova validação. PR #6 é substituído e não será encerrado sem autorização humana.
 - [ ] Projetar ambiente de testes isolado, sem segredos e com permissões mínimas.
 - [ ] Criar revisão de diff e aprovação explícita antes de mudanças no próprio agente.
 - [x] Registrar memória útil, curta, datada e ligada a evidências. (evidência: `CENTRAL/MEMORY.md`, registros M-20261207-001, M-20261208-001 e M-20261208-002; `tests/test_memory.py`; PR #4, merge `3f9d4d1`; Tests #76, run `47955616704`, success; 81 testes.)
