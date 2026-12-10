@@ -21,9 +21,9 @@
 **Data:** 2026-12-07  
 **Decisão:** uma tarefa por ciclo, testes e evidência antes de marcar como concluída.
 
-## D-006 — Central recorrente
+## D-006 — Central recorrente (superada)
 **Data:** 2026-12-07  
-**Decisão:** usar a central do repositório como fonte de verdade e uma rotina recorrente de orquestração para avançar trabalho sem depender de novas mensagens do fundador. A frequência e o sucesso de cada execução precisam ser observados; não prometer operação 24/7.
+**Registro histórico:** a decisão original previa uma rotina recorrente de orquestração. Essa rotina não foi implementada no repositório. A decisão fica superada por D-017; não deve ser usada para afirmar que existe execução horária ou operação autônoma.
 
 ## D-007 — Contrato neutro de provedores
 **Data:** 2026-12-07  
@@ -71,3 +71,20 @@
 **Decisão:** disponibilizar `muso report --task ID` e `--summary` com consulta local a CENTRAL/MEMORY.md e à fila JSON; IDs da memória usam `M-AAAAMMDD-NNN` e IDs da fila usam exatamente dez caracteres hexadecimais minúsculos.  
 **Segurança:** o comando não importa provedores, não acessa rede, não instancia orçamento e não grava arquivos. A fonte inteira é validada antes da consulta; campos multilinha, IDs duplicados/não canônicos e registros/JSON malformados bloqueiam o relatório. LOG.md e DECISIONS.md não são lidos nem reproduzidos. Descrições, critérios e motivos textuais de bloqueio da fila são omitidos.  
 **Evidência:** PR #5, merge `bf8ba22`; Tests #95 run `47959092384` e Tests #96 run `47959274928`, ambos success com 107 testes.
+
+
+## D-015 — PR obrigatório e merge humano
+**Data:** 2026-12-08  
+**Status:** aprovada por Thiago.  
+**Decisão:** toda alteração de código e de `CENTRAL/*` deve entrar por pull request. Agentes não fazem push direto na `main` nem fazem merge. Thiago é o único aprovador de merge, após revisão do diff e CI verde no head atual do PR.  
+**Controle administrativo pendente:** Thiago deve habilitar proteção da branch `main`, exigir PR e o check `Tests`. Até essa configuração ser feita, a regra é operacional e não impede tecnicamente uma credencial com permissão de escrita de enviar commits diretamente.
+
+## D-016 — Fila oficial única
+**Data:** 2026-12-08  
+**Status:** aprovada por Thiago.  
+**Decisão:** `CENTRAL/QUEUE.md` é a única fila operacional de trabalho. `data/queue.json` permanece como estado local auxiliar do CLI; não autoriza trabalho, não alimenta o ciclo manual e não comprova conclusão oficial. Uma tarefa só é concluída após merge humano, CI verde no commit de merge e evidência registrada.
+
+## D-017 — Sem dispatcher automático implementado no repositório
+**Data:** 2026-12-08  
+**Status:** aprovada por Thiago.  
+**Decisão:** não existe rotina horária nem dispatcher automático implementado neste repositório; os workflows não definem `schedule`, e o código não consulta Issues nem avança a fila por conta própria. Automações agendadas configuradas em plataformas externas (como ChatGPT) podem existir fora do repositório; sua agenda, autorização e escopo são governados na plataforma correspondente e não constituem funcionalidade deste código. Um ciclo pode começar manualmente por instrução de Thiago ou por automação externa expressamente configurada/autorizada por ele, sempre dentro dos limites documentados. Issues [TAREFA] são entrada de solicitações e só entram na fila oficial após revisão/cópia conforme o processo definido. A documentação não pode atribuir ao repositório automação que não esteja implementada e comprovada.

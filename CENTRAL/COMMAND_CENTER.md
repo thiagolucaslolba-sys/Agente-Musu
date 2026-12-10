@@ -12,43 +12,45 @@ Este documento é o contrato operacional da central. Ele reduz a necessidade de 
 
 ## 2. Equipe de IA
 
-| Membro | Responsabilidade principal | Limite |
+| Componente/papel | Responsabilidade | Limite |
 |---|---|---|
-| Thiago | Fundador e aprovador | Aprova gastos, credenciais, permissões e decisões irreversíveis |
-| Muse | Gerente e orquestrador | Organiza a fila, escolhe a próxima tarefa e consolida evidências |
-| ChatGPT | Engenharia e execução | Implementa tarefas pequenas e testáveis |
-| Claude | Arquitetura e revisão crítica | Usar apenas quando a complexidade ou o risco justificar |
-| Gemini | Pesquisa e documentação | Preferir fontes oficiais; não enviar segredos |
-| Grok | Tendências e pesquisa atual | Não é fonte única para decisões técnicas |
+| Thiago (humano) | Fundador e aprovador; inicia ciclos e aprova merges, gastos, credenciais, permissões e publicações | Não delega aprovação final nem merge a agentes |
+| `muso` (programa CLI) | Executa comandos locais de fila JSON, orçamento, ask/plan/collab/report | Não lê Issues, não despacha agentes e não é um processo persistente |
+| Muse (sessão de agente) | Segue a fila Markdown indicada por Thiago, trabalha em uma tarefa e abre PR | Não é serviço contínuo; não faz merge nem assume execução horária |
+| ChatGPT (sessão de agente) | Prepara especificações, patches e documentação no escopo autorizado | Não é dispatcher; não faz merge |
+| Grok (sessão de agente) | Pesquisa e revisão adversarial independente de artefatos fechados | Sem escrita no repositório; não permanece ativo entre sessões |
+| Claude (sessão de agente) | Apoio de arquitetura/revisão quando solicitado | Sem autoridade de merge ou execução persistente |
+| Gemini (adaptador de provedor) | Provedor opt-in acessado pelo CLI para inferência explicitamente solicitada | Não é, por si só, um papel de pesquisa nem recebe código privado/dados pessoais no Free Tier |
 
-As IAs externas não têm acesso automático umas às outras. A central coordena o trabalho por arquivos, prompts, resultados e integrações realmente autorizadas.
+Esses papéis são sessões sob demanda, não processos autônomos permanentes. Agentes externos não têm acesso automático uns aos outros. A Issue #7 e os artefatos versionados servem como registro assíncrono; não existe comunicação em tempo real entre modelos.
 
-## 3. Ciclo autônomo
+## 3. Ciclo de trabalho
 
-Em cada ciclo de trabalho:
+Um ciclo pode começar por instrução manual de Thiago ou por uma automação externa que ele tenha configurado/autorizado expressamente. A agenda externa não é implementada nem garantida por este repositório. No ciclo manual, Thiago indica a tarefa. Em uma execução externa previamente autorizada, a automação seleciona a primeira tarefa pendente e desbloqueada de `CENTRAL/QUEUE.md`, registra a escolha e sua justificativa, e atua somente dentro do escopo concedido. A sessão deve:
 
 1. Ler este documento, a fila, as decisões e o estado mais recente do repositório.
-2. Selecionar a primeira tarefa desbloqueada e de baixo risco.
-3. Conferir dependências, impacto e critério de aceitação.
-4. Implementar somente o escopo da tarefa.
-5. Adicionar ou atualizar testes.
+2. Executar somente a tarefa indicada por Thiago ou selecionada pela automação externa autorizada; não pedir confirmação repetida para passos reversíveis já incluídos no escopo concedido.
+3. Conferir dependências, impacto e critério de aceitação. Tarefas bloqueadas, que exijam gasto, credenciais, permissões, deploy, execução de código ou outra decisão reservada não são desbloqueadas pela automação.
+4. Implementar somente o escopo autorizado, em branch própria.
+5. Adicionar ou atualizar testes quando aplicável.
 6. Conferir o diff e executar os testes disponíveis.
-7. Registrar evidências, limitações e arquivos alterados; criar ou atualizar um registro curto em CENTRAL/MEMORY.md com ID de ciclo e links para as evidências. Detalhes narrativos longos ficam em CENTRAL/LOG.md.
-8. Atualizar a fila.
+7. Registrar evidências, limitações e arquivos alterados no PR; atualizar a memória no fechamento aprovado.
+8. Abrir PR e aguardar CI e revisão humana; não fazer merge nem marcar a tarefa concluída.
 9. Parar diante de gasto, credenciais, permissões, dados sensíveis, alteração irreversível ou mudança de rumo.
 
-Um ciclo deve produzir uma melhoria pequena e verificável, não uma reescrita ampla.
+O programa `muso` não lê `CENTRAL/QUEUE.md`, não despacha agentes e não converte `data/queue.json` em autorização de trabalho. A fila JSON é local e auxiliar; `muso complete` não conclui uma tarefa da fila oficial. Um ciclo deve produzir uma melhoria pequena e verificável, não uma reescrita ampla.
 
 ## 4. Regras de autonomia
 
 ### Permitido sem aprovação individual
 - Ler arquivos do repositório Agente Muso.
-- Criar e alterar código/documentação dentro deste repositório.
+- Criar branch de trabalho e preparar alterações no escopo de uma tarefa já autorizada.
 - Adicionar testes sem efeitos colaterais.
-- Corrigir falhas de lint e testes.
-- Criar commits pequenos na branch principal quando todos os critérios de segurança forem atendidos.
-- Abrir Issues e registrar bloqueios.
+- Corrigir falhas de lint e testes dentro do escopo aprovado.
+- Abrir PRs e registrar bloqueios, sem fazer merge.
 - Pesquisar ferramentas gratuitas e documentação oficial.
+
+Toda alteração de código ou de `CENTRAL/*` deve entrar por pull request. Agentes não fazem push direto na `main`, não fazem merge e não alteram configurações administrativas. O merge cabe exclusivamente a Thiago, depois de revisão do diff e CI verde no head atual do PR. Até que a proteção de branch e a exigência do check `Tests` sejam habilitadas administrativamente, esta regra é disciplina operacional, não uma barreira técnica contra credenciais com permissão de escrita.
 
 ### Exige aprovação de Thiago
 - Qualquer contratação, assinatura, crédito pago ou consumo de API além de cotas Free já autorizadas.
@@ -109,9 +111,9 @@ O fundador pode registrar uma nova solicitação:
 - criando uma Issue no GitHub; ou
 - adicionando uma tarefa ao fim de `CENTRAL/QUEUE.md`.
 
-A rotina recorrente consulta, uma vez por hora, as Issues abertas com título iniciado por [TAREFA], em ordem de criação, ignorando a Issue #2 do painel. Depois consulta a fila interna. Ao concluir uma Issue, registra comentário com commit e testes e fecha a solicitação; se houver bloqueio, mantém aberta e explica o motivo.
+Não existe consulta automática ou rotina horária no repositório. Issues com título iniciado por [TAREFA] não entram automaticamente na fila: uma pessoa deve revisar a solicitação e copiá-la para o fim de `CENTRAL/QUEUE.md`, com critério de pronto e dependências. A única fila operacional é `CENTRAL/QUEUE.md`; `data/queue.json` é estado local auxiliar do CLI e não autoriza trabalho.
 
-A central não deve pedir confirmação para tarefas rotineiras já autorizadas. Deve solicitar aprovação somente nos limites definidos na seção 4.
+A central deve pedir aprovação nos limites definidos na seção 4. Nenhum agente fecha uma tarefa oficial ou uma Issue como concluída; a conclusão é registrada após merge humano e CI do commit de merge.
 
 ## 9. Estado operacional — 08/12/2026
 
