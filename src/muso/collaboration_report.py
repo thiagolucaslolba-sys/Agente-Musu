@@ -158,7 +158,7 @@ def _validate_step(step: object, field: str) -> None:
         raise CollaborationReportError(f"Provedor inválido: {field}.")
     if model is not None and (not isinstance(model, str) or not model.strip() or len(model) > 120):
         raise CollaborationReportError(f"Modelo inválido: {field}.")
-    if status not in _STEP_STATUSES:
+    if not isinstance(status, str) or status not in _STEP_STATUSES:
         raise CollaborationReportError(f"Status inválido: {field}.")
     _validate_counter(step["estimated_input_tokens"], f"{field}.estimated_input_tokens")
     _validate_counter(step["reported_input_tokens"], f"{field}.reported_input_tokens")
@@ -170,7 +170,11 @@ def validate_collaboration_report(report: object) -> dict[str, Any]:
     """Validate the complete schema and reject unknown fields (fail closed)."""
     if not isinstance(report, dict) or set(report) != _REPORT_FIELDS:
         raise CollaborationReportError("Estrutura do relatório inválida ou contém campos não permitidos.")
-    if report["schema_version"] != REPORT_SCHEMA_VERSION:
+    if (
+        isinstance(report["schema_version"], bool)
+        or not isinstance(report["schema_version"], int)
+        or report["schema_version"] != REPORT_SCHEMA_VERSION
+    ):
         raise CollaborationReportError("Versão do relatório não suportada.")
     report_id = report["id"]
     if not isinstance(report_id, str) or not _REPORT_ID.fullmatch(report_id):
@@ -183,12 +187,12 @@ def validate_collaboration_report(report: object) -> dict[str, Any]:
     _validate_counter(report["max_output_tokens"], "max_output_tokens", nullable=False)
     if report["max_output_tokens"] < 1:
         raise CollaborationReportError("max_output_tokens deve ser positivo.")
-    if report["status"] not in _REPORT_STATUSES:
+    if not isinstance(report["status"], str) or report["status"] not in _REPORT_STATUSES:
         raise CollaborationReportError("Status geral do relatório inválido.")
     _validate_step(report["primary"], "primary")
     _validate_step(report["reviewer"], "reviewer")
 
-    if report["failure_stage"] not in {None, "primary", "reviewer"}:
+    if report["failure_stage"] is not None and report["failure_stage"] not in {"primary", "reviewer"}:
         raise CollaborationReportError("failure_stage inválido.")
     failure_type = report["failure_type"]
     if failure_type is not None and (
