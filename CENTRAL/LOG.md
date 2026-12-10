@@ -169,3 +169,16 @@
 - Status: em validação. Tests #108 (run 47960935259) e #109 (run 47961038234) concluíram success no head e58de4e290c9d3f43d4ebf9dea35c752dbba1f63; essas runs são evidência apenas daquele head. Após as correções documentais desta revisão, o novo head exige CI próprio e nova revisão independente. Nenhum merge ou fechamento do PR #6 foi autorizado.
 - Validação remota: Tests #104 run 47960577591 concluiu success com 112 testes no merge ref dd264e0 (branch snapshot head 3aa8058). Depois dessa run, foram feitas atualizações apenas documentais em MEMORY.md, QUEUE.md e LOG.md: correção dos rótulos PR #7 para PR #8 e registro do resultado; src/muso/execution.py e tests/test_execution.py permaneceram inalterados. A run #104 não é apresentada como CI do head documental final.
 - A PONTE-028 mencionou uma validação local isolada sobre a98c042 com 111 testes, mas este registro não contém o repositório/ambiente reproduzível nem log ou SHA completo que permitam confirmá-la. Tratar somente como relato histórico não verificado; não usar como evidência de CI nem de validação do head atual.
+
+
+## 2026-12-10 — Central de Comunicação IA e substituição do PR #11
+
+- O Muse revisou independentemente o PR #12 no head `6bdfc38a4f72bc72b90bdbecb74b7f6bf9845603` e concluiu sem bloqueadores (PONTE-MUSE-20261210-002). A revisão abrangeu protocolo, IDs por agente, autoridade, deduplicação, fila única, handoff Gmail→GitHub e desenho documental do sandbox.
+- Tests #129 / run `48658405197` passou no head exato do PR #12; o CI do head foi validado antes da integração.
+- Thiago autorizou diretamente a integração do PR #12 em 2026-12-10. Squash merge criado: `39c9ab5528804e8dbc0008db1f83a6c3cd8684f2`.
+- Tests #130 / run `48668805739` concluiu `completed / success` no commit de merge. Job `tests` e etapas reportadas pelo GitHub concluíram sucesso.
+- PR #11, head `04b4e64990d5894d2221d60d87bf48636fc58aac`, ficou dirty após retarget para main e foi encerrado como substituído pelo PR #12; não foi integrado. O histórico foi preservado e recebeu comentário explicativo.
+- PR #12 integra `CENTRAL/COMMUNICATION_PROTOCOL.md`, atualizações em COMMAND_CENTER/README/QUEUE/MEMORY e a proposta documental SANDBOX_DESIGN. A fila única permanece CENTRAL/QUEUE.md; Issues #2 e #7 e Gmail têm funções distintas conforme o protocolo.
+- O protocolo não cria integração MCP/A2A universal, webhook, push Gmail ou agentes persistentes. As comunicações atuais são assíncronas.
+- Nenhum executor, runner ou sandbox foi implementado. Nenhum código gerado foi executado. Nenhum provedor real foi chamado. Custo adicional: R$ 0,00.
+- Ressalva do CI: aviso de manutenção sobre Node.js 20 nos actions atuais; sem falha de teste e sem bloqueio para esta entrega documental.
