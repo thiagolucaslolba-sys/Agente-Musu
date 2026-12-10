@@ -68,4 +68,35 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Status: concluído
 - Evidências: PR #10 head 34218c4ce3defd463144c3c052722e95936525b7; Tests #116 run 47966283087 success no head; merge commit d45d3d31c95f1e2622e282e4f22d5d917ab33543; Tests #123 run 48656840971 success na main
 - Bloqueios: nenhum identificado no escopo validado; nenhum provedor real foi chamado
-- Próximo passo: avançar o protocolo da Central de Comunicação IA e manter validação independente do sandbox
+- Próximo passo: manter a comunicação assíncrona monitorada; execução de sandbox permanece bloqueada até aprovação técnica específica
+
+
+## M-20261210-002 — TASK-20261210-001: protocolo da Central de Comunicação IA
+- Data (UTC): 2026-12-10
+- Ciclo/Tarefa: TASK-20261210-001 / estabelecer protocolo de comunicação e handoff entre agentes
+- Objetivo: reduzir cópia manual entre agentes, preservar uma única fila operacional e manter decisões e evidências rastreáveis
+- Decisão: integrar protocolo documental com IDs por agente, funções distintas para QUEUE/Issues/Gmail/PRs/MEMORY, handoff assíncrono e confirmação direta de Thiago para ações reservadas
+- Status: concluído como protocolo documental; não há canal universal em tempo real, webhook, push do Gmail ou agentes persistentes
+- Evidências: PR #12; head 6bdfc38a4f72bc72b90bdbecb74b7f6bf9845603; Tests #129 run 48658405197 success no head; merge commit 39c9ab5528804e8dbc0008db1f83a6c3cd8684f2; Tests #130 run 48668805739 success pós-merge; revisão independente do Muse PONTE-MUSE-20261210-002 sem bloqueadores
+- Bloqueios: integrações permanecem assíncronas e dependem dos conectores/canais existentes; não há A2A universal
+- Próximo passo: manter a fila Markdown como única fonte operacional e implementar novas integrações somente em tarefas separadas, após avaliar privacidade e custo
+
+## M-20261210-003 — TASK-20261210-002: desenho documental de isolamento de sandbox
+- Data (UTC): 2026-12-10
+- Ciclo/Tarefa: TASK-20261210-002 / projetar isolamento para testes de código gerado
+- Objetivo: especificar controles mínimos para avaliação futura de código gerado sem habilitar execução nesta etapa
+- Decisão: integrar somente a proposta documental em CENTRAL/SANDBOX_DESIGN.md; exigir worker descartável, sem segredos, sem rede por padrão, privilégios mínimos, limites de recursos, descarte e revisão independente antes de qualquer implementação
+- Status: concluído como desenho documental; nenhum executor, worker, contêiner ou sandbox foi implementado e código gerado continua inerte
+- Evidências: PR #12; head 6bdfc38a4f72bc72b90bdbecb74b7f6bf9845603; Tests #129 run 48658405197 success no head; merge commit 39c9ab5528804e8dbc0008db1f83a6c3cd8684f2; Tests #130 run 48668805739 success pós-merge; revisão independente do Muse PONTE-MUSE-20261210-002 sem bloqueadores; CENTRAL/SANDBOX_DESIGN.md
+- Bloqueios: não há prova de conceito nem ambiente de execução; host, mecanismo de isolamento, runtime, limites e evidências exigem decisão e validação separadas
+- Próximo passo: manter execução desabilitada; qualquer implementação requer proposta, revisão de ameaças, ambiente compatível e autorização específica de Thiago
+
+## M-20261210-004 — TASK-20261210-003: avaliação de Grok Build / Cursor
+- Data (UTC): 2026-12-10
+- Ciclo/Tarefa: TASK-20261210-003 / avaliar conexão GitHub e Cloud Agents após e-mail de convite
+- Objetivo: confirmar custo, requisitos de permissões, fluxo de dados e compatibilidade com o padrão R$ 0,00
+- Decisão: não conectar a conta nem instalar/conceder o Cursor GitHub App; Cloud Agents não estão incluídos nos planos Free/Plus, usam o consumo do plano à taxa do modelo e exigem limite de gasto; conexão GitHub exige admin do Grok Build e da organização GitHub
+- Status: avaliação documental concluída; integração não habilitada
+- Evidências: e-mail Gmail 1a260412b694f86e; documentação oficial https://docs.grok.com/build/agents-window/cloud-agent (Free/Plus sem Cloud Agents, usage por modelo), https://docs.grok.com/build/agents-window/integrations/github (admin da plataforma e da organização), https://docs.grok.com/build/agents-window/cloud-agent/security (VM, rede e segredos), https://docs.grok.com/build/agents-window/cloud-agent/security-network (rede/segredos), https://docs.grok.com/build/agents-window/bugbot (uso faturável) e https://grok.com/help/security-and-privacy/privacy; pedido de revisão em Issue #7 comment 7603569855; Tests #135 run 48669540250 detectou falta de referência de run neste registro (corrigida no head seguinte).
+- Bloqueios: Cloud Agents não incluídos em Free/Plus e usam usage por modelo; a conexão GitHub exige admin Grok Build + admin da organização; app pede acesso ao repo (clonar/criar branch), PRs (criar/comentar), Issues, checks/statuses, Actions/workflows e leitura de regras administrativas; documentação consultada não descreve modo read-only isolado; Bugbot é usage-billed, sem cota gratuita garantida na documentação consultada. Cloud Agents usam VM com clone, dependências, segredos configurados e rede; Privacy Mode não evita que prompts/contexto sejam enviados a provedores.
+- Próximo passo: avaliar alternativa gratuita e sem privilégios administrativos; não ativar Cloud Agents sem nova decisão específica
