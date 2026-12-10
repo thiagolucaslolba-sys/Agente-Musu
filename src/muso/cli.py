@@ -10,7 +10,15 @@ from collections import Counter
 from pathlib import Path
 from typing import Sequence
 
-from .budget import UsageBudget, UsageBudgetError
+from .budget import UsageBudget, UsageBudgetError, estimate_input_tokens
+from .collaboration_report import (
+    MAX_SAVED_OUTPUT_CHARS,
+    CollaborationReportError,
+    new_collaboration_report,
+    render_collaboration_report,
+    save_collaboration_report,
+    utc_timestamp,
+)
 from .planning import (
     PLANNER_SYSTEM_PROMPT,
     TaskPlanValidationError,
@@ -221,6 +229,30 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Reserva máxima de saída para cada uma das duas chamadas (padrão: 128).",
     )
 
+    collab_parser.add_argument(
+        "--task-id",
+        help="ID opcional da tarefa oficial (TASK-AAAAMMDD-NNN) para vincular ao relatório.",
+    )
+    collab_parser.add_argument(
+        "--save-content",
+        action="store_true",
+        help=(
+            "Opt-in: salva as saídas dos modelos localmente. "
+            "Nunca salva prompts; saídas podem ecoar dados de entrada."
+        ),
+    )
+
+    collab_report_parser = commands.add_parser(
+        "collab-report",
+        help="Consulta um relatório local de colaboração sem rede ou provedores.",
+    )
+    collab_report_parser.add_argument("--id", required=True, dest="report_id")
+    collab_report_parser.add_argument(
+        "--summary",
+        action="store_true",
+        help="Omite eventuais saídas dos modelos salvas por opt-in.",
+    )
+
     return parser
 
 
@@ -230,7 +262,44 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
     if args.primary == args.reviewer:
         parser.error("Escolha dois provedores diferentes para a colaboração.")
 
-    original_prompt = " ".join(args.prompt)
+    try:
+        report = new_collaboration_report(
+            args.primary,
+            args.reviewer,
+            args.max_output_tokens,
+            task_id=args.task_id,
+            save_content=args.save_content,
+        )
+    except CollaborationReportError as exc:
+        parser.error(str(exc))
+
+    def persist(
+        status: str,
+        *,
+        failure_stage: str | None = None,
+        failure: Exception | None = None,
+    ) -> None:
+        report["status"] = status
+        report["failure_stage"] = failure_stage
+        report["failure_type"] = type(failure).__name__ if failure else None
+        report["finished_at"] = utc_timestamp()
+        try:
+            save_collaboration_report(report)
+        except CollaborationReportError as exc:
+            print(
+                f"AVISO: relatório {report['id']} não foi persistido: {exc}",
+                file=sys.stderr,
+            )
+        else:
+            print(f"Relatório salvo: {report['id']}", file=sys.stderr)
+
+    def capture_output(field: str, value: str) -> None:
+        if not report["content_saved"]:
+            return
+        truncated = len(value) > MAX_SAVED_OUTPUT_CHARS
+        report[field] = value[:MAX_SAVED_OUTPUT_CHARS]
+        report[f"{field}_truncated"] = truncated
+
     primary_system = (
         "Você é o analista principal do Agente Muso. "
         "Produza uma análise objetiva, verificável e curta. "
@@ -242,29 +311,55 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
         "riscos e melhorias. Diferencie fatos de hipóteses. "
         "Não execute ações nem invente validações."
     )
+    original_prompt = " ".join(args.prompt)
+    primary_request = GenerationRequest(
+        system_prompt=primary_system,
+        user_prompt=original_prompt,
+        max_output_tokens=args.max_output_tokens,
+    )
 
     try:
         budget = UsageBudget.from_environment()
         primary_provider = _provider_from_name(args.primary)
-        primary_request = GenerationRequest(
-            system_prompt=primary_system,
-            user_prompt=original_prompt,
-            max_output_tokens=args.max_output_tokens,
+        report["primary"]["estimated_input_tokens"] = estimate_input_tokens(
+            primary_request.system_prompt, primary_request.user_prompt
         )
+        report["primary"]["status"] = "pending"
         primary_reservation = budget.reserve(
             primary_provider.name,
             primary_request.system_prompt,
             primary_request.user_prompt,
             primary_request.max_output_tokens,
         )
-        try:
-            primary_result = primary_provider.generate(primary_request)
-        except ProviderError:
-            budget.record_failure(primary_reservation)
-            raise
-        _record_usage(budget, primary_reservation, primary_result)
-    except (ProviderError, UsageBudgetError, ValueError) as exc:
+        report["primary"]["reserved_output_tokens"] = args.max_output_tokens
+    except UsageBudgetError as exc:
+        report["primary"]["status"] = "blocked"
+        persist("primary_blocked", failure_stage="primary", failure=exc)
+        parser.exit(2, f"Colaboração bloqueada antes da análise: {exc}\n")
+    except (ProviderError, ValueError) as exc:
+        report["primary"]["status"] = "failed"
+        persist("primary_failed", failure_stage="primary", failure=exc)
         parser.exit(2, f"Colaboração interrompida antes da revisão: {exc}\n")
+
+    try:
+        primary_result = primary_provider.generate(primary_request)
+    except ProviderError as exc:
+        budget.record_failure(primary_reservation)
+        report["primary"]["status"] = "failed"
+        persist("primary_failed", failure_stage="primary", failure=exc)
+        parser.exit(2, f"Colaboração interrompida antes da revisão: {exc}\n")
+
+    _record_usage(budget, primary_reservation, primary_result)
+    report["primary"].update(
+        {
+            "provider": primary_result.provider,
+            "model": primary_result.model,
+            "reported_input_tokens": primary_result.input_tokens,
+            "reported_output_tokens": primary_result.output_tokens,
+            "status": "completed",
+        }
+    )
+    capture_output("primary_output", primary_result.text)
 
     reviewer_prompt = (
         "Solicitação original:\n"
@@ -278,6 +373,11 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
         user_prompt=reviewer_prompt,
         max_output_tokens=args.max_output_tokens,
     )
+    report["reviewer"]["estimated_input_tokens"] = estimate_input_tokens(
+        reviewer_request.system_prompt, reviewer_request.user_prompt
+    )
+    report["reviewer"]["status"] = "pending"
+
     try:
         reviewer_provider = _provider_from_name(args.reviewer)
         reviewer_reservation = budget.reserve(
@@ -286,7 +386,16 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
             reviewer_request.user_prompt,
             reviewer_request.max_output_tokens,
         )
-    except (ProviderError, UsageBudgetError, ValueError) as exc:
+        report["reviewer"]["reserved_output_tokens"] = args.max_output_tokens
+    except UsageBudgetError as exc:
+        report["reviewer"]["status"] = "blocked"
+        persist("reviewer_blocked", failure_stage="reviewer", failure=exc)
+        print(f"ANÁLISE PRIMÁRIA ({primary_result.provider})\n{primary_result.text}")
+        print(f"REVISÃO NÃO EXECUTADA: {exc}", file=sys.stderr)
+        return 3
+    except (ProviderError, ValueError) as exc:
+        report["reviewer"]["status"] = "failed"
+        persist("reviewer_failed", failure_stage="reviewer", failure=exc)
         print(f"ANÁLISE PRIMÁRIA ({primary_result.provider})\n{primary_result.text}")
         print(f"REVISÃO NÃO EXECUTADA: {exc}", file=sys.stderr)
         return 3
@@ -295,11 +404,25 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
         reviewer_result = reviewer_provider.generate(reviewer_request)
     except ProviderError as exc:
         budget.record_failure(reviewer_reservation)
+        report["reviewer"]["status"] = "failed"
+        persist("reviewer_failed", failure_stage="reviewer", failure=exc)
         print(f"ANÁLISE PRIMÁRIA ({primary_result.provider})\n{primary_result.text}")
         print(f"REVISÃO FALHOU ({reviewer_provider.name}): {exc}", file=sys.stderr)
         return 3
 
     _record_usage(budget, reviewer_reservation, reviewer_result)
+    report["reviewer"].update(
+        {
+            "provider": reviewer_result.provider,
+            "model": reviewer_result.model,
+            "reported_input_tokens": reviewer_result.input_tokens,
+            "reported_output_tokens": reviewer_result.output_tokens,
+            "status": "completed",
+        }
+    )
+    capture_output("reviewer_output", reviewer_result.text)
+    persist("completed")
+
     print(f"ANÁLISE PRIMÁRIA ({primary_result.provider})\n{primary_result.text}")
     print(f"\nREVISÃO INDEPENDENTE ({reviewer_result.provider})\n{reviewer_result.text}")
     print(
@@ -309,7 +432,6 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
         file=sys.stderr,
     )
     return 0
-
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = _build_parser()
@@ -321,6 +443,14 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 0
         except TaskReportError as exc:
             print(f"Erro no relatório: {exc}", file=sys.stderr)
+            return 2
+
+    if args.command == "collab-report":
+        try:
+            print(render_collaboration_report(args.report_id, summary=args.summary))
+            return 0
+        except CollaborationReportError as exc:
+            print(f"Erro no relatório de colaboração: {exc}", file=sys.stderr)
             return 2
 
     if args.command == "budget":
