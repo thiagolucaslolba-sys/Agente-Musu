@@ -36,7 +36,7 @@ Estados:
 - [x] Alertar no comando budget quando chamadas, tokens de entrada ou tokens de saída atingirem 80% do teto diário. (evidência: `src/muso/cli.py`, testes em `tests/test_cli_budget.py`; PR #4, merge `3f9d4d1`; Tests #76, run `47955616704`, success; 81 testes.)
 - [x] Implementar colaboração sequencial explícita entre dois provedores diferentes. (evidência: comando `muso collab` em `src/muso/cli.py`, testes `tests/test_cli_collab.py`; commit `7e41c4c`; Actions run `47941746677` success, 61 testes. O fluxo exige seleção de provedor primário e revisor, usa o orçamento antes de cada chamada, não faz fallback ou retries e preserva a primeira análise se a revisão não puder ocorrer.)
 - [!] Validar a colaboração com duas APIs reais — bloqueada: a geração Groq continua com HTTP 403, nenhum segundo provedor Free alternativo foi confirmado e `muso collab` não tem `--dry-run`; o fluxo envia o prompt original e a análise primária ao segundo provedor. Não fazer chamadas reais até resolver o 403 ou selecionar outro provedor, confirmar cotas Free e ausência de cobrança paga, e obter autorização específica para usar somente dados sintéticos/públicos.
-- [ ] Evoluir a colaboração para relatórios persistidos de análise/revisão, sem gravar prompts privados por padrão.
+- [~] [TASK-20261210-004] Persistir relatórios locais da colaboração multiagente, com metadados por etapa e sem prompts por padrão — PR #16 aberto para revisão; `muso collab-report --id ID` será consulta local somente leitura.
 
 ## Segurança e evolução
 
