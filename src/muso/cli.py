@@ -340,7 +340,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             system_prompt = (
                 PLANNER_SYSTEM_PROMPT
                 if args.command == "plan"
-                else "Você é o assistente técnico do Agente Muso. Responda de forma objetiva."
+                else args.system
             )
             request = GenerationRequest(
                 system_prompt=system_prompt,
