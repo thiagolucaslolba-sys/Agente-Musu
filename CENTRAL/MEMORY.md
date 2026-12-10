@@ -68,4 +68,15 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Status: concluído
 - Evidências: PR #10 head 34218c4ce3defd463144c3c052722e95936525b7; Tests #116 run 47966283087 success no head; merge commit d45d3d31c95f1e2622e282e4f22d5d917ab33543; Tests #123 run 48656840971 success na main
 - Bloqueios: nenhum identificado no escopo validado; nenhum provedor real foi chamado
-- Próximo passo: avançar o protocolo da Central de Comunicação IA e manter validação independente do sandbox
+- Próximo passo: manter a comunicação assíncrona monitorada; execução de sandbox permanece bloqueada até aprovação técnica específica
+
+
+## M-20261210-002 — Central de Comunicação IA e proposta documental de sandbox
+- Data (UTC): 2026-12-10
+- Ciclo/Tarefa: TASK-20261210-001 / TASK-20261210-002
+- Objetivo: estabelecer protocolo rastreável entre Thiago, Muse, ChatGPT e Grok e registrar desenho seguro para futura avaliação de código gerado
+- Decisão: manter uma fila única em CENTRAL/QUEUE.md; usar Issue #2 como painel, Issue #7 para revisão Grok e Gmail como ponte assíncrona Muse↔ChatGPT; IDs PONTE com namespace por agente; sandbox permanece somente desenho, sem execução
+- Status: concluído no escopo documental; execução de código gerado continua desabilitada
+- Evidências: PR #12 head 6bdfc38a4f72bc72b90bdbecb74b7f6bf9845603; revisão Muse PONTE-MUSE-20261210-002 sem bloqueadores; Tests #129 run 48658405197 success no head; merge commit 39c9ab5528804e8dbc0008db1f83a6c3cd8684f2; Tests #130 run 48668805739 success no commit de merge; PR #11 fechado sem merge como substituído
+- Bloqueios: nenhum para os documentos; aviso de depreciação Node.js 20 é manutenção futura; Grok ainda sem resposta nova; implementar/ativar sandbox exige aprovação técnica específica
+- Próximo passo: usar o protocolo para handoffs reais e avaliar integrações somente após verificar permissões, privacidade e custo
