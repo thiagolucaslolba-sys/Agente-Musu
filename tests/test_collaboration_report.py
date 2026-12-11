@@ -210,7 +210,7 @@ def test_report_rejects_contradictory_terminal_and_in_progress_states(tmp_path):
 
 def test_maximum_unicode_and_escaped_outputs_roundtrip_under_file_limit(tmp_path):
     report = _completed_report(save_content=True)
-    report["primary_output"] = "\\x00" * 32_000
+    report["primary_output"] = "\x00" * 32_000
     report["reviewer_output"] = "😀" * 32_000
     path = save_collaboration_report(report, directory=tmp_path)
 
