@@ -281,7 +281,7 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
         failure_stage: str | None = None,
         failure: Exception | None = None,
         final: bool = False,
-    ) -> None:
+    ) -> bool:
         nonlocal report_exists
         report["status"] = status
         report["failure_stage"] = failure_stage
@@ -295,10 +295,11 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
                 f"AVISO: relatório {report['id']} não foi persistido/atualizado: {exc}",
                 file=sys.stderr,
             )
-        else:
-            action = "atualizado" if report_exists else "salvo"
-            report_exists = True
-            print(f"Relatório {action}: {report['id']}", file=sys.stderr)
+            return False
+        action = "atualizado" if report_exists else "salvo"
+        report_exists = True
+        print(f"Relatório {action}: {report['id']}", file=sys.stderr)
+        return True
 
     def capture_output(field: str, value: str) -> None:
         if not report["content_saved"]:
@@ -307,8 +308,9 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
         report[field] = value[:MAX_SAVED_OUTPUT_CHARS]
         report[f"{field}_truncated"] = truncated
 
-    # Checkpoint 1: create an in-progress report before provider initialization.
-    persist("in_progress")
+    # Checkpoint 1: fail closed before even initializing a provider.
+    if not persist("in_progress"):
+        parser.exit(2, "Colaboração abortada: o relatório inicial não pôde ser salvo. Nenhum provedor foi chamado.\n")
 
     primary_system = (
         "Você é o analista principal do Agente Muso. "
@@ -342,8 +344,15 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
             primary_request.max_output_tokens,
         )
         report["primary"]["reserved_output_tokens"] = args.max_output_tokens
-        # Checkpoint 2: record the reserved request before the network call.
-        persist("in_progress")
+        # Checkpoint 2: record the reservation before the network call.
+        # Keep the conservative budget reservation if persistence fails; do not
+        # call the provider without a durable report checkpoint.
+        if not persist("in_progress"):
+            parser.exit(
+                2,
+                "Colaboração abortada: o checkpoint da análise não pôde ser salvo. "
+                "A reserva local foi mantida; nenhum provedor foi chamado.\n",
+            )
     except UsageBudgetError as exc:
         report["primary"]["status"] = "blocked"
         persist("primary_blocked", failure_stage="primary", failure=exc, final=True)
@@ -373,7 +382,13 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
     )
     capture_output("primary_output", primary_result.text)
     # Checkpoint 3: preserve the primary result before beginning the reviewer.
-    persist("in_progress")
+    if not persist("in_progress"):
+        print(f"ANÁLISE PRIMÁRIA ({primary_result.provider})\n{primary_result.text}")
+        print(
+            "REVISÃO NÃO EXECUTADA: o checkpoint da análise primária não pôde ser salvo.",
+            file=sys.stderr,
+        )
+        return 3
 
     reviewer_prompt = (
         "Solicitação original:\n"
@@ -401,7 +416,15 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
         )
         report["reviewer"]["reserved_output_tokens"] = args.max_output_tokens
         # Checkpoint 4: a pending reviewer is visible if the process stops now.
-        persist("in_progress")
+        # Never start the reviewer if this durable checkpoint cannot be written.
+        if not persist("in_progress"):
+            print(f"ANÁLISE PRIMÁRIA ({primary_result.provider})\n{primary_result.text}")
+            print(
+                "REVISÃO NÃO EXECUTADA: o checkpoint do revisor não pôde ser salvo. "
+                "A reserva local foi mantida.",
+                file=sys.stderr,
+            )
+            return 3
     except UsageBudgetError as exc:
         report["reviewer"]["status"] = "blocked"
         persist("reviewer_blocked", failure_stage="reviewer", failure=exc, final=True)
@@ -436,7 +459,7 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
         }
     )
     capture_output("reviewer_output", reviewer_result.text)
-    persist("completed", final=True)
+    final_report_saved = persist("completed", final=True)
 
     print(f"ANÁLISE PRIMÁRIA ({primary_result.provider})\n{primary_result.text}")
     print(f"\nREVISÃO INDEPENDENTE ({reviewer_result.provider})\n{reviewer_result.text}")
@@ -446,6 +469,12 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
         f"{reviewer_result.provider} entrada={reviewer_result.input_tokens} saída={reviewer_result.output_tokens}.",
         file=sys.stderr,
     )
+    if not final_report_saved:
+        print(
+            "AVISO: as duas respostas foram obtidas, mas o relatório final não pôde ser atualizado.",
+            file=sys.stderr,
+        )
+        return 3
     return 0
 
 
