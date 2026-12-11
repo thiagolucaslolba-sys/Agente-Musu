@@ -444,3 +444,4 @@
 - CI pós-merge: Tests #286 / run `48866586343`, evento `push`, completed/success no merge SHA `0603f271a51520c1598e9441adbad65c680accbd`; job `tests` e etapa `Run tests` concluíram success.
 - TASK-20261211-017 concluída; `CENTRAL/QUEUE.md` alterada de [~] para [x], registro M-20261211-017 incluído em `CENTRAL/MEMORY.md`. Esta PR documental separada altera somente QUEUE, MEMORY e LOG; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
 - Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+- PR documental #48 aberta sobre a base de merge `0603f271a51520c1598e9441adbad65c680accbd`; alterações limitadas a `CENTRAL/QUEUE.md`, `CENTRAL/MEMORY.md` e `CENTRAL/LOG.md`. Aguardar CI no head final e revisão de Thiago; não integrar sem novo `AUTHORIZE_MERGE` específico.
