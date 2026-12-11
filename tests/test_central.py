@@ -1145,3 +1145,74 @@ def test_central_recent_rejects_values_outside_zero_to_twenty_with_exit_two(
         error = capsys.readouterr().err
         assert "--recent" in error
         assert "invalid choice" in error
+
+def test_central_budget_usage_percentages_in_text_json_and_html(
+    tmp_path, monkeypatch
+):
+    import json
+
+    from muso.central import render_central_html, render_central_json
+
+    cases = ((0, 0), (10, 8), (1, 1))
+    expected = (0, 80, 100)
+    for (limit, uses), percentage in zip(cases, expected):
+        root = tmp_path / f"usage-{percentage}"
+        if limit == 0:
+            _write_central(
+                root,
+                "- [x] TASK-1 — Concluída\n",
+                "## M-20261211-001 — Memória\n- Status: ativo\n",
+            )
+            monkeypatch.setenv("MUSO_USAGE_FILE", str(root / "usage.json"))
+            monkeypatch.setenv("MUSO_MAX_CALLS_PER_DAY", "10")
+            monkeypatch.setenv("MUSO_MAX_INPUT_TOKENS_PER_DAY", "10")
+            monkeypatch.setenv("MUSO_MAX_OUTPUT_TOKENS_PER_DAY", "10")
+            monkeypatch.setenv("MUSO_MAX_OUTPUT_TOKENS_PER_CALL", "1")
+            monkeypatch.setenv("MUSO_QUEUE_FILE", str(root / "missing-queue.json"))
+            monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(root / "missing-reports"))
+        else:
+            _seed_central_budget(root, monkeypatch, limit=limit, uses=uses)
+
+        text_output = render_central_dashboard(root)
+        payload = json.loads(render_central_json(root))
+        html_output = render_central_html(root)
+        percentages = payload["budget"]["usage_percent"]
+
+        assert percentages == {
+            "calls": percentage,
+            "input_tokens": percentage,
+            "output_tokens": percentage,
+        }
+        expected_text = (
+            f"chamadas {percentage}%; tokens de entrada {percentage}%; "
+            f"tokens de saída {percentage}%."
+        )
+        assert expected_text in text_output
+        assert f"Uso diário de chamadas:</strong> {percentage}%" in html_output
+        assert f"Uso diário de tokens de entrada:</strong> {percentage}%" in html_output
+        assert f"Uso diário de tokens de saída:</strong> {percentage}%" in html_output
+        assert payload["schema_version"] == 1
+
+
+def test_central_budget_usage_percentage_handles_zero_limit_without_division():
+    from muso.central import _budget_usage_percentages, _format_usage_percentage
+
+    totals = {
+        "calls": 0,
+        "effective_input_tokens": 0,
+        "effective_output_tokens": 0,
+    }
+    limits = {
+        "calls_per_day": 0,
+        "input_tokens_per_day": 0,
+        "output_tokens_per_day": 0,
+    }
+
+    percentages = _budget_usage_percentages(totals, limits)
+
+    assert percentages == {
+        "calls": None,
+        "input_tokens": None,
+        "output_tokens": None,
+    }
+    assert _format_usage_percentage(percentages["calls"]) == "n/d (limite zero)"
