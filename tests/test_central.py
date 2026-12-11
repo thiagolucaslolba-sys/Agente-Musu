@@ -1366,8 +1366,8 @@ def test_central_html_is_responsive_and_readable_on_mobile(tmp_path, monkeypatch
 
     assert '<meta name="viewport" content="width=device-width, initial-scale=1">' in output
     assert "*,*::before,*::after{box-sizing:border-box}" in output
-    assert "html{max-width:100%;overflow-x:clip}" in output
-    assert "width:100%;min-width:0;max-width:900px" in output
+    assert "html{max-inline-size:100%;overflow-x:clip}" in output
+    assert "inline-size:100%;min-width:0;max-inline-size:900px" in output
     assert "grid-template-columns:minmax(0,1fr);min-width:0" in output
     assert "overflow-wrap:anywhere" in output
     assert "font-size:1rem" in output
