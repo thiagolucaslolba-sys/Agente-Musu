@@ -113,6 +113,7 @@ O comando `muso central` apresenta um resumo local do estado operacional do proj
 O painel mostra:
 
 - **Fila oficial:** contagens por estado, próxima tarefa pendente desbloqueada e tarefas bloqueadas, lidas de `CENTRAL/QUEUE.md`.
+- **Últimas tarefas concluídas:** até cinco identificadores e títulos curtos da fila oficial, preservando a ordem em que aparecem em `CENTRAL/QUEUE.md`. O painel não reproduz anotações/evidências completas; JSON expõe a lista em `recent_completed`, e texto/HTML exibem a mesma lista com escape HTML mantido.
 - **Fila local do CLI:** contagens, próxima tarefa e bloqueios de `data/queue.json` (ou do caminho definido por `MUSO_QUEUE_FILE`). É um estado auxiliar e permanece separado da fila oficial; não substitui nem altera `CENTRAL/QUEUE.md`.
 - **Memória:** título do registro mais recente de `CENTRAL/MEMORY.md` e os campos seguros de status, bloqueios e próximo passo.
 - **Orçamento:** data UTC, limites e contadores locais de chamadas/tokens. É uma leitura do ledger local, não um extrato oficial de faturamento.
