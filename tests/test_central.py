@@ -915,7 +915,7 @@ def test_central_json_always_includes_healthy_health_and_preserves_schema(
 
     assert payload["schema_version"] == 1
     assert set(payload) == {
-        "schema_version", "generated_at", "recent_completed", "queue", "local_queue", "last_memory",
+        "schema_version", "version", "generated_at", "recent_completed", "queue", "local_queue", "last_memory",
         "budget", "last_collaboration", "health",
     }
     assert payload["health"]["status"] == "healthy"
