@@ -133,9 +133,9 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Bloqueios: HTTP 403 da geração Groq no CLI local permanece sem causa confirmada; teste local sanitizado no Termux pelo fundador continua pendente; billing/cota do smoke test da Eloísa não foi consultado
 - Próximo passo: selecionar a próxima tarefa desbloqueada da QUEUE.md em ciclo separado; manter chamadas reais, credenciais e billing fora do escopo autorizado
 
-## M-20261211-003 — TASK-20261211-003: corrigir User-Agent do adaptador Groq
+## M-20261211-003 — TASK-20261211-004: corrigir User-Agent do adaptador Groq
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-003 / corrigir HTTP 403 causado por ausência de User-Agent próprio no adaptador
+- Ciclo/Tarefa: TASK-20261211-004 / corrigir HTTP 403 causado por ausência de User-Agent próprio no adaptador
 - Objetivo: enviar User-Agent estável e cobrir o cabeçalho em teste offline, sem chamada real ao provedor
 - Decisão: definir USER_AGENT = Agente-Muso/1.0 e incluí-lo no Request; preservar opt-in desativado por padrão e transporte simulado
 - Status: PR em validação; não integrada. O diagnóstico e os 134 testes locais foram relatados pelo Muse, não reproduzidos nesta sessão
