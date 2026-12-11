@@ -328,3 +328,97 @@ def test_cli_central_text_output_remains_unchanged(tmp_path, monkeypatch, capsys
 
     assert main(["central", "--root", str(tmp_path)]) == 0
     assert capsys.readouterr().out == expected
+
+
+
+def test_dashboard_shows_local_queue_separately_and_read_only(
+    tmp_path, monkeypatch
+):
+    from muso.queue import TaskQueue
+
+    central = _write_central(
+        tmp_path,
+        "- [ ] OFFICIAL-1 — Fila oficial\n- [x] OFFICIAL-2 — Concluída\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    queue_path = tmp_path / "data" / "queue.json"
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(queue_path))
+    queue = TaskQueue(queue_path)
+    first = queue.add_task("Local concluída")
+    second = queue.add_task("Local em andamento")
+    queue.add_task("Local próxima")
+    blocked = queue.add_task("Local bloqueada")
+    queue.start_next()
+    queue.complete_task(first["id"])
+    queue.start_next()
+    queue.block_task(blocked["id"], "aguardando dependência")
+
+    before = {
+        path: path.read_bytes()
+        for path in (queue_path, *central.iterdir())
+    }
+    output = render_central_dashboard(tmp_path)
+
+    assert "Fila: [ ] 0 | [~] 0 | [x] 1 | [!] 0" in output
+    assert "Fila local do CLI (JSON auxiliar; separada da fila oficial):" in output
+    assert "Contagens: pendentes 1 | em andamento 1 | concluídas 1 | bloqueadas 1." in output
+    assert f"Próxima tarefa pendente: {queue.list_tasks()[2]['id']} — Local próxima" in output
+    assert "OFFICIAL-1 — Fila oficial" in output
+    assert "Local em andamento" not in output
+    assert {
+        path: path.read_bytes()
+        for path in (queue_path, *central.iterdir())
+    } == before
+
+
+def test_dashboard_handles_absent_local_queue_without_error(tmp_path, monkeypatch):
+    _write_central(
+        tmp_path,
+        "- [ ] OFFICIAL-1 — Fila oficial\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    missing_queue = tmp_path / "data" / "queue.json"
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(missing_queue))
+
+    output = render_central_dashboard(tmp_path)
+
+    assert "Fila local do CLI (JSON auxiliar; separada da fila oficial):" in output
+    assert "- Arquivo ausente; nenhuma fila local configurada." in output
+    assert not missing_queue.exists()
+
+
+def test_dashboard_text_reuses_local_queue_summary_without_changing_json(
+    tmp_path, monkeypatch
+):
+    import json
+
+    from muso.queue import TaskQueue
+    from muso.central import render_central_json
+
+    _write_central(
+        tmp_path,
+        "- [ ] OFFICIAL-1 — Fila oficial\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    queue_path = tmp_path / "data" / "queue.json"
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(queue_path))
+    queue = TaskQueue(queue_path)
+    queue.add_task("Local próxima")
+    queue.add_task("Local segunda")
+
+    payload = json.loads(render_central_json(tmp_path))
+
+    assert payload["schema_version"] == 1
+    assert payload["queue"] == {
+        "counts": {"pending": 1, "in_progress": 0, "completed": 0, "blocked": 0},
+        "next": "OFFICIAL-1 — Fila oficial",
+        "blocked": [],
+    }
+    assert payload["local_queue"] == {
+        "counts": {"pending": 2, "in_progress": 0, "completed": 0, "blocked": 0},
+        "next": {
+            "id": queue.list_tasks()[0]["id"],
+            "title": "Local próxima",
+        },
+        "blocked": [],
+    }
