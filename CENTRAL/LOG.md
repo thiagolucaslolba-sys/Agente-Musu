@@ -232,13 +232,13 @@
 - Nenhuma chamada a provedor foi feita durante o merge/validação. Billing/cota da chamada sintética anterior da Eloísa não foi consultado; custo financeiro daquela chamada permanece não confirmado. Nenhuma credencial foi lida ou alterada, nenhum deploy ou ajuste administrativo foi realizado.
 
 
-## 2026-12-11 — TASK-20261211-003: correção do User-Agent Groq
+## 2026-12-11 — TASK-20261211-004: correção do User-Agent Groq
 
 - O Muse forneceu diagnóstico sanitizado: a mesma chave/projeto/modelo reportados responderam HTTP 200 em GET /models e POST /chat/completions quando o cliente enviou User-Agent: Agente-Muso/1.0; a chamada do adaptador sem UA próprio recebeu HTTP 403, código 1010. Nenhum segredo foi incluído no relato ou registrado aqui.
 - A evidência aponta para rejeição do cliente sem User-Agent próprio, não para chave, projeto, modelo ou payload. Trata-se de relato recebido do Muse; esta sessão não repetiu chamadas reais e não teve acesso à chave.
 - Patch mínimo em src/muso/providers/groq.py: constante USER_AGENT = Agente-Muso/1.0 e cabeçalho na requisição Chat Completions.
 - Regressão em tests/test_groq_provider.py: verifica o User-Agent no objeto urllib.request.Request usando transporte simulado. Nenhum teste automático faz rede.
 - O Muse informou que PYTHONPATH=src pytest -q passou com 134 testes localmente; esse resultado é atribuído ao relato do Muse e não foi reproduzido neste ambiente. A validação autoritativa desta branch será o GitHub Actions no head exato.
-- A fila foi atualizada para TASK-20261211-003 / PR em validação. O diagnóstico não será marcado como concluído até aprovação direta de Thiago no head exato, merge e reteste local no Windows com HTTP 200.
+- A fila foi atualizada para TASK-20261211-004 / PR em validação. O diagnóstico não será marcado como concluído até aprovação direta de Thiago no head exato, merge e reteste local no Windows com HTTP 200.
 - Nenhuma chamada real a provedor, acesso/alteração de credencial, gasto, alteração administrativa ou deploy foi realizado por esta sessão.
 - CI inicial Tests #171 / run 48808786168 falhou em tests/test_memory.py porque o campo Evidências do novo registro M-20261211-003 não continha um SHA verificável; o requisito não foi afrouxado. A memória foi corrigida para referenciar commits c79e080 (adaptador) e 75c0186 (teste); o novo head exige CI próprio.
