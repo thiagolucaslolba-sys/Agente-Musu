@@ -145,7 +145,7 @@ PYTHONPATH=src python -m muso central --root /caminho/para/Agente-Musu --html
 
 `--json` e `--html` são formatos alternativos; não podem ser usados juntos. `--output` só é válido com `--html`; quando informado, grava o HTML no caminho indicado e imprime uma confirmação curta. Sem `--output`, a saída HTML é impressa em stdout. `--root` aponta para a raiz local que contém `CENTRAL/QUEUE.md` e `CENTRAL/MEMORY.md`; não muda o diretório-base do caminho passado a `--output`. Sem `--root`, o diretório atual é usado.
 
-O HTML é estático e autocontido, sem JavaScript ou recursos externos. No topo, a seção **Saúde da central** reutiliza a mesma verificação de `muso central --check` e apresenta `healthy`, `warning` ou `unhealthy`, com motivos e avisos correspondentes. Erros de leitura do painel, uso de `--output` sem `--html` ou falhas ao gravar o arquivo retornam código de saída 2. O painel não faz sincronização com GitHub, Gmail, Issues ou outros agentes: ele apenas apresenta os dados locais disponíveis.
+A saída padrão em texto também apresenta, no topo, o estado `healthy`, `warning` ou `unhealthy`, com motivos e avisos calculados por `central_health()`, a mesma verificação usada por `muso central --check`. O resumo JSON padrão permanece inalterado. O HTML é estático e autocontido, sem JavaScript ou recursos externos; sua seção **Saúde da central** já apresenta os mesmos estados, motivos e avisos. Erros de leitura do painel, uso de `--output` sem `--html` ou falhas ao gravar o arquivo retornam código de saída 2. O painel não faz sincronização com GitHub, Gmail, Issues ou outros agentes: ele apenas apresenta os dados locais disponíveis.
 
 ### Verificação rápida de saúde — muso central --check
 

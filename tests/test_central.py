@@ -694,8 +694,8 @@ def _seed_central_budget(tmp_path, monkeypatch, *, limit, uses):
     monkeypatch.delenv("MUSO_COLLAB_REPORT_DIR", raising=False)
     _write_central(
         tmp_path,
-        "- [x] TASK-1 — Concluída\\n",
-        "## M-20261211-001 — Memória\\n- Status: ativo\\n",
+        "- [x] TASK-1 — Concluída\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
     )
     return usage_path
 
@@ -841,3 +841,55 @@ def test_central_html_health_reasons_and_warnings_are_html_escaped(
     assert "&lt;script&gt;alert(&#x27;warning&#x27;)&lt;/script&gt; &amp; aviso" in output
     assert "<img src=x" not in output
     assert "<script>" not in output
+
+
+def test_dashboard_health_healthy_is_first_and_reports_empty_reasons_and_warnings(
+    tmp_path, monkeypatch
+):
+    _write_central(
+        tmp_path,
+        "- [x] TASK-1 — Concluída\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_dashboard(tmp_path)
+
+    assert output.splitlines()[1] == "Saúde da central: healthy"
+    assert output.index("Saúde da central") < output.index("Fila:")
+    assert "Motivos:\n- Nenhum." in output
+    assert "Avisos:\n- Nenhum." in output
+
+
+def test_dashboard_health_warning_at_80_percent_shows_warnings(
+    tmp_path, monkeypatch
+):
+    _seed_central_budget(tmp_path, monkeypatch, limit=10, uses=8)
+
+    output = render_central_dashboard(tmp_path)
+
+    assert output.splitlines()[1] == "Saúde da central: warning"
+    assert "Motivos:\n- Nenhum." in output
+    assert output.count(">=80%") == 3
+    assert "Avisos:" in output
+
+
+def test_dashboard_health_blocked_official_queue_reports_unhealthy_reason(
+    tmp_path, monkeypatch
+):
+    _write_central(
+        tmp_path,
+        "- [!] TASK-1 — Aguardando autorização\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_dashboard(tmp_path)
+
+    assert output.splitlines()[1] == "Saúde da central: unhealthy"
+    assert "Motivos:\n- 1 tarefa(s) bloqueada(s) na fila oficial" in output
+    assert "Avisos:\n- Nenhum." in output
