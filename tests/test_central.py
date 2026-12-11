@@ -1355,8 +1355,8 @@ def test_central_html_is_responsive_and_readable_on_mobile(tmp_path, monkeypatch
 
     _write_central(
         tmp_path,
-        "- [x] TASK-1 — Concluída\\n",
-        "## M-20261211-001 — Memória\\n- Status: ativo\\n",
+        "- [x] TASK-1 — Concluída\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
     )
     monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
     monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
