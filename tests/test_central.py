@@ -1448,8 +1448,8 @@ def test_central_html_respects_reduced_motion_and_visible_keyboard_focus(
 
     _write_central(
         tmp_path,
-        "- [ ] TASK-A11Y — Acessibilidade\\n",
-        "## M-20261211-001 — Memória\\n- Status: ativo\\n",
+        "- [ ] TASK-A11Y — Acessibilidade\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
     )
     monkeypatch.delenv("MUSO_USAGE_FILE", raising=False)
     monkeypatch.delenv("MUSO_COLLAB_REPORT_DIR", raising=False)
