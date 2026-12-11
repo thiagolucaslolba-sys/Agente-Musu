@@ -461,3 +461,13 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: +41/-1; #403/run 48893005611 PR; merge `5ad4cad`; #404/run 48893314054 push (195). LOG.
 - Bloqueios: Nenhum.
 - Próximo passo: PR-only; D-019.
+
+## M-20261211-035 — Fechamento TASK-20261211-034
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-034 / Command Center versão.
+- Objetivo: Registrar a conclusão documental de `muso --version`/`muso -V`, versão `0.1.0` no painel e baseline operacional.
+- Decisão: PR #82 integrada por squash após revisão Muse `NO_BLOCKERS` e autorização específica do Muse sob delegação limitada D-019 de Thiago; TASK marcada [x].
+- Status: Concluída; fechamento documental separado aberto para revisão.
+- Evidências: PR #82 head `0499ff385ec1de5e8d19cb3fb45f790bd81c7e9e`; Tests #407/run `48894417376` pull_request success; merge `a7793a5d85c9544e0f6dfb52bd021aeb8e3d2e7f`; Tests #408/run `48894942285` push success no merge SHA.
+- Bloqueios: Nenhum conhecido.
+- Próximo passo: Revisar a PR documental de fechamento; não mergear sem novo `AUTHORIZE_MERGE` específico.
