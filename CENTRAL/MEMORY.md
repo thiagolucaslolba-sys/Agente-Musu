@@ -208,3 +208,14 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #31; head `2b00194cc53f239789dd5415c645a586613e79f7`; base `f234a4cdf7a98876571ec7d88db06035e32a56bf`; diff 4 arquivos, +41/-21; Tests #223 run 48842836993 success no head; squash merge `d217b2ae5319f7cc4bd5b8694c81f7f97fb1d6f9`; Tests #224 run 48843050917 push/success pós-merge; fechamento documental em PR separada
 - Bloqueios: nenhum no escopo concluído; billing/custo efetivo das chamadas de provedores citadas no estado operacional não foi auditado, portanto custo zero não está comprovado
 - Próximo passo: manter o estado operacional atualizado em futuras tarefas independentes; não ampliar escopo, permissões ou chamadas reais sem autorização específica
+
+
+## M-20261211-010 — TASK-20261211-010: fluxo ponta a ponta offline
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-010 / integração sintética plan, fila, central JSON e colaboração
+- Objetivo: provar o fluxo ponta a ponta com provedores falsos, orçamento local e relatório persistido sem prompts ou saídas
+- Decisão: preservar QUEUE.md como fila oficial e expor a fila JSON auxiliar separadamente em local_queue; nenhuma chamada real, executor, sandbox ou despacho
+- Status: em validação; PR #33 aberta; merge não autorizado
+- Evidências: src/muso/central.py; tests/test_workflow_e2e_offline.py; CENTRAL/QUEUE.md; teste usa somente provedores falsos e não ativa --save-content; CI final da PR #33 pendente
+- Bloqueios: revisão de Thiago e CI verde no head final; sem autorização de merge nesta etapa
+- Próximo passo: aguardar revisão de Thiago; integrar somente após AUTHORIZE_MERGE específico sob D-019 para PR/head/base/método exatos
