@@ -441,6 +441,6 @@
 - Testes offline adicionados: saudável, fila bloqueada, orçamento exatamente no limite, JSON com saúde e isolamento da verificação dos arquivos do painel completo.
 - PR #47: head `afe41b460165525a1bd53684f9b975898fc237e0`; base `ea04199246c9a19a2331750703d8d0f6d3b7b988`; diff 5 arquivos, +182/-3. Revisão Muse `NO_BLOCKERS`; revalidação imediata confirmou PR aberta, head/base exatos, `mergeable=true`/estado clean e Tests #285 / run `48866396205` success no head exato.
 - Squash executado com `expected_head_sha=afe41b460165525a1bd53684f9b975898fc237e0`; GitHub confirmou `merged=true`. Merge SHA `0603f271a51520c1598e9441adbad65c680accbd`; `main` confirmado nesse SHA.
-- CI pós-merge: resultado será registrado após confirmação direta do workflow de evento `push` no merge SHA.
+- CI pós-merge: Tests #286 / run `48866586343`, evento `push`, completed/success no merge SHA `0603f271a51520c1598e9441adbad65c680accbd`; job `tests` e etapa `Run tests` concluíram success.
 - TASK-20261211-017 concluída; `CENTRAL/QUEUE.md` alterada de [~] para [x], registro M-20261211-017 incluído em `CENTRAL/MEMORY.md`. Esta PR documental separada altera somente QUEUE, MEMORY e LOG; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
 - Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
