@@ -346,10 +346,11 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Próximo passo: manter o Command Center alinhado ao comportamento efetivamente implementado; novas capacidades exigem tarefa e evidência próprias.
 
 ## M-20261211-023 — Painel central: tarefas concluídas recentes
-- Entrega: painel central exibe até cinco tarefas concluídas da fila oficial em texto, JSON (`recent_completed`) e HTML; seleção das cinco mais recentes na ordem da fila; menos de cinco retorna todas; nenhuma concluída retorna lista vazia/estado vazio.
-- Segurança e operação: somente leitura; expõe identificador e título curto, sem anotações/evidências privadas; escape HTML preservado e coberto por teste.
-- Status: implementação integrada pela PR #59 após revisão Muse `NO_BLOCKERS` e autorização específica de Thiago. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
-- Evidências: PR #59, head `1804cd72e96e3d46b0cde5c5f2127978c6512efc`, base `56548f7b1051bf813086eae5ad4cadae3d4ebc63`, diff 5 arquivos (+145/-1); Tests #326 / run `48875652878` success no head exato (179 testes); squash merge SHA `fbaa30bd49fc52c1dffdfb0a2664dd6381c9214f`; main confirmado nesse SHA; Tests #327 / run `48875996467` push/success pós-merge no merge SHA.
-- Testes: mais de cinco (cinco mais recentes e ordem da fila), menos de cinco, nenhuma concluída e escape HTML malicioso.
-- Bloqueios: nenhum no escopo da entrega.
-- Próximo passo: somente novas tarefas autorizadas; ações reservadas continuam com Thiago.
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-023 / painel central com tarefas concluídas recentes
+- Objetivo: Exibir até cinco tarefas concluídas da fila oficial em texto, JSON (recent_completed) e HTML, sem conteúdo privado e em modo somente leitura
+- Decisão: Selecionar as cinco tarefas mais recentes preservando a ordem da fila; retornar todas quando houver menos de cinco e lista vazia quando não houver concluídas; limitar a identificador/título curto e manter escape HTML
+- Status: concluído e integrado pela PR #59 após revisão Muse NO_BLOCKERS e autorização específica de Thiago
+- Evidências: PR #59; head 1804cd72e96e3d46b0cde5c5f2127978c6512efc; base 56548f7b1051bf813086eae5ad4cadae3d4ebc63; Tests #326, run 48875652878, success no head exato (179 testes); squash merge fbaa30bd49fc52c1dffdfb0a2664dd6381c9214f; Tests #327, run 48875996467, push/success pós-merge no merge SHA
+- Bloqueios: nenhum no escopo da entrega
+- Próximo passo: somente novas tarefas autorizadas; ações reservadas continuam com Thiago
