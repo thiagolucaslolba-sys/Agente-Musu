@@ -200,7 +200,7 @@ def test_cli_central_json_contains_stable_safe_fields_with_records(
         """- [ ] TASK-1 — Próxima
 - [~] TASK-2 — Em andamento
 - [x] TASK-3 — Concluída
-- [!] TASK-4 — Bloqueada: aguardando revisão
+- [!] TASK-4: aguardando revisão
 """,
         """## M-20261211-001 — Memória atual
 - Status: em validação
