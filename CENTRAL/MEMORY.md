@@ -139,6 +139,6 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Objetivo: enviar User-Agent estável e cobrir o cabeçalho em teste offline, sem chamada real ao provedor
 - Decisão: definir USER_AGENT = Agente-Muso/1.0 e incluí-lo no Request; preservar opt-in desativado por padrão e transporte simulado
 - Status: PR em validação; não integrada. O diagnóstico e os 134 testes locais foram relatados pelo Muse, não reproduzidos nesta sessão
-- Evidências: relato sanitizado de 2026-12-11: com UA próprio GET /models e POST /chat/completions retornaram HTTP 200; sem UA próprio o adaptador recebeu HTTP 403 / código 1010; modelo reportado: openai/gpt-oss-20b; teste atualizado em tests/test_groq_provider.py
+- Evidências: relato sanitizado de 2026-12-11: com UA próprio GET /models e POST /chat/completions retornaram HTTP 200; sem UA próprio o adaptador recebeu HTTP 403 / código 1010; modelo reportado: openai/gpt-oss-20b; código commit c79e080; teste commit 75c0186 em tests/test_groq_provider.py
 - Bloqueios: CI do novo head e revisão da PR pendentes; diagnóstico só fecha após aprovação direta de Thiago no head exato, merge e reteste local Windows com HTTP 200
 - Próximo passo: validar Actions no SHA exato, obter revisão independente e aguardar aprovação de Thiago; não acessar nem solicitar credenciais, não fazer chamada real nesta sessão
