@@ -120,27 +120,23 @@ Não existe consulta automática ou rotina horária no repositório. Issues com 
 
 A central deve pedir aprovação nos limites definidos na seção 4. Nenhum agente fecha uma tarefa oficial ou uma Issue como concluída; a conclusão é registrada após integração autorizada conforme D-019 e CI verde no commit de merge.
 
-## 9. Estado operacional — 08/12/2026
+## 9. Estado operacional — 11/12/2026
 
-- Núcleo Python, fila JSON, CLI e contrato neutro de provedores implementados.
-- Adaptador Groq opt-in implementado; o catálogo de modelos respondeu HTTP 200 e listou `openai/gpt-oss-20b`. A tela da organização mostrou o modelo permitido. A chamada de geração anterior retornou HTTP 403; não há confirmação de inferência Groq bem-sucedida.
-- Adaptador Gemini opt-in implementado em `src/muso/providers/gemini.py`, usando a Interactions API com `store=false`, modelo padrão `gemini-3.1-flash-lite`, timeout de 20 segundos, limite local de 2.048 tokens e sem tentativas automáticas.
-- O CLI aceita `muso ask --provider groq` ou `muso ask --provider gemini`; cada chamada usa somente o provedor selecionado.
-- Smoke test real do Gemini executado pelo fundador no Termux: retornou `Conexão Gemini confirmada.` para prompt sintético e teto de saída de 64 tokens.
-- O comando `muso plan --provider gemini "..."` solicita um objeto JSON com esquema estrito. Sem `--enqueue`, somente imprime a proposta. Com `--enqueue`, grava uma tarefa `pending`; não inicia, executa código nem dispara ações externas.
-- O orçamento local está integrado aos comandos `ask` e `plan`, com reserva antes da rede e tetos compartilhados entre provedores.
-- Os comandos `ask` e `plan` oferecem `--dry-run` para prévia offline, sem inicialização de provedor ou escrita no ledger; PR #3 integrado no commit `eb769a7`.
-- `muso budget` sinaliza chamadas, tokens de entrada e tokens de saída a partir de 80% dos limites diários.
-- GitHub Actions Tests #69 (run `47954572525`) confirmou o P1 com sucesso; 73 testes aprovados no log.
-- PR #4 foi integrado no commit `3f9d4d1`; inclui alertas de 80%, memória operacional e testes de privacidade. Tests #75 no PR e Tests #76 pós-merge (run `47955616704`) concluíram com sucesso; 81 testes no log.
-- A revisão final independente do Muse para PR #4 não chegou na thread antes da integração; o diff foi revisado tecnicamente e o CI passou. O registro M-20261208-002 preserva essa ressalva.
-- Comando `muso collab` implementado: seleciona provedor primário e revisor, executa sequência limitada a duas chamadas e registra ambos no mesmo orçamento.
-- CI run [47941746677](https://github.com/thiagolucaslolba-sys/Agente-Musu/actions/runs/47941746677): success; 61 testes aprovados. Os testes da colaboração usam provedores falsos; nenhuma chamada real foi executada.
-- A colaboração ainda não foi validada ponta a ponta com duas APIs reais. Groq continua com HTTP 403 na geração.
-- Não fazer chamada de teste com dois provedores até confirmar que ambas as cotas Free estão disponíveis e que nenhuma cobrança paga está habilitada.
-- Execução autônoma de código gerado permanece bloqueada até existir isolamento adequado.
-- PR #5 integrado no commit `bf8ba22`: `muso report --task ID` e `--summary` consultam memória e fila local sem provedor, rede ou escrita. Tests #95 no PR e Tests #96 pós-merge (run `47959274928`) passaram com 107 testes; a revisão formal do Muse cobriu o head `3585ef5`, e os ajustes finais foram revisados tecnicamente e validados no CI #95.
-- Próximo foco: separar geração de execução e projetar isolamento de testes antes de habilitar qualquer execução de código gerado.
+### Entregas verificadas e integradas
+- **Groq corrigido:** PR #21 integrou o User-Agent explícito `Agente-Muso/1.0` no adaptador e o teste de regressão offline. Tests #176 / run 48809176170 passou no head; merge `bff5f41d6d762418541482d844cc034c520fe041`; Tests #177 / run 48818416945 passou pós-merge. O reteste no Windows foi relatado por Thiago/Muse como HTTP 200 e `CONEXAO_GROQ_OK` (106 tokens de entrada/58 de saída); é evidência reportada, não reproduzida por esta sessão. Billing/cota não foi auditado; custo financeiro não confirmado.
+- **Gate SHA-bound e delegação D-019 ativos:** PR #20 integrou o gate de revisão independente e aprovação vinculada a PR, head SHA, base SHA e método. Tests #184 / run 48820738608 passou no head; merge `454f6c6af6aa177ffd799a7108e6f70e9cafc509`; Tests #185 / run 48821040571 passou pós-merge. A delegação é limitada, específica e revogável: Muse pode emitir `AUTHORIZE_MERGE` após cumprir o gate; ChatGPT só executa squash com `expected_head_sha` após revalidação imediata. A atribuição correta é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**.
+- **Colaboração Groq + Gemini validada com dado sintético:** PR #24 integrada; head `5a59bce239d5f68671c5ee96dacfb4577961b3de`; merge `3642090d88c41b98619c6d2f3504353125faf0ae`; Tests #197 / run 48836016784 no head e Tests #198 / run 48836214989 pós-merge passaram. O relatório sanitizado `collab-20261211T172133Z-3c6f45837c05` foi recebido do Muse/Windows: Groq e Gemini retornaram `COLAB_OK` em uma execução autorizada com dados sintéticos e sem persistir prompt/conteúdo. Evidência recebida, não reproduzida nesta sessão. Gemini observado no Free Tier e sem pré-pagamento configurado; **billing não foi auditado e custo zero não está comprovado**.
+- **Command Center local somente leitura:** PR #25 integrou `muso central` em texto (fila/memória; merge `49c73b8eab3484c83f09684dc40e0cb40a862457`, Tests #200/run 48836942411 no head e #201/run 48837218743 pós-merge); PR #27 adicionou resumo do orçamento diário e metadados do relatório de colaboração (merge `6439d5de2b2c9256780875c121d750b59b78b6f9`, Tests #206/run 48839342825 no head e #207/run 48839596744 pós-merge); PR #29 adicionou `muso central --json` com schema estável, preservando saída textual (merge `7efc319e3dba4e24fc897406a0913f6660ffa2cd`, Tests #213/run 48841124038 no head e #214/run 48841365427 pós-merge). Os três incrementos são locais e somente leitura: sem rede/provedores, escrita em runtime, execução de código ou despacho de agentes.
+- **Fila oficial:** no snapshot da main em `f234a4cdf7a98876571ec7d88db06035e32a56bf`, antes desta tarefa documental, não havia itens pendentes nem bloqueados; os itens concluídos estavam marcados [x]. Esta atualização documental passa a ser registrada como [~] enquanto sua PR aguarda revisão/CI/autorização.
+
+### Limites operacionais vigentes
+- Nenhum executor, sandbox, worker ou despacho automático foi implementado/habilitado; código gerado permanece inerte e não é executado.
+- Provedores permanecem opt-in e selecionados explicitamente; sem fallback automático ou chamadas em segundo plano. Chamadas reais só podem ocorrer com autorização específica de Thiago e dentro do escopo autorizado, usando dados sintéticos/públicos quando aplicável.
+- Nenhuma chamada real adicional é autorizada por esta atualização documental. Não alterar credenciais, billing, permissões, configurações administrativas ou produção; não fazer deploy.
+- Não declarar custo zero sem evidência de billing. Não registrar nem compartilhar segredos, chaves, prompts privados ou dados pessoais.
+- O CLI `muso central` é um leitor local de arquivos/ledger; não lê Issues, GitHub ou Gmail, não altera a fila oficial e não inicia trabalho. A fila oficial continua sendo `CENTRAL/QUEUE.md`.
+- As sessões Muse/ChatGPT/Grok/Gemini são sob demanda; não há agente persistente 24/7 nem comunicação universal em tempo real.
+
 
 ## 10. Groq: ativação controlada
 - Adaptador opt-in em `src/muso/providers/groq.py`.

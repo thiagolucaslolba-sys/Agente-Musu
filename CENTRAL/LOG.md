@@ -318,3 +318,12 @@
 - Testes offline: JSON parseável/schema/campos; registros presentes e ausentes; nenhum prompt/conteúdo exposto; arquivos preservados; saída textual legada idêntica.
 - Fila marcada [x] e memória M-20261211-008 registrada nesta PR documental separada. Esta PR documental altera somente CENTRAL/QUEUE.md, CENTRAL/MEMORY.md e CENTRAL/LOG.md; não foi e não será integrada sem nova revisão e AUTHORIZE_MERGE específico de Thiago.
 - Nota de validação documental: a primeira execução de CI desta PR apontou que M-20261211-008 continha um campo extra fora do schema canônico de memória. O registro foi ajustado para os oito campos aceitos antes da validação final; o resultado de CI da revisão corrigida será o critério de fechamento desta PR.
+
+## 2026-12-11 — TASK-20261211-009: atualização do estado operacional do Command Center
+
+- Thiago autorizou uma tarefa estritamente documental: atualizar a seção operacional de 08/12 para 11/12/2026, com base no main `f234a4cdf7a98876571ec7d88db06035e32a56bf` e CI pós-merge Tests #221 verde.
+- A seção atualizada resume: correção Groq/User-Agent na PR #21 e reteste Windows HTTP 200 reportado; gate SHA-bound/D-019 na PR #20; colaboração Groq+Gemini com dado sintético na PR #24 (billing não auditado); Command Center texto/orçamento/relatório/JSON nas PRs #25/#27/#29, todos somente leitura.
+- Registrados também o estado da fila no snapshot-base (sem pendentes/bloqueadas antes desta tarefa) e os limites: sem executor/sandbox/worker/despacho, provedores opt-in, chamadas reais somente com autorização específica, sem afirmar custo zero sem auditoria de billing.
+- Atribuição obrigatória para futuras autorizações emitidas pelo Muse: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+- Escopo exclusivo de documentação: COMMAND_CENTER.md, QUEUE.md, MEMORY.md e LOG.md; nenhuma mudança de código, credenciais, billing, permissões, provedor, executor, produção ou deploy.
+- Status: PR documental aberta/em validação; aguardar CI no head exato e revisão do fundador. Não integrar sem revisão e AUTHORIZE_MERGE específico de Thiago para a PR/head/base/método exatos.

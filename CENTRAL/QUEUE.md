@@ -81,3 +81,7 @@ Não apagar itens concluídos. Registrar novas tarefas no final.
 ## Command Center — saída JSON
 
 - [x] [TASK-20261211-007] Adicionar `muso central --json` com o mesmo resumo do painel texto em JSON estável (`schema_version`, `queue.counts/next/blocked`, `last_memory`, `budget`, `last_collaboration`), somente leitura e sem conteúdo/prompt; saída textual padrão preservada. PR #29 integrada por squash no commit `7efc319e3dba4e24fc897406a0913f6660ffa2cd`; head `44652addd0379a45277836bed47e2cfecfc7c46b`, base `ccbb0776e73168e1e28c7c870efaf4a75a163dc9`; diff 4 arquivos, +312/-2. Revisão independente Muse `NO_BLOCKERS`; `AUTHORIZE_MERGE` específico do Muse sob delegação limitada D-019 de Thiago para PR #29/head/base/método squash; merge executado com `expected_head_sha` e GitHub confirmou `merged=true`. Tests #213 / run `48841124038` success no head exato; Tests #214 / run `48841365427` push/success pós-merge no SHA de merge. Testes offline cobrem JSON válido/schema, registros presentes/ausentes, ausência de conteúdo, leitura sem mutações e compatibilidade textual. Sem rede/provedores, escrita em runtime, execução ou despacho.
+
+## Atualização do estado operacional
+
+- [~] [TASK-20261211-009] Atualizar o estado operacional do Command Center para 11/12/2026 — PR #31 aberta para revisão; somente documentação, sem alteração de código, configuração, provedor, credencial, billing, executor ou deploy. Base `f234a4cdf7a98876571ec7d88db06035e32a56bf`; aguarda CI no head exato e revisão/`AUTHORIZE_MERGE` específico de Thiago.
