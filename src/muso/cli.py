@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Sequence
 
 from .budget import UsageBudget, UsageBudgetError, estimate_input_tokens
+from .central import CentralReadError, render_central_dashboard
 from .collaboration_report import (
     MAX_SAVED_OUTPUT_CHARS,
     CollaborationReportError,
@@ -144,6 +145,13 @@ def _build_parser() -> argparse.ArgumentParser:
 
     commands.add_parser("status", help="Mostra o resumo da fila.")
     commands.add_parser("budget", help="Mostra o orçamento local diário de chamadas e tokens.")
+
+    central_parser = commands.add_parser(
+        "central", help="Mostra um painel local e somente leitura da fila e memória oficiais."
+    )
+    central_parser.add_argument(
+        "--root", default=".", help="Raiz local do repositório (padrão: diretório atual)."
+    )
 
     report_parser = commands.add_parser(
         "report", help="Mostra um relatório local e somente leitura de uma tarefa."
@@ -481,6 +489,14 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
+
+    if args.command == "central":
+        try:
+            print(render_central_dashboard(args.root))
+            return 0
+        except CentralReadError as exc:
+            print(f"Erro na central: {exc}", file=sys.stderr)
+            return 2
 
     if args.command == "report":
         try:
