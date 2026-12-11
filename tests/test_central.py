@@ -1305,7 +1305,7 @@ def test_central_html_health_and_budget_colors_follow_three_health_states(
         assert output.count(f"background:{color}") >= 1
         assert output.count('role="progressbar"') == 3
         assert output.count('aria-valuetext="') == 3
-        assert output.count(f">{percentage}%</p>") >= 3
+        assert output.count(f"</strong> {percentage}%</p>") == 3
         assert "<script" not in output.lower()
         assert "http://" not in output.lower()
         assert "https://" not in output.lower()
