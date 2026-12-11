@@ -216,7 +216,7 @@ def test_cli_central_json_contains_stable_safe_fields_with_records(
     reservation = budget.reserve("groq", "system", "private prompt sentinel", 40)
     budget.record_result(reservation, input_tokens=12, output_tokens=18)
 
-    report = new_collaboration_report("groq", "gemini", 64)
+    report = new_collaboration_report("groq", "gemini", 64, save_content=True)
     report["finished_at"] = utc_timestamp()
     report["status"] = "completed"
     report["primary"].update(
