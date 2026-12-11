@@ -560,3 +560,14 @@
 - CI pós-merge: Tests #360 / run 48883180790, evento push, completed/success no merge SHA 632199cccb07edaf0caa85f7771be8b1eef6a305; job tests e etapa Run tests concluíram success (189 testes).
 - TASK-20261211-028 concluída; CENTRAL/QUEUE.md alterada de [~] para [x], registro M-20261211-028 incluído em CENTRAL/MEMORY.md. Esta PR documental separada altera somente QUEUE, MEMORY e LOG; não integrar sem novo AUTHORIZE_MERGE específico para PR/head/base/método.
 - Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok.
+
+
+## 2026-12-11 — Fechamento da TASK-20261211-029 / PR #71
+
+- Implementação: painel HTML acompanha a preferência do sistema por tema escuro via `prefers-color-scheme: dark`; contraste de texto, texto secundário, superfícies, bordas e trilhas de progresso ajustados; cores semânticas de saúde e barras preservadas nos dois temas. CSS inline, sem JavaScript/recursos externos; README atualizado.
+- Testes offline: verificam a media query, tokens de contraste do tema escuro, cores de healthy/warning/unhealthy e barras, e ausência de scripts/URLs externas.
+- PR #71: head `ac5a93a2f566727e46d8b5d96dd7f6429a805b4e`; base `df5ab2d1c73b4f63672e094340d992841d8f6e1c`; diff 4 arquivos (+59/-11). Revisão Muse `NO_BLOCKERS`; revalidação imediata confirmou PR aberta, head/base exatos, `mergeable=true` e Tests #372 / run `48884602594` completed/success no head exato (190 testes).
+- Squash executado com `expected_head_sha=ac5a93a2f566727e46d8b5d96dd7f6429a805b4e`; GitHub confirmou `merged=true`. Merge SHA `75205eced48d88baca257d3431d3af61d3603c9b`; PR #71 fechada e integrada na `main`.
+- CI pós-merge: Tests #373 / run `48884864797`, evento `push`, completed/success no merge SHA `75205eced48d88baca257d3431d3af61d3603c9b`; job `tests` e etapa `Run tests` concluíram success (193 testes).
+- TASK-20261211-029 concluída; `CENTRAL/QUEUE.md` alterada de [~] para [x], registro M-20261211-029 incluído em `CENTRAL/MEMORY.md`. Esta PR documental separada altera somente QUEUE, MEMORY e LOG; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok.
