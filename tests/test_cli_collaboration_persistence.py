@@ -238,7 +238,7 @@ def test_collab_fails_closed_when_initial_report_cannot_be_saved(
     output = capsys.readouterr()
     assert exc.value.code == 2
     assert provider_calls == []
-    assert "Nenhum provedor foi chamado" in output.err
+    assert "nenhum provedor foi chamado" in output.err.lower()
     assert "AVISO: relatório" in output.err
 
 
@@ -286,4 +286,4 @@ def test_collab_does_not_call_primary_without_reserved_checkpoint(
     assert report["status"] == "in_progress"
     assert report["primary"]["status"] == "not_started"
     assert "A reserva local foi mantida" in output.err
-    assert "Nenhum provedor foi chamado" in output.err
+    assert "nenhum provedor foi chamado" in output.err.lower()
