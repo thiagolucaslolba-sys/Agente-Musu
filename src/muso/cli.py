@@ -308,6 +308,7 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
             primary_request.user_prompt,
             primary_request.max_output_tokens,
         )
+        report["primary"]["reserved_output_tokens"] = primary_request.max_output_tokens
     except (ProviderError, UsageBudgetError, ValueError) as exc:
         report["primary"]["status"] = (
             "blocked" if isinstance(exc, UsageBudgetError) else "failed"
@@ -400,6 +401,7 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
             reviewer_request.user_prompt,
             reviewer_request.max_output_tokens,
         )
+        report["reviewer"]["reserved_output_tokens"] = reviewer_request.max_output_tokens
     except (ProviderError, UsageBudgetError, ValueError) as exc:
         report["reviewer"]["status"] = (
             "blocked" if isinstance(exc, UsageBudgetError) else "failed"
