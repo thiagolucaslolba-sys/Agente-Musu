@@ -144,9 +144,9 @@ Uma mensagem sem evidência pode confirmar recebimento, mas não pode declarar u
 Aplicar [CHANGE_REVIEW_GATE.md](CHANGE_REVIEW_GATE.md) a toda mudança. Handoff para revisão deve identificar PR, tarefa, head SHA, base SHA e diff. Qualquer alteração do head/base invalida parecer e CI anteriores. A revisão deve registrar bloqueadores ou NO_BLOCKERS no SHA exato. A integração exige CI verde nesse mesmo SHA, diff correto, base atualizada, mergeability limpa e decisão específica de integração; quando a delegação operacional estiver vigente, Muse pode autorizar somente PR/SHA/base exatos e ChatGPT pode fazer squash com `expected_head_sha`. Sem autorização específica, HOLD. Nunca push direto em `main`.
 
 
-## 11. Escopo das filas — alinhamento proposto à Orquestra v1.2
+## 11. Escopo das filas — D-020
 
-A [Central de Execução — Orquestra Empresarial](https://app.notion.com/p/433800dda6bb81ffae59daa1fc77099c) e o contrato vigente de comunicação definem Linear como registro canônico para trabalho global/cross-agent. `CENTRAL/QUEUE.md` continua sendo a fila oficial do Muso somente para tarefas exclusivas deste repositório; isso preserva o escopo local de D-016.
+A [Central de Execução — Orquestra Empresarial](https://app.notion.com/p/433800dda6bb81ffae59daa1fc77099c) e o contrato vigente de comunicação definem Linear como registro canônico para trabalho global/cross-agent. D-020 formaliza que a expressão “fila única” em D-016 se limita ao backlog local do Muso: `CENTRAL/QUEUE.md` não registra estado global.
 
 - Uma tarefa global/cross-agent tem um único issue Linear e mantém o mesmo `task_id` em todos os handoffs.
 - `CENTRAL/QUEUE.md` pode incluir apenas uma referência sem marcador de estado para o mesmo issue; não duplicar status, prioridade, autorização nem critérios de aceite globais.
