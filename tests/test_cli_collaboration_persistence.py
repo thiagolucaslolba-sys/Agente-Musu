@@ -51,7 +51,7 @@ def test_collab_persists_metadata_without_prompt_or_outputs(monkeypatch, tmp_pat
         "--primary", "gemini",
         "--reviewer", "groq",
         "--max-output-tokens", "64",
-        "--task-id", "TASK-20261210-004",
+        "--task-id", "TASK-20261210-006",
     ])
 
     captured = capsys.readouterr()
@@ -64,7 +64,7 @@ def test_collab_persists_metadata_without_prompt_or_outputs(monkeypatch, tmp_pat
     assert "Análise privada de saída." not in raw
     assert "Revisão privada de saída." not in raw
     assert report["status"] == "completed"
-    assert report["task_id"] == "TASK-20261210-004"
+    assert report["task_id"] == "TASK-20261210-006"
     assert report["primary"]["reported_input_tokens"] == 13
     assert report["reviewer"]["reported_output_tokens"] == 7
     assert report["primary_output"] is None
