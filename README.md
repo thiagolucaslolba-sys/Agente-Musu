@@ -147,6 +147,17 @@ PYTHONPATH=src python -m muso central --root /caminho/para/Agente-Musu --html
 
 O HTML é estático e autocontido, sem JavaScript ou recursos externos. Erros de leitura do painel, uso de `--output` sem `--html` ou falhas ao gravar o arquivo retornam código de saída 2. O painel não faz sincronização com GitHub, Gmail, Issues ou outros agentes: ele apenas apresenta os dados locais disponíveis.
 
+### Verificação rápida de saúde — muso central --check
+
+O modo --check consulta somente a fila oficial CENTRAL/QUEUE.md e o ledger local de orçamento. Imprime um resumo curto e retorna código 0 quando não há tarefas [!] bloqueadas e chamadas/tokens permanecem abaixo de 100% dos respectivos limites diários. Retorna código 1 quando existe tarefa bloqueada ou qualquer limite diário de chamadas, tokens de entrada ou tokens de saída está em 100% ou mais. Arquivos ausentes ou inválidos geram erro de leitura e código 2.
+
+```bash
+PYTHONPATH=src python -m muso central --check
+PYTHONPATH=src python -m muso central --check --json
+```
+
+Com --json, o painel JSON existente recebe também o campo health, com ok, status, reasons, quantidade de tarefas bloqueadas e uso/limite de chamadas e tokens. Sem --check, as saídas textuais e JSON permanecem inalteradas. --check não acessa rede, não escreve arquivos, não executa código nem despacha tarefas/agentes; não pode ser combinado com --html.
+
 ## Trabalhar pelo celular
 
 Abra a [Central de comando (Issue #2)](https://github.com/thiagolucaslolba-sys/Agente-Musu/issues/2) para ter um ponto de entrada. Crie uma Issue usando o formulário **Nova tarefa para o Muso** para registrar solicitações; essas Issues são apenas uma entrada de solicitações e não são consultadas automaticamente pelo código do repositório. Este repositório não consulta Issues uma vez por hora nem avança a fila por conta própria. O workflow Tests é acionado por `push`, `pull_request` e `workflow_dispatch`, não por `schedule`. Qualquer automação agendada do ChatGPT ou de outra plataforma é externa ao repositório; sua existência, agenda e escopo devem ser verificados na plataforma que a administra. Consulte a [fila oficial](CENTRAL/QUEUE.md) e a aba **Actions** para acompanhar os testes.
