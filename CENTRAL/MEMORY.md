@@ -235,10 +235,9 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 ## M-20261211-012 — TASK-20261211-012: saída HTML estática do Command Center
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-20261211-012 / adicionar muso central --html
-- Objetivo: gerar painel HTML estático autocontido com a mesma informação essencial da central, preservando fila oficial/local separadas e sem expor prompts ou conteúdo de colaboração
-- Decisão: CSS inline; nenhum JavaScript, rede ou recurso externo; escapar todo texto dinâmico com html.escape; somente leitura; preservar as saídas textual e JSON
-- Status: concluído; PR #37 integrada por squash após revisão Muse NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago. Thiago emitiu a autorização explícita para PR #37, head/base e método squash indicados.
-- Evidências: PR #37; head e0e0172c3384eeb0bdf75c3d50676da4d66b1de0; base 4def23dd547e8d51eb50d9a5b916ab40bb3e196f; diff 4 arquivos, +255/-3; src/muso/central.py, src/muso/cli.py, tests/test_central.py, CENTRAL/QUEUE.md; Tests #252 / run 48851573677 completed/success no head exato (151 testes); squash merge 133a829e6d8e0f0c22b385b408ab5baf361b61f4; Tests #253 / run 48851919618, evento push, completed/success no commit de merge.
-- Revisão e autorização: Muse NO_BLOCKERS; AUTHORIZE_MERGE emitido pelo Muse sob delegação limitada D-019 de Thiago; Thiago autorizou explicitamente o merge da PR #37.
-- Bloqueios: nenhum no escopo concluído; a PR documental de fechamento é separada e não deve ser integrada sem novo AUTHORIZE_MERGE específico para ela.
-- Próximo passo: manter testes e três formatos de saída consistentes; não ampliar escopo para rede, provedores, execução ou despacho sem autorização específica.
+- Objetivo: gerar painel HTML estático autocontido com fila oficial e local separadas, última memória, orçamento e metadados da colaboração sem prompts ou conteúdo
+- Decisão: CSS inline; sem JavaScript, rede ou recursos externos; escapar texto dinâmico com html.escape; somente leitura; preservar saídas textual e JSON
+- Status: concluído; PR #37 integrada por squash após revisão Muse NO_BLOCKERS e autorização de merge emitida pelo Muse sob delegação limitada D-019 de Thiago; Thiago também autorizou explicitamente PR #37, head/base e método squash
+- Evidências: PR #37; head e0e0172c3384eeb0bdf75c3d50676da4d66b1de0; base 4def23dd547e8d51eb50d9a5b916ab40bb3e196f; diff 4 arquivos, +255/-3; Tests #252/run 48851573677 success no head exato, 151 testes; squash merge 133a829e6d8e0f0c22b385b408ab5baf361b61f4; CI pós-merge Tests #253/run 48851919618 push/success no commit de merge
+- Bloqueios: nenhum no escopo técnico concluído; fechamento documental em PR #38, ainda sujeito à revisão e autorização específica de Thiago
+- Próximo passo: revisar a PR documental #38; não integrar sem novo AUTHORIZE_MERGE específico para a PR, head, base e método exatos
