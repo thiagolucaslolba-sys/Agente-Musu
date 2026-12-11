@@ -421,3 +421,14 @@
 - CI pós-merge: Tests #274 / run 48856991209, evento push, completed/success no merge SHA; job `tests` e etapa `Run tests` success, 157 testes.
 - TASK-20261211-015 concluída; fila oficial alterada de [~] para [x], registro M-20261211-015 atualizado. Fechamento documental seguirá em PR separada e não será integrada sem novo AUTHORIZE_MERGE específico.
 - Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+
+
+## 2026-12-11 — Fechamento da TASK-20261211-016 / PR #45
+
+- Escopo documental: README.md descreve `muso central` em texto, `--json`, `--html`, `--html --output CAMINHO` e `--root`; registra fila oficial e fila local separadas, memória, orçamento, metadados da última colaboração sem conteúdo, somente leitura e ausência de rede. Exemplos conferidos contra o parser atual; sem promessas além do implementado.
+- PR #45: head `1db8342ad9d712de73379f0fa085eda278d2ecc4`, base `8af5895d4ce61c5fbaf92f7dbd0bddf77d5dfea8`, diff 2 arquivos, +43/-0. Revisão Muse `NO_BLOCKERS`; autorização específica para squash após revalidação imediata.
+- Revalidação: PR #45 aberta, head/base exatos, `mergeable=true`, compare 2 commits ahead / 0 behind; Tests #278 / run `48860264478` completed/success no head exato, job `tests` e etapa `Run tests` success (160 testes).
+- Squash executado com `expected_head_sha=1db8342ad9d712de73379f0fa085eda278d2ecc4`; GitHub confirmou `merged=true`. Merge SHA `48abf71f32e02344486f88b84d25c7a5ae6c1458`; PR #45 fechada/merged.
+- CI pós-merge: Tests #279 / run `48860461118`, evento `push`, completed/success no merge SHA; job `tests` e etapa `Run tests` success (160 testes).
+- TASK-20261211-016 concluída: fila oficial alterada de [~] para [x]; registro M-20261211-016 adicionado à MEMORY.md. Esta atualização de fechamento é documental e permanece em PR separada; não integrar sem novo AUTHORIZE_MERGE específico para PR/head/base/método.
+- Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.

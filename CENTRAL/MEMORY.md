@@ -273,3 +273,14 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #43; head `d251f1114faa9ca052801806e08530caf65f3b0e`; base `cf9c048287f6830c8a20dbde0ff7fef8d4ea33c2`; diff 5 arquivos, +90/-1; Tests #273 / run 48856825715 success no head exato (157 testes); merge SHA `3edbdea12bc74a0b18b3e5bbf5da732d68a596f6`; Tests #274 / run 48856991209 push/success pós-merge no merge SHA (157 testes)
 - Bloqueios: nenhum no escopo concluído
 - Próximo passo: manter comportamento offline e preservar o gate D-019; qualquer evolução futura segue tarefa/PR separada. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
+
+
+## M-20261211-016 — TASK-20261211-016: documentação do painel central no README
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-016 / documentar o painel local `muso central`
+- Objetivo: explicar formatos texto, JSON e HTML, gravação HTML em arquivo, `--root`, dados exibidos e limites reais do painel
+- Decisão: documentar somente comportamento verificado no CLI; distinguir fila oficial Markdown da fila local JSON e explicitar somente leitura/sem rede, sem provedores, prompts ou conteúdo de colaboração
+- Status: concluído; PR #45 integrada por squash após revisão Muse `NO_BLOCKERS` e autorização específica. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
+- Evidências: PR #45; head `1db8342ad9d712de73379f0fa085eda278d2ecc4`; base `8af5895d4ce61c5fbaf92f7dbd0bddf77d5dfea8`; diff 2 arquivos, +43/-0; Tests #278 / run 48860264478 success no head exato (160 testes); merge SHA `48abf71f32e02344486f88b84d25c7a5ae6c1458`; Tests #279 / run 48860461118 push/success pós-merge no merge SHA (160 testes)
+- Bloqueios: nenhum no escopo concluído
+- Próximo passo: manter o README alinhado ao comportamento implementado; qualquer alteração futura exige tarefa/PR própria e segue o gate D-019

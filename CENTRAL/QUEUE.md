@@ -62,7 +62,7 @@ Esta regra é prospectiva. Itens `[x]` históricos preservam o status e as evid�
 
 Não apagar itens concluídos. Registrar novas tarefas no final.
 
-- [~] [TASK-20261211-016] Documentar no README o painel central `muso central` (texto, `--json`, `--html`, `--html --output`, `--root`), os dados exibidos e os limites somente leitura/sem rede. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. PR documental aberta para revisão; manter em validação até revisão, CI no head exato e autorização específica de merge.
+- [x] [TASK-20261211-016] Documentar no README o painel central `muso central` (texto, `--json`, `--html`, `--html --output`, `--root`), os dados exibidos e os limites somente leitura/sem rede. Concluída pela PR #45 integrada por squash após revisão Muse `NO_BLOCKERS` e autorização específica. PR #45: head `1db8342ad9d712de73379f0fa085eda278d2ecc4`, base `8af5895d4ce61c5fbaf92f7dbd0bddf77d5dfea8`, diff 2 arquivos, +43/-0; Tests #278 / run `48860264478` success no head exato (160 testes); merge SHA `48abf71f32e02344486f88b84d25c7a5ae6c1458`; Tests #279 / run `48860461118` push/success pós-merge no merge SHA (160 testes). Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
 
 
 ## Comunicação e coordenação
