@@ -756,8 +756,8 @@ def test_central_html_health_section_is_first_and_reports_healthy(
 
     _write_central(
         tmp_path,
-        "- [x] TASK-1 — Concluída\\n",
-        "## M-20261211-001 — Memória\\n- Status: ativo\\n",
+        "- [x] TASK-1 — Concluída\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
     )
     monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
     monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
@@ -795,8 +795,8 @@ def test_central_html_health_section_reports_blocked_queue_as_unhealthy(
 
     _write_central(
         tmp_path,
-        "- [!] TASK-1 — Aguardando autorização\\n",
-        "## M-20261211-001 — Memória\\n- Status: ativo\\n",
+        "- [!] TASK-1 — Aguardando autorização\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
     )
     monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
     monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
@@ -816,8 +816,8 @@ def test_central_html_health_reasons_and_warnings_are_html_escaped(
 
     _write_central(
         tmp_path,
-        "- [x] TASK-1 — Concluída\\n",
-        "## M-20261211-001 — Memória\\n- Status: ativo\\n",
+        "- [x] TASK-1 — Concluída\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
     )
     monkeypatch.setattr(
         central_module,

@@ -615,7 +615,7 @@ def render_central_html(root: str | Path = ".") -> str:
         ".health-warning{border-left:5px solid #b7791f}.health-unhealthy{border-left:5px solid #c53030}</style>\n</head>\n<body>\n"
         "<main><header><h1>Central do Agente Muso</h1>"
         "<p class=\"muted\">Resumo local • somente leitura • sem conteúdo de prompts</p></header>"
-        f"<section class="health health-{esc(health['status'])}"><h2>Saúde da central</h2>"
+        f"<section class=\"health health-{esc(health['status'])}\"><h2>Saúde da central</h2>"
         f"<p><strong>Estado:</strong> {esc(health['status'])}</p>"
         f"<h3>Motivos</h3><ul>{''.join(item('Motivo', reason) for reason in health['reasons']) or '<li>Nenhum.</li>'}</ul>"
         f"<h3>Avisos</h3><ul>{''.join(item('Aviso', warning) for warning in health['warnings']) or '<li>Nenhum.</li>'}</ul></section>"
