@@ -83,7 +83,9 @@ class UsageBudget:
         self._clock = clock or (lambda: datetime.now(timezone.utc))
 
     @classmethod
-    def from_environment(cls) -> "UsageBudget":
+    def from_environment(
+        cls, *, storage_path: str | Path | None = None
+    ) -> "UsageBudget":
         """Build the local budget from safe numeric environment settings."""
         def read_limit(name: str, default: int) -> int:
             raw = os.getenv(name, str(default)).strip()
@@ -103,7 +105,9 @@ class UsageBudget:
                 "MUSO_MAX_OUTPUT_TOKENS_PER_CALL", 512
             ),
         )
-        path = os.getenv("MUSO_USAGE_FILE", "data/usage.json")
+        path = storage_path if storage_path is not None else os.getenv(
+            "MUSO_USAGE_FILE", "data/usage.json"
+        )
         return cls(path, limits=limits)
 
     @staticmethod
