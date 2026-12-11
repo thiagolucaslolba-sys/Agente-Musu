@@ -903,8 +903,8 @@ def test_central_json_always_includes_healthy_health_and_preserves_schema(
 
     _write_central(
         tmp_path,
-        "- [x] TASK-1 — Concluída\\n",
-        "## M-20261211-001 — Memória\\n- Status: ativo\\n",
+        "- [x] TASK-1 — Concluída\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
     )
     monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
     monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
@@ -954,8 +954,8 @@ def test_central_json_always_includes_unhealthy_health_and_check_returns_one(
 
     _write_central(
         tmp_path,
-        "- [!] TASK-1 — Aguardando autorização\\n",
-        "## M-20261211-001 — Memória\\n- Status: ativo\\n",
+        "- [!] TASK-1 — Aguardando autorização\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
     )
     monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
     monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
