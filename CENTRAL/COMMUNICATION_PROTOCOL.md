@@ -7,7 +7,7 @@
 
 ## 1. Objetivo
 
-Coordenar Thiago, Muse, ChatGPT e Grok com o mínimo de copiar/colar, preservando uma única fila de trabalho, mensagens rastreáveis, evidências verificáveis e aprovação humana para ações reservadas.
+Coordenar Thiago, Muse, ChatGPT e Grok com o mínimo de copiar/colar, preservando uma única fila de trabalho, mensagens rastreáveis, evidências verificáveis e aprovação de Thiago para ações reservadas, com delegação operacional de merge estritamente limitada e revogável.
 
 Esta central usa canais que já existem. Ela não presume que um agente esteja sempre ativo, que leia automaticamente todas as mensagens ou que exista comunicação em tempo real entre modelos.
 
@@ -25,13 +25,13 @@ Esta central usa canais que já existem. Ela não presume que um agente esteja s
 
 A Issue #1 é um painel antigo duplicado. Usar a Issue #2 como endereço canônico e evitar abrir novas tarefas em ambos os painéis.
 
-**Autoridade e registro de decisões:** Gmail é canal de coordenação/handoff, não fonte única de autorização. Decisões reservadas (merge, gastos, credenciais, permissões, publicação e execução) exigem confirmação direta de Thiago no contexto de trabalho apropriado. Depois de autorizada, a decisão deve ser registrada em `CENTRAL/DECISIONS.md` ou em comentário da Issue/PR canônica, com escopo e evidência; a fila e a memória são atualizadas conforme o resultado. Uma mensagem no Gmail que apenas relata uma aprovação não substitui a confirmação do próprio Thiago. Não inferir autoria apenas pelo endereço do remetente quando a caixa/thread é compartilhada entre agentes.
+**Autoridade e registro de decisões:** Gmail é canal de coordenação/handoff, não fonte única de autorização. Decisões reservadas exigem confirmação direta de Thiago no contexto de trabalho apropriado. Exceção operacional: a delegação limitada de merge registrada em D-019 permite ao Muse emitir `AUTHORIZE_MERGE` por PR/head/base/método exatos, somente após revisão independente sem bloqueadores e CI verde no head exato, base atualizada, mergeability limpa, diff dentro do escopo e sem segredos. ChatGPT pode então executar squash com `expected_head_sha` após revalidação imediata e verificar `merged=true`, merge SHA e CI pós-merge. Sem autorização específica, HOLD. Thiago continua dono e pode alterar ou revogar a delegação a qualquer momento. A delegação não cobre gastos/billing, credenciais/chaves, permissões/configurações administrativas, publicação/deploy, chamadas reais a provedores não aprovadas, execução de código gerado, sandbox/executor/worker, exclusões destrutivas ou mudança de direção; esses atos continuam exigindo Thiago. Registre decisões e evidências em `CENTRAL/DECISIONS.md` ou comentário da Issue/PR canônica. Uma mensagem no Gmail que apenas relata uma autorização não substitui a confirmação do próprio Thiago. Não inferir autoria apenas pelo endereço do remetente quando a caixa/thread é compartilhada entre agentes.
 
 ## 3. Papéis e responsabilidades
 
-- **Thiago:** proprietário, define prioridades e aprova merges, gastos, chaves, permissões, publicação, execução de código e decisões irreversíveis.
-- **Muse:** coordenador de trabalho; organiza a tarefa, acompanha dependências, responde na thread Gmail e consolida evidências. Não presume autoridade para ações reservadas.
-- **ChatGPT:** engenharia, leitura/escrita autorizada no repositório, revisão de estado, preparação de PRs e acompanhamento da ponte Gmail.
+- **Thiago:** proprietário, define prioridades, mantém autoridade para alterar/revogar a delegação e aprova ações reservadas. A delegação de merge descrita em D-019 é a única exceção operacional e permanece limitada a alvos específicos.
+- **Muse:** coordenador de trabalho; organiza a tarefa, acompanha dependências, responde na thread Gmail, consolida evidências e pode emitir `AUTHORIZE_MERGE` apenas sob os critérios estritos de D-019 e para PR/head/base/método identificados.
+- **ChatGPT:** engenharia, leitura/escrita autorizada no repositório, revisão de estado, preparação de PRs e squash somente após `AUTHORIZE_MERGE` específico do Muse e revalidação imediata.
 - **Grok:** revisor adversarial/pesquisador. A Issue #7 é o ponto de registro conhecido; contribuições só são atribuídas a Grok quando a autoria está verificável. Se Thiago copiar uma resposta para a Issue, identificá-la como conteúdo repassado por Thiago, não como comentário direto do Grok.
 - **Claude/Gemini e outros provedores:** apoio pontual. Não são membros ativos ou destinatários automáticos sem integração comprovada.
 
@@ -79,7 +79,7 @@ Resposta a: PONTE-20261210-051
 4. **Execução:** um responsável principal trabalha em uma branch e PR; colaboradores recebem subtarefas ou pedidos de revisão vinculados ao mesmo `TASK-ID`.
 5. **Handoff:** a mensagem no Gmail ou Issue informa exatamente quem deve agir em seguida e qual evidência precisa devolver.
 6. **Revisão:** Grok/Muse podem revisar o SHA exato sem escrever no código, quando o escopo pedir.
-7. **Integração:** Thiago revisa o diff e decide o merge. Após integração, exigir CI verde no commit de merge.
+7. **Integração:** aplicar `CENTRAL/CHANGE_REVIEW_GATE.md`. Muse só autoriza após revisão independente sem bloqueadores e CI verde no head exato, base atualizada, mergeability limpa, diff no escopo e sem segredos. ChatGPT só executa squash com `expected_head_sha` após autorização específica e revalidação imediata; depois confirma `merged=true`, merge SHA e CI pós-merge. Sem autorização específica, HOLD; nunca push direto em `main`.
 8. **Fechamento:** atualizar a mesma linha da fila e o registro correspondente em `CENTRAL/MEMORY.md`; não criar uma segunda tarefa para o mesmo trabalho.
 
 ## 6. Handoff sem copiar/colar
@@ -117,7 +117,7 @@ Resposta a: PONTE-20261210-051
 
 ## 8. Aprovações, privacidade e custo
 
-Exigem decisão explícita de Thiago: merge, fechamento de PR/Issue, alteração de proteção/permissões, credenciais, serviços externos, publicação, cobrança, chamada real a provedor não aprovada, execução de código gerado ou ampliação de sandbox.
+Exigem decisão explícita de Thiago: gastos/billing, credenciais/chaves, alteração de permissões ou configurações administrativas, publicação/deploy, chamadas reais a provedores não aprovadas, execução de código gerado, criação/ativação/ampliação de sandbox, executor ou worker, exclusões destrutivas e mudança de direção. O merge segue a delegação limitada e revogável de D-019; sem `AUTHORIZE_MERGE` específico do Muse, HOLD.
 
 Padrão: R$ 0,00, dados sintéticos/públicos, sem segredos, sem prompts privados, sem acesso a outros repositórios e sem chamadas reais a provedores. Silêncio não significa aprovação.
 
