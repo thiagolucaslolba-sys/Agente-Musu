@@ -484,3 +484,14 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #87 head c0a4ef6/base bf27ee1, 4 arquivos (+40/-1); #423/run 48896957055 PR success (197); merge 7e833f7; #424/run 48897129444 push success (197).
 - Bloqueios: nenhum.
 - Próximo passo: revisar PR #88; não integrar sem AUTHORIZE_MERGE específico.
+
+
+## M-20261211-038 — Fechamento TASK-20261211-037
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-037 / documentação de impressão e acessibilidade do Command Center.
+- Objetivo: Registrar estado implementado em `CENTRAL/COMMAND_CENTER.md` e concluir a tarefa com evidência de integração.
+- Decisão: PR #89 integrada por squash após revisão Muse `NO_BLOCKERS` e `AUTHORIZE_MERGE` específico do Muse sob delegação limitada D-019 de Thiago. QUEUE marcada [x] nesta PR documental separada.
+- Status: Concluída; PR #89 merged=true. Fechamento documental desta tarefa submetido em PR separada; não integrar sem novo `AUTHORIZE_MERGE` específico.
+- Evidências: PR #89 head `518d5c95b43b2691bb6b2d9ee3a1fe4e7762dc35`, base `fe264c36f3cec1e813cb2b47c936ba18bec1de17`, 2 arquivos (+16/-0); Tests #430/run `48898159024` pull_request/completed/success no head exato (197 testes); merge SHA `256f767d35e7f8e6da1771f08a68ef562533aa2e`; Tests #431/run `48898333840` push/completed/success no merge SHA exato (197 testes).
+- Bloqueios: Nenhum conhecido no escopo integrado.
+- Próximo passo: Revisar PR documental de fechamento; não integrar sem novo `AUTHORIZE_MERGE` específico.
