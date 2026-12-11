@@ -18,10 +18,10 @@ O protocolo de canais, IDs, handoffs, deduplicação e evidências está em [CEN
 
 | Componente/papel | Responsabilidade | Limite |
 |---|---|---|
-| Thiago (humano) | Fundador e aprovador; inicia ciclos e aprova merges, gastos, credenciais, permissões e publicações | Não delega aprovação final nem merge a agentes |
+| Thiago (humano) | Fundador e dono da direção; define prioridades e mantém autoridade para alterar/revogar a delegação; aprova ações reservadas | A delegação de merge é limitada, específica por PR/SHA/base/método e revogável a qualquer momento |
 | `muso` (programa CLI) | Executa comandos locais de fila JSON, orçamento, ask/plan/collab/report | Não lê Issues, não despacha agentes e não é um processo persistente |
-| Muse (sessão de agente) | Segue a fila Markdown indicada por Thiago, trabalha em uma tarefa e abre PR | Não é serviço contínuo; não faz merge nem assume execução horária |
-| ChatGPT (sessão de agente) | Prepara especificações, patches e documentação no escopo autorizado | Não é dispatcher; não faz merge |
+| Muse (sessão de agente) | Segue a fila, trabalha em uma tarefa, abre PR e faz revisão independente; pode emitir `AUTHORIZE_MERGE` dentro da delegação limitada | Não é serviço contínuo; não faz push direto em `main`; sem autorização específica, HOLD |
+| ChatGPT (sessão de agente) | Engenharia, revisão de estado e execução de squash após `AUTHORIZE_MERGE` específico do Muse e revalidação imediata | Não é dispatcher; não faz push direto em `main`; não integra sem autorização válida |
 | Grok (sessão de agente) | Pesquisa e revisão adversarial independente de artefatos fechados | Sem escrita no repositório; não permanece ativo entre sessões |
 | Claude (sessão de agente) | Apoio de arquitetura/revisão quando solicitado | Sem autoridade de merge ou execução persistente |
 | Gemini (adaptador de provedor) | Provedor opt-in acessado pelo CLI para inferência explicitamente solicitada | Não é, por si só, um papel de pesquisa nem recebe código privado/dados pessoais no Free Tier |
@@ -39,7 +39,7 @@ Um ciclo pode começar por instrução manual de Thiago ou por uma automação e
 5. Adicionar ou atualizar testes quando aplicável.
 6. Conferir o diff e executar os testes disponíveis.
 7. Registrar evidências, limitações e arquivos alterados no PR; atualizar a memória no fechamento aprovado.
-8. Abrir PR e aguardar CI e revisão humana; não fazer merge nem marcar a tarefa concluída.
+8. Abrir PR e aguardar CI no head exato e revisão independente. A integração só pode ocorrer pelo fluxo limitado de `CHANGE_REVIEW_GATE.md`; sem `AUTHORIZE_MERGE` específico, manter HOLD.
 9. Parar diante de gasto, credenciais, permissões, dados sensíveis, alteração irreversível ou mudança de rumo.
 
 O programa `muso` não lê `CENTRAL/QUEUE.md`, não despacha agentes e não converte `data/queue.json` em autorização de trabalho. A fila JSON é local e auxiliar; `muso complete` não conclui uma tarefa da fila oficial. Um ciclo deve produzir uma melhoria pequena e verificável, não uma reescrita ampla.
@@ -51,10 +51,10 @@ O programa `muso` não lê `CENTRAL/QUEUE.md`, não despacha agentes e não conv
 - Criar branch de trabalho e preparar alterações no escopo de uma tarefa já autorizada.
 - Adicionar testes sem efeitos colaterais.
 - Corrigir falhas de lint e testes dentro do escopo aprovado.
-- Abrir PRs e registrar bloqueios, sem fazer merge.
+- Abrir PRs e registrar bloqueios. O Muse pode emitir `AUTHORIZE_MERGE` somente após cumprir integralmente o gate SHA-bound e dentro da delegação vigente.
 - Pesquisar ferramentas gratuitas e documentação oficial.
 
-Toda alteração de código ou de `CENTRAL/*` deve entrar por pull request. Agentes não fazem push direto na `main`, não fazem merge e não alteram configurações administrativas. O merge cabe exclusivamente a Thiago, depois de revisão do diff e CI verde no head atual do PR. Até que a proteção de branch e a exigência do check `Tests` sejam habilitadas administrativamente, esta regra é disciplina operacional, não uma barreira técnica contra credenciais com permissão de escrita.
+Toda alteração de código ou de `CENTRAL/*` deve entrar por pull request. Push direto em `main` é proibido. Sob a delegação limitada vigente, Muse pode emitir `AUTHORIZE_MERGE` somente após revisão independente sem bloqueadores e CI verde no head exato, com base atualizada, mergeability limpa, diff dentro do escopo e sem segredos. A autorização identifica PR, head SHA, base SHA e método; qualquer mudança invalida-a. ChatGPT pode executar squash com `expected_head_sha` somente após autorização específica e revalidação imediata; depois confirma `merged=true`, merge SHA e CI pós-merge. Sem autorização específica, HOLD. Thiago permanece dono e pode alterar ou revogar a delegação a qualquer momento. Esta delegação não cobre gastos/billing, credenciais/chaves, permissões/configurações administrativas, publicação/deploy, chamadas reais a provedores não aprovadas, execução de código gerado, sandbox/executor/worker, exclusões destrutivas ou mudança de direção; esses atos continuam exigindo decisão de Thiago. Até que proteção de branch e required check sejam habilitados administrativamente, a regra é disciplina operacional, não barreira técnica contra credenciais com permissão de escrita.
 
 ### Exige aprovação de Thiago
 - Qualquer contratação, assinatura, crédito pago ou consumo de API além de cotas Free já autorizadas.
