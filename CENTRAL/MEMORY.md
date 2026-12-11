@@ -425,4 +425,4 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Status: PR #73 squash após NO_BLOCKERS e autorização D-019 de Thiago.
 - Evidências: head e595b337bebcd0be90e17e37f9b46d77ae2ce5c0/base 72a93e08855c21ac3067842e7788992c019d0852; 4 arquivos (+49/-5); #379/run 48886225195 success (194); merge 0d3cc5b050e3f040f3bd6f424c4a4be61a5daca0; pós #380/run 48886489572 push/success (194).
 - Bloqueios: nenhum no escopo.
-- Próximo passo: novas ordens; PR documental #74 aguarda autorização própria.
+- Próximo passo: novas ordens; PR documental #74 integrada por squash; merge SHA b1633e8c29c8207050be63178674106dc754906f; CI pós-merge Tests #382/run 48887117487 push/success (194 testes).
