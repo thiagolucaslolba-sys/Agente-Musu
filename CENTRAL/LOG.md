@@ -262,3 +262,9 @@
 - O bloqueio HTTP 403 do Groq foi resolvido pelo User-Agent explícito, mas a colaboração real com duas APIs continua bloqueada até confirmar um segundo provedor gratuito/sem cobrança para o uso pretendido.
 - Antes de qualquer chamada real, confirmar cotas e condições de cobrança do segundo provedor e obter autorização específica de Thiago para dados somente sintéticos/públicos. Nenhuma chamada real foi feita neste fechamento.
 - Esta atualização é documental e não inclui a TASK-20261211-003 (Command Center).
+
+
+### Ajuste de validação documental da PR #22
+- A primeira execução do workflow Tests #186 / run 48821484542 falhou em `tests/test_memory.py`: o validador exige o padrão textual `run NNN` sem crases em cada campo Evidências.
+- Correção restrita a `CENTRAL/MEMORY.md`: remover as crases em torno dos quatro números de runs já documentados; nenhuma regra/teste foi alterado ou afrouxado.
+- A PR permanece aberta para nova execução do CI no novo head.
