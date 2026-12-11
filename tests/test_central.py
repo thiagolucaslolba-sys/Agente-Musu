@@ -857,7 +857,7 @@ def test_dashboard_health_healthy_is_first_and_reports_empty_reasons_and_warning
 
     output = render_central_dashboard(tmp_path)
 
-    assert output.splitlines()[1] == "Saúde da central: healthy"
+    assert "Saúde da central: healthy" in output.splitlines()
     assert output.index("Saúde da central") < output.index("Fila:")
     assert "Motivos:\n- Nenhum." in output
     assert "Avisos:\n- Nenhum." in output
@@ -870,7 +870,7 @@ def test_dashboard_health_warning_at_80_percent_shows_warnings(
 
     output = render_central_dashboard(tmp_path)
 
-    assert output.splitlines()[1] == "Saúde da central: warning"
+    assert "Saúde da central: warning" in output.splitlines()
     assert "Motivos:\n- Nenhum." in output
     assert output.count(">=80%") == 3
     assert "Avisos:" in output
@@ -890,7 +890,7 @@ def test_dashboard_health_blocked_official_queue_reports_unhealthy_reason(
 
     output = render_central_dashboard(tmp_path)
 
-    assert output.splitlines()[1] == "Saúde da central: unhealthy"
+    assert "Saúde da central: unhealthy" in output.splitlines()
     assert "Motivos:\n- 1 tarefa(s) bloqueada(s) na fila oficial" in output
     assert "Avisos:\n- Nenhum." in output
 
@@ -915,7 +915,7 @@ def test_central_json_always_includes_healthy_health_and_preserves_schema(
 
     assert payload["schema_version"] == 1
     assert set(payload) == {
-        "schema_version", "recent_completed", "queue", "local_queue", "last_memory",
+        "schema_version", "generated_at", "recent_completed", "queue", "local_queue", "last_memory",
         "budget", "last_collaboration", "health",
     }
     assert payload["health"]["status"] == "healthy"
@@ -971,3 +971,58 @@ def test_central_json_always_includes_unhealthy_health_and_check_returns_one(
     assert main(["central", "--root", str(tmp_path), "--check", "--json"]) == 1
     checked = json.loads(capsys.readouterr().out)
     assert checked["health"]["status"] == "unhealthy"
+
+
+def test_central_generation_timestamp_is_utc_iso_in_all_formats_and_schema_stays_v1(
+    tmp_path, monkeypatch
+):
+    import json
+    from datetime import datetime, timezone, timedelta
+
+    from muso.central import (
+        render_central_dashboard,
+        render_central_html,
+        render_central_json,
+    )
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-1 — Timestamp\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.delenv("MUSO_USAGE_FILE", raising=False)
+    monkeypatch.delenv("MUSO_QUEUE_FILE", raising=False)
+    monkeypatch.delenv("MUSO_COLLAB_REPORT_DIR", raising=False)
+    fixed_clock = lambda: datetime(2026, 12, 11, 18, 30, 45, tzinfo=timezone(timedelta(hours=-3)))
+    expected = "2026-12-11T21:30:45Z"
+
+    text_output = render_central_dashboard(tmp_path, clock=fixed_clock)
+    json_payload = json.loads(render_central_json(tmp_path, clock=fixed_clock))
+    html_output = render_central_html(tmp_path, clock=fixed_clock)
+
+    assert f"Gerado em (UTC): {expected}" in text_output
+    assert json_payload["generated_at"] == expected
+    assert json_payload["schema_version"] == 1
+    assert "Gerado em (UTC): " + expected in html_output
+
+
+def test_central_generation_timestamp_treats_naive_injected_clock_as_utc(tmp_path, monkeypatch):
+    import json
+    from datetime import datetime
+
+    from muso.central import render_central_json
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-1 — Timestamp\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.delenv("MUSO_USAGE_FILE", raising=False)
+    monkeypatch.delenv("MUSO_QUEUE_FILE", raising=False)
+    monkeypatch.delenv("MUSO_COLLAB_REPORT_DIR", raising=False)
+
+    payload = json.loads(
+        render_central_json(tmp_path, clock=lambda: datetime(2026, 12, 11, 21, 30, 45))
+    )
+    assert payload["generated_at"] == "2026-12-11T21:30:45Z"
+    assert payload["schema_version"] == 1
