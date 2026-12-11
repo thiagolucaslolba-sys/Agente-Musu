@@ -765,7 +765,7 @@ def test_central_html_health_section_is_first_and_reports_healthy(
 
     output = render_central_html(tmp_path)
 
-    assert '<section class="health health-healthy">' in output
+    assert '<section class="health health-healthy" aria-labelledby="health-heading">' in output
     assert "<strong>Estado:</strong> healthy" in output
     assert output.index("Saúde da central") < output.index("Fila oficial")
     assert "<h3>Motivos</h3><ul><li>Nenhum.</li></ul>" in output
@@ -781,7 +781,7 @@ def test_central_html_health_section_shows_warning_at_80_percent(
 
     output = render_central_html(tmp_path)
 
-    assert '<section class="health health-warning">' in output
+    assert '<section class="health health-warning" aria-labelledby="health-heading">' in output
     assert "<strong>Estado:</strong> warning" in output
     assert "Aviso:" in output
     assert "&gt;=80%" in output
@@ -804,7 +804,7 @@ def test_central_html_health_section_reports_blocked_queue_as_unhealthy(
 
     output = render_central_html(tmp_path)
 
-    assert '<section class="health health-unhealthy">' in output
+    assert '<section class="health health-unhealthy" aria-labelledby="health-heading">' in output
     assert "<strong>Estado:</strong> unhealthy" in output
     assert "1 tarefa(s) bloqueada(s) na fila oficial" in output
 
