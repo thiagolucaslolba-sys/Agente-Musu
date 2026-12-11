@@ -81,7 +81,7 @@ def _new_step(
         "model": None,
         "status": "pending",
         "estimated_input_tokens": estimated_input_tokens,
-        "reserved_output_tokens": reserved_output_tokens,
+        "reserved_output_tokens": None,  # set only after UsageBudget.reserve succeeds
         "reported_input_tokens": None,
         "reported_output_tokens": None,
         "started_at": None,
@@ -323,7 +323,7 @@ def render_collaboration_report(
             f"Status: {step['status']}",
             f"Tokens: entrada estimada={estimated if estimated is not None else 'não informado'}; "
             f"entrada reportada={reported_input if reported_input is not None else 'não informado'}; "
-            f"saída reservada={reserved}; saída reportada={reported_output if reported_output is not None else 'não informado'}",
+            f"saída reservada={reserved if reserved is not None else 'não reservada'}; saída reportada={reported_output if reported_output is not None else 'não informado'}",
             f"Início UTC: {step['started_at'] or 'não iniciado'}",
             f"Fim UTC: {step['finished_at'] or 'não concluído'}",
         ]
