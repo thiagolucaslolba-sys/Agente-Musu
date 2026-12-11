@@ -344,3 +344,13 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #57; head `fccb936617f50962d658c789756a2b2b13ee3b38`; base `fe3d37fb204b37be723e5e82208723816aaf61bf`; diff 2 arquivos (+26/-7); Tests #319 / run 48874174038 success no head exato; merge SHA `31b8f71157b785e8d00293a78c3c6f4af16c3cbe`; Tests #320 / run 48874400237 push/success pós-merge no merge SHA. Suíte integrada de referência: 175 testes.
 - Bloqueios: nenhum no escopo documental
 - Próximo passo: manter o Command Center alinhado ao comportamento efetivamente implementado; novas capacidades exigem tarefa e evidência próprias.
+
+## M-20261211-023 — Painel central: tarefas concluídas recentes
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-023 / painel central com tarefas concluídas recentes
+- Objetivo: Exibir até cinco tarefas concluídas da fila oficial em texto, JSON (recent_completed) e HTML, sem conteúdo privado e em modo somente leitura
+- Decisão: Selecionar as cinco tarefas mais recentes preservando a ordem da fila; retornar todas quando houver menos de cinco e lista vazia quando não houver concluídas; limitar a identificador/título curto e manter escape HTML
+- Status: concluído e integrado pela PR #59 após revisão Muse NO_BLOCKERS e autorização específica de Thiago
+- Evidências: PR #59; head 1804cd72e96e3d46b0cde5c5f2127978c6512efc; base 56548f7b1051bf813086eae5ad4cadae3d4ebc63; Tests #326, run 48875652878, success no head exato (179 testes); squash merge fbaa30bd49fc52c1dffdfb0a2664dd6381c9214f; Tests #327, run 48875996467, push/success pós-merge no merge SHA
+- Bloqueios: nenhum no escopo da entrega
+- Próximo passo: somente novas tarefas autorizadas; ações reservadas continuam com Thiago
