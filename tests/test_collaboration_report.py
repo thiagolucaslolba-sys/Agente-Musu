@@ -137,3 +137,48 @@ def test_report_cli_rejects_corrupted_report_without_partial_output(
     assert result == 2
     assert captured.out == ""
     assert "Estrutura do relatório inválida" in captured.err
+
+
+def test_report_creation_is_no_clobber_and_checkpoint_update_is_atomic(tmp_path):
+    report = _completed_report()
+    path = save_collaboration_report(report, directory=tmp_path)
+    original = path.read_text(encoding="utf-8")
+
+    with pytest.raises(CollaborationReportError, match="Já existe"):
+        save_collaboration_report(report, directory=tmp_path)
+
+    report["status"] = "reviewer_failed"
+    report["failure_stage"] = "reviewer"
+    report["failure_type"] = "ProviderError"
+    report["reviewer"]["status"] = "failed"
+    report["finished_at"] = utc_timestamp()
+    updated = save_collaboration_report(
+        report,
+        directory=tmp_path,
+        replace_existing=True,
+    )
+
+    assert updated == path
+    assert path.read_text(encoding="utf-8") != original
+    assert load_collaboration_report(report["id"], directory=tmp_path)["status"] == "reviewer_failed"
+
+
+def test_report_checkpoint_update_refuses_symlink_destination(tmp_path):
+    report = _completed_report()
+    path = save_collaboration_report(report, directory=tmp_path)
+    target = tmp_path / "target.json"
+    target.write_text("do not overwrite", encoding="utf-8")
+    path.unlink()
+    try:
+        path.symlink_to(target)
+    except (OSError, NotImplementedError):
+        pytest.skip("symlinks are unavailable on this platform")
+
+    report["status"] = "reviewer_failed"
+    with pytest.raises(CollaborationReportError, match="arquivo regular"):
+        save_collaboration_report(
+            report,
+            directory=tmp_path,
+            replace_existing=True,
+        )
+    assert target.read_text(encoding="utf-8") == "do not overwrite"
