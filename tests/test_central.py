@@ -1299,7 +1299,7 @@ def test_central_html_health_and_budget_colors_follow_three_health_states(
 
         output = render_central_html(root)
 
-        assert f'<section class="health health-{health_state}">' in output
+        assert f'<section class="health health-{health_state}" aria-labelledby="health-heading">' in output
         assert f"<strong>Estado:</strong> {health_state}" in output
         assert output.count(f'class="progress-fill {progress_state}"') == 3
         color_name = progress_state.removeprefix("progress-")
