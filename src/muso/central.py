@@ -507,17 +507,33 @@ def render_central_html(root: str | Path = ".") -> str:
     totals = budget["totals"]
     limits = budget["limits"]
     budget_rows = "".join(
-        item(label, f"{totals[total_key]} / {limits[limit_key]}")
-        for total_key, limit_key, label in (
-            ("calls", "calls_per_day", "Chamadas"),
-            ("effective_input_tokens", "input_tokens_per_day", "Tokens de entrada"),
-            ("effective_output_tokens", "output_tokens_per_day", "Tokens de saída"),
+        item(label, value)
+        for label, value in (
+            ("Limite diário de chamadas", limits["calls_per_day"]),
+            ("Limite diário de tokens de entrada", limits["input_tokens_per_day"]),
+            ("Limite diário de tokens de saída", limits["output_tokens_per_day"]),
+            ("Limite de saída por chamada", limits["output_tokens_per_call"]),
+            (
+                "Chamadas (falhas)",
+                f"{totals['calls']}/{limits['calls_per_day']} (falhas: {totals['failed_calls']})",
+            ),
+            (
+                "Entrada estimada/reservada (reportada)",
+                f"{totals['estimated_input_tokens']}/{limits['input_tokens_per_day']} "
+                f"(reportada: {totals['reported_input_tokens']})",
+            ),
+            (
+                "Saída reservada (reportada)",
+                f"{totals['reserved_output_tokens']}/{limits['output_tokens_per_day']} "
+                f"(reportada: {totals['reported_output_tokens']})",
+            ),
         )
     )
     budget_content = (
         f"<p>Data UTC: {esc(budget['date_utc'])}</p><ul>{budget_rows}</ul>"
         + ("<p>Nenhum registro.</p>" if not budget["has_records"] else "")
     )
+
 
     collaboration = payload["last_collaboration"]
     if collaboration is None:
