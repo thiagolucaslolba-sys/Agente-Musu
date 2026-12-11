@@ -118,6 +118,24 @@ def _latest_memory_record(content: str) -> str:
     return "\n".join(parts)
 
 
+def _budget_usage_percentages(
+    totals: dict[str, int], limits: dict[str, int]
+) -> dict[str, float | None]:
+    """Return daily usage percentages; a zero limit is explicitly not applicable."""
+    metrics = (
+        ("calls", totals["calls"], limits["calls_per_day"]),
+        ("input_tokens", totals["effective_input_tokens"], limits["input_tokens_per_day"]),
+        ("output_tokens", totals["effective_output_tokens"], limits["output_tokens_per_day"]),
+    )
+    return {
+        key: round(used * 100 / limit, 1) if limit > 0 else None
+        for key, used, limit in metrics
+    }
+
+
+def _format_usage_percentage(value: float | None) -> str:
+    return f"{value:g}%" if value is not None else "n/d (limite zero)"
+
 def _render_budget(root: Path) -> list[str]:
     configured_path = os.getenv("MUSO_USAGE_FILE", str(root / "data" / "usage.json"))
     try:
@@ -127,10 +145,15 @@ def _render_budget(root: Path) -> list[str]:
 
     totals = snapshot["totals"]
     limits = snapshot["limits"]
+    usage = _budget_usage_percentages(totals, limits)
     lines = [
         "",
         f"Orçamento local do dia (UTC {snapshot['date_utc']}):",
         f"Limites: chamadas {limits['calls_per_day']}; entrada {limits['input_tokens_per_day']} tokens; saída {limits['output_tokens_per_day']} tokens; saída por chamada {limits['output_tokens_per_call']} tokens.",
+        "Uso do orçamento diário: "
+        f"chamadas {_format_usage_percentage(usage['calls'])}; "
+        f"tokens de entrada {_format_usage_percentage(usage['input_tokens'])}; "
+        f"tokens de saída {_format_usage_percentage(usage['output_tokens'])}.",
     ]
     recorded = any(
         totals[key] > 0
@@ -363,6 +386,7 @@ def _budget_json(root: Path) -> dict[str, object]:
             )
         },
         "limits": dict(snapshot["limits"]),
+        "usage_percent": _budget_usage_percentages(totals, snapshot["limits"]),
     }
 
 
@@ -627,6 +651,7 @@ def render_central_html(
     budget = payload["budget"]
     totals = budget["totals"]
     limits = budget["limits"]
+    usage = budget["usage_percent"]
     budget_rows = "".join(
         item(label, value)
         for label, value in (
@@ -634,6 +659,9 @@ def render_central_html(
             ("Limite diário de tokens de entrada", limits["input_tokens_per_day"]),
             ("Limite diário de tokens de saída", limits["output_tokens_per_day"]),
             ("Limite de saída por chamada", limits["output_tokens_per_call"]),
+            ("Uso diário de chamadas", _format_usage_percentage(usage["calls"])),
+            ("Uso diário de tokens de entrada", _format_usage_percentage(usage["input_tokens"])),
+            ("Uso diário de tokens de saída", _format_usage_percentage(usage["output_tokens"])),
             (
                 "Chamadas (falhas)",
                 f"{totals['calls']}/{limits['calls_per_day']} (falhas: {totals['failed_calls']})",
