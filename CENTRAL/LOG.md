@@ -593,3 +593,10 @@
 - **Impacto/estado:** conteúdo documental correto, mas processo inválido. Histórico Git preservado integralmente; sem reset, rebase destrutivo, force-push ou remoção de commits. Main permanece no SHA 8a852f3e7eb6f03ff140138af4fbef1bdc1dbbea como base desta regularização.
 - **Correção aprovada:** esta PR documental registra o incidente em LOG/MEMORY e reforça CHANGE_REVIEW_GATE. Nenhuma alteração será integrada sem revisão de Thiago e AUTHORIZE_MERGE específico para esta PR/head/base/método. A regularização não legitima retroativamente os pushes diretos.
 - **Bloqueios:** não mergear esta PR sem nova autorização específica; HOLD em todas as demais tarefas até o fechamento autorizado desta regularização.
+
+## Fechamento TASK-20261211-031 — 2026-12-11
+- **Entrega:** atualização documental de `CENTRAL/COMMAND_CENTER.md` e registro da tarefa em `CENTRAL/QUEUE.md` concluídos pela PR #76. A descrição limita-se às capacidades verificadas: saúde, recentes/`--recent`, `generated_at`, percentuais, barras, cores, tema escuro e responsividade; também registra os limites implementados, sem promessas adicionais.
+- **PR #76:** squash integrado após revisão Muse `NO_BLOCKERS` e autorização específica de Thiago. Head `372bfd5d19c34907329a5a3e69074338d18c5ad4`; base `d066533c8451f94dfa545e357830535d9100f10e`; diff 2 arquivos (+21/-0); Tests #388 / run `48888890182` pull_request/success no head exato (194 testes); merge SHA `260229ff89bfd3ef8fe6abaf7fd2206f9282eb84`; Tests #389 / run `48889144761` push/success no merge SHA (194 testes).
+- **Governança:** incidente de commits diretos regularizado pela PR #75 e regra PR-only reforçada; histórico preservado. Nenhum push direto foi realizado nesta tarefa. Grok não foi contatado.
+- **Status:** TASK-20261211-031 marcada [x] na atualização documental da QUEUE. Fechamento registrado em MEMORY M-20261211-032.
+- **Atribuição:** “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
