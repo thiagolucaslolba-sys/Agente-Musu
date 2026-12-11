@@ -7,7 +7,8 @@ import json
 import os
 import re
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timezone
+from typing import Callable
 from pathlib import Path
 
 from .budget import UsageBudget, UsageBudgetError
@@ -218,9 +219,20 @@ def _render_latest_collaboration(root: Path) -> list[str]:
     return lines
 
 
-def render_central_dashboard(root: str | Path = ".") -> str:
+def _generated_at(clock: Callable[[], datetime] | None = None) -> str:
+    """Return a stable UTC ISO-8601 generation timestamp using an injectable clock."""
+    current = clock() if clock is not None else datetime.now(timezone.utc)
+    if current.tzinfo is None:
+        current = current.replace(tzinfo=timezone.utc)
+    return current.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def render_central_dashboard(
+    root: str | Path = ".", *, clock: Callable[[], datetime] | None = None
+) -> str:
     """Render a deterministic local summary without network access or writes."""
     repository_root = Path(root)
+    generated_at = _generated_at(clock)
     queue_path = repository_root / "CENTRAL" / "QUEUE.md"
     memory_path = repository_root / "CENTRAL" / "MEMORY.md"
     queue_text = _read_required(queue_path)
@@ -244,6 +256,7 @@ def render_central_dashboard(root: str | Path = ".") -> str:
         health_lines.append("- Nenhum.")
     lines = [
         "CENTRAL DO AGENTE MUSO — somente leitura",
+        f"Gerado em (UTC): {generated_at}",
         *health_lines,
         "",
         f"Fila: [ ] {counts[' ']} | [~] {counts['~']} | [x] {counts['x']} | [!] {counts['!']}",
@@ -482,9 +495,12 @@ def central_health(root: str | Path = ".") -> dict[str, object]:
 
 
 
-def render_central_json(root: str | Path = ".") -> str:
+def render_central_json(
+    root: str | Path = ".", *, clock: Callable[[], datetime] | None = None
+) -> str:
     """Render the stable, read-only central summary as JSON without content fields."""
     repository_root = Path(root)
+    generated_at = _generated_at(clock)
     queue_path = repository_root / "CENTRAL" / "QUEUE.md"
     memory_path = repository_root / "CENTRAL" / "MEMORY.md"
     queue_text = _read_required(queue_path)
@@ -495,6 +511,7 @@ def render_central_json(root: str | Path = ".") -> str:
     local_queue = _local_queue_json(repository_root)
     payload = {
         "schema_version": 1,
+        "generated_at": generated_at,
         "recent_completed": recent_completed,
         "queue": {
             "counts": {
@@ -520,9 +537,11 @@ def render_central_json(root: str | Path = ".") -> str:
 
 
 
-def render_central_html(root: str | Path = ".") -> str:
+def render_central_html(
+    root: str | Path = ".", *, clock: Callable[[], datetime] | None = None
+) -> str:
     """Render the same safe local summary as a self-contained, read-only HTML page."""
-    payload = json.loads(render_central_json(root))
+    payload = json.loads(render_central_json(root, clock=clock))
     health = central_health(root)
 
     def esc(value: object) -> str:
@@ -663,7 +682,7 @@ def render_central_html(root: str | Path = ".") -> str:
         ".muted{color:#5d6673;font-size:.9rem}.health-healthy{border-left:5px solid #2f855a}"
         ".health-warning{border-left:5px solid #b7791f}.health-unhealthy{border-left:5px solid #c53030}</style>\n</head>\n<body>\n"
         "<main><header><h1>Central do Agente Muso</h1>"
-        "<p class=\"muted\">Resumo local • somente leitura • sem conteúdo de prompts</p></header>"
+        f"<p class=\"muted\">Gerado em (UTC): {esc(payload['generated_at'])} • somente leitura • sem conteúdo de prompts</p></header>"
         f"<section class=\"health health-{esc(health['status'])}\"><h2>Saúde da central</h2>"
         f"<p><strong>Estado:</strong> {esc(health['status'])}</p>"
         f"<h3>Motivos</h3><ul>{''.join(item('Motivo', reason) for reason in health['reasons']) or '<li>Nenhum.</li>'}</ul>"

@@ -971,3 +971,58 @@ def test_central_json_always_includes_unhealthy_health_and_check_returns_one(
     assert main(["central", "--root", str(tmp_path), "--check", "--json"]) == 1
     checked = json.loads(capsys.readouterr().out)
     assert checked["health"]["status"] == "unhealthy"
+
+
+def test_central_generation_timestamp_is_utc_iso_in_all_formats_and_schema_stays_v1(
+    tmp_path, monkeypatch
+):
+    import json
+    from datetime import datetime, timezone, timedelta
+
+    from muso.central import (
+        render_central_dashboard,
+        render_central_html,
+        render_central_json,
+    )
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-1 — Timestamp\\n",
+        "## M-20261211-001 — Memória\\n- Status: ativo\\n",
+    )
+    monkeypatch.delenv("MUSO_USAGE_FILE", raising=False)
+    monkeypatch.delenv("MUSO_QUEUE_FILE", raising=False)
+    monkeypatch.delenv("MUSO_COLLAB_REPORT_DIR", raising=False)
+    fixed_clock = lambda: datetime(2026, 12, 11, 18, 30, 45, tzinfo=timezone(timedelta(hours=-3)))
+    expected = "2026-12-11T21:30:45Z"
+
+    text_output = render_central_dashboard(tmp_path, clock=fixed_clock)
+    json_payload = json.loads(render_central_json(tmp_path, clock=fixed_clock))
+    html_output = render_central_html(tmp_path, clock=fixed_clock)
+
+    assert f"Gerado em (UTC): {expected}" in text_output
+    assert json_payload["generated_at"] == expected
+    assert json_payload["schema_version"] == 1
+    assert "Gerado em (UTC): " + expected in html_output
+
+
+def test_central_generation_timestamp_treats_naive_injected_clock_as_utc(tmp_path, monkeypatch):
+    import json
+    from datetime import datetime
+
+    from muso.central import render_central_json
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-1 — Timestamp\\n",
+        "## M-20261211-001 — Memória\\n- Status: ativo\\n",
+    )
+    monkeypatch.delenv("MUSO_USAGE_FILE", raising=False)
+    monkeypatch.delenv("MUSO_QUEUE_FILE", raising=False)
+    monkeypatch.delenv("MUSO_COLLAB_REPORT_DIR", raising=False)
+
+    payload = json.loads(
+        render_central_json(tmp_path, clock=lambda: datetime(2026, 12, 11, 21, 30, 45))
+    )
+    assert payload["generated_at"] == "2026-12-11T21:30:45Z"
+    assert payload["schema_version"] == 1
