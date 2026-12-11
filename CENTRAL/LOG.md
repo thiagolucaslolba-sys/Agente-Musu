@@ -414,5 +414,6 @@
 - Thiago aprovou a execução da tarefa às 16:15 -03, com base no main `cf9c048287f6830c8a20dbde0ff7fef8d4ea33c2`, Tests #267 verde e fila limpa. Grok permanece fora da operação.
 - Escopo: `muso central --html --output CAMINHO` grava o HTML estático existente no caminho indicado e imprime confirmação curta; sem `--output`, a saída HTML em stdout permanece inalterada. Criar diretórios pais e reportar falhas de escrita claramente com exit != 0.
 - Segurança: nenhuma rede, JavaScript, execução de código, chamada a provedor ou despacho; sem alterações de credenciais ou billing.
-- Testes offline planejados em diretório temporário: conteúdo esperado no arquivo, criação de diretórios pais e tratamento de erro de escrita.
-- Status inicial: em validação; revisão independente Muse e CI no head final ainda pendentes. Atribuição canônica para eventual autorização de merge: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+- Testes offline em diretório temporário: arquivo criado com HTML esperado e diretórios pais criados; erro de escrita tratado com stderr claro e exit 2. CI Tests #272 / run 48856696752 completed/success no head `9f93ab864db10df1f73e22e161a9424e56b441b3`, 157 testes.
+- PR #43 aberta: head `9f93ab864db10df1f73e22e161a9424e56b441b3`; base `cf9c048287f6830c8a20dbde0ff7fef8d4ea33c2`; diff 5 arquivos, +89/-1; `mergeable=true`.
+- Status: em revisão; nenhum merge executado. Aguardar revisão de Thiago e AUTHORIZE_MERGE específico para PR #43, head, base e método exatos. Atribuição canônica para eventual autorização de merge: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
