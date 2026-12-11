@@ -40,6 +40,15 @@ A main inclui o modo offline --dry-run em ask/plan (PR #3, merge eb769a7), os av
 
 ## Comandos locais (opcional)
 
+Consulte a versão do pacote pela CLI sem acessar a rede ou alterar arquivos:
+
+```bash
+PYTHONPATH=src python -m muso --version
+PYTHONPATH=src python -m muso -V
+```
+
+A versão é mantida em `src/muso/_version.py` e usada também pelos metadados de build do pacote.
+
 O núcleo de tarefas e os testes não exigem chave de API. Os provedores ficam desativados por padrão. Com Python 3.11+ e pytest instalado para testes:
 
 ```bash
