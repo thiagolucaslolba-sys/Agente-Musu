@@ -232,9 +232,17 @@ def save_collaboration_report(
     report: dict[str, Any],
     *,
     directory: str | Path | None = None,
+    replace_existing: bool = False,
 ) -> Path:
-    """Persist one report atomically with restrictive permissions where supported."""
+    """Create or atomically update one report with restrictive permissions.
+
+    Initial publication uses a no-clobber hard link so concurrent runs or an ID
+    collision cannot replace an existing report. Checkpoint updates explicitly
+    opt into os.replace after verifying the target is a regular, non-symlink file.
+    """
     validated = validate_collaboration_report(report)
+    if not isinstance(replace_existing, bool):
+        raise CollaborationReportError("replace_existing deve ser booleano.")
     root = _report_directory(directory)
     try:
         root.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -243,8 +251,14 @@ def save_collaboration_report(
         except OSError:
             pass
         destination = root / f"{validated['id']}.json"
-        if destination.exists() or destination.is_symlink():
+        if replace_existing:
+            if destination.is_symlink() or not destination.is_file():
+                raise CollaborationReportError(
+                    "O relatório a atualizar não existe ou não é um arquivo regular."
+                )
+        elif destination.exists() or destination.is_symlink():
             raise CollaborationReportError("Já existe um relatório com esse ID.")
+
         descriptor, temporary_name = tempfile.mkstemp(
             prefix=f".{validated['id']}.",
             suffix=".tmp",
@@ -261,9 +275,20 @@ def save_collaboration_report(
                 handle.write(payload)
                 handle.flush()
                 os.fsync(handle.fileno())
-            # The UUID-backed path is unique. os.replace makes the completed JSON
-            # visible in one step instead of exposing a partially written report.
-            os.replace(temporary, destination)
+
+            if replace_existing:
+                os.replace(temporary, destination)
+            elif hasattr(os, "link"):
+                # Atomic and no-clobber on filesystems supporting hard links
+                # (including standard ext4 and NTFS deployments).
+                os.link(temporary, destination)
+            elif os.name == "nt":
+                # Windows rename refuses to replace an existing path.
+                os.rename(temporary, destination)
+            else:
+                raise CollaborationReportError(
+                    "O sistema de arquivos não oferece publicação atômica sem sobrescrita."
+                )
             try:
                 os.chmod(destination, 0o600)
             except OSError:
@@ -275,6 +300,8 @@ def save_collaboration_report(
             except OSError:
                 pass
         return destination
+    except FileExistsError as exc:
+        raise CollaborationReportError("Já existe um relatório com esse ID.") from exc
     except CollaborationReportError:
         raise
     except OSError as exc:
