@@ -160,7 +160,7 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     central_format = central_parser.add_mutually_exclusive_group()
     central_format.add_argument(
-        "--json", action="store_true", help="Emite o mesmo resumo em JSON estável."
+        "--json", action="store_true", help="Emite o resumo JSON estável, sempre incluindo health."
     )
     central_format.add_argument(
         "--html", action="store_true", help="Emite HTML estático autocontido, sem JavaScript ou rede."
@@ -531,7 +531,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             output = (
                 render_central_html(args.root)
                 if args.html
-                else render_central_json(args.root, include_health=args.check)
+                else render_central_json(args.root)
                 if args.json
                 else render_central_dashboard(args.root)
             )

@@ -893,3 +893,81 @@ def test_dashboard_health_blocked_official_queue_reports_unhealthy_reason(
     assert output.splitlines()[1] == "Saúde da central: unhealthy"
     assert "Motivos:\n- 1 tarefa(s) bloqueada(s) na fila oficial" in output
     assert "Avisos:\n- Nenhum." in output
+
+
+
+def test_central_json_always_includes_healthy_health_and_preserves_schema(
+    tmp_path, monkeypatch, capsys
+):
+    import json
+
+    _write_central(
+        tmp_path,
+        "- [x] TASK-1 — Concluída\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    assert main(["central", "--root", str(tmp_path), "--json"]) == 0
+    payload = json.loads(capsys.readouterr().out)
+
+    assert payload["schema_version"] == 1
+    assert set(payload) == {
+        "schema_version", "queue", "local_queue", "last_memory",
+        "budget", "last_collaboration", "health",
+    }
+    assert payload["health"]["status"] == "healthy"
+    assert payload["health"]["reasons"] == []
+    assert payload["health"]["warnings"] == []
+    assert payload["queue"]["counts"]["completed"] == 1
+    assert payload["local_queue"] is None
+    assert payload["last_memory"]["status"] == "ativo"
+    assert "limits" in payload["budget"]
+    assert payload["last_collaboration"] is None
+
+
+def test_central_json_always_includes_warning_health_and_check_keeps_zero_exit(
+    tmp_path, monkeypatch, capsys
+):
+    import json
+
+    usage_path = _seed_central_budget(tmp_path, monkeypatch, limit=10, uses=8)
+
+    assert main(["central", "--root", str(tmp_path), "--json"]) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["health"]["status"] == "warning"
+    assert payload["health"]["reasons"] == []
+    assert len(payload["health"]["warnings"]) == 3
+
+    assert main(["central", "--root", str(tmp_path), "--check", "--json"]) == 0
+    checked = json.loads(capsys.readouterr().out)
+    assert checked["health"]["status"] == "warning"
+    assert usage_path.is_file()
+
+
+def test_central_json_always_includes_unhealthy_health_and_check_returns_one(
+    tmp_path, monkeypatch, capsys
+):
+    import json
+
+    _write_central(
+        tmp_path,
+        "- [!] TASK-1 — Aguardando autorização\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    assert main(["central", "--root", str(tmp_path), "--json"]) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["health"]["status"] == "unhealthy"
+    assert len(payload["health"]["reasons"]) == 1
+    assert "1 tarefa(s) bloqueada(s)" in payload["health"]["reasons"][0]
+    assert payload["health"]["warnings"] == []
+
+    assert main(["central", "--root", str(tmp_path), "--check", "--json"]) == 1
+    checked = json.loads(capsys.readouterr().out)
+    assert checked["health"]["status"] == "unhealthy"
