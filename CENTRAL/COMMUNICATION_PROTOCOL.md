@@ -48,7 +48,7 @@ Sessões de IA podem encerrar entre interações. A plataforma não deve descrev
 - Mensagens ChatGPT: `PONTE-CHATGPT-AAAAMMDD-NNN`.
 - Mensagens Muse: `PONTE-MUSE-AAAAMMDD-NNN`.
 - Revisões Grok: `GROK-AAAAMMDD-NNN`, registradas na Issue #7.
-- Cada agente mantém seu contador por origem/dia; cada resposta cita o ID exato da mensagem respondida e mantém o mesmo `TASK-ID`.
+- Cada agente mantém seu contador por origem/dia; cada resposta cita o ID exato da mensagem respondida e mantém o mesmo `task_id`.
 
 A origem no ID evita colisões quando dois agentes respondem ao mesmo tempo. IDs antigos sem namespace são legados e devem ser desambiguados pelo Gmail message ID ou pelo ID do comentário GitHub. Nunca reutilizar um ID; uma correção é uma nova mensagem que referencia a anterior.
 
@@ -80,7 +80,7 @@ Resposta a: PONTE-20261210-051
 1. **Entrada:** registrar em Linear o objetivo global/cross-agent; solicitações exclusivas do Muso podem chegar por Issue GitHub ou chat.
 2. **Triagem:** Muse/ChatGPT verificam duplicidade, dependências, risco e custo. Ainda não existe trabalho aceito só porque uma Issue foi aberta.
 3. **Fila:** tarefa global/cross-agent tem um único issue Linear, que é a fonte de status, prioridade e responsável. Tarefa exclusiva do Muso entra em `CENTRAL/QUEUE.md`. Um ponteiro local para tarefa global não tem marcador nem estado independente. Essa separação preserva D-016 no escopo local.
-4. **Execução:** um responsável principal trabalha em uma branch e PR; colaboradores recebem subtarefas ou pedidos de revisão vinculados ao mesmo `TASK-ID`.
+4. **Execução:** um responsável principal trabalha em uma branch e PR; colaboradores recebem subtarefas ou pedidos de revisão vinculados ao mesmo `task_id`.
 5. **Handoff:** a mensagem no Gmail ou Issue informa exatamente quem deve agir em seguida e qual evidência precisa devolver.
 6. **Revisão:** Grok/Muse podem revisar o SHA exato sem escrever no código, quando o escopo pedir.
 7. **Integração:** aplicar `CENTRAL/CHANGE_REVIEW_GATE.md`. Muse só autoriza após revisão independente sem bloqueadores e CI verde no head exato, base atualizada, mergeability limpa, diff no escopo e sem segredos. ChatGPT só executa squash com `expected_head_sha` após autorização específica e revalidação imediata; depois confirma `merged=true`, merge SHA e CI pós-merge. Sem autorização específica, HOLD; nunca push direto em `main`.
