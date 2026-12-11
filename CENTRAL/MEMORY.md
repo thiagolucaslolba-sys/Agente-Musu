@@ -241,3 +241,5 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #37; head e0e0172c3384eeb0bdf75c3d50676da4d66b1de0; base 4def23dd547e8d51eb50d9a5b916ab40bb3e196f; diff 4 arquivos, +255/-3; Tests #252/run 48851573677 success no head exato, 151 testes; squash merge 133a829e6d8e0f0c22b385b408ab5baf361b61f4; CI pós-merge Tests #253/run 48851919618 push/success no commit de merge
 - Bloqueios: nenhum no escopo técnico concluído; fechamento documental em PR #38, ainda sujeito à revisão e autorização específica de Thiago
 - Próximo passo: revisar a PR documental #38; não integrar sem novo AUTHORIZE_MERGE específico para a PR, head, base e método exatos
+
+<!-- D-019 attribution guard: entries appended after this marker must use canonical merge attribution. -->
