@@ -285,7 +285,7 @@
 ## 2026-12-11 — Fechamento documental TASK-20261211-003 e TASK-20261211-005
 
 ### TASK-20261211-003 — primeiro incremento do Command Center
-- PR #25 integrada por squash após revalidação imediata de PR/head/base/mergeability/CI e autorização SHA-bound de Thiago conforme D-019.
+- PR #25 integrada por squash após revalidação imediata de PR/head/base/mergeability/CI e `AUTHORIZE_MERGE` específico do Muse sob delegação limitada D-019 de Thiago.
 - Head: `0909b4a7c9963a1f159b8bfe6a6efaf08de95f1d`; base: `3642090d88c41b98619c6d2f3504353125faf0ae`; diff: 4 arquivos, +219/-0.
 - Revisão independente Muse: `NO_BLOCKERS`; Tests #200 / run 48836942411 success no head exato; squash merge `49c73b8eab3484c83f09684dc40e0cb40a862457`; Tests #201 / run 48837218743 success no commit de merge.
 - Implementação: `muso central --root PATH`, somente leitura, consome QUEUE.md e MEMORY.md locais, conta marcadores de estado, identifica a primeira tarefa pendente, bloqueios e último registro de memória. Cinco testes offline cobrem parsing, root configurável, preservação dos arquivos e arquivos ausentes. Nenhuma chamada de rede/provedor, escrita, execução ou despacho.
