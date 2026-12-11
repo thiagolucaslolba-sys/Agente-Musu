@@ -3,7 +3,7 @@ import json
 import pytest
 
 from muso.cli import main
-from muso.collaboration_report import CollaborationReportError
+from muso.collaboration_report import CollaborationReportError, save_collaboration_report
 from muso.providers import GenerationResult, GroqProviderError
 
 
@@ -209,6 +209,14 @@ def test_collab_fails_closed_when_initial_report_cannot_be_saved(
 ):
     _configure(monkeypatch, tmp_path)
     provider_calls = []
+
+    class FakeProvider:
+        name = "gemini"
+
+        def generate(self, request):
+            provider_calls.append(request)
+            raise AssertionError("provider must not be called")
+
     monkeypatch.setattr(
         "muso.cli.save_collaboration_report",
         lambda *args, **kwargs: (_ for _ in ()).throw(
@@ -217,7 +225,7 @@ def test_collab_fails_closed_when_initial_report_cannot_be_saved(
     )
     monkeypatch.setattr(
         "muso.cli._provider_from_name",
-        lambda name: provider_calls.append(name),
+        lambda _name: FakeProvider(),
     )
 
     with pytest.raises(SystemExit) as exc:
@@ -230,7 +238,7 @@ def test_collab_fails_closed_when_initial_report_cannot_be_saved(
     output = capsys.readouterr()
     assert exc.value.code == 2
     assert provider_calls == []
-    assert "Nenhum provedor foi chamado" in str(exc.value)
+    assert "Nenhum provedor foi chamado" in output.err
     assert "AVISO: relatório" in output.err
 
 
@@ -240,20 +248,29 @@ def test_collab_does_not_call_primary_without_reserved_checkpoint(
     _configure(monkeypatch, tmp_path)
     provider_calls = []
     save_calls = 0
-    real_save = __import__("muso.collaboration_report", fromlist=["save_collaboration_report"]).save_collaboration_report
+
+    class FakeProvider:
+        name = "gemini"
+
+        def generate(self, request):
+            provider_calls.append(request)
+            return GenerationResult(
+                provider=self.name,
+                model="fake-model",
+                text="não deve acontecer",
+                input_tokens=1,
+                output_tokens=1,
+            )
 
     def fail_second_checkpoint(*args, **kwargs):
         nonlocal save_calls
         save_calls += 1
         if save_calls == 2:
             raise CollaborationReportError("Falha simulada no checkpoint de reserva.")
-        return real_save(*args, **kwargs)
+        return save_collaboration_report(*args, **kwargs)
 
     monkeypatch.setattr("muso.cli.save_collaboration_report", fail_second_checkpoint)
-    monkeypatch.setattr(
-        "muso.cli._provider_from_name",
-        lambda name: provider_calls.append(name),
-    )
+    monkeypatch.setattr("muso.cli._provider_from_name", lambda _name: FakeProvider())
 
     with pytest.raises(SystemExit) as exc:
         main([
@@ -265,7 +282,8 @@ def test_collab_does_not_call_primary_without_reserved_checkpoint(
     output = capsys.readouterr()
     _, report = _report(tmp_path)
     assert exc.value.code == 2
-    assert provider_calls == ["gemini"]
+    assert provider_calls == []
     assert report["status"] == "in_progress"
-    assert "A reserva local foi mantida" in str(exc.value)
-    assert "Nenhum provedor foi chamado" in str(exc.value)
+    assert report["primary"]["status"] == "not_started"
+    assert "A reserva local foi mantida" in output.err
+    assert "Nenhum provedor foi chamado" in output.err
