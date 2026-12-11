@@ -2,12 +2,13 @@
 
 **Status:** contrato operacional documental. Não instala conectores, webhooks, serviços ou agentes persistentes.  
 **Dono das decisões:** Thiago.  
-**Fila oficial:** `CENTRAL/QUEUE.md`.  
+**Fila oficial local do Muso:** `CENTRAL/QUEUE.md`.
+**Fila global/cross-agent:** Linear, conforme a Central de Execução v1.2.  
 **Custo autorizado:** R$ 0,00.
 
 ## 1. Objetivo
 
-Coordenar Thiago, Muse, ChatGPT e Grok com o mínimo de copiar/colar, preservando uma única fila de trabalho, mensagens rastreáveis, evidências verificáveis e aprovação de Thiago para ações reservadas, com delegação operacional de merge estritamente limitada e revogável.
+Coordenar Thiago, Muse, ChatGPT e Grok com o mínimo de copiar/colar, preservando uma fonte canônica por escopo, sem tarefas ou estados duplicados, e mensagens rastreáveis, evidências verificáveis e aprovação de Thiago para ações reservadas, com delegação operacional de merge estritamente limitada e revogável.
 
 Esta central usa canais que já existem. Ela não presume que um agente esteja sempre ativo, que leia automaticamente todas as mensagens ou que exista comunicação em tempo real entre modelos.
 
@@ -15,7 +16,8 @@ Esta central usa canais que já existem. Ela não presume que um agente esteja s
 
 | Recurso | Função | Não deve ser usado como |
 |---|---|---|
-| `CENTRAL/QUEUE.md` | Única fila operacional; fonte de estado das tarefas | Uma Issue paralela ou uma fila JSON local |
+| `CENTRAL/QUEUE.md` | Fila operacional oficial para tarefas exclusivas do repositório Muso | Tarefas globais/cross-agent ou estado global paralelo |
+| Linear issue | Registro canônico de tarefas globais/cross-agent, prioridade, responsável, dependências e estado | Uma fila ou status concorrente em GitHub/Gmail |
 | GitHub Issue #2 | Painel/índice: aponta para regras, fila, memória, Actions e canais | Fila separada |
 | GitHub Issues de tarefa | Entrada de solicitações; uma solicitação só vira trabalho depois de triagem e inclusão na fila | Autorização implícita ou tarefa já aceita |
 | GitHub Issue #7 | Sala de revisão adversarial e discussão de arquitetura com Grok | Canal de segredos ou prova de que Grok respondeu diretamente |
@@ -140,3 +142,14 @@ Uma mensagem sem evidência pode confirmar recebimento, mas não pode declarar u
 ## 10. Gate de revisão vinculado ao SHA
 
 Aplicar [CHANGE_REVIEW_GATE.md](CHANGE_REVIEW_GATE.md) a toda mudança. Handoff para revisão deve identificar PR, tarefa, head SHA, base SHA e diff. Qualquer alteração do head/base invalida parecer e CI anteriores. A revisão deve registrar bloqueadores ou NO_BLOCKERS no SHA exato. A integração exige CI verde nesse mesmo SHA, diff correto, base atualizada, mergeability limpa e decisão específica de integração; quando a delegação operacional estiver vigente, Muse pode autorizar somente PR/SHA/base exatos e ChatGPT pode fazer squash com `expected_head_sha`. Sem autorização específica, HOLD. Nunca push direto em `main`.
+
+
+## 11. Escopo das filas — alinhamento proposto à Orquestra v1.2
+
+A [Central de Execução — Orquestra Empresarial](https://app.notion.com/p/433800dda6bb81ffae59daa1fc77099c) e o contrato vigente de comunicação definem Linear como registro canônico para trabalho global/cross-agent. `CENTRAL/QUEUE.md` continua sendo a fila oficial do Muso somente para tarefas exclusivas deste repositório; isso preserva o escopo local de D-016.
+
+- Uma tarefa global/cross-agent tem um único issue Linear e mantém o mesmo `task_id` em todos os handoffs.
+- `CENTRAL/QUEUE.md` pode incluir apenas uma referência sem marcador de estado para o mesmo issue; não duplicar status, prioridade, autorização nem critérios de aceite globais.
+- Handoffs em Gmail/Slack notificam e apontam para o issue; não criam outra fila.
+- Enquanto a documentação desta proposta não for integrada e a ponte de runtime não for validada em Dev/Preview, não habilitar intake, retry ou dispatch cross-agent. Nenhum texto deste protocolo ativa um dispatcher.
+- O envelope e o plano offline propostos ficam em [COMMUNICATIONS_EVENT_ENVELOPE_V1_2.schema.json](COMMUNICATIONS_EVENT_ENVELOPE_V1_2.schema.json) e [OFFLINE_EVENT_POC_PLAN.md](OFFLINE_EVENT_POC_PLAN.md).
