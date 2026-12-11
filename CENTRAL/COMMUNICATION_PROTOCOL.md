@@ -135,3 +135,8 @@ A resposta de quem recebeu uma tarefa deve terminar com:
 - **Próximo responsável:** quem deve agir e qual ação específica falta.
 
 Uma mensagem sem evidência pode confirmar recebimento, mas não pode declarar uma tarefa técnica como concluída.
+
+
+## 10. Gate de revisão vinculado ao SHA
+
+Aplicar [CHANGE_REVIEW_GATE.md](CHANGE_REVIEW_GATE.md) a toda mudança. Handoff para revisão deve identificar PR, tarefa, head SHA, base SHA e diff. Qualquer alteração do head/base invalida parecer e CI anteriores. A revisão deve registrar bloqueadores ou NO_BLOCKERS no SHA exato. A integração exige CI verde nesse mesmo SHA, diff correto, base atualizada, mergeability limpa e decisão específica de integração; quando a delegação operacional estiver vigente, Muse pode autorizar somente PR/SHA/base exatos e ChatGPT pode fazer squash com `expected_head_sha`. Sem autorização específica, HOLD. Nunca push direto em `main`.
