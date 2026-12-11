@@ -1,6 +1,6 @@
 # Plano da PoC offline de eventos — Orquestra v1.2
 
-**Estado:** Agente C concluiu PASS na quinta revisão documental deste schema e plano. Implementação não iniciada; nenhum teste foi executado.  
+**Estado:** o PASS documental anterior de C cobre uma versão anterior do schema/plano; revisão do head desta branch pendente. Implementação não iniciada; nenhum teste foi executado.  
 **Escopo:** processar fixtures sintéticas em workspace local e produzir relatório local. Sem conexões a provedores, mensagens reais, escrita em filas oficiais, chamadas a agentes ou despacho.
 
 ## Objetivo e contrato
@@ -73,11 +73,11 @@ Para TASK_ACCEPTED, o envelope também exige type=completion. Estes são critér
 
 ## Revisão independente
 
-Agente C revisou o schema e este plano em modo somente leitura e concluiu PASS para a especificação da PoC offline. O parecer não valida implementação, execução, autenticação real, fila ou despacho. Comparações entre subject/revisão, autorização/alvo e timestamps devem ser feitas semanticamente pelo receptor, conforme os critérios acima.
+Agente C concluiu PASS documental em uma versão anterior do schema/plano, antes do ajuste que passou a aceitar `TASK-AAAAMMDD-NNN` em `task_id` e definiu sua distinção de `local_task_ref`. Essa aprovação cobre a versão anterior, não o head desta branch. A revisão independente do head atual continua pendente. Nenhum PASS documental valida implementação, execução, autenticação real, fila ou despacho. Comparações entre subject/revisão, autorização/alvo e timestamps devem ser feitas semanticamente pelo receptor, conforme os critérios acima.
 
 ## Próximos gates
 
-1. Revisão independente de Agente C concluída: PASS documental do schema e deste plano.
+1. O PASS documental anterior de Agente C cobre uma versão anterior do schema/plano; revisão independente do head atual pendente.
 2. Reconciliar D-016 e a documentação do repositório Muso com as fontes canônicas da v1.2; só então permitir despacho cross-agent.
 3. Obter e inspecionar checkout isolado do repositório apropriado; adicionar a PoC offline sem tocar no runtime de produção.
 4. Pedir a Thiago um teto de custo apenas se a validação exigir gastos; sem teto, manter custo em R$ 0,00.
