@@ -1,6 +1,6 @@
-# Fila oficial — Agente Muso
+# Fila oficial local — Agente Muso
 
-Esta é a única fila operacional oficial do projeto. Uma tarefa pode ser iniciada em ciclo manual indicado por Thiago ou por automação externa explicitamente configurada/autorizada por ele. A automação externa seleciona a primeira tarefa pendente e desbloqueada, dentro do escopo já autorizado; não libera ações reservadas a Thiago. Se não houver tarefa desbloqueada ou se o próximo passo exigir aprovação específica, parar e solicitar a decisão. Uma tarefa por ciclo.
+Esta é a fila operacional oficial para tarefas exclusivamente locais do repositório Muso. Tarefas globais/cross-agent têm um único issue Linear como registro canônico de estado, prioridade, responsável e dependências; esta fila pode apontar para esse issue sem manter estado global paralelo. Uma tarefa local pode ser iniciada em ciclo manual indicado por Thiago ou por automação externa explicitamente configurada/autorizada por ele. A automação seleciona apenas tarefa local pendente e desbloqueada, dentro do escopo já autorizado; não libera ações reservadas a Thiago nem despacha trabalho cross-agent. Se não houver tarefa local desbloqueada ou se o próximo passo exigir aprovação específica, parar e solicitar a decisão. Uma tarefa por ciclo.
 
 `data/queue.json` é estado local auxiliar do CLI; não alimenta nem substitui esta fila oficial e não autoriza trabalho. `muso complete` altera apenas a fila JSON local e não comprova conclusão oficial. `muso central --json` pode exibir metadados dessa fila separadamente em `local_queue`; o campo `queue` continua representando exclusivamente esta fila Markdown oficial.
 
