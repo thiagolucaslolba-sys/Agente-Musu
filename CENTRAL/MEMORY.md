@@ -91,17 +91,15 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Bloqueios: não há prova de conceito nem ambiente de execução; host, mecanismo de isolamento, runtime, limites e evidências exigem decisão e validação separadas
 - Próximo passo: manter execução desabilitada; qualquer implementação requer proposta, revisão de ameaças, ambiente compatível e autorização específica de Thiago
 
-## M-20261210-004 — TASK-20261210-003: avaliação de Grok Build / Cursor
+## M-20261210-004 — TASK-20261210-003: avaliação Grok Build / Cursor
 - Data (UTC): 2026-12-10
-- Ciclo/Tarefa: TASK-20261210-003 / avaliar conexão GitHub e Cloud Agents após e-mail de convite
-- Objetivo: confirmar custo, requisitos de permissões, fluxo de dados e compatibilidade com o padrão R$ 0,00
-- Decisão: não conectar a conta nem instalar/conceder o Cursor GitHub App; Cloud Agents não estão incluídos nos planos Free/Plus, usam o consumo do plano à taxa do modelo e exigem limite de gasto; conexão GitHub exige admin do Grok Build e da organização GitHub
-- Status: avaliação documental concluída; integração não habilitada
-- Evidências: e-mail Gmail 1a260412b694f86e; documentação oficial https://docs.grok.com/build/agents-window/cloud-agent (Free/Plus sem Cloud Agents, usage por modelo), https://docs.grok.com/build/agents-window/integrations/github (admin da plataforma e da organização), https://docs.grok.com/build/agents-window/cloud-agent/security (VM, rede e segredos), https://docs.grok.com/build/agents-window/cloud-agent/security-network (rede/segredos), https://docs.grok.com/build/agents-window/bugbot (uso faturável) e https://grok.com/help/security-and-privacy/privacy; pedido de revisão em Issue #7 comment 7603569855; Tests #135 run 48669540250 detectou falta de referência de run neste registro (corrigida no head seguinte).
-- Bloqueios: Cloud Agents não incluídos em Free/Plus e usam usage por modelo; a conexão GitHub exige admin Grok Build + admin da organização; app pede acesso ao repo (clonar/criar branch), PRs (criar/comentar), Issues, checks/statuses, Actions/workflows e leitura de regras administrativas; documentação consultada não descreve modo read-only isolado; Bugbot é usage-billed, sem cota gratuita garantida na documentação consultada. Cloud Agents usam VM com clone, dependências, segredos configurados e rede; Privacy Mode não evita que prompts/contexto sejam enviados a provedores.
-- Próximo passo: avaliar alternativa gratuita e sem privilégios administrativos; não ativar Cloud Agents sem nova decisão específica
-
-
+- Ciclo/Tarefa: TASK-20261210-003 / avaliação de integração GitHub e Cloud Agents.
+- Objetivo: Verificar custo, permissões, dados e aderência ao padrão R$ 0,00.
+- Decisão: Não conectar contas nem instalar o app; Cloud Agents são usage-billed e exigem limite de gasto/admin; app GitHub pede permissões amplas.
+- Status: Avaliação documental concluída; integração não habilitada.
+- Evidências: Gmail 1a260412b694f86e; Issue #7 comment 7603569855; Tests #135 run 48669540250 (registro corrigido depois); fontes e detalhes em LOG.
+- Bloqueios: Sem modo read-only isolado documentado; sem decisão administrativa para conceder acesso.
+- Próximo passo: Manter desconectado; reavaliar somente com decisão específica.
 ## M-20261210-005 — TASK-20261210-005: evidência Groq do site Eloísa
 - Data (UTC): 2026-12-10
 - Ciclo/Tarefa: TASK-20261210-005 / verificar configuração e resposta da integração Groq do site Eloísa
@@ -461,3 +459,13 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: +41/-1; #403/run 48893005611 PR; merge `5ad4cad`; #404/run 48893314054 push (195). LOG.
 - Bloqueios: Nenhum.
 - Próximo passo: PR-only; D-019.
+
+## M-20261211-035 — Fechamento TASK-20261211-034
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-034 / versão do Command Center.
+- Objetivo: Registrar documentação de CLI/painel 0.1.0 e baseline.
+- Decisão: PR #82 squash integrada; revisão Muse NO_BLOCKERS e autorização D-019 específica do Muse; QUEUE [x].
+- Status: Concluída; fechamento documental separado na PR #83.
+- Evidências: PR #82 head 0499ff385ec1de5e8d19cb3fb45f790bd81c7e9e; Tests #407 run 48894417376 success; merge a7793a5d85c9544e0f6dfb52bd021aeb8e3d2e7f; Tests #408 run 48894942285 success.
+- Bloqueios: Nenhum conhecido.
+- Próximo passo: Revisar PR #83; não integrar sem novo AUTHORIZE_MERGE específico.

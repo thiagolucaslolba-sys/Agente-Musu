@@ -618,3 +618,13 @@
 - CI pós-merge Tests #404/run `48893314054` push/success no merge SHA; job tests concluído com sucesso (195 testes).
 - TASK-033 concluída; QUEUE [x], MEMORY M-20261211-034 e LOG registrados em PR documental separada. Sem push direto; sem Grok.
 - Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+
+
+## Fechamento TASK-20261211-034 / PR #82 — 2026-12-11
+
+- Escopo documental: `CENTRAL/COMMAND_CENTER.md` registra `muso --version`/`muso -V`, versão `0.1.0` com fonte única `src/muso/_version.py`, versão do painel em texto/JSON (`version`)/HTML, preservação de `schema_version` e estado-base verificado de 195 testes; `CENTRAL/QUEUE.md` registrou TASK-20261211-034 como `[~]` com atribuição D-019. Não houve alteração de código de produto nesta tarefa.
+- PR #82: head `0499ff385ec1de5e8d19cb3fb45f790bd81c7e9e`; base `main` SHA `6ef9e173d055b1f24434f9e515448444e36717b7`; 2 arquivos (+16/-0). Revisão Muse `NO_BLOCKERS`. Revalidação imediata confirmou PR aberta, head/base exatos, `mergeable=true` e Tests #407 / run `48894417376` completed/success no head exato.
+- Squash executado com `expected_head_sha=0499ff385ec1de5e8d19cb3fb45f790bd81c7e9e`; GitHub confirmou `merged=true`. Merge SHA `a7793a5d85c9544e0f6dfb52bd021aeb8e3d2e7f`; PR #82 fechada e integrada na `main`.
+- CI pós-merge Tests #408 / run `48894942285`, evento `push`, completed/success no merge SHA; job `tests` e etapa `Run tests` concluíram success.
+- TASK-20261211-034 marcada `[x]` nesta PR documental separada; registro M-20261211-035 em `CENTRAL/MEMORY.md`. Esta PR altera somente `CENTRAL/QUEUE.md`, `CENTRAL/MEMORY.md` e `CENTRAL/LOG.md`; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok. Sem push direto em `main`.
