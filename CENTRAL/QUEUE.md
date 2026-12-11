@@ -7,7 +7,7 @@ Esta é a única fila operacional oficial do projeto. Uma tarefa pode ser inicia
 Estados:
 - `[ ]` pendente
 - `[~]` PR aberto/em validação; incluir o número do PR
-- `[x]` concluída somente após merge humano e CI verde no commit de merge, com evidência registrada em MEMORY.md
+- `[x]` concluída somente após integração autorizada conforme D-019, CI verde no commit de merge e evidência registrada em MEMORY.md
 - `[!]` bloqueada; explicar o motivo
 
 
