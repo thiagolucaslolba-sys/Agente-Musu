@@ -1380,3 +1380,35 @@ def test_central_html_is_responsive_and_readable_on_mobile(tmp_path, monkeypatch
     assert "<script" not in output.lower()
     assert "http://" not in output.lower()
     assert "https://" not in output.lower()
+
+
+def test_central_displays_package_version_in_text_json_and_html_without_schema_change(
+    tmp_path, monkeypatch
+):
+    import json
+
+    from muso._version import __version__
+    from muso.central import (
+        render_central_dashboard,
+        render_central_html,
+        render_central_json,
+    )
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-1 — Versão do painel\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    text_output = render_central_dashboard(tmp_path)
+    json_payload = json.loads(render_central_json(tmp_path))
+    html_output = render_central_html(tmp_path)
+
+    assert f"Versão do Muso: {__version__}" in text_output
+    assert json_payload["version"] == __version__
+    assert json_payload["schema_version"] == 1
+    assert f"<strong>Versão do Muso:</strong> {__version__}" in html_output
+    assert "<script" not in html_output.lower()
