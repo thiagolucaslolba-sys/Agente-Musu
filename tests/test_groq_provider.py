@@ -10,6 +10,7 @@ from muso.providers.groq import (
     DEFAULT_MODEL,
     GroqProvider,
     GroqProviderError,
+    USER_AGENT,
 )
 
 
@@ -69,6 +70,7 @@ def test_successful_request_uses_expected_endpoint_headers_and_caps():
     payload = json.loads(request.data.decode("utf-8"))
     assert request.full_url == API_URL
     assert request.get_header("Authorization") == "Bearer test-secret"
+    assert request.get_header("User-agent") == USER_AGENT == "Agente-Muso/1.0"
     assert payload["model"] == DEFAULT_MODEL
     assert payload["max_completion_tokens"] == 256
     assert payload["stream"] is False
