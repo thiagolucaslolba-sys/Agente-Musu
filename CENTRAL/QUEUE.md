@@ -103,3 +103,8 @@ Não apagar itens concluídos. Registrar novas tarefas no final.
 <!-- D-019 attribution guard: entries appended after this marker must use canonical merge attribution. -->
 
 - [x] [TASK-20261211-013] Implementar trava offline de atribuição D-019 para registros e fechamentos novos em MEMORY.md, QUEUE.md e LOG.md; exigir frase canônica, preservar integralmente histórico anterior aos marcadores e cobrir atribuição correta, direta e histórico antigo em testes. Sem rede, chaves, provedores ou execução. Concluída pela PR #39, integrada por squash; AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago. Head `d22fd750a90345b14c79bdaa146754ef0a0cd3f2`; base `db368c1132822f3383855b115f17245bbbd2e03c`; diff 5 arquivos, +137/-1; Tests #259 / run `48853665189` success no head exato (155 testes); merge SHA `8686b9dd261efadf48030730d201ddf1608ba445`; Tests #260 / run `48854043565` push/success pós-merge no commit de merge.
+
+
+## Atualização da operação — 11/12/2026
+
+- [~] [TASK-20261211-014] Atualizar `CENTRAL/COMMAND_CENTER.md` para refletir a operação atual sem Grok (somente histórico), painel `muso central` texto/JSON/HTML e trava de atribuição D-019. Aguardando revisão independente, CI verde no head exato e autorização específica antes de qualquer merge. Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Base inicial `1feb48755caefca80f71b16473c00c38b21e0145`. Nenhuma chamada a provedor, segredo, gasto ou execução de código.
