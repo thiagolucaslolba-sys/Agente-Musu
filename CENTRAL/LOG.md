@@ -517,3 +517,5 @@
 - CI pós-merge: Tests #336 / run `48877895447`, evento `push`, completed/success no merge SHA `f1f8f16a42dc40f37c8ed74405f600bf59f1b8e5`; job `tests` e etapa `Run tests` concluíram success. Log pytest: 181 testes aprovados (72 + 72 + 37; 100%).
 - TASK-20261211-024 concluída; `CENTRAL/QUEUE.md` alterada de [~] para [x], registro M-20261211-024 adicionado à `CENTRAL/MEMORY.md`. Esta PR documental separada altera somente QUEUE, MEMORY e LOG; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
 - Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+
+- Validação da PR documental #62: primeira execução Tests / run 48878131372 falhou por formato do registro M-20261211-024 em MEMORY.md (campos obrigatórios ausentes e quebra de linha/estrutura não canônica). Corrigido o registro para os oito campos padronizados, cada um em linha única; nova execução de CI no HEAD atualizado é obrigatória antes de considerar a PR pronta.
