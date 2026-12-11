@@ -100,3 +100,14 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: e-mail Gmail 1a260412b694f86e; documentação oficial https://docs.grok.com/build/agents-window/cloud-agent (Free/Plus sem Cloud Agents, usage por modelo), https://docs.grok.com/build/agents-window/integrations/github (admin da plataforma e da organização), https://docs.grok.com/build/agents-window/cloud-agent/security (VM, rede e segredos), https://docs.grok.com/build/agents-window/cloud-agent/security-network (rede/segredos), https://docs.grok.com/build/agents-window/bugbot (uso faturável) e https://grok.com/help/security-and-privacy/privacy; pedido de revisão em Issue #7 comment 7603569855; Tests #135 run 48669540250 detectou falta de referência de run neste registro (corrigida no head seguinte).
 - Bloqueios: Cloud Agents não incluídos em Free/Plus e usam usage por modelo; a conexão GitHub exige admin Grok Build + admin da organização; app pede acesso ao repo (clonar/criar branch), PRs (criar/comentar), Issues, checks/statuses, Actions/workflows e leitura de regras administrativas; documentação consultada não descreve modo read-only isolado; Bugbot é usage-billed, sem cota gratuita garantida na documentação consultada. Cloud Agents usam VM com clone, dependências, segredos configurados e rede; Privacy Mode não evita que prompts/contexto sejam enviados a provedores.
 - Próximo passo: avaliar alternativa gratuita e sem privilégios administrativos; não ativar Cloud Agents sem nova decisão específica
+
+
+## M-20261211-001 — TASK-20261210-006: relatórios persistidos de colaboração
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261210-006 / persistir relatórios locais de análise e revisão multiagente
+- Objetivo: registrar status/metadados por etapa e permitir consulta local sem prompts privados por padrão
+- Decisão: integrar JSON local versionado, checkpoints atômicos e fail-closed antes de chamadas sem checkpoint; `--save-content` é opt-in somente para saídas; `muso collab-report --id ID` é read-only
+- Status: concluído; PR #16 integrada por squash após autorização direta de Thiago
+- Evidências: PR #16 head `2516c6e6bb268d53494aa058afe381759a8bab2a`; Tests #156 run `48679313371` success no head; merge `0852e69a8c644f003b356f2a51b6fb5d4b36c42b`; Tests #157 run `48681503799` success pós-merge; revisão Muse PONTE-MUSE-20261210-018 sem bloqueadores
+- Bloqueios/limitações: sem limite global de quantidade nem expurgo automático; falha de `_record_usage` após resposta pode deixar o último checkpoint `in_progress`; sem exclusão automática de evidências
+- Próximo passo: avaliar listagem/arquivamento/remoção explícita por ID com confirmação e política de limite que bloqueie novas criações sem apagar relatórios antigos
