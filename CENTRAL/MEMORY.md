@@ -484,3 +484,14 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #87 head c0a4ef6/base bf27ee1, 4 arquivos (+40/-1); #423/run 48896957055 PR success (197); merge 7e833f7; #424/run 48897129444 push success (197).
 - Bloqueios: nenhum.
 - Próximo passo: revisar PR #88; não integrar sem AUTHORIZE_MERGE específico.
+
+
+## M-20261211-038 — Fechamento TASK-20261211-037
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-037 / fechamento PR #89.
+- Objetivo: Registrar integração e evidências.
+- Decisão: PR #89 squash; Muse NO_BLOCKERS; D-019 específico.
+- Status: Integrada; QUEUE [x]; PR #90 documental aberta.
+- Evidências: PR #89 head 518d5c9, merge 256f767; Tests #430 run 48898159024 PR/success (197); #431 run 48898333840 push/success (197).
+- Bloqueios: Nenhum.
+- Próximo passo: Revisar PR #90; novo AUTHORIZE_MERGE obrigatório.

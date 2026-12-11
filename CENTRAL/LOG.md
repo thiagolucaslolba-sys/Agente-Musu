@@ -647,3 +647,13 @@
 - CI pós-merge Tests #424/run `48897129444`, evento `push`, completed/success no merge SHA; job `tests` concluído com sucesso (197 testes).
 - TASK-20261211-036 marcada [x] nesta PR documental separada; registro M-20261211-037 em MEMORY. PR documental #88 altera somente QUEUE, MEMORY e LOG; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
 - Governança: nenhum push direto em `main`; sem Grok. Atribuição: Executor ChatGPT; coordenação/revisão Muse; autorização de merge sob delegação limitada D-019 de Thiago.
+
+
+## Fechamento TASK-20261211-037 / PR #89 — 2026-12-11
+
+- Escopo: atualização documental em `CENTRAL/COMMAND_CENTER.md` sobre CSS de impressão já implementado (`@media print`: fundo claro, sem sombras e quebras de página) e acessibilidade já implementada (`prefers-reduced-motion`, foco `:focus-visible` e contraste no tema escuro), com estado-base de 197 testes. `CENTRAL/QUEUE.md` registrou a tarefa como [~] e atribuição D-019. Nenhuma alteração de produto.
+- PR #89: head `518d5c95b43b2691bb6b2d9ee3a1fe4e7762dc35`; base `fe264c36f3cec1e813cb2b47c936ba18bec1de17`; 2 arquivos (+16/-0). Tests #430 / run `48898159024`, pull_request/completed/success no head exato; job `tests` concluído (197 testes). Revisão Muse `NO_BLOCKERS`.
+- Revalidação imediata confirmou PR aberta, head/base exatos, `mergeable=true` e CI verde no head. Squash executado com `expected_head_sha=518d5c95b43b2691bb6b2d9ee3a1fe4e7762dc35`; GitHub confirmou `merged=true`. Merge SHA `256f767d35e7f8e6da1771f08a68ef562533aa2e`; PR #89 fechada e integrada em `main`.
+- CI pós-merge Tests #431 / run `48898333840`, evento `push`, completed/success no merge SHA exato; job `tests` e etapa `Run tests` concluíram success (197 testes).
+- TASK-20261211-037 marcada [x] e registro M-20261211-038 em `CENTRAL/MEMORY.md`. Esta PR documental altera somente `CENTRAL/QUEUE.md`, `CENTRAL/MEMORY.md` e `CENTRAL/LOG.md`; permanece aberta para revisão e não deve ser integrada sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Governança: sem push direto em `main`; sem Grok. Atribuição: executor ChatGPT; coordenação/revisão Muse; autorização de merge sob delegação limitada D-019 de Thiago.
