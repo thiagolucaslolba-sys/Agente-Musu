@@ -522,8 +522,8 @@ def test_cli_central_html_output_writes_file_and_creates_parent_directories(
 
     _write_central(
         tmp_path,
-        "- [ ] TASK-OUTPUT — Arquivo HTML\\n",
-        "## M-20261211-001 — Memória\\n- Status: ativo\\n",
+        "- [ ] TASK-OUTPUT — Arquivo HTML\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
     )
     monkeypatch.delenv("MUSO_USAGE_FILE", raising=False)
     monkeypatch.delenv("MUSO_COLLAB_REPORT_DIR", raising=False)
@@ -546,8 +546,8 @@ def test_cli_central_html_output_reports_write_errors_and_returns_nonzero(
 ):
     _write_central(
         tmp_path,
-        "- [ ] TASK-OUTPUT — Erro de escrita\\n",
-        "## M-20261211-001 — Memória\\n- Status: ativo\\n",
+        "- [ ] TASK-OUTPUT — Erro de escrita\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
     )
     monkeypatch.delenv("MUSO_USAGE_FILE", raising=False)
     monkeypatch.delenv("MUSO_COLLAB_REPORT_DIR", raising=False)
