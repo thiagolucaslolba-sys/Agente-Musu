@@ -13,7 +13,7 @@ O arquivo COMMUNICATIONS_EVENT_ENVELOPE_V1_2.schema.json fixa nomes e estruturas
 
 - Linear é a fila canônica para tarefas globais/cross-agent; uma tarefa mantém o mesmo task_id em todos os handoffs.
 - CENTRAL/QUEUE.md do Muso fica restrita ao backlog local do repositório e referencia a mesma issue Linear quando uma tarefa cruzar agentes; não pode manter estado global concorrente.
-- No envelope, `task_id` usa o identificador da issue Linear para tarefas globais/cross-agent e `TASK-AAAAMMDD-NNN` para tarefas exclusivamente locais do Muso. `local_task_ref` registra a linha local quando uma tarefa global é referenciada pelo Muso; caso contrário é `null`.
+- No envelope cross-agent, `task_id` é sempre o identificador da issue Linear canônica. `local_task_ref` registra a linha `TASK-AAAAMMDD-NNN` quando a mesma missão global também é referenciada na fila do Muso; caso contrário é `null`. Tarefas exclusivamente locais permanecem na fila e não são despachadas pelo envelope cross-agent.
 - A main pública do Muso ainda contém D-016 e um protocolo que declaram a fila GitHub como única fonte operacional. Essa divergência precisa ser reconciliada e revisada em alteração documental antes de qualquer alteração de fila, intake automático ou despacho cross-agent em Dev/Preview.
 - Até essa sincronização documental e revisão, todo pedido de despacho cross-agent recebe HOLD por queue_authority_conflict. A PoC offline pode processar somente fixtures sintéticas sem alterar nem consultar a fila oficial.
 
@@ -73,7 +73,7 @@ Para TASK_ACCEPTED, o envelope também exige type=completion. Estes são critér
 
 ## Revisão independente
 
-Agente C concluiu PASS documental em uma versão anterior do schema/plano, antes do ajuste que passou a aceitar `TASK-AAAAMMDD-NNN` em `task_id` e definiu sua distinção de `local_task_ref`. Essa aprovação cobre a versão anterior, não o head desta branch. A revisão independente do head atual continua pendente. Nenhum PASS documental valida implementação, execução, autenticação real, fila ou despacho. Comparações entre subject/revisão, autorização/alvo e timestamps devem ser feitas semanticamente pelo receptor, conforme os critérios acima.
+Agente C concluiu PASS documental em uma versão anterior do schema/plano, antes da reconciliação final do significado de `task_id` e `local_task_ref` com o Contrato de Comunicação v1.2 do Notion. Essa aprovação cobre a versão anterior, não o head desta branch. A revisão independente do head atual continua pendente. Nenhum PASS documental valida implementação, execução, autenticação real, fila ou despacho. Comparações entre subject/revisão, autorização/alvo e timestamps devem ser feitas semanticamente pelo receptor, conforme os critérios acima.
 
 ## Próximos gates
 
