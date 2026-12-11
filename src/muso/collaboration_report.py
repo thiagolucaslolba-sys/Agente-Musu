@@ -295,7 +295,7 @@ def save_collaboration_report(
     validated = validate_collaboration_report(report)
     if not isinstance(replace_existing, bool):
         raise CollaborationReportError("replace_existing deve ser booleano.")
-    payload = json.dumps(validated, ensure_ascii=False, indent=2) + "\\n"
+    payload = json.dumps(validated, ensure_ascii=False, indent=2) + "\n"
     if len(payload.encode("utf-8")) > MAX_REPORT_BYTES:
         raise CollaborationReportError("Relatório excede o tamanho máximo permitido para gravação.")
     root = _report_directory(directory)
