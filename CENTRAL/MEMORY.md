@@ -480,3 +480,13 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #84 head cc4c5f7 base e0a47b5; run 48895944878 success (196); merge 285d08e; pós run 48896099752 success (196).
 - Bloqueios: Nenhum.
 - Próximo passo: PR documental aguarda autorização específica.
+
+## M-20261211-037 — Fechamento TASK-20261211-036
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-036 / acessibilidade do HTML do painel central.
+- Objetivo: Respeitar preferência por movimento reduzido e tornar foco de teclado visível.
+- Decisão: CSS inline para `prefers-reduced-motion` e `:focus-visible`, contraste no tema escuro; sem JS/rede; teste offline e README.
+- Status: PR #87 squash integrada; QUEUE [x]; fechamento documental em PR #88, sem autorização de merge.
+- Evidências: PR #87 head c0a4ef6 base bf27ee1; 4 arquivos (+40/-1); Tests #423/run 48896957055 success (197); merge 7e833f7; pós-merge #424/run 48897129444 push/success (197).
+- Bloqueios: Nenhum conhecido.
+- Próximo passo: Revisar PR #88; não integrar sem AUTHORIZE_MERGE específico de Thiago.
