@@ -354,3 +354,14 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #59; head 1804cd72e96e3d46b0cde5c5f2127978c6512efc; base 56548f7b1051bf813086eae5ad4cadae3d4ebc63; Tests #326, run 48875652878, success no head exato (179 testes); squash merge fbaa30bd49fc52c1dffdfb0a2664dd6381c9214f; Tests #327, run 48875996467, push/success pós-merge no merge SHA
 - Bloqueios: nenhum no escopo da entrega
 - Próximo passo: somente novas tarefas autorizadas; ações reservadas continuam com Thiago
+
+
+## M-20261211-024 — TASK-20261211-024: timestamp UTC no painel central
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-024 / incluir data/hora de geração UTC ISO nas saídas texto, JSON e HTML do painel central
+- Objetivo: expor o instante de geração no texto, JSON (`generated_at`) e HTML, com relógio injetável, preservando `schema_version: 1` e os campos existentes
+- Decisão: relógio injetável nos três renderizadores; timestamps normalizados para UTC com sufixo Z; HTML exibe o mesmo valor do JSON e texto apresenta o instante no topo; testes offline determinísticos cobrem os três formatos, normalização de fuso e relógio sem timezone (interpretado como UTC); README atualizado
+- Status: implementação concluída e integrada pela PR #61 por squash após revisão Muse `NO_BLOCKERS` e autorização específica D-019 de Thiago; atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
+- Evidências: PR #61; head `fd4a2a0dff9df6000be491fd65896af7380de265`; base `ece1173660cf92a8b4bc16b198ee669d8d541712`; diff 4 arquivos (+87/-10); Tests #335 / run 48877360311 success no head exato (181 testes); merge SHA `f1f8f16a42dc40f37c8ed74405f600bf59f1b8e5`; CI pós-merge Tests #336 / run 48877895447 push/success no merge SHA (181 testes)
+- Bloqueios: nenhum no escopo implementado
+- Próximo passo: aguardar revisão e novo `AUTHORIZE_MERGE` específico para a PR documental #62, sem integrar antes da autorização

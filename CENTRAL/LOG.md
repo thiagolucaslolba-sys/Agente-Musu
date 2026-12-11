@@ -507,3 +507,15 @@
 - CI pós-merge: Tests #327 / run `48875996467`, evento `push`, completed/success no merge SHA `fbaa30bd49fc52c1dffdfb0a2664dd6381c9214f`.
 - TASK-20261211-023 concluída; `CENTRAL/QUEUE.md` alterada de [~] para [x], registro M-20261211-023 adicionado à `CENTRAL/MEMORY.md`. Esta PR documental separada altera somente QUEUE, MEMORY e LOG; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
 - Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+
+
+## Fechamento — TASK-20261211-024 / PR #61
+- Implementação: instante de geração UTC ISO nas saídas texto, JSON (`generated_at`) e HTML do painel central; relógio injetável, normalização UTC e sufixo Z; `schema_version: 1` e campos existentes preservados.
+- Testes offline determinísticos: três formatos, normalização de fuso e relógio sem timezone (interpretado como UTC). README atualizado.
+- PR #61: head `fd4a2a0dff9df6000be491fd65896af7380de265`; base `ece1173660cf92a8b4bc16b198ee669d8d541712`; diff 4 arquivos (+87/-10). Revisão Muse `NO_BLOCKERS`; revalidação confirmou PR aberta, head/base exatos, `mergeable=true` e Tests #335 / run `48877360311` completed/success no head exato (181 testes).
+- Squash executado com `expected_head_sha=fd4a2a0dff9df6000be491fd65896af7380de265`; GitHub confirmou `merged=true`. Merge SHA `f1f8f16a42dc40f37c8ed74405f600bf59f1b8e5`.
+- CI pós-merge: Tests #336 / run `48877895447`, evento `push`, completed/success no merge SHA `f1f8f16a42dc40f37c8ed74405f600bf59f1b8e5`; job `tests` e etapa `Run tests` concluíram success. Log pytest: 181 testes aprovados (72 + 72 + 37; 100%).
+- TASK-20261211-024 concluída; `CENTRAL/QUEUE.md` alterada de [~] para [x], registro M-20261211-024 adicionado à `CENTRAL/MEMORY.md`. Esta PR documental separada altera somente QUEUE, MEMORY e LOG; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+
+- Validação da PR documental #62: primeira execução Tests / run 48878131372 falhou por formato do registro M-20261211-024 em MEMORY.md (campos obrigatórios ausentes e quebra de linha/estrutura não canônica). Corrigido o registro para os oito campos padronizados, cada um em linha única; nova execução de CI no HEAD atualizado é obrigatória antes de considerar a PR pronta.
