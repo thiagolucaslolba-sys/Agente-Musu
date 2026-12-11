@@ -453,9 +453,7 @@ def central_health(root: str | Path = ".") -> dict[str, object]:
 
 
 
-def render_central_json(
-    root: str | Path = ".", *, include_health: bool = False
-) -> str:
+def render_central_json(root: str | Path = ".") -> str:
     """Render the stable, read-only central summary as JSON without content fields."""
     repository_root = Path(root)
     queue_path = repository_root / "CENTRAL" / "QUEUE.md"
@@ -485,8 +483,7 @@ def render_central_json(
         "budget": _budget_json(repository_root),
         "last_collaboration": _collaboration_json(repository_root),
     }
-    if include_health:
-        payload["health"] = central_health(repository_root)
+    payload["health"] = central_health(repository_root)
     return json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True)
 
 

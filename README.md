@@ -145,7 +145,7 @@ PYTHONPATH=src python -m muso central --root /caminho/para/Agente-Musu --html
 
 `--json` e `--html` são formatos alternativos; não podem ser usados juntos. `--output` só é válido com `--html`; quando informado, grava o HTML no caminho indicado e imprime uma confirmação curta. Sem `--output`, a saída HTML é impressa em stdout. `--root` aponta para a raiz local que contém `CENTRAL/QUEUE.md` e `CENTRAL/MEMORY.md`; não muda o diretório-base do caminho passado a `--output`. Sem `--root`, o diretório atual é usado.
 
-A saída padrão em texto também apresenta, no topo, o estado `healthy`, `warning` ou `unhealthy`, com motivos e avisos calculados por `central_health()`, a mesma verificação usada por `muso central --check`. O resumo JSON padrão permanece inalterado. O HTML é estático e autocontido, sem JavaScript ou recursos externos; sua seção **Saúde da central** já apresenta os mesmos estados, motivos e avisos. Erros de leitura do painel, uso de `--output` sem `--html` ou falhas ao gravar o arquivo retornam código de saída 2. O painel não faz sincronização com GitHub, Gmail, Issues ou outros agentes: ele apenas apresenta os dados locais disponíveis.
+A saída padrão em texto também apresenta, no topo, o estado `healthy`, `warning` ou `unhealthy`, com motivos e avisos calculados por `central_health()`, a mesma verificação usada por `muso central --check`. A saída JSON sempre inclui o campo `health` (status, reasons, warnings e métricas), calculado pela mesma função, inclusive sem `--check`; todos os campos anteriores e `schema_version` permanecem preservados. O HTML é estático e autocontido, sem JavaScript ou recursos externos; sua seção **Saúde da central** já apresenta os mesmos estados, motivos e avisos. Erros de leitura do painel, uso de `--output` sem `--html` ou falhas ao gravar o arquivo retornam código de saída 2. O painel não faz sincronização com GitHub, Gmail, Issues ou outros agentes: ele apenas apresenta os dados locais disponíveis.
 
 ### Verificação rápida de saúde — muso central --check
 
@@ -156,7 +156,7 @@ PYTHONPATH=src python -m muso central --check
 PYTHONPATH=src python -m muso central --check --json
 ```
 
-Com --json, o painel JSON existente recebe também o campo health, com ok, status (healthy, warning ou unhealthy), reasons, warnings, quantidade de tarefas bloqueadas e uso/limite de chamadas e tokens. Avisos a partir de 80% não alteram ok=true nem o exit 0; o estado unhealthy mantém exit 1. Sem --check, as saídas textuais e JSON permanecem inalteradas. --check não acessa rede, não escreve arquivos, não executa código nem despacha tarefas/agentes; não pode ser combinado com --html.
+Com --json, o painel sempre inclui o campo health, com ok, status (healthy, warning ou unhealthy), reasons, warnings, quantidade de tarefas bloqueadas e uso/limite de chamadas e tokens, mesmo sem --check. Os campos anteriores e schema_version continuam compatíveis. Com --check --json, avisos a partir de 80% não alteram ok=true nem o exit 0; o estado unhealthy mantém exit 1. --check não acessa rede, não escreve arquivos, não executa código nem despacha tarefas/agentes; não pode ser combinado com --html.
 
 ## Trabalhar pelo celular
 
