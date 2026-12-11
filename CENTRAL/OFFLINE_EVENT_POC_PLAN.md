@@ -13,6 +13,7 @@ O arquivo COMMUNICATIONS_EVENT_ENVELOPE_V1_2.schema.json fixa nomes e estruturas
 
 - Linear é a fila canônica para tarefas globais/cross-agent; uma tarefa mantém o mesmo task_id em todos os handoffs.
 - CENTRAL/QUEUE.md do Muso fica restrita ao backlog local do repositório e referencia a mesma issue Linear quando uma tarefa cruzar agentes; não pode manter estado global concorrente.
+- No envelope, `task_id` usa o identificador da issue Linear para tarefas globais/cross-agent e `TASK-AAAAMMDD-NNN` para tarefas exclusivamente locais do Muso. `local_task_ref` registra a linha local quando uma tarefa global é referenciada pelo Muso; caso contrário é `null`.
 - A main pública do Muso ainda contém D-016 e um protocolo que declaram a fila GitHub como única fonte operacional. Essa divergência precisa ser reconciliada e revisada em alteração documental antes de qualquer alteração de fila, intake automático ou despacho cross-agent em Dev/Preview.
 - Até essa sincronização documental e revisão, todo pedido de despacho cross-agent recebe HOLD por queue_authority_conflict. A PoC offline pode processar somente fixtures sintéticas sem alterar nem consultar a fila oficial.
 
