@@ -20,7 +20,7 @@ MERGE_CLAIM = re.compile(
     r"(?i)(?:AUTHORIZE_MERGE|"
     r"autoriz(?:ação|acao).{0,60}merge|"
     r"merge.{0,60}autoriz(?:ação|acao)|"
-    r"autoriz(?:ação|acao)\\s+direta\\s+de\\s+Thiago|"
+    r"autoriz(?:ação|acao) direta de Thiago|"
     r"Thiago.{0,80}(?:autorizou|autoriza))"
 )
 
