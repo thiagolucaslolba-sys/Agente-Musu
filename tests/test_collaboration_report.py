@@ -227,3 +227,22 @@ def test_reader_rejects_oversized_non_report_file_before_parsing(tmp_path):
 
     with pytest.raises(CollaborationReportError, match="tamanho máximo"):
         load_collaboration_report(report["id"], directory=tmp_path)
+
+
+def test_report_rejects_duplicate_json_keys_on_read(tmp_path):
+    report = _completed_report()
+    path = save_collaboration_report(report, directory=tmp_path)
+    path.write_text('{"schema_version":1,"schema_version":1}', encoding="utf-8")
+
+    with pytest.raises(CollaborationReportError, match="chave duplicada"):
+        load_collaboration_report(report["id"], directory=tmp_path)
+
+
+def test_report_checks_encoded_size_before_creating_file(monkeypatch, tmp_path):
+    report = _completed_report()
+    monkeypatch.setattr("muso.collaboration_report.MAX_REPORT_BYTES", 100)
+
+    with pytest.raises(CollaborationReportError, match="tamanho máximo"):
+        save_collaboration_report(report, directory=tmp_path)
+
+    assert not list(tmp_path.glob("*.json"))
