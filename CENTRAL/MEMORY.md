@@ -425,22 +425,32 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Bloqueios: nenhum no escopo.
 - Próximo passo: novas ordens; PR #74 integrada, sem pendência de autorização.
 
-## M-20261211-031 — Incidente PR-only: commits diretos em main
+## M-20261211-031 — Incidente PR-only
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: Governança / commits diretos após PR #74.
-- Objetivo: Registrar 3c0813a e 8a852f3 gravados em main sem PR, revisão ou AUTHORIZE_MERGE específico.
-- Decisão: Reconhecer violação; preservar histórico, sem reset/rebase destrutivo/force-push; reforçar resposta PR-only no CHANGE_REVIEW_GATE.
-- Status: Regularizada pela PR #75, integrada por squash após revisão e autorização específica de Thiago; merge SHA `d066533c8451f94dfa545e357830535d9100f10e`. Histórico dos pushes diretos preservado.
-- Evidências: 3c0813a alterou 1 linha em QUEUE; 8a852f3 alterou 1 linha em MEMORY; push CI #383/run 48887223460 e #384/run 48887230878 success (não autorizam merge); LOG contém SHAs, pais, horários e diffs.
-- Bloqueios: nenhum pendente para o incidente documentado.
-- Próximo passo: manter PR-only; não reescrever histórico.
+- Ciclo/Tarefa: Incidente após PR #74.
+- Objetivo: Commits diretos em QUEUE/MEMORY sem PR/revisão; SHAs/diffs no LOG.
+- Decisão: Preservar histórico; sem reescrita; reforçar CHANGE_REVIEW_GATE.
+- Status: Regularizado pela PR #75 squash autorizada; merge `d066533`.
+- Evidências: #383/run 48887223460 e #384/run 48887230878 success; LOG guarda pais/horários/diffs.
+- Bloqueios: Nenhum.
+- Próximo passo: Manter PR-only.
 
-## M-20261211-032 — Fechamento TASK-20261211-031
+## M-20261211-032 — Fechamento TASK-031
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-031 / Command Center.
-- Objetivo: Fechar atualização operacional documental.
-- Decisão: PR #76 squash; QUEUE [x].
-- Status: Concluída; CI pós-merge success.
-- Evidências: head 372bfd5d19c34907329a5a3e69074338d18c5ad4/base d066533c8451f94dfa545e357830535d9100f10e; diff 2 (+21/-0); #388/run 48888890182 success (194); merge 260229ff89bfd3ef8fe6abaf7fd2206f9282eb84; #389/run 48889144761 push/success (194).
-- Bloqueios: nenhum.
-- Próximo passo: seguir fila/PR-only. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+- Ciclo/Tarefa: TASK-031 / Command Center.
+- Objetivo: Fechamento documental.
+- Decisão: PR #76 squash autorizada; QUEUE [x].
+- Status: Concluída.
+- Evidências: head `372bfd5`/base `d066533`; 2 arquivos (+21/-0); #388/run 48888890182 success (194); merge `260229f`; #389/run 48889144761 push/success (194).
+- Bloqueios: Nenhum.
+- Próximo passo: Manter PR-only.
+
+## M-20261211-033 — Fechamento TASK-032
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-032 / versão CLI.
+- Objetivo: Adicionar `muso --version` e `-V`.
+- Decisão: `src/muso/_version.py` fonte única nos metadados dinâmicos; sem rede/escrita; testes offline e README.
+- Status: PR #78 squash autorizada; QUEUE [x].
+- Evidências: Head `d9f3c5fbec58a2c1715b50b501d3f3d98bd79925` / base `4c2c5ea71e4754724524e02b29318a1a2f708e08`; 6 arquivos (+57/-1); #394/run 48890596283 pull_request/success (197); merge `8fa05b5da498583d3862d0c43276dacc17b125dc`; #395/run 48890892152 push/success (197).
+- Bloqueios: Nenhum.
+- Próximo passo: PR-only; “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
