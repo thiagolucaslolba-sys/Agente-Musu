@@ -66,13 +66,15 @@ PYTHONPATH=src python -m muso plan --provider gemini "Planeje uma tarefa pequena
 
 # Colaboração: um provedor analisa e outro revisa (duas chamadas no máximo)
 PYTHONPATH=src python -m muso collab --primary gemini --reviewer groq "Analise este problema público e sintético" --max-output-tokens 128
+PYTHONPATH=src python -m muso collab-report --id C-ID
+# Para salvar saídas deliberadamente: acrescente --save-content ao comando collab
 ```
 
 O Groq exige `MUSO_GROQ_ENABLED=1` e `GROQ_API_KEY`. O Gemini exige `MUSO_GEMINI_ENABLED=1` e `GEMINI_API_KEY` ou `GOOGLE_API_KEY`. Veja os guias de configuração antes das chamadas reais.
 
 O comando `plan` exige que o provedor seja selecionado explicitamente. Ele aceita somente JSON com seis campos definidos e valida os limites. A opção `--enqueue` grava a proposta como tarefa pendente, mas nunca executa comandos ou código. Propostas de risco alto precisam declarar aprovação do fundador.
 
-O comando `collab` exige dois provedores diferentes e selecionados explicitamente: `--primary` e `--reviewer`. Ele faz uma chamada ao primeiro provedor e, somente se houver orçamento para isso, faz uma segunda chamada para revisão. Não há fallback, repetição automática, chamadas paralelas nem execução de ações. Se o orçamento bloquear a revisão ou o segundo provedor falhar, o resultado primário continua sendo exibido. A colaboração ainda não foi testada com duas APIs reais; Groq permanece com HTTP 403.
+O comando `collab` exige dois provedores diferentes e selecionados explicitamente: `--primary` e `--reviewer`. Ele faz uma chamada ao primeiro provedor e, somente se houver orçamento para isso, faz uma segunda chamada para revisão. Não há fallback, repetição automática, chamadas paralelas nem execução de ações. Se o orçamento bloquear a revisão ou o segundo provedor falhar, o resultado primário continua sendo exibido. A colaboração ainda não foi testada com duas APIs reais; Groq permanece com HTTP 403. Cada execução gera um relatório JSON local com metadados por etapa (provedor, modelo, status, horário e uso de tokens), sem prompts, respostas ou mensagens de erro por padrão. Consulte com `muso collab-report --id C-ID`. A opção `--save-content` é explícita e salva somente as saídas, com limite local; use-a apenas quando estiver seguro de que elas não contêm dados privados.
 
 ### Orçamento local
 
