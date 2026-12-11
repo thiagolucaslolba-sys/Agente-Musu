@@ -317,9 +317,15 @@ def save_collaboration_report(
             if replace_existing:
                 os.replace(temporary, destination)
             elif hasattr(os, "link"):
-                # Atomic and no-clobber on filesystems supporting hard links
-                # (including standard ext4 and NTFS deployments).
-                os.link(temporary, destination)
+                # Atomic and no-clobber on filesystems supporting hard links.
+                try:
+                    os.link(temporary, destination)
+                except OSError:
+                    if os.name != "nt":
+                        raise
+                    # Some Windows filesystems do not support hard links, but
+                    # Windows rename still refuses to overwrite an existing path.
+                    os.rename(temporary, destination)
             elif os.name == "nt":
                 # Windows rename refuses to replace an existing path.
                 os.rename(temporary, destination)
