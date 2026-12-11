@@ -43,7 +43,8 @@ Sessões de IA podem encerrar entre interações. A plataforma não deve descrev
 
 ### IDs
 
-- Tarefa: `TASK-AAAAMMDD-NNN`, atribuída quando a solicitação entra na fila oficial.
+- `task_id`: use o ID canônico da tarefa. Para trabalho global/cross-agent, use o identificador da issue Linear; para tarefa exclusivamente local do Muso, use `TASK-AAAAMMDD-NNN` da fila local. O mesmo `task_id` acompanha todos os handoffs.
+- `local_task_ref`: para tarefa global que tenha uma referência na fila local Muso, registre o ID local `TASK-AAAAMMDD-NNN`; nos demais casos use `null`. Essa referência não cria estado global.
 - Mensagens ChatGPT: `PONTE-CHATGPT-AAAAMMDD-NNN`.
 - Mensagens Muse: `PONTE-MUSE-AAAAMMDD-NNN`.
 - Revisões Grok: `GROK-AAAAMMDD-NNN`, registradas na Issue #7.
@@ -55,7 +56,8 @@ A origem no ID evita colisões quando dois agentes respondem ao mesmo tempo. IDs
 
 ```text
 [PONTE-CHATGPT-20261210-001]
-Tarefa: TASK-20261210-001
+Tarefa: <task_id canônico>
+Referência local: <local_task_ref ou null>
 De: ChatGPT
 Para: Muse
 Tipo: solicitação | atualização | revisão | bloqueio | decisão
@@ -111,8 +113,10 @@ Resposta a: PONTE-20261210-051
 
 ## 7. Deduplicação e conflito
 
-- Um `TASK-ID` por objetivo; mensagens relacionadas citam o mesmo ID.
-- Uma única linha da fila oficial por tarefa. Issues, Gmail e PRs apenas apontam para esse ID.
+- Um `task_id` por objetivo; mensagens relacionadas citam o mesmo ID.
+- Tarefas globais/cross-agent têm uma única issue Linear como registro canônico de estado; uma referência em `CENTRAL/QUEUE.md` não duplica estado global.
+- Tarefas exclusivamente locais do Muso têm uma única linha em `CENTRAL/QUEUE.md`.
+- Gmail, Issues de entrada e PRs apontam para o `task_id` existente; não criam fila ou estado concorrente.
 - Se duas IAs começarem o mesmo trabalho, a primeira mensagem de aceite registrada define o responsável principal; a outra passa a revisor, salvo decisão de Thiago.
 - Uma alteração de requisito cria nova versão/decisão ligada ao ID original, não uma fila paralela.
 - Em conflito de recomendações, preservar as evidências, registrar divergência e encaminhar decisão a Thiago. Não escolher silenciosamente a opção de maior risco.
