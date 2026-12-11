@@ -235,3 +235,17 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - Os 195 testes descrevem o estado-base verificado nesta data; não são promessa sobre execuções futuras. Esta atualização do documento é documental e não afirma que novos testes de produto foram executados por ela.
 - Grok permanece fora da operação; não contatar nem atribuir tarefas. Alterações continuam em branch + PR, sem push direto em `main`; merge depende de revisão e autorização específica conforme D-019.
 
+## Atualização operacional — 11/12/2026 (main fe264c36f3ce; estado após Tests #427)
+
+### Command Center — apresentação e acessibilidade integradas
+- O painel HTML estático mantém CSS de impressão em `@media print`: fundo claro, remoção de sombras e regras de quebra de página para impressão. O CSS é inline; não depende de JavaScript nem de recursos de rede.
+- Acessibilidade de movimento: `prefers-reduced-motion: reduce` reduz/desativa animações e transições e evita rolagem suave quando a preferência do sistema solicita movimento reduzido.
+- Acessibilidade de teclado: `:focus-visible` apresenta contorno de foco perceptível, com tratamento de contraste também no tema escuro.
+- Esses recursos complementam o painel local já documentado em texto, JSON e HTML, incluindo versão, estado de saúde, recentes, orçamento, tema escuro e layout responsivo. As mudanças descritas aqui são as implementações já integradas nas PRs #84 e #87; esta atualização é somente documental.
+- O painel continua estático/local e somente leitura. Esta documentação não afirma hospedagem, execução persistente, comunicação instantânea, automação 24/7 ou funcionalidades além das já implementadas.
+
+### Estado-base verificado
+- Base informada e verificada: `main` em `fe264c36f3cec1e813cb2b47c936ba18bec1de17`.
+- CI pós-merge da base: workflow Tests #427 / run `48897651351`, evento `push`, `completed/success` no SHA exato; 197 testes offline aprovados.
+- Os 197 testes são a evidência do estado-base integrado, não uma promessa de resultado futuro. Esta PR é documental e não declara que executou novamente a suíte de produto.
+- Grok permanece fora da operação; não contatar nem atribuir tarefas. Toda alteração continua em branch + PR, sem push direto em `main`; integração exige revisão e `AUTHORIZE_MERGE` específico, com revalidação SHA-bound conforme D-019.
