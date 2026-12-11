@@ -284,3 +284,17 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #45; head `1db8342ad9d712de73379f0fa085eda278d2ecc4`; base `8af5895d4ce61c5fbaf92f7dbd0bddf77d5dfea8`; diff 2 arquivos, +43/-0; Tests #278 / run 48860264478 success no head exato (160 testes); merge SHA `48abf71f32e02344486f88b84d25c7a5ae6c1458`; Tests #279 / run 48860461118 push/success pós-merge no merge SHA (160 testes)
 - Bloqueios: nenhum no escopo concluído
 - Próximo passo: manter o README alinhado ao comportamento implementado; qualquer alteração futura exige tarefa/PR própria e segue o gate D-019
+
+
+## M-20261211-017 — TASK-20261211-017: verificação de saúde do Command Center
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-017 / adicionar `muso central --check`
+- Objetivo: fornecer uma verificação local e somente leitura da fila oficial e dos limites diários de chamadas/tokens, com saída curta e código de saída utilizável por automação
+- Decisão: saudável retorna 0; tarefa oficial `[!]` ou uso de chamadas/tokens em >=100% retorna 1; erro de leitura/configuração retorna 2. `--check --json` acrescenta `health` ao JSON existente; sem `--check`, comportamento preservado
+- Segurança: não acessa rede, não escreve no estado consultado, não executa código nem despacha tarefas/agentes; sem Grok, chamadas a provedores, credenciais ou gastos
+- Status: concluído; PR #47 integrada por squash após revisão Muse `NO_BLOCKERS` e autorização específica de Thiago
+- Evidências: PR #47; head `afe41b460165525a1bd53684f9b975898fc237e0`; base `ea04199246c9a19a2331750703d8d0f6d3b7b988`; diff 5 arquivos, +182/-3; Tests #285 / run `48866396205` success no head exato; merge SHA `0603f271a51520c1598e9441adbad65c680accbd`
+- Testes offline: saudável/exit 0; tarefa bloqueada/exit !=0; orçamento exatamente em 100%/exit !=0; JSON contém saúde; leitura isolada sem exigir arquivos do painel completo
+- Bloqueios: nenhum conhecido na implementação integrada; CI pós-merge registrado no fechamento operacional após confirmação do workflow
+- Próximo passo: fechamento documental em PR separada; não integrar essa PR sem revisão e novo `AUTHORIZE_MERGE` específico para PR, head, base e método
+- Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
