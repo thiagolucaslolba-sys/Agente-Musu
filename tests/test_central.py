@@ -1217,3 +1217,65 @@ def test_central_budget_usage_percentage_handles_zero_limit_without_division():
         "output_tokens": None,
     }
     assert _format_usage_percentage(percentages["calls"]) == "n/d (limite zero)"
+
+
+
+def test_central_html_budget_progress_bars_are_accessible_and_clamped(
+    tmp_path, monkeypatch
+):
+    import json
+
+    import muso.central as central
+
+    original_render_json = central.render_central_json
+    cases = (
+        (0, "0%", 'aria-valuenow="0"', "width:0%"),
+        (80, "80%", 'aria-valuenow="80"', "width:80%"),
+        (100, "100%", 'aria-valuenow="100"', "width:100%"),
+        (120, "120%", 'aria-valuenow="100"', "width:100%"),
+        (None, "n/d (limite zero)", "", "width:0%"),
+    )
+    labels = (
+        "Uso diário de chamadas",
+        "Uso diário de tokens de entrada",
+        "Uso diário de tokens de saída",
+    )
+
+    for index, (percentage, display, aria_now, width) in enumerate(cases):
+        root = tmp_path / f"progress-{index}"
+        root.mkdir()
+        _seed_central_budget(root, monkeypatch, limit=10, uses=0)
+
+        def render_json_with_percentage(*args, **kwargs):
+            payload = json.loads(original_render_json(*args, **kwargs))
+            payload["budget"]["usage_percent"] = {
+                "calls": percentage,
+                "input_tokens": percentage,
+                "output_tokens": percentage,
+            }
+            if percentage is None:
+                payload["budget"]["limits"].update({
+                    "calls_per_day": 0,
+                    "input_tokens_per_day": 0,
+                    "output_tokens_per_day": 0,
+                })
+            return json.dumps(payload)
+
+        monkeypatch.setattr(central, "render_central_json", render_json_with_percentage)
+        output = central.render_central_html(root)
+
+        assert output.count('role="progressbar"') == 3
+        assert "aria-valuemin=\"0\"" in output
+        assert "aria-valuemax=\"100\"" in output
+        assert "aria-label=\"Uso diário de chamadas\"" in output
+        assert output.count(f'aria-valuetext="{display}"') == 3
+        if aria_now:
+            assert output.count(aria_now) == 3
+        else:
+            assert "aria-valuenow=" not in output
+        assert output.count(width) == 3
+        for label in labels:
+            assert f"<strong>{label}:</strong> {display}" in output
+        assert "<script" not in output.lower()
+        assert "https://" not in output
+        assert "http://" not in output
