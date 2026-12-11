@@ -11,6 +11,8 @@ Construir um agente pequeno que evolui por etapas verificáveis: recebe uma tare
 - [Painel e regras operacionais](CENTRAL/COMMAND_CENTER.md)
 - [Fila oficial de trabalho](CENTRAL/QUEUE.md)
 - [Protocolo da Central de Comunicação IA](CENTRAL/COMMUNICATION_PROTOCOL.md)
+- [Envelope de eventos v1.2 (proposta)](CENTRAL/COMMUNICATIONS_EVENT_ENVELOPE_V1_2.schema.json)
+- [Plano da PoC offline (proposta)](CENTRAL/OFFLINE_EVENT_POC_PLAN.md)
 - [Registro de decisões](CENTRAL/DECISIONS.md)
 - [Memória operacional e evidências por ciclo](CENTRAL/MEMORY.md)
 - [Avaliação de provedores gratuitos](CENTRAL/PROVIDERS.md)
@@ -19,7 +21,7 @@ Construir um agente pequeno que evolui por etapas verificáveis: recebe uma tare
 
 ## Como o trabalho avança
 
-1. A fila em `CENTRAL/QUEUE.md` define o próximo trabalho.
+1. Linear define o trabalho global/cross-agent; `CENTRAL/QUEUE.md` define as tarefas exclusivamente locais do Muso.
 2. A central escolhe apenas uma tarefa pequena por ciclo.
 3. Toda mudança precisa de teste e evidência.
 4. O GitHub Actions executa os testes automaticamente em cada push e pull request.
@@ -145,7 +147,7 @@ PYTHONPATH=src python -m muso central --root /caminho/para/Agente-Musu --html
 
 `--json` e `--html` são formatos alternativos; não podem ser usados juntos. `--output` só é válido com `--html`; quando informado, grava o HTML no caminho indicado e imprime uma confirmação curta. Sem `--output`, a saída HTML é impressa em stdout. `--root` aponta para a raiz local que contém `CENTRAL/QUEUE.md` e `CENTRAL/MEMORY.md`; não muda o diretório-base do caminho passado a `--output`. Sem `--root`, o diretório atual é usado.
 
-O HTML é estático e autocontido, sem JavaScript ou recursos externos. Erros de leitura do painel, uso de `--output` sem `--html` ou falhas ao gravar o arquivo retornam código de saída 2. O painel não faz sincronização com GitHub, Gmail, Issues ou outros agentes: ele apenas apresenta os dados locais disponíveis.
+O HTML é estático e autocontido, sem JavaScript ou recursos externos. No topo, a seção **Saúde da central** reutiliza a mesma verificação de `muso central --check` e apresenta `healthy`, `warning` ou `unhealthy`, com motivos e avisos correspondentes. Erros de leitura do painel, uso de `--output` sem `--html` ou falhas ao gravar o arquivo retornam código de saída 2. O painel não faz sincronização com GitHub, Gmail, Issues ou outros agentes: ele apenas apresenta os dados locais disponíveis.
 
 ### Verificação rápida de saúde — muso central --check
 
