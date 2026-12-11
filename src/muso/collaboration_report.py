@@ -60,6 +60,19 @@ _REPORT_FIELDS = {
 }
 
 
+def _reject_duplicate_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise CollaborationReportError("JSON do relatório contém uma chave duplicada.")
+        result[key] = value
+    return result
+
+
+def _reject_json_constant(value: str) -> None:
+    raise CollaborationReportError(f"Valor JSON não permitido: {value}.")
+
+
 class CollaborationReportError(ValueError):
     """Raised when a collaboration report is missing, unsafe or malformed."""
 
@@ -282,6 +295,9 @@ def save_collaboration_report(
     validated = validate_collaboration_report(report)
     if not isinstance(replace_existing, bool):
         raise CollaborationReportError("replace_existing deve ser booleano.")
+    payload = json.dumps(validated, ensure_ascii=False, indent=2) + "\\n"
+    if len(payload.encode("utf-8")) > MAX_REPORT_BYTES:
+        raise CollaborationReportError("Relatório excede o tamanho máximo permitido para gravação.")
     root = _report_directory(directory)
     try:
         root.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -378,7 +394,11 @@ def load_collaboration_report(
     except (OSError, UnicodeError) as exc:
         raise CollaborationReportError("Não foi possível ler o relatório local.") from exc
     try:
-        report = json.loads(raw)
+        report = json.loads(
+            raw,
+            object_pairs_hook=_reject_duplicate_json_keys,
+            parse_constant=_reject_json_constant,
+        )
     except json.JSONDecodeError as exc:
         raise CollaborationReportError("Arquivo de relatório contém JSON inválido.") from exc
     validated = validate_collaboration_report(report)
