@@ -187,13 +187,13 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Bloqueios: nenhum no escopo; painel não mostra prompts/saídas, não chama provedores, não grava, executa ou despacha; sem registros exibe “Nenhum registro.”
 - Próximo passo: manter futuras ampliações como tarefas separadas e exigir revisão/autorização SHA-bound conforme D-019
 
+
 ## M-20261211-008 — TASK-20261211-007: saída JSON do Command Center
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-007 / adicionar muso central --json
-- Objetivo: oferecer saída JSON estável com schema_version, contagens/próxima tarefa/bloqueios da fila, última memória, orçamento diário e metadados da última colaboração, mantendo o painel textual padrão inalterado
-- Decisão: reutilizar somente dados locais; não expor prompts, conteúdo ou saídas de modelos; ausência de registros não cria arquivos; sem rede, provedores, escrita em runtime, execução ou despacho
+- Ciclo/Tarefa: TASK-20261211-007 / saída JSON estável do painel local
+- Objetivo: adicionar muso central --json com schema_version, queue counts/next/blocked, last_memory, budget e last_collaboration, preservando a saída textual padrão
+- Decisão: usar somente dados locais e leitura sem mutações; não expor prompts, conteúdo ou saídas de modelos; ausência de registros não cria arquivos; sem rede, provedores, escrita em runtime, execução ou despacho
 - Status: concluído; PR #29 integrada por squash; fechamento documental em PR separada
-- Evidências: PR #29; head 44652addd0379a45277836bed47e2cfecfc7c46b; base ccbb0776e73168e1e28c7c870efaf4a75a163dc9; diff 4 arquivos, +312/-2; revisão independente Muse NO_BLOCKERS; Thiago emitiu AUTHORIZE_MERGE específico para PR #29, head/base e método squash sob delegação limitada D-019; revalidação imediata confirmou PR aberta, mergeable=true, base atualizada e CI exato; squash executado com expected_head_sha; GitHub confirmou merged=true; merge SHA 7efc319e3dba4e24fc897406a0913f6660ffa2cd; Tests #213 / run 48841124038 success no head; Tests #214 / run 48841365427 push/success no commit de merge
-- Testes: JSON parseável e campos obrigatórios; orçamento/relatório presentes e ausentes; exclusão de prompts e conteúdo; preservação dos arquivos durante leitura; compatibilidade da saída textual padrão
-- Bloqueios: nenhum no escopo implementado; o comando continua local e somente leitura
-- Próximo passo: evoluções futuras devem ser tarefas independentes; esta entrada documental ainda aguarda revisão e autorização própria antes de merge
+- Evidências: PR #29; head 44652addd0379a45277836bed47e2cfecfc7c46b; base ccbb0776e73168e1e28c7c870efaf4a75a163dc9; diff 4 arquivos, +312/-2; revisão Muse NO_BLOCKERS; AUTHORIZE_MERGE específico emitido por Thiago sob D-019; merge SHA 7efc319e3dba4e24fc897406a0913f6660ffa2cd; Tests #213/run 48841124038 success no head e Tests #214/run 48841365427 push/success pós-merge; testes offline cobrem JSON/schema, registros presentes/ausentes, ausência de conteúdo, preservação dos arquivos e saída textual
+- Bloqueios: nenhum no escopo implementado; o comando permanece local e somente leitura
+- Próximo passo: manter futuras evoluções em tarefas independentes; esta PR documental aguarda revisão e autorização específica antes do merge
