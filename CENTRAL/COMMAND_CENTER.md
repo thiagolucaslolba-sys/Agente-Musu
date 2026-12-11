@@ -8,11 +8,11 @@
 
 ## 1. Para que serve
 
-Este documento é o contrato operacional da central. Ele reduz a necessidade de o fundador repetir instruções: as tarefas, limites, decisões e resultados ficam registrados aqui e na fila oficial.
+Este documento é o contrato operacional da central. Ele reduz a necessidade de o fundador repetir instruções: tarefas globais/cross-agent ficam registradas em Linear; tarefas exclusivas do repositório ficam na fila local do Muso. Limites, decisões e evidências ficam registrados neste documento e nos artefatos correspondentes.
 
 ## 1.1. Comunicação entre agentes
 
-O protocolo de canais, IDs, handoffs, deduplicação e evidências está em [CENTRAL/COMMUNICATION_PROTOCOL.md](COMMUNICATION_PROTOCOL.md). Use esse documento como contrato de comunicação; a fila operacional continua sendo exclusivamente `CENTRAL/QUEUE.md`.
+O protocolo de canais, IDs, handoffs, deduplicação e evidências está em [CENTRAL/COMMUNICATION_PROTOCOL.md](COMMUNICATION_PROTOCOL.md). Use esse documento como contrato: Linear é a fonte canônica global/cross-agent; `CENTRAL/QUEUE.md` é apenas o backlog local do Muso.
 
 ## 2. Equipe de IA
 
@@ -20,7 +20,7 @@ O protocolo de canais, IDs, handoffs, deduplicação e evidências está em [CEN
 |---|---|---|
 | Thiago (humano) | Fundador e dono da direção; define prioridades e mantém autoridade para alterar/revogar a delegação; aprova ações reservadas | A delegação de merge é limitada, específica por PR/SHA/base/método e revogável a qualquer momento |
 | `muso` (programa CLI) | Executa comandos locais de fila JSON, orçamento, ask/plan/collab/report | Não lê Issues, não despacha agentes e não é um processo persistente |
-| Muse (sessão de agente) | Pode iniciar ciclos de forma autônoma, selecionar uma tarefa pendente/desbloqueada da fila oficial, trabalhar incrementalmente e abrir PR; pode emitir `AUTHORIZE_MERGE` somente dentro da delegação limitada D-019 | Não é daemon 24/7 nem tem execução garantida quando a sessão/ambiente não está ativo; não faz push direto em `main`; ações reservadas continuam com Thiago |
+| Muse (sessão de agente) | Pode iniciar ciclos de forma autônoma, selecionar trabalho global/cross-agent pela issue Linear canônica ou tarefa exclusivamente local pela fila do Muso, trabalhar incrementalmente e abrir PR; pode emitir `AUTHORIZE_MERGE` somente dentro da delegação limitada D-019 | Não é daemon 24/7 nem tem execução garantida quando a sessão/ambiente não está ativo; não faz push direto em `main`; ações reservadas continuam com Thiago |
 | ChatGPT (sessão de agente) | Engenharia, revisão de estado e execução de squash após `AUTHORIZE_MERGE` específico do Muse e revalidação imediata | Não é dispatcher; não faz push direto em `main`; não integra sem autorização válida |
 | Grok (histórico) | Referência histórica de revisões anteriores | Fora da operação atual; tokens expirados em 2026-12-11; não contatar nem atribuir tarefas |
 | Claude (sessão de agente) | Apoio de arquitetura/revisão quando solicitado | Sem autoridade de merge ou execução persistente |
@@ -30,19 +30,19 @@ Os agentes continuam sendo sessões, não serviços persistentes 24/7; a autonom
 
 ## 3. Ciclo de trabalho
 
-Um ciclo pode ser iniciado manualmente por Thiago ou autonomamente pelo Muse, conforme a autonomia operacional concedida. Ao iniciar, o Muse seleciona uma única tarefa pendente e desbloqueada de `CENTRAL/QUEUE.md`, registra a escolha e sua justificativa e trabalha somente dentro do escopo dessa tarefa. A autonomia de iniciar ciclos não transfere decisões reservadas nem cria execução 24/7 garantida. A sessão deve:
+Um ciclo pode ser iniciado manualmente por Thiago ou autonomamente pelo Muse enquanto a sessão e o ambiente estiverem disponíveis. Primeiro, classificar o escopo: trabalho global/cross-agent usa a issue Linear canônica; trabalho exclusivamente local do repositório usa `CENTRAL/QUEUE.md`. Um ponteiro local para uma issue Linear não cria estado paralelo. Registrar a escolha, dependências e limites antes de agir. Isso não cria execução 24/7 garantida. A sessão deve:
 
-1. Ler este documento, a fila, as decisões e o estado mais recente do repositório.
-2. Executar uma única tarefa por ciclo, selecionada da fila oficial conforme prioridade, dependências e estado; não pedir confirmação repetida para passos reversíveis já incluídos no escopo concedido.
+1. Ler este documento, a fila local, a issue Linear relevante, as decisões e o estado mais recente do repositório.
+2. Executar uma tarefa por ciclo: selecionar trabalho global/cross-agent na Linear ou trabalho exclusivamente local na fila Muso, conforme prioridade, dependências e estado; não pedir confirmação repetida para passos reversíveis já autorizados.
 3. Conferir dependências, impacto e critério de aceitação. Tarefas bloqueadas, que exijam gasto, credenciais, permissões, deploy, execução de código ou outra decisão reservada não são desbloqueadas pela automação.
 4. Implementar somente o escopo autorizado, em branch própria.
 5. Adicionar ou atualizar testes quando aplicável.
 6. Conferir o diff e executar os testes disponíveis.
-7. Registrar evidências, limitações e arquivos alterados no PR; atualizar a memória no fechamento aprovado.
+7. Registrar evidências, limites e arquivos alterados no PR; atualizar o mesmo issue Linear para trabalho global ou a mesma linha da fila local para trabalho local, além da memória no fechamento aprovado.
 8. Abrir PR e aguardar CI no head exato e revisão independente. A integração só pode ocorrer pelo fluxo limitado de `CHANGE_REVIEW_GATE.md`; sem `AUTHORIZE_MERGE` específico, manter HOLD.
 9. Parar diante de gasto, credenciais, permissões, dados sensíveis, alteração irreversível ou mudança de rumo.
 
-O programa `muso` não lê `CENTRAL/QUEUE.md`, não despacha agentes e não converte `data/queue.json` em autorização de trabalho. A fila JSON é local e auxiliar; `muso complete` não conclui uma tarefa da fila oficial. Um ciclo deve produzir uma melhoria pequena e verificável, não uma reescrita ampla.
+O programa `muso` não lê `CENTRAL/QUEUE.md` nem Linear, não despacha agentes e não converte `data/queue.json` em autorização de trabalho. A fila JSON é local e auxiliar; `muso complete` não conclui uma tarefa oficial do backlog local nem atualiza uma issue Linear. Um ciclo deve produzir uma melhoria pequena e verificável, não uma reescrita ampla.
 
 ## 4. Regras de autonomia
 
@@ -51,7 +51,7 @@ O programa `muso` não lê `CENTRAL/QUEUE.md`, não despacha agentes e não conv
 - Criar branch de trabalho e preparar alterações no escopo de uma tarefa já autorizada.
 - Adicionar testes sem efeitos colaterais.
 - Corrigir falhas de lint e testes dentro do escopo aprovado.
-- Iniciar ciclos autonomamente, um por vez, selecionando tarefas pendentes e desbloqueadas da fila oficial; abrir PRs e registrar bloqueios. O Muse pode emitir `AUTHORIZE_MERGE` somente após cumprir integralmente o gate SHA-bound e dentro da delegação vigente.
+- Iniciar ciclos enquanto a sessão está disponível: tarefas globais/cross-agent são acompanhadas pela issue Linear canônica; tarefas exclusivamente locais são selecionadas da fila Muso. Abrir PRs e registrar bloqueios. O Muse só pode emitir `AUTHORIZE_MERGE` dentro da delegação vigente e do gate SHA-bound.
 - Pesquisar ferramentas gratuitas e documentação oficial.
 
 Toda alteração de código ou de `CENTRAL/*` deve entrar por pull request. Push direto em `main` é proibido. Sob a delegação limitada vigente, Muse pode emitir `AUTHORIZE_MERGE` somente após revisão independente sem bloqueadores e CI verde no head exato, com base atualizada, mergeability limpa, diff dentro do escopo e sem segredos. A autorização identifica PR, head SHA, base SHA e método; qualquer mudança invalida-a. ChatGPT pode executar squash com `expected_head_sha` somente após autorização específica e revalidação imediata; depois confirma `merged=true`, merge SHA e CI pós-merge. Sem autorização específica, HOLD. Thiago permanece dono e pode alterar ou revogar a delegação a qualquer momento. Esta delegação não cobre gastos/billing, credenciais/chaves, permissões/configurações administrativas, publicação/deploy, chamadas reais a provedores não aprovadas, execução de código gerado, sandbox/executor/worker, exclusões destrutivas ou mudança de direção; esses atos continuam exigindo decisão de Thiago. Até que proteção de branch e required check sejam habilitados administrativamente, a regra é disciplina operacional, não barreira técnica contra credenciais com permissão de escrita.
@@ -112,11 +112,9 @@ Se não houver evidência, o estado permanece **em validação**, não concluíd
 
 ## 8. Como o fundador interage
 
-O fundador pode registrar uma nova solicitação:
-- criando uma Issue no GitHub; ou
-- adicionando uma tarefa ao fim de `CENTRAL/QUEUE.md`.
+O fundador registra trabalho global/cross-agent em uma única issue Linear. Para trabalho exclusivo do Muso, pode abrir uma Issue de entrada ou adicionar uma tarefa à fila local `CENTRAL/QUEUE.md` após triagem. Uma referência local a uma issue global nunca mantém status, prioridade ou autorização próprios.
 
-Não existe consulta automática ou rotina horária no repositório. Issues com título iniciado por [TAREFA] não entram automaticamente na fila: uma pessoa deve revisar a solicitação e copiá-la para o fim de `CENTRAL/QUEUE.md`, com critério de pronto e dependências. A única fila operacional é `CENTRAL/QUEUE.md`; `data/queue.json` é estado local auxiliar do CLI e não autoriza trabalho.
+Não existe intake automático, consulta periódica ou dispatcher neste repositório. Issues com título iniciado por [TAREFA] são apenas entrada para trabalho local do Muso; alguém deve triá-las e copiá-las para `CENTRAL/QUEUE.md` com critério de aceite e dependências. Trabalho global/cross-agent permanece no Linear desde o intake até o fechamento. `data/queue.json` é estado auxiliar do CLI e não autoriza trabalho.
 
 A central deve pedir aprovação nos limites definidos na seção 4. Nenhum agente fecha uma tarefa oficial ou uma Issue como concluída; a conclusão é registrada após integração autorizada conforme D-019 e CI verde no commit de merge.
 
@@ -127,14 +125,14 @@ A central deve pedir aprovação nos limites definidos na seção 4. Nenhum agen
 - **Gate SHA-bound e delegação D-019 ativos:** PR #20 integrou o gate de revisão independente e aprovação vinculada a PR, head SHA, base SHA e método. Tests #184 / run 48820738608 passou no head; merge `454f6c6af6aa177ffd799a7108e6f70e9cafc509`; Tests #185 / run 48821040571 passou pós-merge. A delegação é limitada, específica e revogável: Muse pode emitir `AUTHORIZE_MERGE` após cumprir o gate; ChatGPT só executa squash com `expected_head_sha` após revalidação imediata. A atribuição correta é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**.
 - **Colaboração Groq + Gemini validada com dado sintético:** PR #24 integrada; head `5a59bce239d5f68671c5ee96dacfb4577961b3de`; merge `3642090d88c41b98619c6d2f3504353125faf0ae`; Tests #197 / run 48836016784 no head e Tests #198 / run 48836214989 pós-merge passaram. O relatório sanitizado `collab-20261211T172133Z-3c6f45837c05` foi recebido do Muse/Windows: Groq e Gemini retornaram `COLAB_OK` em uma execução autorizada com dados sintéticos e sem persistir prompt/conteúdo. Evidência recebida, não reproduzida nesta sessão. Gemini observado no Free Tier e sem pré-pagamento configurado; **billing não foi auditado e custo zero não está comprovado**.
 - **Command Center local somente leitura:** PR #25 integrou `muso central` em texto (fila/memória; merge `49c73b8eab3484c83f09684dc40e0cb40a862457`, Tests #200/run 48836942411 no head e #201/run 48837218743 pós-merge); PR #27 adicionou resumo do orçamento diário e metadados do relatório de colaboração (merge `6439d5de2b2c9256780875c121d750b59b78b6f9`, Tests #206/run 48839342825 no head e #207/run 48839596744 pós-merge); PR #29 adicionou `muso central --json` com schema estável, preservando saída textual (merge `7efc319e3dba4e24fc897406a0913f6660ffa2cd`, Tests #213/run 48841124038 no head e #214/run 48841365427 pós-merge); PR #37 adicionou `muso central --html` estático e autocontido (merge `133a829e6d8e0f0c22b385b408ab5baf361b61f4`, Tests #252/run 48851573677 no head e #253/run 48851919618 pós-merge). O painel oferece formatos texto, JSON e HTML; os três são locais e somente leitura: sem rede/provedores, escrita em runtime, execução de código ou despacho de agentes.
-- **Fila oficial:** no snapshot da main em `f234a4cdf7a98876571ec7d88db06035e32a56bf`, antes desta tarefa documental, não havia itens pendentes nem bloqueados; os itens concluídos estavam marcados [x]. Esta atualização documental passa a ser registrada como [~] enquanto sua PR aguarda revisão/CI/autorização.
+- **Fila local oficial do Muso:** no snapshot da main em `f234a4cdf7a98876571ec7d88db06035e32a56bf`, antes desta tarefa documental, não havia itens pendentes nem bloqueados; os itens concluídos estavam marcados [x]. Esta atualização documental passa a ser registrada como [~] enquanto sua PR aguarda revisão/CI/autorização.
 
 ### Limites operacionais vigentes
 - Nenhum executor, sandbox ou worker foi implementado/habilitado; código gerado permanece inerte e não é executado. A autonomia do Muse cobre iniciar ciclos e executar trabalho dentro dos limites aprovados, não executar código arbitrário nem despachar outros agentes em segundo plano.
 - Provedores permanecem opt-in e selecionados explicitamente; sem fallback automático ou chamadas em segundo plano. Chamadas reais só podem ocorrer com autorização específica de Thiago e dentro do escopo autorizado, usando dados sintéticos/públicos quando aplicável.
 - Nenhuma chamada real adicional é autorizada por esta atualização documental. Não alterar credenciais, billing, permissões, configurações administrativas ou produção; não fazer deploy.
 - Não declarar custo zero sem evidência de billing. Não registrar nem compartilhar segredos, chaves, prompts privados ou dados pessoais.
-- O CLI `muso central` é um leitor local de arquivos/ledger; não lê Issues, GitHub ou Gmail, não altera a fila oficial e não inicia trabalho. A fila oficial continua sendo `CENTRAL/QUEUE.md`.
+- O CLI `muso central` é um leitor local de arquivos/ledger; não lê Issues, GitHub ou Gmail, não altera a fila Markdown local oficial e não inicia trabalho. `CENTRAL/QUEUE.md` continua sendo o backlog local oficial do Muso; tarefas globais/cross-agent ficam no Linear.
 - Muse tem autonomia para iniciar ciclos quando a sessão/ambiente estiver disponível; isso não equivale a serviço persistente 24/7. ChatGPT/Claude/Gemini continuam sob demanda. Grok está fora da operação atual e permanece apenas no histórico. Não há comunicação universal em tempo real.
 
 
@@ -170,7 +168,7 @@ A central deve pedir aprovação nos limites definidos na seção 4. Nenhum agen
 ## Comunicação e coordenação
 
 - [Protocolo da Central de Comunicação IA](COMMUNICATION_PROTOCOL.md) define IDs, canais, handoffs, deduplicação, papéis, aprovações e evidências.
-- A única fila operacional continua sendo [QUEUE.md](QUEUE.md); Issue #2 é o painel. Issue #7 e as revisões do Grok são referências históricas, sem novas atribuições. O canal de e-mail entre Muse e ChatGPT permanece assíncrono.
+- A fila local do Muso permanece em [QUEUE.md](QUEUE.md); Linear é o registro global/cross-agent. Issue #2 é o painel. Issue #7 e as revisões do Grok são referências históricas, sem novas atribuições. O canal de e-mail entre Muse e ChatGPT permanece assíncrono.
 
 
 ## Gate de revisão de mudanças
@@ -181,9 +179,9 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 ## Atualização operacional — 11/12/2026 (estado após PR #39)
 
 - Grok está fora da operação atual porque os tokens expiraram em 2026-12-11. Não enviar mensagens, tarefas ou solicitações; manter suas contribuições anteriores exclusivamente como histórico.
-- O painel `muso central` possui três saídas locais somente leitura: texto (padrão), `--json` e `--html` (HTML estático autocontido). As saídas preservam a separação entre fila oficial e fila local e não executam código, acessam rede/provedores ou alteram arquivos.
+- O painel `muso central` possui três saídas locais somente leitura: texto (padrão), `--json` e `--html` (HTML estático autocontido). As saídas preservam a separação entre fila Markdown local oficial e fila JSON auxiliar e não executam código, acessam rede/provedores ou alteram arquivos.
 - A trava offline de atribuição D-019 está integrada: novos registros e fechamentos em MEMORY.md, QUEUE.md e LOG.md exigem a atribuição canônica. A formulação correta é **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. A aprovação de Thiago para uma tarefa não substitui a autorização específica de merge.
-- Estado-base desta atualização: `main` em `1feb48755caefca80f71b16473c00c38b21e0145`; CI pós-merge Tests #262 verde, 155 testes; fila oficial sem pendências antes do registro desta tarefa.
+- Estado-base desta atualização: `main` em `1feb48755caefca80f71b16473c00c38b21e0145`; CI pós-merge Tests #262 verde, 155 testes; fila Markdown local sem pendências antes do registro desta tarefa.
 ## 13. Atualização operacional — 11/12/2026 (main fe3d37f)
 
 ### Command Center completo
@@ -191,10 +189,10 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - As três representações incluem o estado de saúde (`healthy`, `warning` ou `unhealthy`), motivos e avisos, calculados por `central_health()`; o JSON mantém `schema_version` e os campos anteriores.
 - `muso central --html --output CAMINHO` grava o HTML autocontido no caminho indicado, cria diretórios pais e retorna confirmação; sem `--output`, `--html` continua emitindo no stdout. Falhas de escrita retornam erro/exit 2.
 - `muso central --check` faz verificação somente leitura: exit 0 em `healthy` e `warning`; aviso a partir de 80% do limite diário de chamadas ou tokens; exit 1 para fila bloqueada ou limite atingido (>=100%); exit 2 em erro de leitura. `--check --json` preserva o código de saída correspondente à saúde e inclui `health`.
-- O painel é local e somente leitura: não despacha agentes, não executa código, não chama provedores nem altera a fila oficial.
+- O painel é local e somente leitura: não despacha agentes, não executa código, não chama provedores nem altera a fila Markdown local oficial.
 
 ### Autonomia e autoridade
-- Muse pode iniciar ciclos autonomamente, sem aguardar novo comando manual para cada ciclo, selecionando uma única tarefa pendente e desbloqueada por vez em `CENTRAL/QUEUE.md` e trabalhando incrementalmente.
+- Muse pode iniciar ciclos quando a sessão está disponível: tarefas globais/cross-agent seguem a issue Linear canônica, e tarefas exclusivamente locais são selecionadas da fila Muso. Isso não equivale a daemon 24/7.
 - Essa autonomia não significa daemon/execução 24/7 garantida, nem concede autoridade para ações reservadas. Permanecem com Thiago: gastos/billing, credenciais e segredos, permissões/configurações administrativas, integrações, outros repositórios, publicação/deploy, chamadas reais a provedores fora de autorização específica, execução de código gerado com acesso amplo, sandbox/executor/worker, exclusões destrutivas e mudança de direção.
 - Toda alteração segue branch + PR; sem push direto em `main`. Merge exige revisão independente, CI verde no head exato, revalidação e `AUTHORIZE_MERGE` específico conforme D-019. A atribuição canônica permanece: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**.
 
@@ -206,14 +204,14 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 ## Atualização operacional — 11/12/2026 (main d066533c8451)
 
 ### Command Center — estado integrado verificado
-- O painel `muso central` oferece três representações locais: texto (padrão), JSON (`--json`) e HTML estático (`--html`). Mantém a separação entre fila oficial e fila local e opera somente em leitura.
+- O painel `muso central` oferece três representações locais: texto (padrão), JSON (`--json`) e HTML estático (`--html`). Mantém a separação entre a fila Markdown local oficial e a fila JSON auxiliar e opera somente em leitura.
 - Saúde: texto, JSON e HTML exibem `healthy`, `warning` ou `unhealthy`, com motivos/avisos. `--check` verifica fila e orçamento sem mutação; avisos começam em 80%, limites atingidos (>=100%) ou fila bloqueada produzem unhealthy/exit 1, erros de leitura exit 2.
 - Recentes: o painel mostra tarefas concluídas recentes; `--recent N` controla a quantidade (padrão 5, faixa 0–20) nas saídas texto, JSON e HTML.
 - Geração: data/hora UTC ISO é exibida nas saídas texto e HTML e no campo JSON `generated_at`; o relógio é injetável para testes determinísticos, mantendo `schema_version`.
 - Orçamento: percentuais de uso de chamadas, tokens de entrada e tokens de saída aparecem em texto, JSON e HTML. No HTML há barras com largura limitada a 0–100 e semântica ARIA; cores distinguem <80%, 80–<100% e >=100%.
 - Apresentação HTML: cores semânticas de saúde (healthy/verde, warning/amarelo, unhealthy/vermelho), suporte a tema escuro via `prefers-color-scheme` e layout responsivo móvel até 600 px. CSS inline; sem JavaScript ou recursos externos.
 - O HTML pode ser gravado por `--html --output CAMINHO`; `--html` sem `--output` continua emitindo em stdout. `--check` e todas as saídas permanecem somente leitura.
-- Limites: o painel não é serviço hospedado, não executa código, não chama provedores, não despacha agentes, não lê Gmail/Issues/GitHub por conta própria e não altera a fila oficial. O estado exibido depende dos arquivos locais disponíveis no ambiente que executa o CLI.
+- Limites: o painel não é serviço hospedado, não executa código, não chama provedores, não despacha agentes, não lê Gmail/Issues/GitHub por conta própria e não altera a fila Markdown local oficial. O estado exibido depende dos arquivos locais disponíveis no ambiente que executa o CLI.
 
 ### Governança e evidência
 - Incidente de commits diretos na main (`3c0813a9dd105b56406d1edb0776461ee98ad932` e `8a852f3e7eb6f03ff140138af4fbef1bdc1dbbea`) registrado em LOG/MEMORY e regularizado documentalmente pela PR #75, integrada por squash no merge SHA `d066533c8451f94dfa545e357830535d9100f10e`. O histórico foi preservado; a regularização não apaga nem reescreve os commits.
@@ -235,3 +233,11 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - Os 195 testes descrevem o estado-base verificado nesta data; não são promessa sobre execuções futuras. Esta atualização do documento é documental e não afirma que novos testes de produto foram executados por ela.
 - Grok permanece fora da operação; não contatar nem atribuir tarefas. Alterações continuam em branch + PR, sem push direto em `main`; merge depende de revisão e autorização específica conforme D-019.
 
+
+
+## 14. Escopo atual das filas e do dispatcher
+
+- Linear é o registro canônico para tarefas globais/cross-agent, incluindo prioridade, responsável, dependências e estado.
+- `CENTRAL/QUEUE.md` é a fila operacional somente para tarefas exclusivamente locais do repositório Muso. Uma referência local a uma issue Linear não cria um estado global concorrente.
+- O CLI `muso central` apenas lê arquivos locais. Não existe intake automático, dispatcher, retry cross-agent ou execução persistente comprovada; manter despacho em HOLD até a ponte ser implementada e validada em Dev/Preview.
+- A sincronização desta regra com a main é documental e não habilita integração, credenciais, provedores, deploy ou execução de código gerado.
