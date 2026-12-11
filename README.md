@@ -11,6 +11,8 @@ Construir um agente pequeno que evolui por etapas verificáveis: recebe uma tare
 - [Painel e regras operacionais](CENTRAL/COMMAND_CENTER.md)
 - [Fila oficial de trabalho](CENTRAL/QUEUE.md)
 - [Protocolo da Central de Comunicação IA](CENTRAL/COMMUNICATION_PROTOCOL.md)
+- [Envelope de eventos v1.2 (proposta)](CENTRAL/COMMUNICATIONS_EVENT_ENVELOPE_V1_2.schema.json)
+- [Plano da PoC offline (proposta)](CENTRAL/OFFLINE_EVENT_POC_PLAN.md)
 - [Registro de decisões](CENTRAL/DECISIONS.md)
 - [Memória operacional e evidências por ciclo](CENTRAL/MEMORY.md)
 - [Avaliação de provedores gratuitos](CENTRAL/PROVIDERS.md)
@@ -19,7 +21,7 @@ Construir um agente pequeno que evolui por etapas verificáveis: recebe uma tare
 
 ## Como o trabalho avança
 
-1. A fila em `CENTRAL/QUEUE.md` define o próximo trabalho.
+1. Linear define o trabalho global/cross-agent; `CENTRAL/QUEUE.md` define as tarefas exclusivamente locais do Muso.
 2. A central escolhe apenas uma tarefa pequena por ciclo.
 3. Toda mudança precisa de teste e evidência.
 4. O GitHub Actions executa os testes automaticamente em cada push e pull request.
