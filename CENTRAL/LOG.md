@@ -657,3 +657,13 @@
 - CI pós-merge Tests #431 / run `48898333840`, evento `push`, completed/success no merge SHA exato; job `tests` e etapa `Run tests` concluíram success (197 testes).
 - TASK-20261211-037 marcada [x] e registro M-20261211-038 em `CENTRAL/MEMORY.md`. Esta PR documental altera somente `CENTRAL/QUEUE.md`, `CENTRAL/MEMORY.md` e `CENTRAL/LOG.md`; permanece aberta para revisão e não deve ser integrada sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
 - Governança: sem push direto em `main`; sem Grok. Atribuição: executor ChatGPT; coordenação/revisão Muse; autorização de merge sob delegação limitada D-019 de Thiago.
+
+
+## Fechamento TASK-20261211-038 / PR #91 — 2026-12-11
+
+- Implementado link de salto acessível no HTML do painel central: "Pular para o conteúdo principal", no início do body; oculto visualmente até receber foco por teclado e então visível. O destino é `<main id="main-content" tabindex="-1">`. HTML semântico e CSS inline, sem JavaScript, rede ou recursos externos; teste offline e README atualizados.
+- PR #91: head `e62ad865b31bd95fd7c209b4fd24c8394e8215b2`; base `41ed8c2842b87a323c4b75e839a517b4ca3c26ac`; 4 arquivos (+45/-1). Revisão Muse `NO_BLOCKERS`; revalidação imediata confirmou PR aberta, head/base exatos, `mergeable=true` e Tests #438/run `48899182372` pull_request/completed/success no head exato (201 testes).
+- Squash executado com `expected_head_sha=e62ad865b31bd95fd7c209b4fd24c8394e8215b2`; GitHub confirmou `merged=true`. Merge SHA `d71b886b86d6dcadf80447a60cad88db32be7e2c`; PR #91 fechada/integrada e `main` confirmada no mesmo SHA.
+- CI pós-merge Tests #439/run `48899371352`, evento `push`, completed/success no merge SHA exato; job `tests` concluído com sucesso (201 testes).
+- TASK-20261211-038 marcada [x] e registro M-20261211-039 adicionado em `CENTRAL/MEMORY.md`. Para manter o arquivo ativo abaixo de 50 KiB, cinco registros históricos iniciais foram preservados integralmente em `CENTRAL/MEMORY_ARCHIVE.md`; nenhum conteúdo foi descartado. Esta PR documental altera `CENTRAL/QUEUE.md`, `CENTRAL/MEMORY.md`, `CENTRAL/MEMORY_ARCHIVE.md` e `CENTRAL/LOG.md`; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Governança: nenhum push direto em `main`; sem Grok. Atribuição: executor ChatGPT; coordenação/revisão Muse; autorização de merge sob delegação limitada D-019 de Thiago.
