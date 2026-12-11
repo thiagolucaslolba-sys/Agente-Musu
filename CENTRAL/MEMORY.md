@@ -386,3 +386,13 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #65; head `81f2007ce46fcc64173ebcc66083bd53dda7f7fc`; base `ecf549e1ab065db8f35bf34be3b755bb9486831d`; diff 4 arquivos (+103/-1); Tests #347 / run 48880107559 success no head exato (187 testes); merge SHA `495c048ed6725a7123c5000d3798b57f0b373990`; CI pós-merge Tests #348 / run 48880427861 evento `push`, completed/success no merge SHA (187 testes)
 - Bloqueios: nenhum no escopo implementado
 - Próximo passo: aguardar revisão e novo `AUTHORIZE_MERGE` específico para a PR documental de fechamento; não integrar sem autorização própria
+
+## M-20261211-027 — TASK-20261211-027: barras de progresso acessíveis no painel HTML
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-027 / barras de progresso do orçamento no painel HTML
+- Objetivo: apresentar barras visuais para chamadas, tokens de entrada e tokens de saída, usando budget.usage_percent, largura visual limitada a 0–100, acessibilidade ARIA, sem JavaScript/recursos externos e escape HTML preservado.
+- Decisão: manter o percentual verdadeiro no texto e em aria-valuetext; limitar a largura e aria-valuenow a 100; limite zero como estado indeterminado, sem aria-valuenow, largura zero e texto n/d (limite zero); CSS inline e painel somente leitura.
+- Status: implementação concluída e integrada pela PR #67 por squash após revisão Muse NO_BLOCKERS e autorização específica de Thiago; PR documental #68 aberta, CI verde, aguardando revisão e autorização própria para integração.
+- Evidências: PR #67 head 3c5287ce8653d5d40883eecd12781397e4742cae, base 9e4a7a64823be8016b449a3b1865f3a88481880a, diff 4 arquivos (+98/-6), Tests #352 run 48881574938 success no head exato (188 testes), merge SHA 501ec735326225b6537f18beda5ec0018da96f5f, CI pós-merge Tests #353 run 48881769197 push/success no merge SHA (188 testes); fechamento documental PR #68 head 1cdfcfb943ed461d3b95b138b5b605542e3cf1c2, base 501ec735326225b6537f18beda5ec0018da96f5f, diff 3 arquivos (+21/-1), Tests #355 run 48882048402 success no head exato (188 testes).
+- Bloqueios: nenhum pendente; a falha inicial de CI documental #354/run 48881955869 foi corrigida ajustando M-20261211-027 ao esquema canônico de oito campos e evidência verificável; Tests #355 confirmou sucesso.
+- Próximo passo: aguardar revisão e AUTHORIZE_MERGE específico para PR #68/head 1cdfcfb943ed461d3b95b138b5b605542e3cf1c2/base 501ec735326225b6537f18beda5ec0018da96f5f; não integrar sem essa autorização.
