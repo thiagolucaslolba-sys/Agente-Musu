@@ -398,7 +398,43 @@ def _local_queue_json(root: Path) -> dict[str, object] | None:
     }
 
 
-def render_central_json(root: str | Path = ".") -> str:
+
+def central_health(root: str | Path = ".") -> dict[str, object]:
+    """Return a read-only health verdict for the official queue and daily budget."""
+    repository_root = Path(root)
+    queue_text = _read_required(repository_root / "CENTRAL" / "QUEUE.md")
+    counts, _, blocked = _parse_queue(queue_text)
+    budget = _budget_json(repository_root)
+    totals = budget["totals"]
+    limits = budget["limits"]
+    monitored = (
+        ("calls", "chamadas", totals["calls"], limits["calls_per_day"]),
+        ("input_tokens", "tokens de entrada", totals["effective_input_tokens"], limits["input_tokens_per_day"]),
+        ("output_tokens", "tokens de saída", totals["effective_output_tokens"], limits["output_tokens_per_day"]),
+    )
+    exhausted = []
+    metrics = {}
+    for key, label, used, limit in monitored:
+        metrics[key] = {"used": used, "limit": limit}
+        if used >= limit:
+            exhausted.append(f"orçamento diário de {label} no limite ({used}/{limit}, >=100%)")
+    reasons = []
+    if blocked:
+        reasons.append(f"{len(blocked)} tarefa(s) bloqueada(s) na fila oficial")
+    reasons.extend(exhausted)
+    return {
+        "ok": not reasons,
+        "status": "healthy" if not reasons else "unhealthy",
+        "reasons": reasons,
+        "queue": {"blocked": counts["!"]},
+        "budget": metrics,
+    }
+
+
+
+def render_central_json(
+    root: str | Path = ".", *, include_health: bool = False
+) -> str:
     """Render the stable, read-only central summary as JSON without content fields."""
     repository_root = Path(root)
     queue_path = repository_root / "CENTRAL" / "QUEUE.md"
@@ -428,6 +464,8 @@ def render_central_json(root: str | Path = ".") -> str:
         "budget": _budget_json(repository_root),
         "last_collaboration": _collaboration_json(repository_root),
     }
+    if include_health:
+        payload["health"] = central_health(repository_root)
     return json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True)
 
 

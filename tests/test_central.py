@@ -564,3 +564,108 @@ def test_cli_central_html_output_reports_write_errors_and_returns_nonzero(
     assert captured.out == ""
     assert "Erro ao salvar HTML" in captured.err
     assert str(output_path) in captured.err
+
+
+def test_cli_central_check_healthy_returns_zero_and_is_read_only(
+    tmp_path, monkeypatch, capsys
+):
+    _write_central(
+        tmp_path,
+        "- [x] TASK-1 — Concluída\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    usage_path = tmp_path / "usage.json"
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(usage_path))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.delenv("MUSO_COLLAB_REPORT_DIR", raising=False)
+
+    assert main(["central", "--root", str(tmp_path), "--check"]) == 0
+    output = capsys.readouterr().out
+    assert "Central saudável" in output
+    assert not usage_path.exists()
+    assert not (tmp_path / "missing-queue.json").exists()
+
+
+def test_cli_central_check_blocked_official_queue_returns_nonzero(
+    tmp_path, monkeypatch, capsys
+):
+    _write_central(
+        tmp_path,
+        "- [!] TASK-1 — Aguardando aprovação\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "usage.json"))
+
+    assert main(["central", "--root", str(tmp_path), "--check"]) != 0
+    output = capsys.readouterr().out
+    assert "não saudável" in output
+    assert "1 tarefa(s) bloqueada(s)" in output
+
+
+def test_cli_central_check_budget_at_exact_limit_returns_nonzero(
+    tmp_path, monkeypatch, capsys
+):
+    from muso.budget import BudgetLimits, UsageBudget
+
+    usage_path = tmp_path / "usage.json"
+    limits = BudgetLimits(
+        calls_per_day=1,
+        input_tokens_per_day=1,
+        output_tokens_per_day=1,
+        output_tokens_per_call=1,
+    )
+    budget = UsageBudget(usage_path, limits=limits)
+    budget.reserve("offline-test", "s", "u", 1)
+
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(usage_path))
+    monkeypatch.setenv("MUSO_MAX_CALLS_PER_DAY", "1")
+    monkeypatch.setenv("MUSO_MAX_INPUT_TOKENS_PER_DAY", "1")
+    monkeypatch.setenv("MUSO_MAX_OUTPUT_TOKENS_PER_DAY", "1")
+    monkeypatch.setenv("MUSO_MAX_OUTPUT_TOKENS_PER_CALL", "1")
+    _write_central(
+        tmp_path,
+        "- [x] TASK-1 — Concluída\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+
+    assert main(["central", "--root", str(tmp_path), "--check"]) != 0
+    output = capsys.readouterr().out
+    assert "chamadas" in output
+    assert "tokens de entrada" in output
+    assert "tokens de saída" in output
+
+
+def test_cli_central_check_json_includes_health(
+    tmp_path, monkeypatch, capsys
+):
+    import json
+
+    _write_central(
+        tmp_path,
+        "- [x] TASK-1 — Concluída\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "usage.json"))
+    monkeypatch.delenv("MUSO_COLLAB_REPORT_DIR", raising=False)
+
+    assert main(["central", "--root", str(tmp_path), "--check", "--json"]) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["health"]["ok"] is True
+    assert payload["health"]["status"] == "healthy"
+    assert payload["health"]["queue"]["blocked"] == 0
+    assert set(payload["health"]["budget"]) == {
+        "calls", "input_tokens", "output_tokens"
+    }
+
+
+def test_cli_central_check_does_not_require_memory_or_collaboration_files(
+    tmp_path, monkeypatch, capsys
+):
+    central = tmp_path / "CENTRAL"
+    central.mkdir()
+    (central / "QUEUE.md").write_text("- [x] TASK-1 — Concluída\n", encoding="utf-8")
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    assert main(["central", "--root", str(tmp_path), "--check"]) == 0
+    assert "Central saudável" in capsys.readouterr().out

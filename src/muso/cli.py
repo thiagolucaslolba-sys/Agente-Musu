@@ -11,7 +11,13 @@ from pathlib import Path
 from typing import Sequence
 
 from .budget import UsageBudget, UsageBudgetError, estimate_input_tokens
-from .central import CentralReadError, render_central_dashboard, render_central_html, render_central_json
+from .central import (
+    CentralReadError,
+    central_health,
+    render_central_dashboard,
+    render_central_html,
+    render_central_json,
+)
 from .collaboration_report import (
     MAX_SAVED_OUTPUT_CHARS,
     CollaborationReportError,
@@ -161,6 +167,11 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     central_parser.add_argument(
         "--output", help="Grava a saída HTML no caminho indicado (exige --html)."
+    )
+    central_parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Verifica saúde da fila oficial e do orçamento; retorna código diferente de zero se não saudável.",
     )
 
     report_parser = commands.add_parser(
@@ -504,11 +515,21 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.output and not args.html:
             print("Erro na central: --output exige --html.", file=sys.stderr)
             return 2
+        if args.check and args.html:
+            print("Erro na central: --check não pode ser combinado com --html.", file=sys.stderr)
+            return 2
         try:
+            if args.check and not args.json:
+                health = central_health(args.root)
+                if health["ok"]:
+                    print("Central saudável: fila oficial sem bloqueios; orçamento diário abaixo de 100%.")
+                else:
+                    print(f"Central não saudável: {'; '.join(health['reasons'])}.")
+                return 0 if health["ok"] else 1
             output = (
                 render_central_html(args.root)
                 if args.html
-                else render_central_json(args.root)
+                else render_central_json(args.root, include_health=args.check)
                 if args.json
                 else render_central_dashboard(args.root)
             )
@@ -523,6 +544,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 print(f"HTML salvo: {output_path}")
             else:
                 print(output)
+            if args.check:
+                return 0 if json.loads(output)["health"]["ok"] else 1
             return 0
         except CentralReadError as exc:
             print(f"Erro na central: {exc}", file=sys.stderr)
