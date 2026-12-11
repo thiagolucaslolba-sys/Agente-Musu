@@ -84,4 +84,4 @@ Não apagar itens concluídos. Registrar novas tarefas no final.
 
 ## Atualização do estado operacional
 
-- [~] [TASK-20261211-009] Atualizar o estado operacional do Command Center para 11/12/2026 — PR documental em preparação nesta branch; somente documentação, sem alteração de código, configuração, provedor, credencial, billing, executor ou deploy. Base `f234a4cdf7a98876571ec7d88db06035e32a56bf`; atualizar a referência para o número/head/run definitivos após abertura da PR.
+- [~] [TASK-20261211-009] Atualizar o estado operacional do Command Center para 11/12/2026 — PR #31 aberta para revisão; somente documentação, sem alteração de código, configuração, provedor, credencial, billing, executor ou deploy. Base `f234a4cdf7a98876571ec7d88db06035e32a56bf`; aguarda CI no head exato e revisão/`AUTHORIZE_MERGE` específico de Thiago.
