@@ -488,8 +488,10 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 
 ## M-20261211-038 — Fechamento TASK-20261211-037
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-037 / fechamento documental do Command Center.
-- Decisão/Status: PR #89 integrada por squash após Muse NO_BLOCKERS e autorização D-019 específica; QUEUE [x]. Fechamento documental nesta PR separada, ainda sem autorização de merge.
-- Evidências: PR #89 head `518d5c95b43b2691bb6b2d9ee3a1fe4e7762dc35`, merge `256f767d35e7f8e6da1771f08a68ef562533aa2e`; Tests #430 run 48898159024 pull_request/success no head (197 testes); Tests #431 run 48898333840 push/success no merge (197 testes).
-- Bloqueios: Nenhum no escopo integrado.
-- Próximo passo: revisar PR documental; exigir novo AUTHORIZE_MERGE específico.
+- Ciclo/Tarefa: TASK-20261211-037 / fechamento PR #89.
+- Objetivo: Registrar integração e evidências.
+- Decisão: PR #89 squash; Muse NO_BLOCKERS; D-019 específico.
+- Status: Integrada; QUEUE [x]; PR #90 documental aberta.
+- Evidências: PR #89 head 518d5c9, merge 256f767; Tests #430 run 48898159024 PR/success (197); #431 run 48898333840 push/success (197).
+- Bloqueios: Nenhum.
+- Próximo passo: Revisar PR #90; novo AUTHORIZE_MERGE obrigatório.
