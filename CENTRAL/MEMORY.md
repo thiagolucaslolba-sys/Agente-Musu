@@ -219,3 +219,14 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #33; base 494cb360dc5a41ca5bae2770b510bbd00a890b83; head 670e44468996783826eca261119445f787431cae; diff 5 arquivos, +208/-1; `src/muso/central.py`; `tests/test_workflow_e2e_offline.py`; revisão Muse NO_BLOCKERS; AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago para PR #33/head/base/método squash; Tests #234 / run 48844500558 success no head exato; squash merge 69cba8c29b79035801f9e6d4d292a5e3706d4a1f; Tests #235 / run 48844847740 push/success pós-merge
 - Bloqueios: nenhum no escopo concluído
 - Próximo passo: manter a fila e os testes ponta a ponta atualizados; não ampliar chamadas reais, executor, sandbox ou despacho sem autorização específica
+
+
+## M-20261211-011 — TASK-20261211-011: fila local no painel texto
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-011 / exibir fila JSON local no painel texto
+- Objetivo: mostrar contagens e próxima tarefa local sem confundir com a fila oficial Markdown
+- Decisão: reutilizar `_local_queue_json()`; manter JSON estável e operação somente leitura; arquivo ausente não é erro
+- Status: em validação; PR #35 aberta, sem autorização de merge
+- Evidências: PR #35; base f0029a1984ec8c348cfeee2be7fd47fdf28f83b8; head 188ae65553e1f030383c62ab3e05b8e0bc9a3085; diff inicial 2 arquivos, +112/-0; Tests #239 / run 48846772049 success no head inicial; testes offline cobrem fila presente/ausente e preservação do JSON
+- Bloqueios: revisão e AUTHORIZE_MERGE específico de Thiago para esta PR ainda pendentes; CI deve passar no head final
+- Próximo passo: aguardar CI final e revisão de Thiago; não fazer merge sem autorização específica. Se o Muse emitir autorização sob D-019, registrar como “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.

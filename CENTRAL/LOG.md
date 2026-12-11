@@ -357,3 +357,13 @@
 - CI pós-merge: Tests #235 / run 48844847740, evento push, completed/success no commit de merge `69cba8c29b79035801f9e6d4d292a5e3706d4a1f`; job `tests` e etapa `Run tests` concluíram success.
 - TASK-20261211-010 concluída: teste ponta a ponta offline validou planejamento/enqueue, central JSON, colaboração com dois provedores falsos, persistência sem conteúdo e leitura final dos metadados. A fila JSON local permanece separada da fila oficial Markdown. Nenhuma rede, chave, provedor real, executor, sandbox ou despacho foi usado.
 - QUEUE marcada [x] e M-20261211-010 atualizado com head, base, diff, autorização, merge SHA e CI. Esta PR documental separada altera somente QUEUE.md, MEMORY.md e LOG.md; permanece aberta e não integrada até revisão e novo `AUTHORIZE_MERGE` específico de Thiago para sua própria PR/head/base/método.
+
+
+## 2026-12-11 — TASK-20261211-011: fila local no painel texto
+
+- Thiago aprovou o ciclo às 15:21 -03, com main `f0029a1984ec8c348cfeee2be7fd47fdf28f83b8`; CI pós-merge Tests #238/run 48845630396 estava verde. Sem Grok.
+- Alteração em `src/muso/central.py`: `render_central_dashboard()` chama a mesma função `_local_queue_json()` usada pelo JSON e apresenta seção separada “Fila local do CLI (JSON auxiliar; separada da fila oficial)”, com contagens de pendentes/em andamento/concluídas/bloqueadas e próxima tarefa pendente. Arquivo ausente gera mensagem informativa, sem erro.
+- Testes offline em `tests/test_central.py`: fila local presente (contagens, próxima tarefa e leitura sem mutações), arquivo ausente (sem erro/criação) e confirmação de que schema/campos de `muso central --json` permanecem inalterados.
+- Escopo somente leitura: nenhuma rede, escrita, execução de código ou despacho; nenhuma chamada a provedor.
+- PR #35 aberta: https://github.com/thiagolucaslolba-sys/Agente-Musu/pull/35. Base `f0029a1984ec8c348cfeee2be7fd47fdf28f83b8`; head inicial `188ae65553e1f030383c62ab3e05b8e0bc9a3085`; diff inicial 2 arquivos, +112/-0; Tests #239 / run 48846772049 completed/success no head inicial.
+- A autorização de merge, quando emitida pelo Muse, deve ser registrada literalmente como “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Para esta PR, aguardar revisão e AUTHORIZE_MERGE específico de Thiago; não integrar antes disso. O CI no head final será reportado após a atualização documental.
