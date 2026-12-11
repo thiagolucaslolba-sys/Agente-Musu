@@ -377,22 +377,32 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Bloqueios: nenhum no escopo implementado
 - Próximo passo: aguardar revisão e novo `AUTHORIZE_MERGE` específico para a PR documental de fechamento; não integrar sem autorização própria
 
-## M-20261211-026 — TASK-20261211-026: percentual de uso do orçamento diário
+## M-20261211-026 — TASK-20261211-026: percentual de uso do orçamento
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-026 / painel central com percentuais de uso do orçamento diário
-- Objetivo: mostrar percentual de uso diário de chamadas, tokens de entrada e tokens de saída nas saídas texto, JSON e HTML, mantendo somente leitura e `schema_version: 1`
-- Decisão: calcular cada percentual a partir dos totais efetivos e limites diários; limite positivo gera percentual arredondado a uma casa decimal; limite zero retorna `null` no JSON e `n/d (limite zero)` na apresentação, sem divisão por zero; HTML mantém compatibilidade com adaptadores que não fornecem `usage_percent`; README atualizado
-- Status: concluído e integrado pela PR #65 por squash após revisão Muse `NO_BLOCKERS` e autorização específica de Thiago. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
-- Evidências: PR #65; head `81f2007ce46fcc64173ebcc66083bd53dda7f7fc`; base `ecf549e1ab065db8f35bf34be3b755bb9486831d`; diff 4 arquivos (+103/-1); Tests #347 / run 48880107559 success no head exato (187 testes); merge SHA `495c048ed6725a7123c5000d3798b57f0b373990`; CI pós-merge Tests #348 / run 48880427861 evento `push`, completed/success no merge SHA (187 testes)
-- Bloqueios: nenhum no escopo implementado
-- Próximo passo: aguardar revisão e novo `AUTHORIZE_MERGE` específico para a PR documental de fechamento; não integrar sem autorização própria
-
+- Ciclo/Tarefa: TASK-20261211-026 / percentuais de chamadas e tokens
+- Objetivo: percentuais em texto, JSON e HTML, somente leitura; schema_version 1 preservado.
+- Decisão: cálculo por totais/limites; limite zero = null/n/d, sem divisão por zero; compatibilidade HTML e README preservados.
+- Status: integrada pela PR #65 por squash, revisão NO_BLOCKERS e autorização específica de Thiago; atribuição D-019.
+- Evidências: PR #65; head 81f2007ce46fcc64173ebcc66083bd53dda7f7fc; base ecf549e1ab065db8f35bf34be3b755bb9486831d; +103/-1; Tests #347/run 48880107559 e pós-merge #348/run 48880427861, ambos success (187 testes); merge 495c048ed6725a7123c5000d3798b57f0b373990. Detalhes no LOG.
+- Bloqueios: nenhum.
+- Próximo passo: ver LOG para histórico e fechamento documental.
+ 
 ## M-20261211-027 — TASK-20261211-027: barras de progresso acessíveis no painel HTML
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-027 / barras de progresso do orçamento no painel HTML
-- Objetivo: apresentar barras visuais para chamadas, tokens de entrada e tokens de saída, usando budget.usage_percent, largura visual limitada a 0–100, acessibilidade ARIA, sem JavaScript/recursos externos e escape HTML preservado.
-- Decisão: manter o percentual verdadeiro no texto e em aria-valuetext; limitar a largura e aria-valuenow a 100; limite zero como estado indeterminado, sem aria-valuenow, largura zero e texto n/d (limite zero); CSS inline e painel somente leitura.
-- Status: implementação concluída e integrada pela PR #67 por squash após revisão Muse NO_BLOCKERS e autorização específica de Thiago; PR documental #68 aberta, CI verde, aguardando revisão e autorização própria para integração.
-- Evidências: PR #67 head 3c5287ce8653d5d40883eecd12781397e4742cae, base 9e4a7a64823be8016b449a3b1865f3a88481880a, diff 4 arquivos (+98/-6), Tests #352 run 48881574938 success no head exato (188 testes), merge SHA 501ec735326225b6537f18beda5ec0018da96f5f, CI pós-merge Tests #353 run 48881769197 push/success no merge SHA (188 testes); fechamento documental PR #68 head 1cdfcfb943ed461d3b95b138b5b605542e3cf1c2, base 501ec735326225b6537f18beda5ec0018da96f5f, diff 3 arquivos (+21/-1), Tests #355 run 48882048402 success no head exato (188 testes).
-- Bloqueios: nenhum pendente; a falha inicial de CI documental #354/run 48881955869 foi corrigida ajustando M-20261211-027 ao esquema canônico de oito campos e evidência verificável; Tests #355 confirmou sucesso.
-- Próximo passo: aguardar revisão e AUTHORIZE_MERGE específico para PR #68/head 1cdfcfb943ed461d3b95b138b5b605542e3cf1c2/base 501ec735326225b6537f18beda5ec0018da96f5f; não integrar sem essa autorização.
+- Ciclo/Tarefa: TASK-20261211-027 / barras de orçamento no painel HTML
+- Objetivo: barras para chamadas e tokens via usage_percent, largura 0–100, ARIA, CSS inline, sem JS/recursos externos e escape HTML.
+- Decisão: percentual real em texto/aria-valuetext; largura/aria-valuenow limitados a 100; limite zero indeterminado, sem aria-valuenow.
+- Status: PR #67 integrada por squash após NO_BLOCKERS e autorização de Thiago; PR documental #68 permaneceu pendente de autorização.
+- Evidências: PR #67 head 3c5287ce8653d5d40883eecd12781397e4742cae, base 9e4a7a64823be8016b449a3b1865f3a88481880a, +98/-6, Tests #352/run 48881574938 (188), merge 501ec735326225b6537f18beda5ec0018da96f5f, Tests #353/run 48881769197 pós-merge (188). Fechamento documental #68 e CI #355/run 48882048402 detalhados no LOG.
+- Bloqueios: nenhum na implementação; PR documental #68 aguardava autorização própria.
+- Próximo passo: consultar LOG para histórico e evidências integrais da TASK-027.
+ 
+## M-20261211-028 — TASK-20261211-028: cores de saúde e orçamento no painel HTML
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-028 / cores por estado de saúde e percentual nas barras do painel HTML
+- Objetivo: diferenciar visualmente os estados healthy (verde), warning (amarelo) e unhealthy (vermelho), incluindo as barras de orçamento, sem depender exclusivamente da cor e preservando acessibilidade.
+- Decisão: aplicar cores de saúde à seção e às barras conforme percentual (<80% verde, 80% a <100% amarelo, >=100% vermelho); limite zero mantém cor neutra. Texto visível, role=progressbar, aria-valuetext e atributos ARIA mantidos; CSS inline, sem JavaScript/recursos externos; README atualizado.
+- Status: implementação concluída e integrada pela PR #69 por squash após revisão Muse NO_BLOCKERS e autorização específica de Thiago. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+- Evidências: PR #69 head 2d51908bb94f1c37a4d954c564a04da097896f16, base 973a8868e18fb9779214e6b18fb459c43729b90c, diff 4 arquivos (+41/-5); Tests #359 / run 48882902063 completed/success no head exato (189 testes); merge SHA 632199cccb07edaf0caa85f7771be8b1eef6a305; CI pós-merge Tests #360 / run 48883180790 evento push, completed/success no merge SHA (189 testes).
+- Bloqueios: nenhum.
+- Próximo passo: aguardar revisão e novo AUTHORIZE_MERGE específico para a PR documental de fechamento; não integrar sem autorização própria.
