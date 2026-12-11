@@ -204,8 +204,22 @@ def render_central_dashboard(root: str | Path = ".") -> str:
     memory_text = _read_required(memory_path)
 
     counts, pending, blocked = _parse_queue(queue_text)
+    health = central_health(repository_root)
+    health_lines = [
+        f"Saúde da central: {health['status']}",
+        "Motivos:",
+    ]
+    health_lines.extend(
+        f"- {reason}" for reason in health["reasons"]
+    ) if health["reasons"] else health_lines.append("- Nenhum.")
+    health_lines.append("Avisos:")
+    health_lines.extend(
+        f"- {warning}" for warning in health["warnings"]
+    ) if health["warnings"] else health_lines.append("- Nenhum.")
     lines = [
         "CENTRAL DO AGENTE MUSO — somente leitura",
+        *health_lines,
+        "",
         f"Fila: [ ] {counts[' ']} | [~] {counts['~']} | [x] {counts['x']} | [!] {counts['!']}",
         "",
         "Próxima tarefa pendente desbloqueada:",
