@@ -396,3 +396,14 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #67 head 3c5287ce8653d5d40883eecd12781397e4742cae, base 9e4a7a64823be8016b449a3b1865f3a88481880a, diff 4 arquivos (+98/-6), Tests #352 run 48881574938 success no head exato (188 testes), merge SHA 501ec735326225b6537f18beda5ec0018da96f5f, CI pós-merge Tests #353 run 48881769197 push/success no merge SHA (188 testes); fechamento documental PR #68 head 1cdfcfb943ed461d3b95b138b5b605542e3cf1c2, base 501ec735326225b6537f18beda5ec0018da96f5f, diff 3 arquivos (+21/-1), Tests #355 run 48882048402 success no head exato (188 testes).
 - Bloqueios: nenhum pendente; a falha inicial de CI documental #354/run 48881955869 foi corrigida ajustando M-20261211-027 ao esquema canônico de oito campos e evidência verificável; Tests #355 confirmou sucesso.
 - Próximo passo: aguardar revisão e AUTHORIZE_MERGE específico para PR #68/head 1cdfcfb943ed461d3b95b138b5b605542e3cf1c2/base 501ec735326225b6537f18beda5ec0018da96f5f; não integrar sem essa autorização.
+
+
+## M-20261211-028 — TASK-20261211-028: cores de saúde e orçamento no painel HTML
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-028 / cores por estado de saúde e percentual nas barras do painel HTML
+- Objetivo: diferenciar visualmente os estados healthy (verde), warning (amarelo) e unhealthy (vermelho), incluindo as barras de orçamento, sem depender exclusivamente da cor e preservando acessibilidade.
+- Decisão: aplicar cores de saúde à seção e às barras conforme percentual (<80% verde, 80% a <100% amarelo, >=100% vermelho); limite zero mantém cor neutra. Texto visível, role=progressbar, aria-valuetext e atributos ARIA mantidos; CSS inline, sem JavaScript/recursos externos; README atualizado.
+- Status: implementação concluída e integrada pela PR #69 por squash após revisão Muse NO_BLOCKERS e autorização específica de Thiago. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+- Evidências: PR #69 head 2d51908bb94f1c37a4d954c564a04da097896f16, base 973a8868e18fb9779214e6b18fb459c43729b90c, diff 4 arquivos (+41/-5); Tests #359 / run 48882902063 completed/success no head exato (189 testes); merge SHA 632199cccb07edaf0caa85f7771be8b1eef6a305; CI pós-merge Tests #360 / run 48883180790 evento push, completed/success no merge SHA (189 testes).
+- Bloqueios: nenhum.
+- Próximo passo: aguardar revisão e novo AUTHORIZE_MERGE específico para a PR documental de fechamento; não integrar sem autorização própria.
