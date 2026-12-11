@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Sequence
 
 from .budget import UsageBudget, UsageBudgetError, estimate_input_tokens
-from .central import CentralReadError, render_central_dashboard
+from .central import CentralReadError, render_central_dashboard, render_central_json
 from .collaboration_report import (
     MAX_SAVED_OUTPUT_CHARS,
     CollaborationReportError,
@@ -151,6 +151,9 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     central_parser.add_argument(
         "--root", default=".", help="Raiz local do repositório (padrão: diretório atual)."
+    )
+    central_parser.add_argument(
+        "--json", action="store_true", help="Emite o mesmo resumo em JSON estável."
     )
 
     report_parser = commands.add_parser(
@@ -492,7 +495,12 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.command == "central":
         try:
-            print(render_central_dashboard(args.root))
+            output = (
+                render_central_json(args.root)
+                if args.json
+                else render_central_dashboard(args.root)
+            )
+            print(output)
             return 0
         except CentralReadError as exc:
             print(f"Erro na central: {exc}", file=sys.stderr)

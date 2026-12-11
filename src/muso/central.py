@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import re
 from collections import Counter
@@ -218,3 +219,154 @@ def render_central_dashboard(root: str | Path = ".") -> str:
     lines.extend(_render_budget(repository_root))
     lines.extend(_render_latest_collaboration(repository_root))
     return "\n".join(lines)
+
+def _memory_json(content: str) -> dict[str, str | None]:
+    """Return the latest memory heading and the same three safe summary fields."""
+    rendered = _latest_memory_record(content)
+    if rendered.startswith("Nenhum registro"):
+        return {"heading": None, "status": None, "blocked": None, "next_step": None}
+
+    lines = rendered.splitlines()
+    fields: dict[str, str | None] = {
+        "heading": lines[0],
+        "status": None,
+        "blocked": None,
+        "next_step": None,
+    }
+    prefixes = {
+        "Status: ": "status",
+        "Bloqueios: ": "blocked",
+        "Próximo passo: ": "next_step",
+    }
+    for line in lines[1:]:
+        for prefix, key in prefixes.items():
+            if line.startswith(prefix):
+                fields[key] = line[len(prefix):]
+                break
+    return fields
+
+
+def _budget_json(root: Path) -> dict[str, object]:
+    configured_path = os.getenv("MUSO_USAGE_FILE", str(root / "data" / "usage.json"))
+    try:
+        snapshot = UsageBudget.from_environment(storage_path=configured_path).snapshot()
+    except UsageBudgetError as exc:
+        raise CentralReadError(f"não foi possível consultar o orçamento local: {exc}") from exc
+
+    totals = snapshot["totals"]
+    recorded = any(
+        totals[key] > 0
+        for key in (
+            "calls",
+            "estimated_input_tokens",
+            "reserved_output_tokens",
+            "reported_input_tokens",
+            "reported_output_tokens",
+            "failed_calls",
+        )
+    )
+    return {
+        "date_utc": snapshot["date_utc"],
+        "has_records": recorded,
+        "totals": {
+            key: totals[key]
+            for key in (
+                "calls",
+                "failed_calls",
+                "estimated_input_tokens",
+                "reported_input_tokens",
+                "reserved_output_tokens",
+                "reported_output_tokens",
+                "effective_input_tokens",
+                "effective_output_tokens",
+            )
+        },
+        "limits": dict(snapshot["limits"]),
+    }
+
+
+def _collaboration_json(root: Path) -> dict[str, object] | None:
+    configured_dir = os.getenv(
+        "MUSO_COLLAB_REPORT_DIR",
+        str(root / "data" / "collaboration_reports"),
+    )
+    directory = Path(configured_dir).expanduser()
+    if not directory.exists():
+        return None
+    if not directory.is_dir():
+        raise CentralReadError(f"diretório de relatórios inválido: {directory}")
+
+    try:
+        candidates = [
+            path for path in directory.iterdir()
+            if _REPORT_ID_RE.fullmatch(path.name)
+        ]
+    except OSError as exc:
+        raise CentralReadError(f"não foi possível listar relatórios em {directory}") from exc
+    if not candidates:
+        return None
+
+    reports = []
+    try:
+        for path in candidates:
+            report = load_collaboration_report(path.stem, directory=directory)
+            created = datetime.fromisoformat(report["created_at"].replace("Z", "+00:00"))
+            reports.append((created, report))
+    except CollaborationReportError as exc:
+        raise CentralReadError(f"relatório local inválido: {exc}") from exc
+
+    _, report = max(reports, key=lambda item: item[0])
+
+    def safe_step(data: dict[str, object]) -> dict[str, object]:
+        return {
+            "provider": data["provider"],
+            "estimated_input_tokens": data["estimated_input_tokens"],
+            "reported_input_tokens": data["reported_input_tokens"],
+            "reserved_output_tokens": data["reserved_output_tokens"],
+            "reported_output_tokens": data["reported_output_tokens"],
+        }
+
+    return {
+        "id": report["id"],
+        "created_at": report["created_at"],
+        "providers": {
+            "primary": report["primary"]["provider"],
+            "reviewer": report["reviewer"]["provider"],
+        },
+        "steps": {
+            "primary": safe_step(report["primary"]),
+            "reviewer": safe_step(report["reviewer"]),
+        },
+    }
+
+
+def render_central_json(root: str | Path = ".") -> str:
+    """Render the stable, read-only central summary as JSON without content fields."""
+    repository_root = Path(root)
+    queue_path = repository_root / "CENTRAL" / "QUEUE.md"
+    memory_path = repository_root / "CENTRAL" / "MEMORY.md"
+    queue_text = _read_required(queue_path)
+    memory_text = _read_required(memory_path)
+
+    counts, pending, blocked = _parse_queue(queue_text)
+    payload = {
+        "schema_version": 1,
+        "queue": {
+            "counts": {
+                "pending": counts[" "],
+                "in_progress": counts["~"],
+                "completed": counts["x"],
+                "blocked": counts["!"],
+            },
+            "next": pending[0] if pending else None,
+            "blocked": [
+                {"task": title, "reason": reason}
+                for title, reason in blocked
+            ],
+        },
+        "last_memory": _memory_json(memory_text),
+        "budget": _budget_json(repository_root),
+        "last_collaboration": _collaboration_json(repository_root),
+    }
+    return json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True)
+
