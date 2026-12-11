@@ -143,15 +143,17 @@ def _budget_progress(label: str, value: float | None) -> str:
     if value is None:
         width = 0.0
         value_attribute = ""
+        state = "unavailable"
     else:
         width = min(100.0, max(0.0, float(value)))
         value_attribute = f' aria-valuenow="{width:g}"'
+        state = "unhealthy" if value >= 100 else "warning" if value >= 80 else "healthy"
     label_html = html.escape(label, quote=True)
     display_html = html.escape(display, quote=True)
     return (
         f'<div class="budget-progress"><p><strong>{label_html}:</strong> {display_html}</p>'
         '<div class="progress-track">'
-        f'<div class="progress-fill" role="progressbar" aria-label="{label_html}" '
+        f'<div class="progress-fill progress-{state}" role="progressbar" aria-label="{label_html}" '
         f'aria-valuemin="0" aria-valuemax="100"{value_attribute} '
         f'aria-valuetext="{display_html}" style="width:{width:g}%"></div>'
         '</div></div>'
@@ -743,11 +745,14 @@ def render_central_html(
         "line-height:1.5;color:#20242a;background:#f6f7f9}main{display:grid;gap:1rem}"
         "section{background:#fff;border:1px solid #d9dee7;border-radius:10px;padding:1rem}"
         "h1,h2,h3{line-height:1.2}ul{padding-left:1.4rem}li{margin:.3rem 0}"
-        ".muted{color:#5d6673;font-size:.9rem}.health-healthy{border-left:5px solid #2f855a}"
-        ".health-warning{border-left:5px solid #b7791f}.health-unhealthy{border-left:5px solid #c53030}"
+        ".muted{color:#5d6673;font-size:.9rem}.health-healthy{border-left:5px solid #2f855a;background:#f0fff4}"
+        ".health-warning{border-left:5px solid #b7791f;background:#fffaf0}"
+        ".health-unhealthy{border-left:5px solid #c53030;background:#fff5f5}"
         ".budget-progress{margin:.8rem 0}.budget-progress p{margin:.2rem 0}"
         ".progress-track{height:.8rem;background:#e5e9ef;border-radius:999px;overflow:hidden}"
-        ".progress-fill{height:100%;background:#3977c3;border-radius:999px}</style>\n</head>\n<body>\n"
+        ".progress-fill{height:100%;border-radius:999px}"
+        ".progress-healthy{background:#2f855a}.progress-warning{background:#b7791f}"
+        ".progress-unhealthy{background:#c53030}.progress-unavailable{background:#718096}</style>\n</head>\n<body>\n"
         "<main><header><h1>Central do Agente Muso</h1>"
         f"<p class=\"muted\">Gerado em (UTC): {esc(payload['generated_at'])} • somente leitura • sem conteúdo de prompts</p></header>"
         f"<section class=\"health health-{esc(health['status'])}\"><h2>Saúde da central</h2>"
