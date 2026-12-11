@@ -473,10 +473,10 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 
 ## M-20261211-036 — Fechamento TASK-20261211-035
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-035 / CSS impressão painel.
-- Objetivo: CSS print inline; fundo claro, sem sombras, paginação sensata; sem JS/rede.
-- Decisão: Teste offline e README atualizados; CSS autocontido.
-- Status: PR #84 squash integrada; QUEUE [x]. Muse NO_BLOCKERS; autorização D-019 específica de Thiago.
-- Evidências: PR #84 head cc4c5f7 base e0a47b5; run 48895944878 success (196); merge 285d08e; pós-merge run 48896099752 success (196).
+- Ciclo/Tarefa: TASK-20261211-035 / CSS print painel.
+- Objetivo: Impressão HTML; @media print inline, claro, sem sombras, paginação; sem JS/rede.
+- Decisão: Teste offline e README atualizados.
+- Status: PR #84 squash; QUEUE [x]; Muse NO_BLOCKERS; D-019 Thiago.
+- Evidências: PR #84 head cc4c5f7 base e0a47b5; run 48895944878 success (196); merge 285d08e; pós run 48896099752 success (196).
 - Bloqueios: Nenhum.
-- Próximo passo: Revisar PR documental separada; não integrar sem nova autorização específica.
+- Próximo passo: PR documental aguarda autorização específica.
