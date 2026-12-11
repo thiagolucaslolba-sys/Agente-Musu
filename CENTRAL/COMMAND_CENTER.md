@@ -175,3 +175,8 @@ A central deve pedir aprovação nos limites definidos na seção 4. Nenhum agen
 
 - [Protocolo da Central de Comunicação IA](COMMUNICATION_PROTOCOL.md) define IDs, canais, handoffs, deduplicação, papéis, aprovações e evidências.
 - A única fila operacional continua sendo [QUEUE.md](QUEUE.md); Issue #2 é o painel, Issue #7 recebe revisão do Grok, Gmail thread fixa conecta Muse e ChatGPT.
+
+
+## Gate de revisão de mudanças
+
+O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW_GATE.md](CHANGE_REVIEW_GATE.md). Toda mudança permanece em branch e PR; revisão e CI valem somente para o head exato. A integração por agente só ocorre com autorização específica do Muse para PR/head/base exatos e revalidação imediata; nunca há push direto em `main`. Os limites não delegados permanecem inalterados.
