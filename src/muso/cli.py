@@ -147,7 +147,7 @@ def _build_parser() -> argparse.ArgumentParser:
     commands.add_parser("budget", help="Mostra o orçamento local diário de chamadas e tokens.")
 
     central_parser = commands.add_parser(
-        "central", help="Mostra um painel local e somente leitura da fila e memória oficiais."
+        "central", help="Mostra um painel local e somente leitura da fila, memória, orçamento e colaboração."
     )
     central_parser.add_argument(
         "--root", default=".", help="Raiz local do repositório (padrão: diretório atual)."
