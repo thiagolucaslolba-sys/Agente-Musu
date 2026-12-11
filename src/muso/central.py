@@ -746,7 +746,7 @@ def render_central_html(
         "--warning-bg:#fffaf0;--warning-border:#b7791f;--unhealthy-bg:#fff5f5;--unhealthy-border:#c53030;"
         "--healthy-fill:#2f855a;--warning-fill:#b7791f;--unhealthy-fill:#c53030;--unavailable-fill:#718096}"
         "*,*::before,*::after{box-sizing:border-box}html{max-width:100%;overflow-x:clip}"
-        "body{font-family:system-ui,sans-serif;width:100%;min-width:0;max-width:900px;margin:2rem auto;padding:0 1rem;"
+        "body{font-family:system-ui,sans-serif;inline-size:100%;min-width:0;max-width:900px;margin:2rem auto;padding:0 1rem;"
         "font-size:1rem;line-height:1.5;color:var(--text);background:var(--page-bg);overflow-wrap:anywhere}"
         "main{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:1rem}"
         "section{min-width:0;background:var(--surface);color:var(--text);border:1px solid var(--surface-border);border-radius:10px;padding:1rem}"
