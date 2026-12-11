@@ -281,6 +281,6 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Objetivo: explicar formatos texto, JSON e HTML, gravação HTML em arquivo, `--root`, dados exibidos e limites reais do painel
 - Decisão: documentar somente comportamento verificado no CLI; distinguir fila oficial Markdown da fila local JSON e explicitar somente leitura/sem rede, sem provedores, prompts ou conteúdo de colaboração
 - Status: concluído; PR #45 integrada por squash após revisão Muse `NO_BLOCKERS` e autorização específica. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
-- Evidências: PR #45; head `1db8342ad9d712de73379f0fa085eda278d2ecc4`; base `8af5895d4ce61c5fbaf92f7dbd0bddf77d5dfea8`; diff 2 arquivos, +43/-0; Tests #278 / run `48860264478` success no head exato (160 testes); merge SHA `48abf71f32e02344486f88b84d25c7a5ae6c1458`; Tests #279 / run `48860461118` push/success pós-merge no merge SHA (160 testes)
+- Evidências: PR #45; head `1db8342ad9d712de73379f0fa085eda278d2ecc4`; base `8af5895d4ce61c5fbaf92f7dbd0bddf77d5dfea8`; diff 2 arquivos, +43/-0; Tests #278 / run 48860264478 success no head exato (160 testes); merge SHA `48abf71f32e02344486f88b84d25c7a5ae6c1458`; Tests #279 / run 48860461118 push/success pós-merge no merge SHA (160 testes)
 - Bloqueios: nenhum no escopo concluído
 - Próximo passo: manter o README alinhado ao comportamento implementado; qualquer alteração futura exige tarefa/PR própria e segue o gate D-019
