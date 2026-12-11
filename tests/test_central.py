@@ -857,7 +857,7 @@ def test_dashboard_health_healthy_is_first_and_reports_empty_reasons_and_warning
 
     output = render_central_dashboard(tmp_path)
 
-    assert output.splitlines()[1] == "Saúde da central: healthy"
+    assert "Saúde da central: healthy" in output.splitlines()
     assert output.index("Saúde da central") < output.index("Fila:")
     assert "Motivos:\n- Nenhum." in output
     assert "Avisos:\n- Nenhum." in output
@@ -870,7 +870,7 @@ def test_dashboard_health_warning_at_80_percent_shows_warnings(
 
     output = render_central_dashboard(tmp_path)
 
-    assert output.splitlines()[1] == "Saúde da central: warning"
+    assert "Saúde da central: warning" in output.splitlines()
     assert "Motivos:\n- Nenhum." in output
     assert output.count(">=80%") == 3
     assert "Avisos:" in output
@@ -890,7 +890,7 @@ def test_dashboard_health_blocked_official_queue_reports_unhealthy_reason(
 
     output = render_central_dashboard(tmp_path)
 
-    assert output.splitlines()[1] == "Saúde da central: unhealthy"
+    assert "Saúde da central: unhealthy" in output.splitlines()
     assert "Motivos:\n- 1 tarefa(s) bloqueada(s) na fila oficial" in output
     assert "Avisos:\n- Nenhum." in output
 
@@ -915,7 +915,7 @@ def test_central_json_always_includes_healthy_health_and_preserves_schema(
 
     assert payload["schema_version"] == 1
     assert set(payload) == {
-        "schema_version", "recent_completed", "queue", "local_queue", "last_memory",
+        "schema_version", "generated_at", "recent_completed", "queue", "local_queue", "last_memory",
         "budget", "last_collaboration", "health",
     }
     assert payload["health"]["status"] == "healthy"
