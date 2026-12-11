@@ -371,7 +371,7 @@
 
 ## 2026-12-11 — Fechamento da TASK-20261211-011 / PR #35
 
-- Thiago aprovou o ciclo; quem emitiu o `AUTHORIZE_MERGE` específico para PR #35, head `4daefe18a9e04d7a9c934417300c3d0b89ab9a3085`, base `f0029a1984ec8c348cfeee2be7fd47fdf28f83b8`, método squash, foi o Muse: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Revisão independente Muse: `NO_BLOCKERS`.
+- Thiago aprovou o ciclo; quem emitiu o `AUTHORIZE_MERGE` específico para PR #35, head `4daefe18a9e04d7a9c934417300c3d0b89ab9f34`, base `f0029a1984ec8c348cfeee2be7fd47fdf28f83b8`, método squash, foi o Muse: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Revisão independente Muse: `NO_BLOCKERS`.
 - Revalidação imediata antes da integração: PR #35 aberta e não integrada; head/base exatos; `mergeable=true`; compare 6 commits ahead / 0 behind; Tests #241 / run `48846941667` completed/success no head exato; job `tests` e etapa `Run tests` success, 148 testes aprovados.
 - Squash executado com `expected_head_sha=4daefe18a9e04d7a9c934417300c3d0b89ab9f34`. GitHub confirmou `merged=true`; merge SHA `d1fe26af55f840d5b5d1fdde447e6bcc2c0b6a94`; PR #35 fechada/merged.
 - CI pós-merge: Tests #242 / run `48847262864`, evento push, completed/success no SHA de merge `d1fe26af55f840d5b5d1fdde447e6bcc2c0b6a94`; job `tests` e etapa `Run tests` concluíram success.
