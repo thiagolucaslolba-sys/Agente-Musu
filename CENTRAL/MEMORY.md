@@ -305,3 +305,14 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #49; head `0197c268fa4da9e7117531df4b340a8f636c7107`; base `4afee95a07c60cba7f8f726661c25763888059dd`; diff 5 arquivos, +92/-6; Tests #294 / run 48868165046 success no head exato (165 testes); merge SHA `f12d072c9b5cbf34ad52209b6405b4b5e62f886e`; Tests #295 / run 48868438630 push/success pós-merge no merge SHA (165 testes)
 - Bloqueios: nenhum no escopo concluído
 - Próximo passo: preservar o limiar preventivo e os códigos de saída; mudanças futuras exigem tarefa/PR separada e seguem o gate D-019
+
+## M-20261211-019 — TASK-20261211-019: saúde no painel HTML
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-019 / exibir estado de saúde no topo de `muso central --html`
+- Objetivo: apresentar `healthy`, `warning` ou `unhealthy`, motivos e avisos, reutilizando a lógica `central_health()` usada por `--check`
+- Decisão: seção de saúde inserida antes da fila oficial; motivos e avisos passam pelo escape HTML existente. Painel continua estático, autocontido, somente leitura e sem JavaScript, rede ou recursos externos; saídas texto e JSON preservadas.
+- Testes: quatro cenários offline — saudável, warning em 80%, fila bloqueada/unhealthy e escape de HTML em motivos/avisos.
+- Status: concluído; PR #51 integrada por squash após revisão Muse `NO_BLOCKERS` e autorização específica de Thiago. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
+- Evidências: PR #51; head `3c4592133f0e5f232fc82bbbcbca1b4ea6a0a719`; base `b2b5ef5f8b1dfe53e35914576acad2cb93f09753`; diff 4 arquivos, +104/-2; Tests #303 / run `48869791709` success no head exato (169 testes); merge SHA `5079f1e0d6e3265842ee78987773b4b43165e59a`; Tests #304 / run `48870056311` push/success pós-merge no merge SHA (169 testes)
+- Bloqueios: nenhum no escopo concluído
+- Próximo passo: preservar o painel HTML estático e a lógica de saúde compartilhada; alterações futuras exigem tarefa/PR separada e seguem o gate D-019
