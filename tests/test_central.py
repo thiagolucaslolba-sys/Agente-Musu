@@ -1309,3 +1309,40 @@ def test_central_html_health_and_budget_colors_follow_three_health_states(
         assert "<script" not in output.lower()
         assert "http://" not in output.lower()
         assert "https://" not in output.lower()
+
+def test_central_html_includes_dark_theme_rules_and_preserves_health_colors(tmp_path, monkeypatch):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [x] TASK-1 — Concluída\\n",
+        "## M-20261211-001 — Memória\\n- Status: ativo\\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    assert "@media(prefers-color-scheme:dark)" in output
+    assert "--page-bg:#111827" in output
+    assert "--text:#f3f4f6" in output
+    assert "--muted:#cbd5e1" in output
+    assert "--surface:#1f2937" in output
+    assert "--surface-border:#4b5563" in output
+    assert "--track:#374151" in output
+    assert "--healthy-bg:#123326" in output
+    assert "--warning-bg:#3b2f12" in output
+    assert "--unhealthy-bg:#3b1d24" in output
+    assert "--healthy-fill:#4ade80" in output
+    assert "--warning-fill:#facc15" in output
+    assert "--unhealthy-fill:#f87171" in output
+    assert ".health-healthy" in output
+    assert ".health-warning" in output
+    assert ".health-unhealthy" in output
+    assert ".progress-healthy" in output
+    assert ".progress-warning" in output
+    assert ".progress-unhealthy" in output
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
