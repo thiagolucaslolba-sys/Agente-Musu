@@ -19,6 +19,7 @@ API_URL = "https://api.groq.com/openai/v1/chat/completions"
 DEFAULT_MODEL = "openai/gpt-oss-20b"
 MAX_OUTPUT_TOKENS = 2048
 DEFAULT_TIMEOUT_SECONDS = 20
+USER_AGENT = "Agente-Muso/1.0"
 
 
 def _safe_error_details(exc: HTTPError, api_key: str | None) -> tuple[str | None, str | None]:
@@ -165,6 +166,7 @@ class GroqProvider:
             headers={
                 "Authorization": f"Bearer {self._api_key}",
                 "Content-Type": "application/json",
+                "User-Agent": USER_AGENT,
             },
             method="POST",
         )
