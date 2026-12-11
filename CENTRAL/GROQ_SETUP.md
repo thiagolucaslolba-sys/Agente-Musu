@@ -127,3 +127,14 @@ PYTHONPATH=src python -m muso ask --provider groq "Responda apenas: CONEXAO_GROQ
 ```
 
 Executar somente com `MUSO_GROQ_ENABLED=1` e `GROQ_API_KEY` já configurados localmente. Não copiar a chave para o chat, Gmail, Issue ou Git.
+
+## Diagnóstico atualizado — User-Agent (2026-12-11)
+
+O diagnóstico sanitizado mais recente, fornecido pelo Muse, isolou uma diferença de cabeçalho HTTP:
+
+- Com User-Agent: Agente-Muso/1.0, o cliente de diagnóstico relatou HTTP 200 em GET /models e POST /chat/completions.
+- Sem User-Agent próprio, o adaptador do Muso recebeu HTTP 403 com código 1010.
+- O modelo reportado nos dois caminhos foi openai/gpt-oss-20b; o diagnóstico atribuiu o resultado à identificação do cliente, não à chave, projeto ou payload.
+- O adaptador agora declara um User-Agent estável. O teste automatizado verifica o cabeçalho usando transporte simulado; não realiza chamadas de rede.
+
+Este resultado é evidência relatada pelo Muse e não foi reproduzido por esta sessão. A correção só será considerada operacionalmente confirmada após CI verde no head exato, revisão, aprovação direta de Thiago para o head exato, merge e reteste sintético local no Windows com HTTP 200. Não compartilhar, copiar ou solicitar a chave; não habilitar billing ou upgrade.
