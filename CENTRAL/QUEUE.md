@@ -71,4 +71,4 @@ Não apagar itens concluídos. Registrar novas tarefas no final.
 
 ## Command Center — primeiro incremento
 
-- [~] [TASK-20261211-003] Implementar `muso central` somente leitura — PR pendente de abertura nesta branch; escopo: ler `CENTRAL/QUEUE.md` e `CENTRAL/MEMORY.md` localmente, resumir contagens `[ ]`/`[~]`/`[x]`/`[!]`, primeira tarefa pendente desbloqueada, bloqueios com motivo resumido e último registro de memória. `--root` configurável para testes; sem rede, provedores, escrita, execução ou despacho de agentes. Testes offline com fixtures temporárias, incluindo arquivos ausentes.
+- [~] [TASK-20261211-003] Implementar `muso central` somente leitura — PR #25 aberta para revisão independente; escopo: ler `CENTRAL/QUEUE.md` e `CENTRAL/MEMORY.md` localmente, resumir contagens `[ ]`/`[~]`/`[x]`/`[!]`, primeira tarefa pendente desbloqueada, bloqueios com motivo resumido e último registro de memória. `--root` configurável para testes; sem rede, provedores, escrita, execução ou despacho de agentes. Testes offline com fixtures temporárias, incluindo arquivos ausentes.
