@@ -2,8 +2,6 @@
 
 import json
 
-import pytest
-
 from muso import central
 
 
@@ -39,7 +37,7 @@ def _task(number, status="x", title=None, suffix=""):
     return f"- [{status}] [TASK-20261211-{number:03d}] {title}{suffix}\n"
 
 
-def test_recent_completed_more_than_five_keeps_first_five_in_official_queue_order(
+def test_recent_completed_more_than_five_keeps_latest_five_in_official_queue_order(
     tmp_path, monkeypatch
 ):
     queue_text = "".join(
@@ -60,7 +58,7 @@ def test_recent_completed_more_than_five_keeps_first_five_in_official_queue_orde
     html_output = central.render_central_html(tmp_path)
     assert "Últimas tarefas concluídas (fila oficial)" in text_output
     assert [entry["id"] for entry in json_output["recent_completed"]] == [
-        f"TASK-20261211-{number:03d}" for number in range(1, 6)
+        f"TASK-20261211-{number:03d}" for number in range(3, 8)
     ]
     assert "<h2>Últimas tarefas concluídas (fila oficial)</h2>" in html_output
     assert "anotação interna" not in text_output
