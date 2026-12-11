@@ -377,16 +377,16 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Bloqueios: nenhum no escopo implementado
 - Próximo passo: aguardar revisão e novo `AUTHORIZE_MERGE` específico para a PR documental de fechamento; não integrar sem autorização própria
 
-## M-20261211-026 — TASK-20261211-026: percentual de uso do orçamento diário
+## M-20261211-026 — TASK-20261211-026: percentual de uso do orçamento
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-026 / painel central com percentuais de uso do orçamento diário
-- Objetivo: mostrar percentual de uso diário de chamadas, tokens de entrada e tokens de saída nas saídas texto, JSON e HTML, mantendo somente leitura e `schema_version: 1`
-- Decisão: calcular cada percentual a partir dos totais efetivos e limites diários; limite positivo gera percentual arredondado a uma casa decimal; limite zero retorna `null` no JSON e `n/d (limite zero)` na apresentação, sem divisão por zero; HTML mantém compatibilidade com adaptadores que não fornecem `usage_percent`; README atualizado
-- Status: concluído e integrado pela PR #65 por squash após revisão Muse `NO_BLOCKERS` e autorização específica de Thiago. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
-- Evidências: PR #65; head `81f2007ce46fcc64173ebcc66083bd53dda7f7fc`; base `ecf549e1ab065db8f35bf34be3b755bb9486831d`; diff 4 arquivos (+103/-1); Tests #347 / run 48880107559 success no head exato (187 testes); merge SHA `495c048ed6725a7123c5000d3798b57f0b373990`; CI pós-merge Tests #348 / run 48880427861 evento `push`, completed/success no merge SHA (187 testes)
-- Bloqueios: nenhum no escopo implementado
-- Próximo passo: aguardar revisão e novo `AUTHORIZE_MERGE` específico para a PR documental de fechamento; não integrar sem autorização própria
-
+- Ciclo/Tarefa: TASK-20261211-026 / percentuais de chamadas e tokens
+- Objetivo: percentuais em texto, JSON e HTML, somente leitura; schema_version 1 preservado.
+- Decisão: cálculo por totais/limites; limite zero = null/n/d, sem divisão por zero; compatibilidade HTML e README preservados.
+- Status: integrada pela PR #65 por squash, revisão NO_BLOCKERS e autorização específica de Thiago; atribuição D-019.
+- Evidências: PR #65; head 81f2007ce46fcc64173ebcc66083bd53dda7f7fc; base ecf549e1ab065db8f35bf34be3b755bb9486831d; +103/-1; Tests #347/run 48880107559 e pós-merge #348/run 48880427861, ambos success (187 testes); merge 495c048ed6725a7123c5000d3798b57f0b373990. Detalhes no LOG.
+- Bloqueios: nenhum.
+- Próximo passo: ver LOG para histórico e fechamento documental.
+ 
 ## M-20261211-027 — TASK-20261211-027: barras de progresso acessíveis no painel HTML
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-20261211-027 / barras de orçamento no painel HTML
