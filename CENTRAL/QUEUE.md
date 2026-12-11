@@ -45,20 +45,20 @@ Estados:
 
 - [x] Artefato de código inerte e recusa local de execução — PR #8 integrado em `b6f2d3917e577f1e49f7c8a6e3ebfd7404021d40`; Tests #118 / run `47969013276` passou no head e Tests #120 / run `48655892244` passou no commit de merge. `GeneratedCodeArtifact` armazena texto e `CodeExecutionGate.execute()` recusa a própria chamada; o gate não é uma barreira global nem está ligado a `ask`/`plan`/`collab`. Nenhum executor foi adicionado. PR #6 foi fechado sem merge.
 - [x] [TASK-20261210-002] Elaborar a proposta documental de isolamento para testes de código gerado — PR #12 integrado em `39c9ab5528804e8dbc0008db1f83a6c3cd8684f2`; Tests #129 / run `48658405197` passou no head e Tests #130 / run `48668805739` passou no commit de merge. A entrega é somente o desenho; nenhum executor/sandbox foi implementado e qualquer execução continua exigindo aprovação específica.
-- [~] [TASK-20261211-002] Criar revisão de diff e aprovação explícita antes de mudanças no próprio agente — PR #20; gate documental em `CENTRAL/CHANGE_REVIEW_GATE.md`, critérios SHA-bound e decisão D-019; aguardando CI e revisão independente no head atualizado.
+- [~] [TASK-20261211-002] Criar revisão de diff e aprovação explícita antes de mudanças no próprio agente — PR #20; gate documental em `CENTRAL/CHANGE_REVIEW_GATE.md`, critérios SHA-bound e delegação limitada/revogável de D-019. Head `59015dcd6ab178bbfefc2f74129341a7de6c5803` recebeu revisão independente Muse com bloqueador de inconsistência documental; correção em andamento. Não integrar sem CI verde no novo head exato e novo `AUTHORIZE_MERGE` específico do Muse.
 - [x] Governança do P4: PR #8 integrado após autorização, revisão documental e CI verde no head; Tests #120 confirmou o commit de merge. PR #6 encerrado sem merge após a substituição pelo #8. Nenhum outbox ou executor foi implementado.
 - [x] Registrar memória útil, curta, datada e ligada a evidências. (evidência: `CENTRAL/MEMORY.md`, registros M-20261207-001, M-20261208-001 e M-20261208-002; `tests/test_memory.py`; PR #4, merge `3f9d4d1`; Tests #76, run `47955616704`, success; 81 testes.)
 - [x] Criar relatório de execução e histórico por tarefa. (evidência: PR #5, head `b8e0bd0`; squash merge `bf8ba22`; Tests #95 run `47959092384` success, 107 testes; Tests #96 pós-merge run `47959274928` success, 107 testes; comandos `muso report --task ID` e `--summary`, somente leitura.)
 
 ## Critérios para marcar uma tarefa como concluída
 
-1. O diff foi revisado e aprovado por Thiago.
-2. O PR foi integrado por merge humano; commits apenas em branch ou PR aberto continuam em validação (`[~]`).
+1. O diff recebeu revisão independente sem bloqueadores no head exato e, quando aplicável, `AUTHORIZE_MERGE` específico do Muse conforme D-019; ações fora da delegação continuam exigindo Thiago.
+2. O PR foi integrado pelo fluxo autorizado de D-019; commits apenas em branch ou PR aberto continuam em validação (`[~]`).
 3. O workflow `Tests` passou no commit de merge que está na `main`; registrar SHA do commit de merge, número da run e resultado em `CENTRAL/MEMORY.md`.
 4. A evidência identifica os arquivos/testes relevantes e não reutiliza CI de um head anterior.
 5. Não houve gasto nem ampliação de permissões não autorizada.
 
-Esta regra é prospectiva. Itens `[x]` históricos preservam o status e as evidências aceitos na época; não os reclassificar retroativamente sem auditoria específica.
+Esta regra é prospectiva. Itens `[x]` históricos preservam o status e as evidências aceitos na época; não os reclassificar retroativamente sem auditoria específica. A exclusividade histórica de merge humano em D-015 foi substituída pela delegação limitada e revogável de D-019; a exigência de PR e a proibição de push direto em `main` permanecem.
 
 Não apagar itens concluídos. Registrar novas tarefas no final.
 
