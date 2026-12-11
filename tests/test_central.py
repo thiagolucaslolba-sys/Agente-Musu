@@ -663,7 +663,7 @@ def test_cli_central_check_does_not_require_memory_or_collaboration_files(
 ):
     central = tmp_path / "CENTRAL"
     central.mkdir()
-    (central / "QUEUE.md").write_text("- [x] TASK-1 — Concluída\\n", encoding="utf-8")
+    (central / "QUEUE.md").write_text("- [x] TASK-1 — Concluída\n", encoding="utf-8")
     monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
     monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
 
