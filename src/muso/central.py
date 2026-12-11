@@ -13,6 +13,7 @@ from typing import Callable
 
 from .budget import UsageBudget, UsageBudgetError
 from .queue import TaskQueue, TaskQueueError
+from ._version import __version__
 from .collaboration_report import (
     CollaborationReportError,
     load_collaboration_report,
@@ -306,6 +307,7 @@ def render_central_dashboard(
         health_lines.append("- Nenhum.")
     lines = [
         "CENTRAL DO AGENTE MUSO — somente leitura",
+        f"Versão do Muso: {__version__}",
         f"Gerado em (UTC): {generated_at}",
         *health_lines,
         "",
@@ -565,6 +567,7 @@ def render_central_json(
     local_queue = _local_queue_json(repository_root)
     payload = {
         "schema_version": 1,
+        "version": __version__,
         "generated_at": generated_at,
         "recent_completed": recent_completed,
         "queue": {
@@ -767,6 +770,7 @@ def render_central_html(
         "section{padding:1rem;border-radius:10px}h1{font-size:1.5rem}h2{font-size:1.2rem}h3{font-size:1.05rem}"
         "li{margin:.55rem 0;line-height:1.55}.progress-track{height:1rem}}</style>\n</head>\n<body>\n"
         "<main><header><h1>Central do Agente Muso</h1>"
+        f"<p><strong>Versão do Muso:</strong> {esc(payload['version'])}</p>"
         f"<p class=\"muted\">Gerado em (UTC): {esc(payload['generated_at'])} • somente leitura • sem conteúdo de prompts</p></header>"
         f"<section class=\"health health-{esc(health['status'])}\"><h2>Saúde da central</h2>"
         f"<p><strong>Estado:</strong> {esc(health['status'])}</p>"

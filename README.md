@@ -121,6 +121,7 @@ O comando `muso central` apresenta um resumo local do estado operacional do proj
 
 O painel mostra:
 
+- **Versão do Muso:** versão do pacote lida diretamente da fonte única `src/muso/_version.py`; exibida em texto, JSON (`version`) e HTML, sem alterar `schema_version`.
 - **Fila oficial:** contagens por estado, próxima tarefa pendente desbloqueada e tarefas bloqueadas, lidas de `CENTRAL/QUEUE.md`.
 - **Últimas tarefas concluídas:** até N identificadores e títulos curtos da fila oficial, preservando a ordem em que aparecem em `CENTRAL/QUEUE.md`. `--recent N` controla a quantidade em texto, JSON (`recent_completed`) e HTML; o padrão é 5 e a faixa válida é de 0 a 20. O valor 0 oculta a lista e 20 permite exibir até vinte tarefas. O painel não reproduz anotações/evidências completas e mantém escape HTML.
 - **Geração:** as saídas texto, JSON (`generated_at`) e HTML exibem o instante de geração em UTC no formato ISO 8601; o JSON mantém `schema_version` e os campos existentes. O relógio é injetável nos renderizadores para testes offline determinísticos.
