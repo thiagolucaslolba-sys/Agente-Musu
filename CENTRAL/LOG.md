@@ -397,3 +397,13 @@
 - PR #39 integrada por squash após revisão Muse NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago; head `d22fd750a90345b14c79bdaa146754ef0a0cd3f2`, base `db368c1132822f3383855b115f17245bbbd2e03c`, diff 5 arquivos, +137/-1.
 - Tests #259 / run `48853665189` success no head exato (155 testes); merge SHA `8686b9dd261efadf48030730d201ddf1608ba445`; Tests #260 / run `48854043565` push/success no commit de merge.
 - Fechamento documental desta tarefa aberto em PR separada; não integrar sem novo AUTHORIZE_MERGE específico de Thiago para a PR documental, seu head, base e método.
+
+
+## 2026-12-11 — Fechamento da TASK-20261211-014 / PR #41
+
+- Revisão independente Muse: `NO_BLOCKERS`. O Muse emitiu `AUTHORIZE_MERGE` específico para PR #41, head `96d7e83f168977c4f09b3db0e0351c5caa926db5`, base `1feb48755caefca80f71b16473c00c38b21e0145`, método squash: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+- Revalidação imediata confirmou PR #41 aberta e não integrada; head/base exatos; `mergeable=true`; compare 2 commits ahead / 0 behind; Tests #263 / run `48855545238` completed/success no head exato, 155 testes.
+- Squash executado com `expected_head_sha=96d7e83f168977c4f09b3db0e0351c5caa926db5`. GitHub confirmou `merged=true`; merge SHA `2fb9eb0c85eb87ddc31baf3f0cd20deb92d3a5e2`; PR #41 fechada/merged.
+- CI pós-merge: Tests #264 / run `48855738729`, evento push, completed/success no commit de merge `2fb9eb0c85eb87ddc31baf3f0cd20deb92d3a5e2`; job `tests` e etapa `Run tests` concluíram success, 155 testes.
+- TASK-20261211-014 concluída: `CENTRAL/COMMAND_CENTER.md` atualizado para manter Grok apenas como histórico (tokens expirados em 2026-12-11, sem novos contatos/atribuições), documentar `muso central` texto/JSON/HTML e explicitar a trava offline de atribuição D-019. `CENTRAL/QUEUE.md` alterada de [~] para [x]; registro M-20261211-014 incluído em `CENTRAL/MEMORY.md`.
+- Esta PR documental separada altera somente `CENTRAL/QUEUE.md`, `CENTRAL/MEMORY.md` e `CENTRAL/LOG.md`. Não integrar sem novo AUTHORIZE_MERGE específico para a PR documental, seu head, base e método.
