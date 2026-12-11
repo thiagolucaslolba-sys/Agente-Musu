@@ -160,7 +160,18 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Ciclo/Tarefa: TASK-20261211-005 / validar colaboração sequencial real entre Groq e Gemini no Windows do fundador
 - Objetivo: confirmar resposta primária e revisão independente com dados exclusivamente sintéticos, dentro da autorização direta de Thiago de 2026-12-11 13:19 -03
 - Decisão: registrar somente evidência sanitizada recebida; não repetir chamadas, não persistir prompt/conteúdo, não compartilhar credenciais e não ampliar o limite temporário de 4096 além daquela execução
-- Status: PR documental aberta para revisão independente; a execução local é relato sanitizado do Muse, não foi reproduzida nesta sessão
-- Evidências: relatório local collab-20261211T172133Z-3c6f45837c05; Groq openai/gpt-oss-20b respondeu e Gemini gemini-3.1-flash-lite revisou independentemente, ambos COLAB_OK; uso informado Groq 148 entrada/213 saída e Gemini 127 entrada/252 saída, teto por chamada 256; main base 7601442f101593b92c93fd3d13043aafbcf971cb; Tests #188 run 48821918428 success na base anterior; Tests #195 run 48835687809 success no predecessor head 4aae25a255c27a27bf1324bf376dfef17ea8708c (não valida commits posteriores)
+- Status: concluído documentalmente; PR #24 integrada por squash
+- Evidências: PR #24; head `5a59bce239d5f68671c5ee96dacfb4577961b3de`; base `7601442f101593b92c93fd3d1304353125faf0ae`; Tests #197 run 48836016784 success no head exato; squash merge `3642090d88c41b98619c6d2f3504353125faf0ae`; Tests #198 run 48836214989 push/success pós-merge; relatório local collab-20261211T172133Z-3c6f45837c05 recebido do Muse/Windows (não reproduzido nesta sessão); Groq `openai/gpt-oss-20b` 148 entrada/213 saída e Gemini `gemini-3.1-flash-lite` 127 entrada/252 saída, ambos `COLAB_OK`
 - Bloqueios: Gemini Project observado como “Teste sem custo financeiro”, pré-pagamento não configurado e uso Free Tier; billing/cobrança efetiva não foi auditado, portanto custo financeiro zero não está comprovado; erro inicial HTTP 400 API_KEY_INVALID atribuído ao clipboard com texto extra, resolvido com chave limpa local sem compartilhar o segredo
-- Próximo passo: revisão independente do head final e CI próprio desse head; aguardar AUTHORIZE_MERGE específico sob D-019; nenhuma chamada real adicional e TASK-20261211-003 permanece fora do escopo
+- Próximo passo: manter provedores opt-in e não repetir chamadas reais sem nova autorização; billing/custo financeiro da execução reportada permanece não confirmado
+
+
+## M-20261211-006 — TASK-20261211-003: primeiro incremento do Command Center
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-003 / painel local somente leitura para fila e memória
+- Objetivo: consultar a fila oficial e o último registro de memória sem rede, provedores, escrita ou execução
+- Decisão: adicionar `muso central --root PATH`, parser determinístico de Markdown e testes offline com fixtures temporárias
+- Status: concluído; PR #25 integrada por squash
+- Evidências: head PR `0909b4a7c9963a1f159b8bfe6a6efaf08de95f1d`; base `3642090d88c41b98619c6d2f3504353125faf0ae`; revisão Muse `NO_BLOCKERS` e autorização específica de Thiago; Tests #200 run 48836942411 success (139 testes); merge `49c73b8eab3484c83f09684dc40e0cb40a862457`; Tests #201 run 48837218743 success pós-merge; 4 arquivos, +219/-0
+- Bloqueios: nenhum no escopo do primeiro incremento; não lê Issues/GitHub/Gmail, não despacha agentes e não altera fila; painel é estritamente local
+- Próximo passo: evoluções adicionais do Command Center devem ser propostas como tarefas separadas, sem ampliar este comando silenciosamente
