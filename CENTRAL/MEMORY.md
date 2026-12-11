@@ -270,6 +270,6 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Objetivo: Adicionar `muso central --html --output CAMINHO` sem alterar a saída padrão quando `--output` não é usado
 - Decisão: Gerar HTML existente, criar diretórios pais e retornar erro claro com código diferente de zero em falha de escrita
 - Status: em validação; PR e CI pendentes
-- Evidências: base `cf9c048287f6830c8a20dbde0ff7fef8d4ea33c2`; implementação em `src/muso/cli.py`; testes offline em `tests/test_central.py`
+- Evidências: base `cf9c048287f6830c8a20dbde0ff7fef8d4ea33c2`; Tests #267 / run 48856205756 success na base; implementação em `src/muso/cli.py`; testes offline em `tests/test_central.py`
 - Bloqueios: nenhum conhecido; revisão e CI do head final pendentes
 - Próximo passo: concluir testes, abrir PR e aguardar revisão; atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
