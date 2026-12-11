@@ -386,3 +386,16 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #65; head `81f2007ce46fcc64173ebcc66083bd53dda7f7fc`; base `ecf549e1ab065db8f35bf34be3b755bb9486831d`; diff 4 arquivos (+103/-1); Tests #347 / run 48880107559 success no head exato (187 testes); merge SHA `495c048ed6725a7123c5000d3798b57f0b373990`; CI pós-merge Tests #348 / run 48880427861 evento `push`, completed/success no merge SHA (187 testes)
 - Bloqueios: nenhum no escopo implementado
 - Próximo passo: aguardar revisão e novo `AUTHORIZE_MERGE` específico para a PR documental de fechamento; não integrar sem autorização própria
+
+## M-20261211-027 — TASK-20261211-027: barras de progresso acessíveis no painel HTML
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-027 / barras de progresso do orçamento no painel HTML
+- Objetivo: apresentar barras visuais para chamadas, tokens de entrada e tokens de saída, utilizando `budget.usage_percent`, com largura visual limitada ao intervalo de 0–100, acessibilidade ARIA, sem JavaScript/recursos externos e mantendo escape HTML.
+- Decisão: manter o percentual verdadeiro no texto e em `aria-valuetext`; limitar apenas a largura da barra e `aria-valuenow` a 100; para limite zero, renderizar estado indeterminado sem `aria-valuenow`, com largura zero e texto `n/d (limite zero)`. CSS inline e painel somente leitura.
+- Testes offline: 0%, 80%, 100%, acima de 100% (120%, barra em 100% e texto real preservado) e limite zero; role progressbar e atributos ARIA verificados; ausência de JavaScript e recursos externos verificada.
+- README atualizado. PR #67: head `3c5287ce8653d5d40883eecd12781397e4742cae`; base `9e4a7a64823be8016b449a3b1865f3a88481880a`; diff 4 arquivos (+98/-6). Revisão Muse `NO_BLOCKERS`; revalidação imediata confirmou PR aberta, head/base exatos, `mergeable=true` e Tests #352 / run 48881574938 completed/success no head exato (188 testes).
+- Integração: squash autorizado por Thiago com `expected_head_sha=3c5287ce8653d5d40883eecd12781397e4742cae`; GitHub confirmou `merged=true`. Merge SHA `501ec735326225b6537f18beda5ec0018da96f5f`; PR #67 fechada e integrada na `main`.
+- CI pós-merge: Tests #353 / run 48881769197, evento `push`, completed/success no merge SHA `501ec735326225b6537f18beda5ec0018da96f5f`; job `tests` e etapa `Run tests` concluíram success (188 testes).
+- Bloqueios: nenhum no escopo implementado.
+- Próximo passo: fechamento documental desta tarefa aguardando integração de PR separada; não integrar a PR documental sem novo `AUTHORIZE_MERGE` específico.
+- Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
