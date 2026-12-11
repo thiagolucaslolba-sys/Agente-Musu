@@ -50,7 +50,7 @@ def test_recent_completed_more_than_five_keeps_first_five_in_official_queue_orde
 
     recent = central._recent_completed(queue_text)
     assert [entry["id"] for entry in recent] == [
-        f"TASK-20261211-{number:03d}" for number in range(1, 6)
+        f"TASK-20261211-{number:03d}" for number in range(3, 8)
     ]
     assert len(recent) == 5
     assert all("anotação interna" not in entry["title"] for entry in recent)

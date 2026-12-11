@@ -84,9 +84,7 @@ def _recent_completed(content: str, limit: int = 5) -> list[dict[str, str | None
         title = re.sub(r"\s+", " ", title).strip()[:120]
         if title:
             completed.append({"id": task_id, "title": title})
-        if len(completed) >= limit:
-            break
-    return completed
+    return completed[-limit:] if limit > 0 else []
 
 
 def _latest_memory_record(content: str) -> str:
