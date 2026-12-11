@@ -268,3 +268,15 @@
 - A primeira execução do workflow Tests #186 / run 48821484542 falhou em `tests/test_memory.py`: o validador exige o padrão textual `run NNN` sem crases em cada campo Evidências.
 - Correção restrita a `CENTRAL/MEMORY.md`: remover as crases em torno dos quatro números de runs já documentados; nenhuma regra/teste foi alterado ou afrouxado.
 - A PR permanece aberta para nova execução do CI no novo head.
+
+
+## 2026-12-11 — TASK-20261211-005: validação sintética de colaboração Groq + Gemini
+
+- Evidência recebida do Muse/Windows, relatório local `collab-20261211T172133Z-3c6f45837c05`; este ambiente não executou nem reproduziu chamadas reais.
+- Escopo autorizado diretamente por Thiago em 2026-12-11 13:19 -03: uma execução local com dados sintéticos, sem salvar prompt/conteúdo, sem dados pessoais/privados, sem compartilhar chaves e sem novo billing. O aumento local do limite para 4096 foi autorizado somente para essa execução; limite observado por chamada foi 256 tokens de saída.
+- Provedor primário Groq, modelo `openai/gpt-oss-20b`: resposta sanitizada “Faltam 2 tarefas pendentes. COLAB_OK”. Uso informado: 148 tokens de entrada e 213 de saída.
+- Revisor independente Gemini, modelo `gemini-3.1-flash-lite`: confirmou precisão e `COLAB_OK`, sem riscos. Uso informado: 127 tokens de entrada e 252 de saída.
+- Diagnóstico de configuração Gemini: a primeira tentativa retornou HTTP 400 `API_KEY_INVALID` porque o clipboard continha texto extra junto da chave. Após usar a chave limpa localmente, diagnóstico direto retornou HTTP 200 e a variável foi salva no ambiente de usuário do Windows. Não era defeito do adaptador, de temperature ou de User-Agent. Nenhum valor ou conteúdo da chave foi recebido ou registrado nesta sessão.
+- O Gemini Project foi observado como “Teste sem custo financeiro”, com pré-pagamento não configurado. Registrar apenas que o projeto estava configurado/observado no Free Tier e sem pré-pagamento configurado; não concluir custo financeiro zero, pois não houve auditoria completa de billing.
+- O relatório foi gerado sem `--save-content`; prompt e conteúdo não foram persistidos. Nenhuma chave foi compartilhada.
+- Esta sessão não fez chamadas reais adicionais. A entrega atual é exclusivamente documental, em PR separada; sem mudança de código, configuração, credenciais, billing, permissões, deploy ou executor. TASK-20261211-003 (Command Center) não faz parte deste trabalho.

@@ -17,7 +17,7 @@
 
 | Opção | O que a documentação informa | Risco / limite | Avaliação |
 |---|---|---|---|
-| **Groq Free** | Relato sanitizado do Muse em 2026-12-11: GET /models e POST /chat/completions responderam HTTP 200 com User-Agent Agente-Muso/1.0; o adaptador sem UA próprio recebeu HTTP 403 / código 1010. O modelo reportado é openai/gpt-oss-20b. | Evidência de diagnóstico recebida, não reproduzida nesta sessão. Billing/cota não foi consultado; nenhuma chamada real foi feita nesta correção. | Patch de UA proposto em PR separada; requer CI, revisão, merge aprovado por Thiago e reteste local Windows para fechar o diagnóstico. |
+| **Groq Free** | O reteste local Windows relatado em 2026-12-11 confirmou HTTP 200 e `CONEXAO_GROQ_OK` após o patch de User-Agent; a validação posterior de colaboração sintética usou `openai/gpt-oss-20b` e retornou `COLAB_OK`. | Evidência sanitizada recebida do Muse, não reproduzida nesta sessão. Billing/cota Groq não foi auditado; não afirmar custo zero. | Adaptador validado no relato local; chamadas reais continuam opt-in e devem respeitar orçamento e autorização específica. |
 | **Gemini Developer API — Free** | A documentação lista modelos elegíveis com tokens de entrada e saída sem custo no Free Tier. O modelo padrão do Muso é `gemini-3.1-flash-lite`. | O Google informa que conteúdo do Free Tier pode ser usado para melhorar produtos. Limites por modelo e disponibilidade dependem do projeto. | Segundo provedor implementado; usar somente para prompts sintéticos ou conteúdo público, não para segredos, dados pessoais ou código privado. |
 | **OpenRouter — modelos :free** | Variantes gratuitas custam US$ 0; API compatível com chat completions. A página informa 20 requisições/minuto e 50/dia para variantes `:free`. | Modelos/provedores e disponibilidade variam. Políticas de retenção dependem do provedor/modelo; não enviar código privado até validar a política específica. Comprar créditos aumenta limite; não fazer isso. | Alternativa futura para experiências com dados públicos. |
 | **Cloudflare Workers AI** | Plano Free inclui 10.000 Neurons por dia; no Free, exceder a franquia exige upgrade. | No Workers Paid, o consumo acima da franquia custa US$ 0,011 por 1.000 Neurons; alguns modelos exigem método de pagamento. | Candidato para fase posterior, com controle de faturamento e monitoramento. |
@@ -65,3 +65,13 @@ Manter os dois adaptadores disponíveis, mas escolher explicitamente um por cham
 3. Não fazer fallback automático nem chamar ambos a cada tarefa; primeiro implementar orçamento local de tokens e execuções.
 4. Registrar o resultado real, modelo e uso retornado pelo provedor; nunca registrar chaves.
 5. Não enviar segredos, dados pessoais ou código privado aos provedores externos.
+
+
+## Observação operacional — validação Groq + Gemini em 2026-12-11
+
+- Relatório local sanitizado: `collab-20261211T172133Z-3c6f45837c05`; execução única Windows reportada pelo Muse, sem reprodução nesta sessão.
+- Groq `openai/gpt-oss-20b` respondeu; Gemini `gemini-3.1-flash-lite` realizou revisão independente. Ambos retornaram `COLAB_OK`. Uso reportado: Groq 148 entrada/213 saída; Gemini 127 entrada/252 saída; teto local por chamada 256 tokens.
+- O projeto Gemini foi observado como “Teste sem custo financeiro”, com pré-pagamento não configurado. Isto é somente uma observação de configuração/Free Tier no momento relatado; não comprova ausência de qualquer cobrança ou custo financeiro zero. Revalidar billing antes de novas chamadas.
+- A primeira tentativa Gemini falhou com HTTP 400 `API_KEY_INVALID` por texto extra no clipboard; após correção local da chave, diagnóstico direto retornou HTTP 200. Nenhuma chave foi compartilhada ou registrada.
+- Execução com prompt sintético, sem `--save-content`, sem dados pessoais/privados; limite local de 4096 autorizado apenas para aquela execução. Não extrapolar essa autorização para outras chamadas.
+- Referência: `CENTRAL/MEMORY.md`, registro M-20261211-005. Não usar dados privados ou segredos em provedores externos; sem fallback automático.
