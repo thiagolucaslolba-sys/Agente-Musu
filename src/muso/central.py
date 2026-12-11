@@ -413,19 +413,24 @@ def central_health(root: str | Path = ".") -> dict[str, object]:
         ("output_tokens", "tokens de saída", totals["effective_output_tokens"], limits["output_tokens_per_day"]),
     )
     exhausted = []
+    warnings = []
     metrics = {}
     for key, label, used, limit in monitored:
         metrics[key] = {"used": used, "limit": limit}
         if used >= limit:
             exhausted.append(f"orçamento diário de {label} no limite ({used}/{limit}, >=100%)")
+        elif used * 100 >= limit * 80:
+            warnings.append(f"orçamento diário de {label} em atenção ({used}/{limit}, >=80%)")
     reasons = []
     if blocked:
         reasons.append(f"{len(blocked)} tarefa(s) bloqueada(s) na fila oficial")
     reasons.extend(exhausted)
+    status = "unhealthy" if reasons else "warning" if warnings else "healthy"
     return {
         "ok": not reasons,
-        "status": "healthy" if not reasons else "unhealthy",
+        "status": status,
         "reasons": reasons,
+        "warnings": warnings,
         "queue": {"blocked": counts["!"]},
         "budget": metrics,
     }

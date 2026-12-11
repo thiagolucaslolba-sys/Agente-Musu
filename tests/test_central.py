@@ -669,3 +669,81 @@ def test_cli_central_check_does_not_require_memory_or_collaboration_files(
 
     assert main(["central", "--root", str(tmp_path), "--check"]) == 0
     assert "Central saudável" in capsys.readouterr().out
+
+def _seed_central_budget(tmp_path, monkeypatch, *, limit, uses):
+    from muso.budget import BudgetLimits, UsageBudget
+
+    usage_path = tmp_path / "usage.json"
+    budget = UsageBudget(
+        usage_path,
+        limits=BudgetLimits(
+            calls_per_day=limit,
+            input_tokens_per_day=limit,
+            output_tokens_per_day=limit,
+            output_tokens_per_call=1,
+        ),
+    )
+    for _ in range(uses):
+        budget.reserve("offline-test", "s", "u", 1)
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(usage_path))
+    monkeypatch.setenv("MUSO_MAX_CALLS_PER_DAY", str(limit))
+    monkeypatch.setenv("MUSO_MAX_INPUT_TOKENS_PER_DAY", str(limit))
+    monkeypatch.setenv("MUSO_MAX_OUTPUT_TOKENS_PER_DAY", str(limit))
+    monkeypatch.setenv("MUSO_MAX_OUTPUT_TOKENS_PER_CALL", "1")
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.delenv("MUSO_COLLAB_REPORT_DIR", raising=False)
+    _write_central(
+        tmp_path,
+        "- [x] TASK-1 — Concluída\\n",
+        "## M-20261211-001 — Memória\\n- Status: ativo\\n",
+    )
+    return usage_path
+
+
+def test_cli_central_check_at_80_percent_warns_but_returns_zero_and_is_read_only(
+    tmp_path, monkeypatch, capsys
+):
+    usage_path = _seed_central_budget(tmp_path, monkeypatch, limit=10, uses=8)
+    before = usage_path.read_bytes()
+
+    assert main(["central", "--root", str(tmp_path), "--check"]) == 0
+    output = capsys.readouterr().out
+
+    assert "Central com aviso" in output
+    assert "chamadas" in output
+    assert "tokens de entrada" in output
+    assert "tokens de saída" in output
+    assert usage_path.read_bytes() == before
+    assert not (tmp_path / "missing-queue.json").exists()
+
+
+def test_cli_central_check_at_79_percent_remains_healthy(
+    tmp_path, monkeypatch, capsys
+):
+    _seed_central_budget(tmp_path, monkeypatch, limit=100, uses=79)
+
+    assert main(["central", "--root", str(tmp_path), "--check"]) == 0
+    output = capsys.readouterr().out
+
+    assert "Central saudável" in output
+    assert "Central com aviso" not in output
+    assert "não saudável" not in output
+
+
+def test_cli_central_check_json_exposes_80_percent_warnings(
+    tmp_path, monkeypatch, capsys
+):
+    import json
+
+    _seed_central_budget(tmp_path, monkeypatch, limit=10, uses=8)
+
+    assert main(["central", "--root", str(tmp_path), "--check", "--json"]) == 0
+    payload = json.loads(capsys.readouterr().out)
+    health = payload["health"]
+
+    assert health["ok"] is True
+    assert health["status"] == "warning"
+    assert health["reasons"] == []
+    assert len(health["warnings"]) == 3
+    assert all(">=80%" in warning for warning in health["warnings"])
+

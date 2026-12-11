@@ -521,10 +521,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         try:
             if args.check and not args.json:
                 health = central_health(args.root)
-                if health["ok"]:
-                    print("Central saudável: fila oficial sem bloqueios; orçamento diário abaixo de 100%.")
-                else:
+                if not health["ok"]:
                     print(f"Central não saudável: {'; '.join(health['reasons'])}.")
+                elif health["warnings"]:
+                    print(f"Central com aviso: {'; '.join(health['warnings'])}.")
+                else:
+                    print("Central saudável: fila oficial sem bloqueios; orçamento diário abaixo de 80%.")
                 return 0 if health["ok"] else 1
             output = (
                 render_central_html(args.root)
