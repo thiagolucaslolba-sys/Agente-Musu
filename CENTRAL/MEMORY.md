@@ -426,7 +426,7 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Próximo passo: novas ordens; PR #74 integrada, sem pendência de autorização.
 
 ## M-20261211-031 — Incidente PR-only
-- Data: 2026-12-11. Após PR #74, commits diretos `3c0813a9dd105b56406d1edb0776461ee98ad932` (QUEUE) e `8a852f3e7eb6f03ff140138af4fbef1bdc1dbbea` (MEMORY) violaram PR-only sem PR/revisão/autorização. CI #383/run 48887223460 e #384/run 48887230878 success não autorizavam merge. PR #75, squash autorizado por Thiago, regularizou o incidente; merge `d066533c8451f94dfa545e357830535d9100f10e`. Histórico preservado, sem reescrita; LOG guarda pais, horários e diffs. Sem bloqueio; manter PR-only.
+- Data: 2026-12-11. Após PR #74, commits diretos `3c0813a9dd105b56406d1edb0776461ee98ad932` (QUEUE) e `8a852f3e7eb6f03ff140138af4fbef1bdc1dbbea` (MEMORY) violaram PR-only sem PR/revisão/autorização. CI #383/run 48887223460 e #384/run 48887230878 success não autorizavam merge. PR #75, squash autorizado por Thiago, regularizou o incidente; merge `d066533`. Histórico preservado, sem reescrita; LOG guarda pais, horários e diffs. Sem bloqueio; manter PR-only.
 
 ## M-20261211-032 — Fechamento TASK-031
 - Data: 2026-12-11. Command Center concluído pela PR #76 (squash autorizado); QUEUE [x]. Head `372bfd5d19c34907329a5a3e69074338d18c5ad4`, base `d066533c8451f94dfa545e357830535d9100f10e`, diff 2 (+21/-0); #388/run 48888890182 success (194); merge `260229ff89bfd3ef8fe6abaf7fd2206f9282eb84`; pós #389/run 48889144761 push/success (194). Sem bloqueios; atribuição D-019 canônica.
