@@ -391,3 +391,9 @@
 - Esta PR documental separada altera somente CENTRAL/QUEUE.md, CENTRAL/MEMORY.md e CENTRAL/LOG.md. Não integrar sem novo AUTHORIZE_MERGE específico de Thiago para a PR documental, seu head, base e método.
 
 <!-- D-019 attribution guard: entries appended after this marker must use canonical merge attribution. -->
+
+## TASK-20261211-013 — fechamento
+- Validador offline `scripts/validate_merge_attribution.py` e quatro testes adicionados; a trava verifica os trechos novos de MEMORY.md, QUEUE.md e LOG.md após marcadores prospectivos, exige a frase canônica e não reescreve o histórico anterior.
+- PR #39 integrada por squash após revisão Muse NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago; head `d22fd750a90345b14c79bdaa146754ef0a0cd3f2`, base `db368c1132822f3383855b115f17245bbbd2e03c`, diff 5 arquivos, +137/-1.
+- Tests #259 / run `48853665189` success no head exato (155 testes); merge SHA `8686b9dd261efadf48030730d201ddf1608ba445`; Tests #260 / run `48854043565` push/success no commit de merge.
+- Fechamento documental desta tarefa aberto em PR separada; não integrar sem novo AUTHORIZE_MERGE específico de Thiago para a PR documental, seu head, base e método.
