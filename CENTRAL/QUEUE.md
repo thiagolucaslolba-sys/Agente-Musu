@@ -7,7 +7,7 @@ Esta é a única fila operacional oficial do projeto. Uma tarefa pode ser inicia
 Estados:
 - `[ ]` pendente
 - `[~]` PR aberto/em validação; incluir o número do PR
-- `[x]` concluída somente após integração autorizada conforme D-019, CI verde no commit de merge e evidência registrada em MEMORY.md
+- `[x]` concluída somente após integração autorizada conforme D-018 e D-019, CI verde no commit de merge e evidência registrada em MEMORY.md
 - `[!]` bloqueada; explicar o motivo
 
 
@@ -52,13 +52,13 @@ Estados:
 
 ## Critérios para marcar uma tarefa como concluída
 
-1. O diff recebeu revisão independente sem bloqueadores no head exato e, quando aplicável, `AUTHORIZE_MERGE` específico do Muse conforme D-019; ações fora da delegação continuam exigindo Thiago.
+1. O diff recebeu revisão independente sem bloqueadores no head exato e, quando aplicável, `AUTHORIZE_MERGE` específico do Muse conforme D-018 e D-019; ações fora da delegação continuam exigindo Thiago.
 2. O PR foi integrado pelo fluxo autorizado de D-019; commits apenas em branch ou PR aberto continuam em validação (`[~]`).
 3. O workflow `Tests` passou no commit de merge que está na `main`; registrar SHA do commit de merge, número da run e resultado em `CENTRAL/MEMORY.md`.
 4. A evidência identifica os arquivos/testes relevantes e não reutiliza CI de um head anterior.
 5. Não houve gasto nem ampliação de permissões não autorizada.
 
-Esta regra é prospectiva. Itens `[x]` históricos preservam o status e as evidências aceitos na época; não os reclassificar retroativamente sem auditoria específica. A exclusividade histórica de merge humano em D-015 foi substituída pela delegação limitada e revogável de D-019; a exigência de PR e a proibição de push direto em `main` permanecem.
+Esta regra é prospectiva. Itens `[x]` históricos preservam o status e as evidências aceitos na época; não os reclassificar retroativamente sem auditoria específica. A exclusividade histórica de merge humano em D-015 foi substituída pela delegação limitada e revogável de D-018, operacionalizada pelo gate de D-019; a exigência de PR e a proibição de push direto em `main` permanecem.
 
 Não apagar itens concluídos. Registrar novas tarefas no final.
 
