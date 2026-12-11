@@ -111,3 +111,15 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #16 head `2516c6e6bb268d53494aa058afe381759a8bab2a`; Tests #156 run 48679313371 success no head; merge `0852e69a8c644f003b356f2a51b6fb5d4b36c42b`; Tests #157 run 48681503799 success pós-merge; revisão Muse PONTE-MUSE-20261210-018 sem bloqueadores
 - Bloqueios: sem limite global de quantidade nem expurgo automático; falha de `_record_usage` após resposta pode deixar o último checkpoint `in_progress`; sem exclusão automática de evidências
 - Próximo passo: avaliar listagem/arquivamento/remoção explícita por ID com confirmação e política de limite que bloqueie novas criações sem apagar relatórios antigos
+
+
+
+## M-20261210-005 — TASK-20261210-005: evidência Groq do site Eloísa
+- Data (UTC): 2026-12-10
+- Ciclo/Tarefa: TASK-20261210-005 / verificar configuração e resposta da integração Groq do site Eloísa
+- Objetivo: comparar o modelo do site com o Muso e obter evidência real sem expor segredos ou histórico de visitante
+- Decisão: modelo confirmado como `openai/gpt-oss-20b`, igual ao padrão do Muso; não alterar `GROQ_MODEL`
+- Status: documentação em validação na PR #15, reconstruída sobre a main ea2c2c1; revisão independente e CI do novo head serão confirmados antes de qualquer merge
+- Evidências: `app/src/routes/api/chat.ts` define o modelo; `app/src/lib/bindings.server.ts` declara `GROQ_API_KEY`; secret name configurado; produção `deployed`; GET /api/chat HTTP 200 (`configured=true`); POST sintético com `consent=false` HTTP 200, resposta `CONEXAO_GROQ_OK`; PR #15; head inicial `72a1054de67e0dcdfe5515600e0631ed919d8d87`; head sincronizado anterior `b594345755b4df3bde083f41f5429b1fea615257`; Tests #162 / run 48682351251 passou somente nesse head anterior
+- Bloqueios: não há acesso ao ambiente Termux nem à chave local do Muso; a chave/projeto do site não foi comparada por valor e não se presume que sejam iguais; billing/cota não foi consultado
+- Próximo passo: revisar o diff do novo head e seu CI; depois, teste local sintético do CLI do Muso com a chave já configurada, sem compartilhá-la
