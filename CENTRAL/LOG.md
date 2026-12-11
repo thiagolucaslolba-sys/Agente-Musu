@@ -457,3 +457,12 @@
 - TASK-20261211-018 concluída; `CENTRAL/QUEUE.md` alterada de [~] para [x], registro M-20261211-018 adicionado à `CENTRAL/MEMORY.md`. Fechamento documental segue em PR separada, limitada a QUEUE, MEMORY e LOG; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
 - Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
 
+## 2026-12-11 — Fechamento da TASK-20261211-019 / PR #51
+
+- Implementação: `muso central --html` apresenta no topo estado `healthy`, `warning` ou `unhealthy`, motivos e avisos usando `central_health()`; escape HTML existente aplicado aos conteúdos dinâmicos. HTML permanece estático, autocontido, somente leitura, sem JavaScript, rede ou recursos externos; texto e JSON inalterados.
+- Testes offline adicionados: saudável, warning em 80%, fila bloqueada e escape de HTML para motivos/avisos.
+- PR #51: head `3c4592133f0e5f232fc82bbbcbca1b4ea6a0a719`; base `b2b5ef5f8b1dfe53e35914576acad2cb93f09753`; diff 4 arquivos, +104/-2. Revisão Muse `NO_BLOCKERS`; revalidação imediata confirmou PR aberta, head/base exatos, `mergeable=true`/estado clean e Tests #303 / run `48869791709` success no head exato (169 testes).
+- Squash executado com `expected_head_sha=3c4592133f0e5f232fc82bbbcbca1b4ea6a0a719`; GitHub confirmou `merged=true`. Merge SHA `5079f1e0d6e3265842ee78987773b4b43165e59a`; `main` confirmado nesse SHA.
+- CI pós-merge: Tests #304 / run `48870056311`, evento `push`, completed/success no merge SHA `5079f1e0d6e3265842ee78987773b4b43165e59a`; job `tests` e etapa `Run tests` concluíram success (169 testes).
+- TASK-20261211-019 concluída; `CENTRAL/QUEUE.md` alterada de [~] para [x], registro M-20261211-019 adicionado à `CENTRAL/MEMORY.md`. Fechamento documental segue em PR separada, limitada a QUEUE, MEMORY e LOG; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
