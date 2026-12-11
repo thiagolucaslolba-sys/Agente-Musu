@@ -1279,3 +1279,33 @@ def test_central_html_budget_progress_bars_are_accessible_and_clamped(
         assert "<script" not in output.lower()
         assert "https://" not in output
         assert "http://" not in output
+
+
+
+def test_central_html_health_and_budget_colors_follow_three_health_states(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    cases = (
+        (0, "healthy", "progress-healthy", "#2f855a"),
+        (80, "warning", "progress-warning", "#b7791f"),
+        (100, "unhealthy", "progress-unhealthy", "#c53030"),
+    )
+    for percentage, health_state, progress_state, color in cases:
+        root = tmp_path / f"health-colors-{percentage}"
+        root.mkdir()
+        _seed_central_budget(root, monkeypatch, limit=100, uses=percentage)
+
+        output = render_central_html(root)
+
+        assert f'<section class="health health-{health_state}">' in output
+        assert f"<strong>Estado:</strong> {health_state}" in output
+        assert output.count(f'class="progress-fill {progress_state}"') == 3
+        assert output.count(f"background:{color}") >= 1
+        assert output.count('role="progressbar"') == 3
+        assert output.count('aria-valuetext="') == 3
+        assert output.count(f">{percentage}%</p>") >= 3
+        assert "<script" not in output.lower()
+        assert "http://" not in output.lower()
+        assert "https://" not in output.lower()
