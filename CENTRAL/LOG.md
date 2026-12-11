@@ -327,3 +327,12 @@
 - Atribuição obrigatória para futuras autorizações emitidas pelo Muse: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
 - Escopo exclusivo de documentação: COMMAND_CENTER.md, QUEUE.md, MEMORY.md e LOG.md; nenhuma mudança de código, credenciais, billing, permissões, provedor, executor, produção ou deploy.
 - Status: PR documental aberta/em validação; aguardar CI no head exato e revisão do fundador. Não integrar sem revisão e AUTHORIZE_MERGE específico de Thiago para a PR/head/base/método exatos.
+
+## 2026-12-11 — Fechamento da TASK-20261211-009 / PR #31
+
+- Revalidação imediatamente antes da integração confirmou PR #31 aberta e não integrada, head `2b00194cc53f239789dd5415c645a586613e79f7`, base `f234a4cdf7a98876571ec7d88db06035e32a56bf`, mergeable=true, diff 4 arquivos (+41/-21), 5 commits ahead / 0 behind e Tests #223 / run 48842836993 completed/success no head exato.
+- Revisão independente Muse: `NO_BLOCKERS`. A autorização foi emitida pelo Muse sob a delegação limitada D-019 de Thiago, não por Thiago diretamente: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+- Squash executado com `expected_head_sha=2b00194cc53f239789dd5415c645a586613e79f7`. GitHub confirmou `merged=true`; merge SHA `d217b2ae5319f7cc4bd5b8694c81f7f97fb1d6f9`; PR #31 fechada/merged.
+- CI pós-merge: Tests #224 / run 48843050917, evento push, completed/success no commit de merge; o job `tests` e a etapa `Run tests` concluíram com sucesso.
+- Conteúdo integrado exclusivamente documental em COMMAND_CENTER.md, QUEUE.md, MEMORY.md e LOG.md. A seção operacional passou a datar 11/12/2026 e registra as evidências e os limites vigentes; a tarefa foi concluída.
+- A fila foi marcada [x] e M-20261211-009 atualizado com o merge e os dois runs. Esta PR de fechamento é separada e altera somente QUEUE.md, MEMORY.md e LOG.md; permanece sem merge até revisão e `AUTHORIZE_MERGE` específico de Thiago para sua PR/head/base/método.

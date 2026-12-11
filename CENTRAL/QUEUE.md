@@ -84,4 +84,4 @@ Não apagar itens concluídos. Registrar novas tarefas no final.
 
 ## Atualização do estado operacional
 
-- [~] [TASK-20261211-009] Atualizar o estado operacional do Command Center para 11/12/2026 — PR #31 aberta para revisão; somente documentação, sem alteração de código, configuração, provedor, credencial, billing, executor ou deploy. Base `f234a4cdf7a98876571ec7d88db06035e32a56bf`; aguarda CI no head exato e revisão/`AUTHORIZE_MERGE` específico de Thiago.
+- [x] [TASK-20261211-009] Atualizar o estado operacional do Command Center para 11/12/2026 — PR #31 integrada por squash no commit `d217b2ae5319f7cc4bd5b8694c81f7f97fb1d6f9`; head `2b00194cc53f239789dd5415c645a586613e79f7`; base `f234a4cdf7a98876571ec7d88db06035e32a56bf`; diff 4 arquivos, +41/-21. Revisão Muse `NO_BLOCKERS`; `AUTHORIZE_MERGE` específico do Muse sob delegação limitada D-019 de Thiago; Tests #223 / run 48842836993 success no head exato e Tests #224 / run 48843050917 push/success pós-merge no commit de merge. Fechamento documental desta tarefa registrado em PR separada.
