@@ -14,10 +14,10 @@ from .collaboration_report import (
     load_collaboration_report,
 )
 
-_STATUS_RE = re.compile(r"^\\s*-\\s*\\[([ ~x!])\\]\\s*(.*?)\\s*$", re.IGNORECASE)
-_MEMORY_HEADING_RE = re.compile(r"^##\\s+(M-\\d{8}-\\d{3}\\b.*)$")
-_FIELD_RE = re.compile(r"^-\\s*(Status|Próximo passo|Bloqueios):\\s*(.*)$", re.IGNORECASE)
-_REPORT_ID_RE = re.compile(r"collab-\\d{8}T\\d{6}Z-[0-9a-f]{12}\\.json\\Z")
+_STATUS_RE = re.compile(r"^\s*-\s*\[([ ~x!])\]\s*(.*?)\s*$", re.IGNORECASE)
+_MEMORY_HEADING_RE = re.compile(r"^##\s+(M-\d{8}-\d{3}\b.*)$")
+_FIELD_RE = re.compile(r"^-\s*(Status|Próximo passo|Bloqueios):\s*(.*)$", re.IGNORECASE)
+_REPORT_ID_RE = re.compile(r"collab-\d{8}T\d{6}Z-[0-9a-f]{12}\.json\Z")
 
 
 class CentralReadError(Exception):
@@ -88,7 +88,7 @@ def _latest_memory_record(content: str) -> str:
         value = fields.get(key)
         if value:
             parts.append(f"{key.capitalize()}: {value}")
-    return "\\n".join(parts)
+    return "\n".join(parts)
 
 
 def _render_budget(root: Path) -> list[str]:
@@ -217,4 +217,4 @@ def render_central_dashboard(root: str | Path = ".") -> str:
     lines.extend(["", "Último registro de memória:", _latest_memory_record(memory_text)])
     lines.extend(_render_budget(repository_root))
     lines.extend(_render_latest_collaboration(repository_root))
-    return "\\n".join(lines)
+    return "\n".join(lines)
