@@ -1269,7 +1269,10 @@ def test_central_html_budget_progress_bars_are_accessible_and_clamped(
         assert "aria-valuemax=\"100\"" in output
         assert "aria-label=\"Uso diário de chamadas\"" in output
         assert output.count(f'aria-valuetext="{display}"') == 3
-        assert output.count(aria_now) == (0 if percentage is None else 3)
+        if aria_now:
+            assert output.count(aria_now) == 3
+        else:
+            assert "aria-valuenow=" not in output
         assert output.count(width) == 3
         for label in labels:
             assert f"<strong>{label}:</strong> {display}" in output
