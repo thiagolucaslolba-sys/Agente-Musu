@@ -228,7 +228,10 @@ def _generated_at(clock: Callable[[], datetime] | None = None) -> str:
 
 
 def render_central_dashboard(
-    root: str | Path = ".", *, clock: Callable[[], datetime] | None = None
+    root: str | Path = ".",
+    *,
+    clock: Callable[[], datetime] | None = None,
+    recent_limit: int = 5,
 ) -> str:
     """Render a deterministic local summary without network access or writes."""
     repository_root = Path(root)
@@ -239,7 +242,7 @@ def render_central_dashboard(
     memory_text = _read_required(memory_path)
 
     counts, pending, blocked = _parse_queue(queue_text)
-    recent_completed = _recent_completed(queue_text)
+    recent_completed = _recent_completed(queue_text, limit=recent_limit)
     health = central_health(repository_root)
     health_lines = [
         f"Saúde da central: {health['status']}",
@@ -496,7 +499,10 @@ def central_health(root: str | Path = ".") -> dict[str, object]:
 
 
 def render_central_json(
-    root: str | Path = ".", *, clock: Callable[[], datetime] | None = None
+    root: str | Path = ".",
+    *,
+    clock: Callable[[], datetime] | None = None,
+    recent_limit: int = 5,
 ) -> str:
     """Render the stable, read-only central summary as JSON without content fields."""
     repository_root = Path(root)
@@ -507,7 +513,7 @@ def render_central_json(
     memory_text = _read_required(memory_path)
 
     counts, pending, blocked = _parse_queue(queue_text)
-    recent_completed = _recent_completed(queue_text)
+    recent_completed = _recent_completed(queue_text, limit=recent_limit)
     local_queue = _local_queue_json(repository_root)
     payload = {
         "schema_version": 1,
@@ -538,10 +544,13 @@ def render_central_json(
 
 
 def render_central_html(
-    root: str | Path = ".", *, clock: Callable[[], datetime] | None = None
+    root: str | Path = ".",
+    *,
+    clock: Callable[[], datetime] | None = None,
+    recent_limit: int = 5,
 ) -> str:
     """Render the same safe local summary as a self-contained, read-only HTML page."""
-    payload = json.loads(render_central_json(root, clock=clock))
+    payload = json.loads(render_central_json(root, clock=clock, recent_limit=recent_limit))
     health = central_health(root)
 
     def esc(value: object) -> str:

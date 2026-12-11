@@ -169,6 +169,14 @@ def _build_parser() -> argparse.ArgumentParser:
         "--output", help="Grava a saída HTML no caminho indicado (exige --html)."
     )
     central_parser.add_argument(
+        "--recent",
+        type=int,
+        choices=range(21),
+        default=5,
+        metavar="N",
+        help="Quantidade de tarefas concluídas recentes (0 a 20; padrão: 5).",
+    )
+    central_parser.add_argument(
         "--check",
         action="store_true",
         help="Verifica saúde da fila oficial e do orçamento; retorna código diferente de zero se não saudável.",
@@ -529,11 +537,11 @@ def main(argv: Sequence[str] | None = None) -> int:
                     print("Central saudável: fila oficial sem bloqueios; orçamento diário abaixo de 80%.")
                 return 0 if health["ok"] else 1
             output = (
-                render_central_html(args.root)
+                render_central_html(args.root, recent_limit=args.recent)
                 if args.html
-                else render_central_json(args.root)
+                else render_central_json(args.root, recent_limit=args.recent)
                 if args.json
-                else render_central_dashboard(args.root)
+                else render_central_dashboard(args.root, recent_limit=args.recent)
             )
             if args.html and args.output:
                 output_path = Path(args.output).expanduser()
