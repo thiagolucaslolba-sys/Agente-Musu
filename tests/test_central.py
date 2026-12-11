@@ -1412,3 +1412,30 @@ def test_central_displays_package_version_in_text_json_and_html_without_schema_c
     assert json_payload["schema_version"] == 1
     assert f"<strong>Versão do Muso:</strong> {__version__}" in html_output
     assert "<script" not in html_output.lower()
+
+
+def test_central_html_print_styles_are_inline_light_and_paginated(tmp_path, monkeypatch):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [x] TASK-1 — Concluída\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    assert "@media print" in output
+    assert "@page{margin:16mm}" in output
+    assert "color-scheme:light" in output
+    assert "background:#fff!important" in output
+    assert "box-shadow:none!important" in output
+    assert "break-inside:avoid" in output
+    assert "page-break-inside:avoid" in output
+    assert "break-after:avoid-page" in output
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()

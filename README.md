@@ -186,3 +186,8 @@ Repositório: https://github.com/thiagolucaslolba-sys/Agente-Musu
 
 A saída `muso central --html` inclui `meta viewport` e CSS inline responsivo para telas estreitas (até 600 px), com dimensionamento previsível, conteúdo quebrável, grade sem largura mínima implícita, prevenção de rolagem horizontal e espaçamento/tipografia legíveis em dispositivos móveis. O tema claro/escuro e as cores semânticas de saúde e orçamento permanecem preservados. Não há JavaScript nem recursos externos; a verificação correspondente roda offline.
 
+
+
+### Impressão do painel central
+
+O HTML autocontido de `muso central --html` também inclui regras CSS inline em `@media print`: fundo claro para impressão, texto legível, remoção de sombras e margens de página definidas. Cabeçalhos e blocos de conteúdo usam regras de quebra para reduzir divisões inconvenientes entre páginas. A impressão não depende de JavaScript, fontes ou recursos de rede; os testes correspondentes executam offline.
