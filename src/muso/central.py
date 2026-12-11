@@ -8,8 +8,8 @@ import os
 import re
 from collections import Counter
 from datetime import datetime, timezone
-from typing import Callable
 from pathlib import Path
+from typing import Callable
 
 from .budget import UsageBudget, UsageBudgetError
 from .queue import TaskQueue, TaskQueueError
