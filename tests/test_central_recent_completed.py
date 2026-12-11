@@ -60,7 +60,7 @@ def test_recent_completed_more_than_five_keeps_latest_five_in_official_queue_ord
     assert [entry["id"] for entry in json_output["recent_completed"]] == [
         f"TASK-20261211-{number:03d}" for number in range(3, 8)
     ]
-    assert "<h2 id="recent-completed-heading">Últimas tarefas concluídas (fila oficial)</h2>" in html_output
+    assert '<h2 id="recent-completed-heading">Últimas tarefas concluídas (fila oficial)</h2>' in html_output
     assert "anotação interna" not in text_output
     assert "anotação interna" not in html_output
 
