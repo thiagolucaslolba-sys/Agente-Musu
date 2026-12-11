@@ -306,3 +306,15 @@
 - CI pós-merge: Tests #207 / run `48839596744`, evento push, completed/success no SHA de merge; job `tests` e etapa `Run tests` success.
 - Testes offline novos cobrem registros presentes/ausentes, resumo sem conteúdo e preservação dos arquivos durante a consulta. O comando permanece local, somente leitura, sem rede/provedores/escrita/execução/despacho.
 - Fila atualizada para [x] e memória registrada em M-20261211-007. Esta PR de fechamento altera somente QUEUE.md, MEMORY.md e LOG.md; aguarda revisão e autorização específica de merge, sem integração automática.
+
+## 2026-12-11 — Fechamento da TASK-20261211-007: saída JSON do Command Center
+
+- PR #29 implementou a opção muso central --json, com JSON válido e estável (schema_version: 1, queue counts/next/blocked, last_memory, budget e last_collaboration). A saída textual sem a flag permaneceu inalterada.
+- Segurança/escopo: resumo somente leitura de dados locais; não inclui prompts, conteúdo ou saídas de modelos. Ausência de orçamento/relatório é representada sem criar arquivos. Nenhuma chamada de rede/provedor, escrita em runtime, execução de código ou despacho de agente.
+- Revalidação imediatamente antes do merge: PR #29 aberta, não integrada, mergeable=true; head 44652addd0379a45277836bed47e2cfecfc7c46b; base ccbb0776e73168e1e28c7c870efaf4a75a163dc9; compare ahead 8 / behind 0; diff 4 arquivos, +312/-2; Tests #213 / run 48841124038 completed/success no head exato.
+- Revisão independente Muse: NO_BLOCKERS. AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago para PR #29, head/base informados e método squash. A revisão e a autorização específica foram emitidas pelo Muse dentro da delegação concedida por Thiago.
+- Squash executado com expected_head_sha=44652addd0379a45277836bed47e2cfecfc7c46b. GitHub confirmou merged=true; merge SHA 7efc319e3dba4e24fc897406a0913f6660ffa2cd; PR #29 fechada/merged.
+- CI pós-merge: Tests #214 / run 48841365427, evento push, completed/success no SHA de merge; job tests e etapa Run tests success.
+- Testes offline: JSON parseável/schema/campos; registros presentes e ausentes; nenhum prompt/conteúdo exposto; arquivos preservados; saída textual legada idêntica.
+- Fila marcada [x] e memória M-20261211-008 registrada nesta PR documental separada. Esta PR documental altera somente CENTRAL/QUEUE.md, CENTRAL/MEMORY.md e CENTRAL/LOG.md; não foi e não será integrada sem nova revisão e AUTHORIZE_MERGE específico de Thiago.
+- Nota de validação documental: a primeira execução de CI desta PR apontou que M-20261211-008 continha um campo extra fora do schema canônico de memória. O registro foi ajustado para os oito campos aceitos antes da validação final; o resultado de CI da revisão corrigida será o critério de fechamento desta PR.
