@@ -325,3 +325,13 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #53; head `73ea2763c92b1d604e51921359108b18cfa759af`; base `57f4defae66e7a8a2759eb07e0887d40f4459b5c`; diff 4 arquivos, +73/-3; Tests #309 / run 48871259257 success no head exato (172 testes); merge SHA `6241691a40be0dc3c8a61e3a525e9ed353ef991e`; Tests #310 / run 48871547716 push/success pós-merge no merge SHA (172 testes)
 - Bloqueios: nenhum no escopo concluído
 - Próximo passo: preservar a separação entre apresentação textual, JSON e HTML; qualquer evolução futura exige tarefa/PR separada e segue o gate D-019
+
+## M-20261211-021 — TASK-20261211-021: health sempre no JSON da central
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-021 / incluir sempre o campo `health` em `muso central --json`
+- Objetivo: apresentar status, motivos e avisos por `central_health()`, mesmo sem `--check`, preservando `schema_version` e todos os campos existentes
+- Decisão: campo `health` agora é incluído incondicionalmente no payload JSON; `--check --json` mantém exit 0 para healthy/warning e exit 1 para unhealthy. Operação somente leitura. Testes offline cobrem healthy, warning em 80%, fila bloqueada, compatibilidade do schema/campos e códigos de saída. README atualizado.
+- Status: concluído; PR #55 integrada por squash após revisão Muse `NO_BLOCKERS` e autorização específica de Thiago. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
+- Evidências: PR #55; head `6aab4fda75e01f989b070da86de5972d4452754a`; base `e784e866e99cd80cce2b3ee53b1108071f872d5f`; diff 5 arquivos, +85/-10; Tests #314 / run 48872653171 success no head exato (175 testes); merge SHA `8fc115c35994f887993e3dd87eb19f5ee89a8847`; Tests #315 / run 48872941223 push/success pós-merge no merge SHA (175 testes)
+- Bloqueios: nenhum no escopo concluído
+- Próximo passo: manter `health` como parte obrigatória do schema JSON; qualquer evolução futura exige tarefa/PR separada e segue o gate D-019
