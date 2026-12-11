@@ -765,7 +765,7 @@ def test_central_html_health_section_is_first_and_reports_healthy(
 
     output = render_central_html(tmp_path)
 
-    assert '<section class="health health-healthy">' in output
+    assert '<section class="health health-healthy" aria-labelledby="health-heading">' in output
     assert "<strong>Estado:</strong> healthy" in output
     assert output.index("Saúde da central") < output.index("Fila oficial")
     assert "<h3>Motivos</h3><ul><li>Nenhum.</li></ul>" in output
@@ -781,7 +781,7 @@ def test_central_html_health_section_shows_warning_at_80_percent(
 
     output = render_central_html(tmp_path)
 
-    assert '<section class="health health-warning">' in output
+    assert '<section class="health health-warning" aria-labelledby="health-heading">' in output
     assert "<strong>Estado:</strong> warning" in output
     assert "Aviso:" in output
     assert "&gt;=80%" in output
@@ -804,7 +804,7 @@ def test_central_html_health_section_reports_blocked_queue_as_unhealthy(
 
     output = render_central_html(tmp_path)
 
-    assert '<section class="health health-unhealthy">' in output
+    assert '<section class="health health-unhealthy" aria-labelledby="health-heading">' in output
     assert "<strong>Estado:</strong> unhealthy" in output
     assert "1 tarefa(s) bloqueada(s) na fila oficial" in output
 
@@ -1299,7 +1299,7 @@ def test_central_html_health_and_budget_colors_follow_three_health_states(
 
         output = render_central_html(root)
 
-        assert f'<section class="health health-{health_state}">' in output
+        assert f'<section class="health health-{health_state}" aria-labelledby="health-heading">' in output
         assert f"<strong>Estado:</strong> {health_state}" in output
         assert output.count(f'class="progress-fill {progress_state}"') == 3
         color_name = progress_state.removeprefix("progress-")
@@ -1492,7 +1492,8 @@ def test_central_html_has_keyboard_accessible_skip_link_without_scripts_or_netwo
         '<a class="skip-link" href="#main-content">'
         "Pular para o conteúdo principal</a>"
     ) in output
-    assert '<main id="main-content" tabindex="-1">' in output
+    assert '<main id="main-content" tabindex="-1" aria-labelledby="main-content-title">' in output
+    assert '<header role="banner" aria-labelledby="page-title">' in output
     assert (
         ".skip-link{position:absolute;inset-inline-start:-10000px;"
         "inset-block-start:auto;width:1px;height:1px;overflow:hidden}"
@@ -1501,6 +1502,59 @@ def test_central_html_has_keyboard_accessible_skip_link_without_scripts_or_netwo
         ".skip-link:focus-visible{position:static;display:inline-block;"
         "width:auto;height:auto;overflow:visible"
     ) in output
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+
+def test_central_html_uses_named_semantic_landmarks_for_every_section(tmp_path, monkeypatch):
+    from html.parser import HTMLParser
+
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [x] TASK-LANDMARKS — Landmarks semânticos\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    class LandmarkParser(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.ids = set()
+            self.sections = []
+            self.landmarks = {}
+
+        def handle_starttag(self, tag, attrs):
+            attributes = dict(attrs)
+            if attributes.get("id"):
+                self.ids.add(attributes["id"])
+            if tag == "section":
+                self.sections.append(attributes.get("aria-labelledby"))
+            if tag in {"header", "main"}:
+                self.landmarks[tag] = attributes
+
+    parser = LandmarkParser()
+    parser.feed(output)
+
+    assert parser.landmarks["header"]["role"] == "banner"
+    assert parser.landmarks["header"]["aria-labelledby"] == "page-title"
+    assert parser.landmarks["main"]["id"] == "main-content"
+    assert parser.landmarks["main"]["aria-labelledby"] == "main-content-title"
+    assert len(parser.sections) == 7
+    assert all(parser.sections)
+    assert all(target in parser.ids for target in parser.sections)
+    assert all(target in parser.ids for target in (
+        parser.landmarks["header"]["aria-labelledby"],
+        parser.landmarks["main"]["aria-labelledby"],
+    ))
+    assert "class=\"visually-hidden\"" in output
     assert "<script" not in output.lower()
     assert "http://" not in output.lower()
     assert "https://" not in output.lower()

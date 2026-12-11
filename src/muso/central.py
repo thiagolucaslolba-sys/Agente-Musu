@@ -753,6 +753,7 @@ def render_central_html(
         "font-size:1rem;line-height:1.5;color:var(--text);background:var(--page-bg);overflow-wrap:anywhere}"
         "main{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:1rem}"
         "section{min-width:0;background:var(--surface);color:var(--text);border:1px solid var(--surface-border);border-radius:10px;padding:1rem}"
+        ".visually-hidden{position:absolute;inline-size:1px;block-size:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}"
         "h1,h2,h3{line-height:1.2}ul{min-width:0;padding-left:1.4rem}li{margin:.3rem 0;overflow-wrap:anywhere}"
         ":focus-visible{outline:3px solid #1d4ed8;outline-offset:3px;border-radius:2px}"
         ".skip-link{position:absolute;inset-inline-start:-10000px;inset-block-start:auto;width:1px;height:1px;overflow:hidden}"
@@ -784,20 +785,22 @@ def render_central_html(
         ".progress-track{border:1px solid #888}.progress-fill{-webkit-print-color-adjust:exact;print-color-adjust:exact}"
         "a{color:#111;text-decoration:none}}}</style>\n</head>\n<body>\n"
         '<a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>'
-        '<main id="main-content" tabindex="-1"><header><h1>Central do Agente Muso</h1>'
+        '<header role="banner" aria-labelledby="page-title"><h1 id="page-title">Central do Agente Muso</h1>'
         f"<p><strong>Versão do Muso:</strong> {esc(payload['version'])}</p>"
         f"<p class=\"muted\">Gerado em (UTC): {esc(payload['generated_at'])} • somente leitura • sem conteúdo de prompts</p></header>"
-        f"<section class=\"health health-{esc(health['status'])}\"><h2>Saúde da central</h2>"
+        '<main id="main-content" tabindex="-1" aria-labelledby="main-content-title">'
+        '<h2 id="main-content-title" class="visually-hidden">Resumo operacional</h2>'
+        f"<section class=\"health health-{esc(health['status'])}\" aria-labelledby=\"health-heading\"><h2 id=\"health-heading\">Saúde da central</h2>"
         f"<p><strong>Estado:</strong> {esc(health['status'])}</p>"
         f"<h3>Motivos</h3><ul>{''.join(item('Motivo', reason) for reason in health['reasons']) or '<li>Nenhum.</li>'}</ul>"
         f"<h3>Avisos</h3><ul>{''.join(item('Aviso', warning) for warning in health['warnings']) or '<li>Nenhum.</li>'}</ul></section>"
-        f"<section><h2>Fila oficial</h2><ul>{queue_rows}</ul>"
+        f"<section aria-labelledby=\"official-queue-heading\"><h2 id=\"official-queue-heading\">Fila oficial</h2><ul>{queue_rows}</ul>"
         f"<p><strong>Próxima tarefa:</strong> {esc(next_task)}</p>"
         f"<h3>Tarefas bloqueadas</h3><ul>{blocked_rows}</ul></section>"
-        f"<section><h2>Últimas tarefas concluídas (fila oficial)</h2><ul>{recent_rows}</ul></section>"
-        f"<section><h2>Fila local do CLI (separada)</h2>{local_content}</section>"
-        f"<section><h2>Último registro de memória</h2>{memory_content}</section>"
-        f"<section><h2>Orçamento local</h2>{budget_content}</section>"
-        f"<section><h2>Última colaboração</h2>{collaboration_content}</section>"
+        f"<section aria-labelledby=\"recent-completed-heading\"><h2 id=\"recent-completed-heading\">Últimas tarefas concluídas (fila oficial)</h2><ul>{recent_rows}</ul></section>"
+        f"<section aria-labelledby=\"local-queue-heading\"><h2 id=\"local-queue-heading\">Fila local do CLI (separada)</h2>{local_content}</section>"
+        f"<section aria-labelledby=\"memory-heading\"><h2 id=\"memory-heading\">Último registro de memória</h2>{memory_content}</section>"
+        f"<section aria-labelledby=\"budget-heading\"><h2 id=\"budget-heading\">Orçamento local</h2>{budget_content}</section>"
+        f"<section aria-labelledby=\"collaboration-heading\"><h2 id=\"collaboration-heading\">Última colaboração</h2>{collaboration_content}</section>"
         "</main></body>\n</html>\n"
     )
