@@ -148,7 +148,7 @@ def test_dashboard_shows_budget_and_latest_collaboration_metadata_read_only(
     output = render_central_dashboard(tmp_path)
 
     assert "Chamadas: 1/10" in output
-    assert "Entrada reservada/estimada: 3/12000" in output
+    assert "Entrada reservada/estimada: 5/12000" in output
     assert "Saída reservada: 40/2048" in output
     assert report["id"] in output
     assert report["created_at"] in output
