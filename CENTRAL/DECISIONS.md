@@ -111,3 +111,5 @@
 **Execução e evidência:** após autorização específica válida, ChatGPT revalida imediatamente PR aberta/não integrada, head/base exatos, diff, mergeability, CI e método. Então pode executar squash usando `expected_head_sha`. Depois confirma `merged=true`, registra o merge SHA e verifica CI `Tests` pós-merge no commit de merge. Nunca fazer push direto em `main`.
 
 **Limites:** todos os limites não delegados de D-018 permanecem. O gate não altera proteções administrativas do GitHub nem transforma uma autorização específica em autorização genérica para outras PRs.
+
+**Evidência:** `CENTRAL/CHANGE_REVIEW_GATE.md`; implementação documental da TASK-20261211-002 / PR #20, integrada no merge `454f6c6af6aa177ffd799a7108e6f70e9cafc509` com Tests #184 no head e #185 pós-merge.
