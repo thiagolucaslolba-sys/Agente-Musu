@@ -987,8 +987,8 @@ def test_central_generation_timestamp_is_utc_iso_in_all_formats_and_schema_stays
 
     _write_central(
         tmp_path,
-        "- [ ] TASK-1 — Timestamp\\n",
-        "## M-20261211-001 — Memória\\n- Status: ativo\\n",
+        "- [ ] TASK-1 — Timestamp\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
     )
     monkeypatch.delenv("MUSO_USAGE_FILE", raising=False)
     monkeypatch.delenv("MUSO_QUEUE_FILE", raising=False)
@@ -1014,8 +1014,8 @@ def test_central_generation_timestamp_treats_naive_injected_clock_as_utc(tmp_pat
 
     _write_central(
         tmp_path,
-        "- [ ] TASK-1 — Timestamp\\n",
-        "## M-20261211-001 — Memória\\n- Status: ativo\\n",
+        "- [ ] TASK-1 — Timestamp\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
     )
     monkeypatch.delenv("MUSO_USAGE_FILE", raising=False)
     monkeypatch.delenv("MUSO_QUEUE_FILE", raising=False)

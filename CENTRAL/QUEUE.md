@@ -124,5 +124,3 @@ Não apagar itens concluídos. Registrar novas tarefas no final.
 
 
 - [x] [TASK-20261211-023] Exibir no painel central até cinco tarefas concluídas da fila oficial em texto, JSON (`recent_completed`) e HTML, na ordem da fila; limitar os dados a identificador e título curto, sem anotações privadas, preservar escape HTML e operação somente leitura. Testes offline cobrem mais de cinco (limite e ordem), menos de cinco e nenhuma concluída. README atualizado. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
-
-- [~] [TASK-20261211-024] Incluir data/hora de geração UTC ISO nas saídas texto, JSON (`generated_at`) e HTML do painel central, com relógio injetável/mock, testes offline determinísticos, `schema_version` preservado e README atualizado. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
