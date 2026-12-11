@@ -656,3 +656,16 @@ def test_cli_central_check_json_includes_health(
     assert set(payload["health"]["budget"]) == {
         "calls", "input_tokens", "output_tokens"
     }
+
+
+def test_cli_central_check_does_not_require_memory_or_collaboration_files(
+    tmp_path, monkeypatch, capsys
+):
+    central = tmp_path / "CENTRAL"
+    central.mkdir()
+    (central / "QUEUE.md").write_text("- [x] TASK-1 — Concluída\\n", encoding="utf-8")
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    assert main(["central", "--root", str(tmp_path), "--check"]) == 0
+    assert "Central saudável" in capsys.readouterr().out
