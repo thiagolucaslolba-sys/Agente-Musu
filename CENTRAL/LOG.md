@@ -498,3 +498,12 @@
 - CI pós-merge: Tests #320 / run `48874400237`, evento `push`, completed/success no merge SHA `31b8f71157b785e8d00293a78c3c6f4af16c3cbe`; job `tests` concluído success.
 - TASK-20261211-022 concluída; `CENTRAL/QUEUE.md` alterada de [~] para [x], registro M-20261211-022 adicionado à `CENTRAL/MEMORY.md`. Esta PR documental separada altera somente QUEUE, MEMORY e LOG; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
 - Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+
+## Fechamento — TASK-20261211-023
+- Entrega do painel central integrada pela PR #59: últimas cinco tarefas concluídas da fila oficial em texto, JSON (`recent_completed`) e HTML; somente leitura, títulos curtos/identificadores, sem anotações privadas e escape HTML mantido.
+- Testes offline: mais de cinco seleciona as cinco mais recentes em ordem da fila; menos de cinco retorna todas; nenhuma retorna lista vazia; escape HTML verificado.
+- PR #59: head `1804cd72e96e3d46b0cde5c5f2127978c6512efc`; base `56548f7b1051bf813086eae5ad4cadae3d4ebc63`; diff 5 arquivos (+145/-1). Revisão Muse `NO_BLOCKERS`; revalidação imediata confirmou PR aberta, head/base exatos, `mergeable=true`, main na base autorizada e Tests #326 / run `48875652878` completed/success no head exato (179 testes).
+- Squash executado com `expected_head_sha=1804cd72e96e3d46b0cde5c5f2127978c6512efc`; GitHub confirmou `merged=true`. Merge SHA `fbaa30bd49fc52c1dffdfb0a2664dd6381c9214f`; main confirmado nesse SHA.
+- CI pós-merge: Tests #327 / run `48875996467`, evento `push`, completed/success no merge SHA `fbaa30bd49fc52c1dffdfb0a2664dd6381c9214f`.
+- TASK-20261211-023 concluída; `CENTRAL/QUEUE.md` alterada de [~] para [x], registro M-20261211-023 adicionado à `CENTRAL/MEMORY.md`. Esta PR documental separada altera somente QUEUE, MEMORY e LOG; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
