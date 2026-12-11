@@ -241,3 +241,4 @@
 - O Muse informou que PYTHONPATH=src pytest -q passou com 134 testes localmente; esse resultado é atribuído ao relato do Muse e não foi reproduzido neste ambiente. A validação autoritativa desta branch será o GitHub Actions no head exato.
 - A fila foi atualizada para TASK-20261211-003 / PR em validação. O diagnóstico não será marcado como concluído até aprovação direta de Thiago no head exato, merge e reteste local no Windows com HTTP 200.
 - Nenhuma chamada real a provedor, acesso/alteração de credencial, gasto, alteração administrativa ou deploy foi realizado por esta sessão.
+- CI inicial Tests #171 / run 48808786168 falhou em tests/test_memory.py porque o campo Evidências do novo registro M-20261211-003 não continha um SHA verificável; o requisito não foi afrouxado. A memória foi corrigida para referenciar commits c79e080 (adaptador) e 75c0186 (teste); o novo head exige CI próprio.
