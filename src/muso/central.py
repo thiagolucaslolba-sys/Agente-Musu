@@ -479,6 +479,7 @@ def render_central_json(
 def render_central_html(root: str | Path = ".") -> str:
     """Render the same safe local summary as a self-contained, read-only HTML page."""
     payload = json.loads(render_central_json(root))
+    health = central_health(root)
 
     def esc(value: object) -> str:
         return html.escape(str(value), quote=True)
@@ -610,9 +611,14 @@ def render_central_html(root: str | Path = ".") -> str:
         "line-height:1.5;color:#20242a;background:#f6f7f9}main{display:grid;gap:1rem}"
         "section{background:#fff;border:1px solid #d9dee7;border-radius:10px;padding:1rem}"
         "h1,h2,h3{line-height:1.2}ul{padding-left:1.4rem}li{margin:.3rem 0}"
-        ".muted{color:#5d6673;font-size:.9rem}</style>\n</head>\n<body>\n"
+        ".muted{color:#5d6673;font-size:.9rem}.health-healthy{border-left:5px solid #2f855a}"
+        ".health-warning{border-left:5px solid #b7791f}.health-unhealthy{border-left:5px solid #c53030}</style>\n</head>\n<body>\n"
         "<main><header><h1>Central do Agente Muso</h1>"
         "<p class=\"muted\">Resumo local • somente leitura • sem conteúdo de prompts</p></header>"
+        f"<section class=\"health health-{esc(health['status'])}\"><h2>Saúde da central</h2>"
+        f"<p><strong>Estado:</strong> {esc(health['status'])}</p>"
+        f"<h3>Motivos</h3><ul>{''.join(item('Motivo', reason) for reason in health['reasons']) or '<li>Nenhum.</li>'}</ul>"
+        f"<h3>Avisos</h3><ul>{''.join(item('Aviso', warning) for warning in health['warnings']) or '<li>Nenhum.</li>'}</ul></section>"
         f"<section><h2>Fila oficial</h2><ul>{queue_rows}</ul>"
         f"<p><strong>Próxima tarefa:</strong> {esc(next_task)}</p>"
         f"<h3>Tarefas bloqueadas</h3><ul>{blocked_rows}</ul></section>"

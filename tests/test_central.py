@@ -747,3 +747,97 @@ def test_cli_central_check_json_exposes_80_percent_warnings(
     assert len(health["warnings"]) == 3
     assert all(">=80%" in warning for warning in health["warnings"])
 
+
+
+def test_central_html_health_section_is_first_and_reports_healthy(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [x] TASK-1 — Concluída\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    assert '<section class="health health-healthy">' in output
+    assert "<strong>Estado:</strong> healthy" in output
+    assert output.index("Saúde da central") < output.index("Fila oficial")
+    assert "<h3>Motivos</h3><ul><li>Nenhum.</li></ul>" in output
+    assert "<h3>Avisos</h3><ul><li>Nenhum.</li></ul>" in output
+
+
+def test_central_html_health_section_shows_warning_at_80_percent(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _seed_central_budget(tmp_path, monkeypatch, limit=10, uses=8)
+
+    output = render_central_html(tmp_path)
+
+    assert '<section class="health health-warning">' in output
+    assert "<strong>Estado:</strong> warning" in output
+    assert "Aviso:" in output
+    assert "&gt;=80%" in output
+    assert "Motivos" in output
+
+
+def test_central_html_health_section_reports_blocked_queue_as_unhealthy(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [!] TASK-1 — Aguardando autorização\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    assert '<section class="health health-unhealthy">' in output
+    assert "<strong>Estado:</strong> unhealthy" in output
+    assert "1 tarefa(s) bloqueada(s) na fila oficial" in output
+
+
+def test_central_html_health_reasons_and_warnings_are_html_escaped(
+    tmp_path, monkeypatch
+):
+    import muso.central as central_module
+
+    _write_central(
+        tmp_path,
+        "- [x] TASK-1 — Concluída\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setattr(
+        central_module,
+        "central_health",
+        lambda root: {
+            "ok": True,
+            "status": "warning",
+            "reasons": ["<img src=x onerror=alert(1)> & motivo"],
+            "warnings": ["<script>alert('warning')</script> & aviso"],
+            "queue": {"blocked": 0},
+            "budget": {},
+        },
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = central_module.render_central_html(tmp_path)
+
+    assert "&lt;img src=x onerror=alert(1)&gt; &amp; motivo" in output
+    assert "&lt;script&gt;alert(&#x27;warning&#x27;)&lt;/script&gt; &amp; aviso" in output
+    assert "<img src=x" not in output
+    assert "<script>" not in output
