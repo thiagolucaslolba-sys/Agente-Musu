@@ -1302,7 +1302,9 @@ def test_central_html_health_and_budget_colors_follow_three_health_states(
         assert f'<section class="health health-{health_state}">' in output
         assert f"<strong>Estado:</strong> {health_state}" in output
         assert output.count(f'class="progress-fill {progress_state}"') == 3
-        assert output.count(f"background:{color}") >= 1
+        color_name = progress_state.removeprefix("progress-")
+        assert f"--{color_name}-fill:{color}" in output
+        assert f"background:var(--{color_name}-fill)" in output
         assert output.count('role="progressbar"') == 3
         assert output.count('aria-valuetext="') == 3
         assert output.count(f"</strong> {percentage}%</p>") == 3
