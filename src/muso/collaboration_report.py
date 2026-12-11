@@ -167,7 +167,7 @@ def _validate_step(step: object, field: str) -> None:
 
 
 def validate_collaboration_report(report: object) -> dict[str, Any]:
-    """Validate the complete schema and reject unknown fields (fail closed)."""
+    """Validate the complete schema and reject unknown or contradictory states."""
     if not isinstance(report, dict) or set(report) != _REPORT_FIELDS:
         raise CollaborationReportError("Estrutura do relatório inválida ou contém campos não permitidos.")
     if (
@@ -181,20 +181,29 @@ def validate_collaboration_report(report: object) -> dict[str, Any]:
         raise CollaborationReportError("ID do relatório inválido.")
     _validate_timestamp(report["created_at"], "created_at")
     _validate_timestamp(report["finished_at"], "finished_at", nullable=True)
+
+    if report["finished_at"] is not None:
+        created = datetime.fromisoformat(report["created_at"].replace("Z", "+00:00"))
+        finished = datetime.fromisoformat(report["finished_at"].replace("Z", "+00:00"))
+        if finished < created:
+            raise CollaborationReportError("finished_at não pode anteceder created_at.")
+
     task_id = report["task_id"]
     if task_id is not None and (not isinstance(task_id, str) or not _TASK_ID.fullmatch(task_id)):
         raise CollaborationReportError("task_id inválido.")
     _validate_counter(report["max_output_tokens"], "max_output_tokens", nullable=False)
     if report["max_output_tokens"] < 1:
         raise CollaborationReportError("max_output_tokens deve ser positivo.")
-    if not isinstance(report["status"], str) or report["status"] not in _REPORT_STATUSES:
+    status = report["status"]
+    if not isinstance(status, str) or status not in _REPORT_STATUSES:
         raise CollaborationReportError("Status geral do relatório inválido.")
     _validate_step(report["primary"], "primary")
     _validate_step(report["reviewer"], "reviewer")
 
-    if report["failure_stage"] is not None and (
-        not isinstance(report["failure_stage"], str)
-        or report["failure_stage"] not in {"primary", "reviewer"}
+    failure_stage = report["failure_stage"]
+    if failure_stage is not None and (
+        not isinstance(failure_stage, str)
+        or failure_stage not in {"primary", "reviewer"}
     ):
         raise CollaborationReportError("failure_stage inválido.")
     failure_type = report["failure_type"]
@@ -202,9 +211,12 @@ def validate_collaboration_report(report: object) -> dict[str, Any]:
         not isinstance(failure_type, str) or not _FAILURE_TYPE.fullmatch(failure_type)
     ):
         raise CollaborationReportError("failure_type inválido.")
+    if (failure_stage is None) != (failure_type is None):
+        raise CollaborationReportError("Etapa e classe da falha devem ser informadas juntas.")
+
     if not isinstance(report["content_saved"], bool):
         raise CollaborationReportError("content_saved deve ser booleano.")
-
+    outputs = {}
     for name in ("primary_output", "reviewer_output"):
         output = report[name]
         if output is not None and (
@@ -213,11 +225,37 @@ def validate_collaboration_report(report: object) -> dict[str, Any]:
             raise CollaborationReportError(f"Conteúdo inválido ou excessivo: {name}.")
         if output is not None and not report["content_saved"]:
             raise CollaborationReportError("Saídas não podem existir sem opt-in de conteúdo.")
+        outputs[name] = output
     for name in ("primary_output_truncated", "reviewer_output_truncated"):
         if not isinstance(report[name], bool):
             raise CollaborationReportError(f"Indicador inválido: {name}.")
-        if report[name] and not report["content_saved"]:
-            raise CollaborationReportError("Truncamento exige opt-in de conteúdo.")
+        if report[name] and (
+            not report["content_saved"] or outputs[name.removesuffix("_truncated")] is None
+        ):
+            raise CollaborationReportError("Truncamento exige saída salva e opt-in de conteúdo.")
+
+    primary_status = report["primary"]["status"]
+    reviewer_status = report["reviewer"]["status"]
+    if status == "in_progress":
+        if report["finished_at"] is not None or failure_stage is not None:
+            raise CollaborationReportError("Relatório em andamento não pode ter término ou falha final.")
+        if primary_status not in {"not_started", "pending", "completed"}:
+            raise CollaborationReportError("Etapa primária incompatível com in_progress.")
+        if reviewer_status not in {"not_started", "pending"}:
+            raise CollaborationReportError("Etapa revisora incompatível com in_progress.")
+    else:
+        if report["finished_at"] is None:
+            raise CollaborationReportError("Relatório final precisa de finished_at.")
+        expected = {
+            "completed": ("completed", "completed", None),
+            "primary_blocked": ("blocked", "not_started", "primary"),
+            "primary_failed": ("failed", "not_started", "primary"),
+            "reviewer_blocked": ("completed", "blocked", "reviewer"),
+            "reviewer_failed": ("completed", "failed", "reviewer"),
+        }[status]
+        if (primary_status, reviewer_status, failure_stage) != expected:
+            raise CollaborationReportError("Status geral contradiz as etapas ou a etapa de falha.")
+
     return report
 
 
