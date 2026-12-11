@@ -365,3 +365,14 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #61; head `fd4a2a0dff9df6000be491fd65896af7380de265`; base `ece1173660cf92a8b4bc16b198ee669d8d541712`; diff 4 arquivos (+87/-10); Tests #335 / run 48877360311 success no head exato (181 testes); merge SHA `f1f8f16a42dc40f37c8ed74405f600bf59f1b8e5`; CI pós-merge Tests #336 / run 48877895447 push/success no merge SHA (181 testes)
 - Bloqueios: nenhum no escopo implementado
 - Próximo passo: aguardar revisão e novo `AUTHORIZE_MERGE` específico para a PR documental #62, sem integrar antes da autorização
+
+
+## M-20261211-025 — TASK-20261211-025: limite configurável de tarefas recentes
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-025 / adicionar `muso central --recent N`
+- Objetivo: controlar quantas tarefas concluídas recentes aparecem no painel central, com padrão 5 e faixa inclusiva de 0 a 20, nas saídas texto, JSON e HTML
+- Decisão: implementar `--recent N` como opção somente leitura; 0 oculta a lista, 20 permite até vinte itens e valores inválidos são rejeitados com mensagem clara e código 2; `schema_version` e campos existentes preservados; README atualizado; testes offline determinísticos cobrem os três formatos, padrão, limites, erro e ausência de mutações
+- Status: concluído e integrado pela PR #63 por squash após revisão Muse `NO_BLOCKERS` e autorização específica de Thiago. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
+- Evidências: PR #63; head `85a6c1cb1c94ce39263f9480d580a80e6e5f3e45`; base `09949be99b69e429c0244735468b3c7c2c016846`; diff 5 arquivos (+153/-11); Tests #341 / run 48878978051 success no head exato (185 testes); merge SHA `95c27957e82de586ae4bf948e01e8f5afc83fb6e`; Tests #342 / run 48879184760 push/success pós-merge no merge SHA (185 testes)
+- Bloqueios: nenhum no escopo implementado
+- Próximo passo: aguardar revisão e novo `AUTHORIZE_MERGE` específico para a PR documental de fechamento; não integrar sem autorização própria
