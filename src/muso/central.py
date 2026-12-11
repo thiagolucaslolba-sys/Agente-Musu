@@ -765,7 +765,7 @@ def render_central_html(
         "--healthy-fill:#4ade80;--warning-fill:#facc15;--unhealthy-fill:#f87171;--unavailable-fill:#9ca3af}}"
         "@media (max-width: 600px){body{margin:0 auto;padding:.75rem;font-size:1rem}main{gap:.75rem}"
         "section{padding:1rem;border-radius:10px}h1{font-size:1.5rem}h2{font-size:1.2rem}h3{font-size:1.05rem}"
-        "li{margin:.55rem 0;line-height:1.55}.progress-track{height:1rem}}}</style>\n</head>\n<body>\n"
+        "li{margin:.55rem 0;line-height:1.55}.progress-track{height:1rem}}</style>\n</head>\n<body>\n"
         "<main><header><h1>Central do Agente Muso</h1>"
         f"<p class=\"muted\">Gerado em (UTC): {esc(payload['generated_at'])} • somente leitura • sem conteúdo de prompts</p></header>"
         f"<section class=\"health health-{esc(health['status'])}\"><h2>Saúde da central</h2>"
