@@ -600,3 +600,12 @@
 - **Governança:** incidente de commits diretos regularizado pela PR #75 e regra PR-only reforçada; histórico preservado. Nenhum push direto foi realizado nesta tarefa. Grok não foi contatado.
 - **Status:** TASK-20261211-031 marcada [x] na atualização documental da QUEUE. Fechamento registrado em MEMORY M-20261211-032.
 - **Atribuição:** “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+
+## Fechamento TASK-20261211-032 — 2026-12-11
+
+- Implementado `muso --version` e `muso -V` via argparse. `src/muso/_version.py` é a fonte única (`0.1.0`) e `pyproject.toml` consome o mesmo atributo por metadados dinâmicos; README e testes offline atualizados. A consulta não acessa rede nem grava arquivos.
+- PR #78: head `d9f3c5fbec58a2c1715b50b501d3f3d98bd79925`; base `4c2c5ea71e4754724524e02b29318a1a2f708e08`; diff 6 arquivos (+57/-1); revisão Muse `NO_BLOCKERS`; revalidação imediata confirmou PR aberta, head/base exatos, main na base, mergeable=true e Tests #394/run 48890596283 pull_request/success no head exato (197 testes).
+- Squash autorizado por Thiago e executado com `expected_head_sha`; GitHub confirmou `merged=true`. Merge SHA `8fa05b5da498583d3862d0c43276dacc17b125dc`; PR fechada/integrada e main atualizada.
+- CI pós-merge Tests #395/run 48890892152 push/success no merge SHA; job tests concluído com sucesso (197 testes).
+- TASK-032 concluída; QUEUE [x], MEMORY M-20261211-033 e LOG registrados. Sem push direto; PR-only preservado; sem Grok.
+- Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
