@@ -203,3 +203,24 @@ def test_report_rejects_contradictory_terminal_and_in_progress_states(tmp_path):
     failed["primary"]["status"] = "failed"
     with pytest.raises(CollaborationReportError, match="contradiz"):
         save_collaboration_report(failed, directory=tmp_path / "failed")
+
+
+def test_maximum_unicode_and_escaped_outputs_roundtrip_under_file_limit(tmp_path):
+    report = _completed_report(save_content=True)
+    report["primary_output"] = "\\x00" * 32_000
+    report["reviewer_output"] = "😀" * 32_000
+    path = save_collaboration_report(report, directory=tmp_path)
+
+    loaded = load_collaboration_report(report["id"], directory=tmp_path)
+    assert loaded["primary_output"] == report["primary_output"]
+    assert loaded["reviewer_output"] == report["reviewer_output"]
+    assert path.stat().st_size <= 512_000
+
+
+def test_reader_rejects_oversized_non_report_file_before_parsing(tmp_path):
+    report = _completed_report()
+    path = save_collaboration_report(report, directory=tmp_path)
+    path.write_bytes(b"x" * 512_001)
+
+    with pytest.raises(CollaborationReportError, match="tamanho máximo"):
+        load_collaboration_report(report["id"], directory=tmp_path)
