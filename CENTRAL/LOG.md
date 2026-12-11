@@ -219,3 +219,14 @@
 - Não houve alteração de código, secrets, billing, conta, permissões ou produção; nenhum deploy. O painel de billing/cota não foi consultado, portanto o custo financeiro do smoke test não foi confirmado nesta sessão.
 - CI do head anterior b594345: Tests #162 / run 48682351251 passou, mas essa execução não valida o novo head rebaseado sobre a main ea2c2c1. O CI do head reconstruído será verificado separadamente.
 - Estado: documentação em PR #15 para revisão independente; bloqueio HTTP 403 do Muso permanece até teste sintético local.
+
+
+## 2026-12-11 — Fechamento da TASK-20261210-005 / PR #15
+
+- Muse emitiu PONTE-MUSE-20261211-028 (Gmail `1a2647aa3f185803`), informando confirmação direta de Thiago e autorizando exclusivamente o squash da PR #15 no head `5d1a26806656008fd32b752320fb86bd153cd3b7`, base `ea2c2c1483004068fdfaa2ac4cdf317789b21af7`.
+- Revalidação imediatamente antes do merge: main/base `ea2c2c1483004068fdfaa2ac4cdf317789b21af7`; PR #15 aberta, merged=false, mergeable=true; compare 6 ahead / 0 behind; cinco arquivos documentais em CENTRAL/ (+52/−2); Tests #165 / run `48684244069` completed/success no SHA exato.
+- Squash executado com `expected_head_sha=5d1a26806656008fd32b752320fb86bd153cd3b7`.
+- Resultado GitHub: merged=true; commit de merge e main `7507d8a5b9c83fa5f3c9884e8f5676f1a7e99f6c`; PR #15 fechada/merged.
+- CI pós-merge: Tests #166 / run `48758628354`, evento push, completed/success no commit de merge; job `tests` e etapa `Run tests` success.
+- Conteúdo da PR permaneceu documental: GROQ_SETUP.md, LOG.md, MEMORY.md, PROVIDERS.md e QUEUE.md. O teste local do Muso não foi realizado e o HTTP 403 permanece sem causa confirmada.
+- Nenhuma chamada a provedor foi feita durante o merge/validação. Billing/cota da chamada sintética anterior da Eloísa não foi consultado; custo financeiro daquela chamada permanece não confirmado. Nenhuma credencial foi lida ou alterada, nenhum deploy ou ajuste administrativo foi realizado.
