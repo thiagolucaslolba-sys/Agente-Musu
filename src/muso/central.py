@@ -209,13 +209,15 @@ def render_central_dashboard(root: str | Path = ".") -> str:
         f"Saúde da central: {health['status']}",
         "Motivos:",
     ]
-    health_lines.extend(
-        f"- {reason}" for reason in health["reasons"]
-    ) if health["reasons"] else health_lines.append("- Nenhum.")
+    if health["reasons"]:
+        health_lines.extend(f"- {reason}" for reason in health["reasons"])
+    else:
+        health_lines.append("- Nenhum.")
     health_lines.append("Avisos:")
-    health_lines.extend(
-        f"- {warning}" for warning in health["warnings"]
-    ) if health["warnings"] else health_lines.append("- Nenhum.")
+    if health["warnings"]:
+        health_lines.extend(f"- {warning}" for warning in health["warnings"])
+    else:
+        health_lines.append("- Nenhum.")
     lines = [
         "CENTRAL DO AGENTE MUSO — somente leitura",
         *health_lines,
