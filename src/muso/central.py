@@ -216,6 +216,24 @@ def render_central_dashboard(root: str | Path = ".") -> str:
         lines.extend(f"- {title} | Motivo: {reason}" for title, reason in blocked)
     else:
         lines.append("- Nenhuma.")
+    local_queue = _local_queue_json(repository_root)
+    lines.extend(["", "Fila local do CLI (JSON auxiliar; separada da fila oficial):"])
+    if local_queue is None:
+        lines.append("- Arquivo ausente; nenhuma fila local configurada.")
+    else:
+        local_counts = local_queue["counts"]
+        lines.append(
+            "- Contagens: "
+            f"pendentes {local_counts['pending']} | em andamento {local_counts['in_progress']} | "
+            f"concluídas {local_counts['completed']} | bloqueadas {local_counts['blocked']}."
+        )
+        next_local = local_queue["next"]
+        if next_local is None:
+            lines.append("- Próxima tarefa pendente: nenhuma.")
+        else:
+            lines.append(
+                f"- Próxima tarefa pendente: {next_local['id']} — {next_local['title']}"
+            )
     lines.extend(["", "Último registro de memória:", _latest_memory_record(memory_text)])
     lines.extend(_render_budget(repository_root))
     lines.extend(_render_latest_collaboration(repository_root))
