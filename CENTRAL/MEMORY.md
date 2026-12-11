@@ -377,42 +377,52 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Bloqueios: nenhum no escopo implementado
 - Próximo passo: aguardar revisão e novo `AUTHORIZE_MERGE` específico para a PR documental de fechamento; não integrar sem autorização própria
 
-## M-20261211-026 — TASK-20261211-026: percentual de orçamento
+## M-20261211-026 — Percentuais de orçamento
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-026 / percentuais de chamadas e tokens.
-- Objetivo: Exibir percentuais em texto, JSON e HTML sem alterar schema_version.
-- Decisão: Cálculo somente leitura; limite zero = null/n/d, sem divisão por zero; README e compatibilidade preservados.
-- Status: integrada por squash na PR #65 após NO_BLOCKERS e autorização específica de Thiago (D-019).
-- Evidências: PR #65 head 81f2007, base ecf549e; +103/-1; Tests #347/run 48880107559 e pós-merge #348/run 48880427861 success (187); merge 495c048. Detalhes no LOG.
+- Ciclo/Tarefa: TASK-026 / percentuais chamadas/tokens.
+- Objetivo: Exibir percentuais em texto, JSON e HTML; schema preservado.
+- Decisão: Somente leitura; limite zero null/n/d; sem divisão por zero; README atualizado.
+- Status: PR #65 squash após NO_BLOCKERS e autorização D-019 de Thiago.
+- Evidências: head 81f2007/base ecf549e; +103/-1; #347/run 48880107559 e pós #348/run 48880427861 success (187); merge 495c048. LOG.
 - Bloqueios: nenhum.
-- Próximo passo: consultar LOG para evidências integrais.
+- Próximo passo: novas ordens de Thiago.
 
-## M-20261211-027 — TASK-20261211-027: barras acessíveis no painel HTML
+## M-20261211-027 — Barras acessíveis HTML
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-027 / barras de orçamento no painel HTML.
-- Objetivo: Barras de chamadas/tokens via usage_percent, largura 0–100 e ARIA.
-- Decisão: Percentual real em texto/aria-valuetext; largura/aria-valuenow limitados; limite zero indeterminado; CSS inline, sem JS/recursos externos.
-- Status: PR #67 integrada por squash após NO_BLOCKERS e autorização de Thiago (D-019).
-- Evidências: PR #67 head 3c5287c, base 9e4a7a6; +98/-6; Tests #352/run 48881574938 e pós-merge #353/run 48881769197 success (188); merge 501ec73. Fechamento #68: LOG.
-- Bloqueios: nenhum na implementação; fechamento documental #68 teve autorização própria pendente no ciclo.
-- Próximo passo: consultar LOG para evidências integrais da TASK-027.
+- Ciclo/Tarefa: TASK-027 / barras do orçamento HTML.
+- Objetivo: Barras via usage_percent, largura 0–100 e ARIA.
+- Decisão: Texto/aria-valuetext reais; largura/aria-valuenow limitados; limite zero indeterminado; CSS, sem JS/externos.
+- Status: PR #67 squash após NO_BLOCKERS e autorização D-019.
+- Evidências: head 3c5287c/base 9e4a7a6; +98/-6; #352/run 48881574938 e pós #353/run 48881769197 success (188); merge 501ec73. LOG.
+- Bloqueios: nenhum na implementação; fechamento documental #68 pendente naquele ciclo.
+- Próximo passo: novas ordens de Thiago.
 
-## M-20261211-028 — TASK-20261211-028: cores de saúde e orçamento
+## M-20261211-028 — Cores semânticas
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-028 / cores por estado de saúde e percentual nas barras HTML.
-- Objetivo: Diferenciar healthy (verde), warning (amarelo) e unhealthy (vermelho), preservando texto e acessibilidade.
-- Decisão: Cores semânticas na seção e barras (<80%, 80–<100%, >=100%); limite zero neutro; ARIA, CSS inline, sem JS/recursos externos; README atualizado.
-- Status: PR #69 integrada por squash após NO_BLOCKERS e autorização de Thiago (D-019).
-- Evidências: PR #69 head 2d51908, base 973a886; +41/-5; Tests #359/run 48882902063 e pós-merge #360/run 48883180790 success (189); merge 632199c. Detalhes no LOG.
+- Ciclo/Tarefa: TASK-028 / cores de saúde e orçamento.
+- Objetivo: healthy/warning/unhealthy distinguíveis, texto e acessibilidade preservados.
+- Decisão: Cores por estado/faixa; limite zero neutro; ARIA, CSS, sem JS/externos; README.
+- Status: PR #69 squash após NO_BLOCKERS e autorização D-019.
+- Evidências: head 2d51908/base 973a886; +41/-5; #359/run 48882902063 e pós #360/run 48883180790 success (189); merge 632199c. LOG.
 - Bloqueios: nenhum.
-- Próximo passo: consultar LOG para evidências integrais.
+- Próximo passo: novas ordens de Thiago.
 
-## M-20261211-029 — TASK-20261211-029: tema escuro no painel HTML
+## M-20261211-029 — Tema escuro
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-029 / tema escuro automático no painel central HTML.
-- Objetivo: Adaptar o painel à preferência de tema do sistema, mantendo contraste legível e cores semânticas.
-- Decisão: CSS inline com `prefers-color-scheme: dark`; superfícies, textos, bordas e barras adaptados; cores healthy/warning/unhealthy preservadas; sem JS/recursos externos; teste offline e README.
-- Status: integrada por squash na PR #71 após revisão Muse NO_BLOCKERS e autorização específica de Thiago (D-019).
-- Evidências: PR #71 head ac5a93a, base df5ab2d; +59/-11; Tests #372/run 48884602594 success (190); merge 75205ec; pós-merge Tests #373/run 48884864797 push/success (193). Detalhes no LOG.
+- Ciclo/Tarefa: TASK-029 / tema escuro automático no painel HTML.
+- Objetivo: Adaptar preferência do sistema sem perder contraste/cores semânticas.
+- Decisão: prefers-color-scheme: dark; textos, superfícies, bordas e barras adaptados; cores semânticas preservadas; CSS, sem JS/externos; teste/README.
+- Status: PR #71 squash após NO_BLOCKERS e autorização D-019.
+- Evidências: head ac5a93a/base df5ab2d; +59/-11; #372/run 48884602594 success (190); merge 75205ec; pós #373/run 48884864797 success (193). LOG.
 - Bloqueios: nenhum.
-- Próximo passo: aguardar revisão e novo AUTHORIZE_MERGE específico para PR documental de fechamento; não integrar sem autorização própria.
+- Próximo passo: novas ordens de Thiago.
+
+## M-20261211-030 — Painel HTML responsivo
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-030 / responsividade móvel do painel HTML.
+- Objetivo: Melhorar telas estreitas sem alterar texto/JSON, temas ou cores.
+- Decisão: viewport; CSS inline/media até 600 px; box sizing, minmax(0,1fr), min-width:0, overflow-x:clip, quebra de conteúdo; tipografia/espaçamento/barras ajustados; temas, saúde, orçamento e ARIA preservados; sem JS/externos; README.
+- Status: PR #73 squash após NO_BLOCKERS e autorização D-019 de Thiago.
+- Evidências: head e595b337bebcd0be90e17e37f9b46d77ae2ce5c0/base 72a93e08855c21ac3067842e7788992c019d0852; 4 arquivos (+49/-5); #379/run 48886225195 success (194); merge 0d3cc5b050e3f040f3bd6f424c4a4be61a5daca0; pós #380/run 48886489572 push/success (194).
+- Bloqueios: nenhum no escopo.
+- Próximo passo: novas ordens; PR documental #74 aguarda autorização própria.
