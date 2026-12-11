@@ -268,9 +268,8 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-20261211-015 / gravar HTML opcionalmente em arquivo
 - Objetivo: Adicionar `muso central --html --output CAMINHO` sem alterar a saída padrão quando `--output` não é usado
-- Decisão: Gerar HTML existente, criar diretórios pais e retornar erro claro com código diferente de zero em falha de escrita
+- Decisão: Gerar HTML existente, criar diretórios pais e retornar erro claro com código diferente de zero em falha de escrita; testes offline confirmaram conteúdo do arquivo, criação dos diretórios pais e stderr claro com exit 2
 - Status: concluído; PR #43 integrada por squash após revisão Muse `NO_BLOCKERS` e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago
 - Evidências: PR #43; head `d251f1114faa9ca052801806e08530caf65f3b0e`; base `cf9c048287f6830c8a20dbde0ff7fef8d4ea33c2`; diff 5 arquivos, +90/-1; Tests #273 / run 48856825715 success no head exato (157 testes); merge SHA `3edbdea12bc74a0b18b3e5bbf5da732d68a596f6`; Tests #274 / run 48856991209 push/success pós-merge no merge SHA (157 testes)
-- Testes offline: conteúdo HTML gravado corretamente, diretórios pais criados e erro de escrita tratado com stderr claro e exit 2
 - Bloqueios: nenhum no escopo concluído
 - Próximo passo: manter comportamento offline e preservar o gate D-019; qualquer evolução futura segue tarefa/PR separada. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
