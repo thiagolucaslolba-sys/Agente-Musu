@@ -406,3 +406,12 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #69 head 2d51908bb94f1c37a4d954c564a04da097896f16, base 973a8868e18fb9779214e6b18fb459c43729b90c, diff 4 arquivos (+41/-5); Tests #359 / run 48882902063 completed/success no head exato (189 testes); merge SHA 632199cccb07edaf0caa85f7771be8b1eef6a305; CI pós-merge Tests #360 / run 48883180790 evento push, completed/success no merge SHA (189 testes).
 - Bloqueios: nenhum.
 - Próximo passo: aguardar revisão e novo AUTHORIZE_MERGE específico para a PR documental de fechamento; não integrar sem autorização própria.
+
+## M-20261211-029 — TASK-20261211-029: tema escuro no painel HTML
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-029 / tema escuro automático no painel central HTML.
+- Decisão: CSS inline com `prefers-color-scheme: dark`, variáveis de fundo/superfície/texto/bordas/barras; cores semânticas healthy/warning/unhealthy e orçamento preservadas nos dois temas; sem JavaScript ou recursos externos. Teste offline verifica media query, tokens de contraste, classes e ausência de scripts/URLs; README atualizado.
+- Status: integrada pela PR #71 por squash após revisão Muse `NO_BLOCKERS` e autorização específica de Thiago. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+- Evidências: PR #71 head `ac5a93a2f566727e46d8b5d96dd7f6429a805b4e`, base `df5ab2d1c73b4f63672e094340d992841d8f6e1c`, diff 4 arquivos (+59/-11); Tests #372/run `48884602594` success no head exato (190 testes); merge SHA `75205eced48d88baca257d3431d3af61d3603c9b`; CI pós-merge Tests #373/run `48884864797` evento push/success no merge SHA (193 testes).
+- Bloqueios: nenhum.
+- Próximo passo: aguardar revisão e novo AUTHORIZE_MERGE específico para a PR documental de fechamento; não integrar sem autorização própria.
