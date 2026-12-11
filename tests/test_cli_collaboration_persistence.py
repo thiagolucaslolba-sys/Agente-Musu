@@ -161,3 +161,43 @@ def test_collab_persists_failure_class_without_error_text(monkeypatch, tmp_path,
     assert report["failure_type"] == "GroqProviderError"
     assert "SEGREDO_DE_ERRO_NAO_PERSISTIR" not in raw
     assert "Solicitação sintética" not in raw
+
+
+def test_collab_checkpoints_primary_before_reviewer_process_interruption(
+    monkeypatch, tmp_path
+):
+    _configure(monkeypatch, tmp_path)
+    seen = []
+    primary = FakeProvider("gemini", "Saída não persistida.", seen)
+
+    class SimulatedProcessInterruption(BaseException):
+        pass
+
+    class InterruptingReviewer:
+        name = "groq"
+
+        def generate(self, request):
+            raise SimulatedProcessInterruption()
+
+    providers = {"gemini": primary, "groq": InterruptingReviewer()}
+    monkeypatch.setattr("muso.cli._provider_from_name", lambda name: providers[name])
+    private_prompt = "PROMPT_NAO_DEVE_IR_PARA_O_DISCO_8c21"
+
+    with pytest.raises(SimulatedProcessInterruption):
+        main([
+            "collab",
+            private_prompt,
+            "--primary", "gemini",
+            "--reviewer", "groq",
+            "--max-output-tokens", "64",
+        ])
+
+    path, report = _report(tmp_path)
+    raw = path.read_text(encoding="utf-8")
+    assert report["status"] == "in_progress"
+    assert report["finished_at"] is None
+    assert report["primary"]["status"] == "completed"
+    assert report["reviewer"]["status"] == "pending"
+    assert report["primary_output"] is None
+    assert private_prompt not in raw
+    assert "Saída não persistida." not in raw
