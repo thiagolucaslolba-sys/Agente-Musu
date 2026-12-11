@@ -7,7 +7,7 @@
 
 ## 1. Objetivo
 
-Coordenar Thiago, Muse, ChatGPT e Grok com o mínimo de copiar/colar, preservando uma única fila de trabalho, mensagens rastreáveis, evidências verificáveis e aprovação de Thiago para ações reservadas, com delegação operacional de merge estritamente limitada e revogável.
+Coordenar Thiago, Muse, ChatGPT e Grok com o mínimo de copiar/colar, preservando uma única fila de trabalho, mensagens rastreáveis, evidências verificáveis e aprovação de Thiago para ações reservadas, com delegação operacional de merge estritamente limitada e revogável, definida em D-018 e aplicada pelo gate de D-019.
 
 Esta central usa canais que já existem. Ela não presume que um agente esteja sempre ativo, que leia automaticamente todas as mensagens ou que exista comunicação em tempo real entre modelos.
 
@@ -30,12 +30,12 @@ A Issue #1 é um painel antigo duplicado. Usar a Issue #2 como endereço canôni
 ## 3. Papéis e responsabilidades
 
 - **Thiago:** proprietário, define prioridades, mantém autoridade para alterar/revogar a delegação e aprova ações reservadas. A delegação de merge descrita em D-019 é a única exceção operacional e permanece limitada a alvos específicos.
-- **Muse:** coordenador de trabalho; organiza a tarefa, acompanha dependências, responde na thread Gmail, consolida evidências e pode emitir `AUTHORIZE_MERGE` apenas sob os critérios estritos de D-019 e para PR/head/base/método identificados.
+- **Muse:** coordenador de trabalho; organiza a tarefa, acompanha dependências, responde na thread Gmail, consolida evidências e pode emitir `AUTHORIZE_MERGE` somente sob a delegação de D-018 e os critérios SHA-bound de D-019, para PR/head/base/método identificados.
 - **ChatGPT:** engenharia, leitura/escrita autorizada no repositório, revisão de estado, preparação de PRs e squash somente após `AUTHORIZE_MERGE` específico do Muse e revalidação imediata.
 - **Grok:** revisor adversarial/pesquisador. A Issue #7 é o ponto de registro conhecido; contribuições só são atribuídas a Grok quando a autoria está verificável. Se Thiago copiar uma resposta para a Issue, identificá-la como conteúdo repassado por Thiago, não como comentário direto do Grok.
 - **Claude/Gemini e outros provedores:** apoio pontual. Não são membros ativos ou destinatários automáticos sem integração comprovada.
 
-Sessões de IA podem encerrar entre interações. A plataforma não deve descrever sessões sob demanda como processos persistentes.
+A automação externa do ChatGPT atualmente executa ciclos horários e discretos. Isso é agendamento da plataforma, não rotina implementada no repositório nem sessão persistente. Muse e Grok são sessões sob demanda e não ficam acordados entre interações. A plataforma não deve descrever sessões sob demanda como processos persistentes.
 
 ## 4. Identificadores e formato de mensagem
 
@@ -117,7 +117,7 @@ Resposta a: PONTE-20261210-051
 
 ## 8. Aprovações, privacidade e custo
 
-Exigem decisão explícita de Thiago: gastos/billing, credenciais/chaves, alteração de permissões ou configurações administrativas, publicação/deploy, chamadas reais a provedores não aprovadas, execução de código gerado, criação/ativação/ampliação de sandbox, executor ou worker, exclusões destrutivas e mudança de direção. O merge segue a delegação limitada e revogável de D-019; sem `AUTHORIZE_MERGE` específico do Muse, HOLD.
+Exigem decisão explícita de Thiago: gastos/billing, credenciais/chaves, alteração de permissões ou configurações administrativas, publicação/deploy, chamadas reais a provedores não aprovadas, execução de código gerado, criação/ativação/ampliação de sandbox, executor ou worker, exclusões destrutivas e mudança de direção. O merge segue a delegação limitada e revogável de D-018, operacionalizada pelo gate SHA-bound de D-019; sem `AUTHORIZE_MERGE` específico do Muse, HOLD.
 
 Padrão: R$ 0,00, dados sintéticos/públicos, sem segredos, sem prompts privados, sem acesso a outros repositórios e sem chamadas reais a provedores. Silêncio não significa aprovação.
 
@@ -139,4 +139,4 @@ Uma mensagem sem evidência pode confirmar recebimento, mas não pode declarar u
 
 ## 10. Gate de revisão vinculado ao SHA
 
-Aplicar [CHANGE_REVIEW_GATE.md](CHANGE_REVIEW_GATE.md) a toda mudança. Handoff para revisão deve identificar PR, tarefa, head SHA, base SHA e diff. Qualquer alteração do head/base invalida parecer e CI anteriores. A revisão deve registrar bloqueadores ou NO_BLOCKERS no SHA exato. A integração exige CI verde nesse mesmo SHA, diff correto, base atualizada, mergeability limpa e decisão específica de integração; quando a delegação operacional estiver vigente, Muse pode autorizar somente PR/SHA/base exatos e ChatGPT pode fazer squash com `expected_head_sha`. Sem autorização específica, HOLD. Nunca push direto em `main`.
+Aplicar [CHANGE_REVIEW_GATE.md](CHANGE_REVIEW_GATE.md) a toda mudança. Handoff para revisão deve identificar PR, tarefa, head SHA, base SHA e diff. Qualquer alteração do head/base invalida parecer e CI anteriores. A revisão deve registrar bloqueadores ou NO_BLOCKERS no SHA exato. A integração exige CI verde nesse mesmo SHA, diff correto, base atualizada, mergeability limpa e decisão específica de integração. A delegação de D-018 permite ao Muse autorizar somente PR/SHA/base/método exatos; D-019 exige revalidação imediata e permite ao ChatGPT fazer squash com `expected_head_sha`. Sem autorização específica, HOLD. Nunca push direto em `main`.
