@@ -407,3 +407,13 @@
 - CI pós-merge: Tests #264 / run `48855738729`, evento push, completed/success no commit de merge `2fb9eb0c85eb87ddc31baf3f0cd20deb92d3a5e2`; job `tests` e etapa `Run tests` concluíram success, 155 testes.
 - TASK-20261211-014 concluída: `CENTRAL/COMMAND_CENTER.md` atualizado para manter Grok apenas como histórico (tokens expirados em 2026-12-11, sem novos contatos/atribuições), documentar `muso central` texto/JSON/HTML e explicitar a trava offline de atribuição D-019. `CENTRAL/QUEUE.md` alterada de [~] para [x]; registro M-20261211-014 incluído em `CENTRAL/MEMORY.md`.
 - Esta PR documental separada altera somente `CENTRAL/QUEUE.md`, `CENTRAL/MEMORY.md` e `CENTRAL/LOG.md`. Não integrar sem novo AUTHORIZE_MERGE específico para a PR documental, seu head, base e método.
+
+
+## 2026-12-11 — TASK-20261211-015: saída HTML opcional para arquivo
+
+- Thiago aprovou a execução da tarefa às 16:15 -03, com base no main `cf9c048287f6830c8a20dbde0ff7fef8d4ea33c2`, Tests #267 verde e fila limpa. Grok permanece fora da operação.
+- Escopo: `muso central --html --output CAMINHO` grava o HTML estático existente no caminho indicado e imprime confirmação curta; sem `--output`, a saída HTML em stdout permanece inalterada. Criar diretórios pais e reportar falhas de escrita claramente com exit != 0.
+- Segurança: nenhuma rede, JavaScript, execução de código, chamada a provedor ou despacho; sem alterações de credenciais ou billing.
+- Testes offline em diretório temporário: arquivo criado com HTML esperado e diretórios pais criados; erro de escrita tratado com stderr claro e exit 2. CI Tests #272 / run 48856696752 completed/success no head `9f93ab864db10df1f73e22e161a9424e56b441b3`, 157 testes.
+- PR #43 aberta: head `9f93ab864db10df1f73e22e161a9424e56b441b3`; base `cf9c048287f6830c8a20dbde0ff7fef8d4ea33c2`; diff 5 arquivos, +89/-1; `mergeable=true`.
+- Status: em revisão; nenhum merge executado. Aguardar revisão de Thiago e AUTHORIZE_MERGE específico para PR #43, head, base e método exatos. Atribuição canônica para eventual autorização de merge: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.

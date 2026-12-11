@@ -513,3 +513,54 @@ def test_central_html_handles_absent_memory_fields_and_records_without_error(
     assert "Nenhum registro M-AAAAMMDD-NNN encontrado." in output
     assert "Nenhum registro." in output
     assert "Arquivo ausente; nenhuma fila local configurada." in output
+
+
+def test_cli_central_html_output_writes_file_and_creates_parent_directories(
+    tmp_path, monkeypatch, capsys
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-OUTPUT — Arquivo HTML\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.delenv("MUSO_USAGE_FILE", raising=False)
+    monkeypatch.delenv("MUSO_COLLAB_REPORT_DIR", raising=False)
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    output_path = tmp_path / "nested" / "reports" / "central.html"
+
+    assert main([
+        "central", "--root", str(tmp_path), "--html", "--output", str(output_path)
+    ]) == 0
+
+    captured = capsys.readouterr()
+    assert output_path.is_file()
+    assert output_path.read_text(encoding="utf-8") == render_central_html(tmp_path)
+    assert captured.out.strip() == f"HTML salvo: {output_path}"
+    assert captured.err == ""
+
+
+def test_cli_central_html_output_reports_write_errors_and_returns_nonzero(
+    tmp_path, monkeypatch, capsys
+):
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-OUTPUT — Erro de escrita\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.delenv("MUSO_USAGE_FILE", raising=False)
+    monkeypatch.delenv("MUSO_COLLAB_REPORT_DIR", raising=False)
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    blocked_parent = tmp_path / "not-a-directory"
+    blocked_parent.write_text("arquivo", encoding="utf-8")
+    output_path = blocked_parent / "central.html"
+
+    assert main([
+        "central", "--root", str(tmp_path), "--html", "--output", str(output_path)
+    ]) == 2
+
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert "Erro ao salvar HTML" in captured.err
+    assert str(output_path) in captured.err

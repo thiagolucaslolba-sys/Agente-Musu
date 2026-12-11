@@ -263,3 +263,13 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #41; head `96d7e83f168977c4f09b3db0e0351c5caa926db5`; base `1feb48755caefca80f71b16473c00c38b21e0145`; diff 2 arquivos, +18/-5; Tests #263 / run 48855545238 success no head exato, 155 testes; merge SHA `2fb9eb0c85eb87ddc31baf3f0cd20deb92d3a5e2`; Tests #264 / run 48855738729 push/success pós-merge, 155 testes
 - Bloqueios: nenhum no escopo concluído
 - Próximo passo: manter Grok apenas como histórico e preservar o gate D-019; qualquer alteração futura segue PR e autorização específica. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+
+## M-20261211-015 — saída HTML do Command Center para arquivo
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-015 / gravar HTML opcionalmente em arquivo
+- Objetivo: Adicionar `muso central --html --output CAMINHO` sem alterar a saída padrão quando `--output` não é usado
+- Decisão: Gerar HTML existente, criar diretórios pais e retornar erro claro com código diferente de zero em falha de escrita
+- Status: PR #43 aberta/em revisão; Tests #272 / run 48856696752 success no head registrado
+- Evidências: PR #43; head `9f93ab864db10df1f73e22e161a9424e56b441b3`; base `cf9c048287f6830c8a20dbde0ff7fef8d4ea33c2`; diff 5 arquivos, +89/-1; Tests #272 / run 48856696752 success no head exato (157 testes)
+- Bloqueios: nenhum conhecido; revisão e CI do head final pendentes
+- Próximo passo: aguardar revisão de Thiago e AUTHORIZE_MERGE específico para PR #43, head, base e método exatos; atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”

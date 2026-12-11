@@ -159,6 +159,9 @@ def _build_parser() -> argparse.ArgumentParser:
     central_format.add_argument(
         "--html", action="store_true", help="Emite HTML estático autocontido, sem JavaScript ou rede."
     )
+    central_parser.add_argument(
+        "--output", help="Grava a saída HTML no caminho indicado (exige --html)."
+    )
 
     report_parser = commands.add_parser(
         "report", help="Mostra um relatório local e somente leitura de uma tarefa."
@@ -498,6 +501,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.command == "central":
+        if args.output and not args.html:
+            print("Erro na central: --output exige --html.", file=sys.stderr)
+            return 2
         try:
             output = (
                 render_central_html(args.root)
@@ -506,7 +512,17 @@ def main(argv: Sequence[str] | None = None) -> int:
                 if args.json
                 else render_central_dashboard(args.root)
             )
-            print(output)
+            if args.html and args.output:
+                output_path = Path(args.output).expanduser()
+                try:
+                    output_path.parent.mkdir(parents=True, exist_ok=True)
+                    output_path.write_text(output, encoding="utf-8")
+                except OSError as exc:
+                    print(f"Erro ao salvar HTML em {output_path}: {exc}", file=sys.stderr)
+                    return 2
+                print(f"HTML salvo: {output_path}")
+            else:
+                print(output)
             return 0
         except CentralReadError as exc:
             print(f"Erro na central: {exc}", file=sys.stderr)
