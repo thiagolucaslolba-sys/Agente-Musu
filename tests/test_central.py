@@ -1157,6 +1157,7 @@ def test_central_budget_usage_percentages_in_text_json_and_html(
     expected = (0, 80, 100)
     for (limit, uses), percentage in zip(cases, expected):
         root = tmp_path / f"usage-{percentage}"
+        root.mkdir(parents=True)
         if limit == 0:
             _write_central(
                 root,
