@@ -21,7 +21,7 @@ def _completed_report(*, save_content=False):
         "gemini",
         "groq",
         64,
-        task_id="TASK-20261210-004",
+        task_id="TASK-20261210-006",
         save_content=save_content,
     )
     report["finished_at"] = utc_timestamp()
@@ -63,7 +63,7 @@ def test_report_roundtrip_contains_only_validated_metadata_by_default(tmp_path):
     assert "prompt" not in stored_text.lower()
     assert "Análise sintética." not in stored_text
     assert "Revisão sintética." not in stored_text
-    assert loaded["task_id"] == "TASK-20261210-004"
+    assert loaded["task_id"] == "TASK-20261210-006"
     assert loaded["primary"]["reported_input_tokens"] == 18
     assert loaded["reviewer"]["reported_output_tokens"] == 9
     if os.name == "posix":
