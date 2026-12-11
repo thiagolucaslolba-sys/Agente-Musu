@@ -106,6 +106,47 @@ O comando `muso report --task ID` é somente leitura: consulta arquivos locais, 
 - `CENTRAL/LOG.md` e `CENTRAL/DECISIONS.md` não são lidos nem reproduzidos pelo relatório; permanecem referências manuais para contexto narrativo.
 
 
+## Painel central local — `muso central`
+
+O comando `muso central` apresenta um resumo local do estado operacional do projeto. É um painel **somente leitura**: consulta os arquivos locais da raiz indicada, o ledger local de orçamento e os metadados do último relatório de colaboração. Não acessa a rede, não inicializa nem chama provedores, não grava alterações no estado consultado, não executa código e não despacha agentes.
+
+O painel mostra:
+
+- **Fila oficial:** contagens por estado, próxima tarefa pendente desbloqueada e tarefas bloqueadas, lidas de `CENTRAL/QUEUE.md`.
+- **Fila local do CLI:** contagens, próxima tarefa e bloqueios de `data/queue.json` (ou do caminho definido por `MUSO_QUEUE_FILE`). É um estado auxiliar e permanece separado da fila oficial; não substitui nem altera `CENTRAL/QUEUE.md`.
+- **Memória:** título do registro mais recente de `CENTRAL/MEMORY.md` e os campos seguros de status, bloqueios e próximo passo.
+- **Orçamento:** data UTC, limites e contadores locais de chamadas/tokens. É uma leitura do ledger local, não um extrato oficial de faturamento.
+- **Última colaboração:** ID, data, provedores/etapas e contagens de tokens do relatório persistido mais recente. O painel mostra apenas metadados; não exibe prompts, respostas ou conteúdo da colaboração.
+
+### Formatos e exemplos
+
+Execute os comandos a partir do ambiente em que o pacote `muso` está instalado (por exemplo, na raiz do repositório com `PYTHONPATH=src`):
+
+```bash
+# Painel em texto (formato padrão)
+PYTHONPATH=src python -m muso central
+
+# Mesmo resumo em JSON estruturado
+PYTHONPATH=src python -m muso central --json
+
+# HTML estático autocontido, impresso no terminal
+PYTHONPATH=src python -m muso central --html
+
+# Salvar o HTML em arquivo; diretórios pais são criados se necessário
+PYTHONPATH=src python -m muso central --html --output ./artifacts/muso-central.html
+
+# Consultar os arquivos de outra cópia/raiz local do repositório
+PYTHONPATH=src python -m muso central --root /caminho/para/Agente-Musu
+
+# Combinar raiz alternativa com JSON ou HTML
+PYTHONPATH=src python -m muso central --root /caminho/para/Agente-Musu --json
+PYTHONPATH=src python -m muso central --root /caminho/para/Agente-Musu --html
+```
+
+`--json` e `--html` são formatos alternativos; não podem ser usados juntos. `--output` só é válido com `--html`; quando informado, grava o HTML no caminho indicado e imprime uma confirmação curta. Sem `--output`, a saída HTML é impressa em stdout. `--root` aponta para a raiz local que contém `CENTRAL/QUEUE.md` e `CENTRAL/MEMORY.md`; não muda o diretório-base do caminho passado a `--output`. Sem `--root`, o diretório atual é usado.
+
+O HTML é estático e autocontido, sem JavaScript ou recursos externos. Erros de leitura do painel, uso de `--output` sem `--html` ou falhas ao gravar o arquivo retornam código de saída 2. O painel não faz sincronização com GitHub, Gmail, Issues ou outros agentes: ele apenas apresenta os dados locais disponíveis.
+
 ## Trabalhar pelo celular
 
 Abra a [Central de comando (Issue #2)](https://github.com/thiagolucaslolba-sys/Agente-Musu/issues/2) para ter um ponto de entrada. Crie uma Issue usando o formulário **Nova tarefa para o Muso** para registrar solicitações; essas Issues são apenas uma entrada de solicitações e não são consultadas automaticamente pelo código do repositório. Este repositório não consulta Issues uma vez por hora nem avança a fila por conta própria. O workflow Tests é acionado por `push`, `pull_request` e `workflow_dispatch`, não por `schedule`. Qualquer automação agendada do ChatGPT ou de outra plataforma é externa ao repositório; sua existência, agenda e escopo devem ser verificados na plataforma que a administra. Consulte a [fila oficial](CENTRAL/QUEUE.md) e a aba **Actions** para acompanhar os testes.
