@@ -549,3 +549,14 @@
 - CI pós-merge: Tests #353 / run `48881769197`, evento `push`, completed/success no merge SHA `501ec735326225b6537f18beda5ec0018da96f5f`; job `tests` e etapa `Run tests` concluíram success (188 testes).
 - TASK-20261211-027 concluída; `CENTRAL/QUEUE.md` alterada de [~] para [x], registro M-20261211-027 incluído em `CENTRAL/MEMORY.md`. Esta PR documental separada altera somente QUEUE, MEMORY e LOG; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
 - Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok.
+
+
+## 2026-12-11 — Fechamento da TASK-20261211-028 / PR #69
+
+- Implementação: seção de saúde do painel HTML colorida por estado (healthy verde, warning amarelo, unhealthy vermelho); barras de orçamento coloridas por percentual (<80% verde, 80% a <100% amarelo, >=100% vermelho), com limite zero neutro. Texto visível, role=progressbar e atributos ARIA mantidos; CSS inline, sem JavaScript/recursos externos; README atualizado.
+- Testes offline cobrem os três estados e verificam texto, ARIA e ausência de JavaScript/URLs externas.
+- PR #69: head 2d51908bb94f1c37a4d954c564a04da097896f16; base 973a8868e18fb9779214e6b18fb459c43729b90c; diff 4 arquivos (+41/-5). Revisão Muse NO_BLOCKERS; revalidação imediata confirmou PR aberta, head/base exatos, mergeable=true e Tests #359 / run 48882902063 completed/success no head exato (189 testes).
+- Squash executado com expected_head_sha=2d51908bb94f1c37a4d954c564a04da097896f16; GitHub confirmou merged=true. Merge SHA 632199cccb07edaf0caa85f7771be8b1eef6a305; PR #69 fechada e integrada na main.
+- CI pós-merge: Tests #360 / run 48883180790, evento push, completed/success no merge SHA 632199cccb07edaf0caa85f7771be8b1eef6a305; job tests e etapa Run tests concluíram success (189 testes).
+- TASK-20261211-028 concluída; CENTRAL/QUEUE.md alterada de [~] para [x], registro M-20261211-028 incluído em CENTRAL/MEMORY.md. Esta PR documental separada altera somente QUEUE, MEMORY e LOG; não integrar sem novo AUTHORIZE_MERGE específico para PR/head/base/método.
+- Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok.
