@@ -58,6 +58,9 @@ PYTHONPATH=src python -m muso complete ID_DA_TAREFA
 PYTHONPATH=src python -m muso report --task M-20261208-002
 PYTHONPATH=src python -m muso report --task M-20261208-002 --summary
 
+# Consultar relatório de uma colaboração sem rede ou provedor
+PYTHONPATH=src python -m muso collab-report --id ID_DO_RELATORIO
+
 # Perguntar a um provedor específico
 PYTHONPATH=src python -m muso ask --provider gemini "Sua pergunta" --max-output-tokens 64
 
@@ -72,7 +75,7 @@ O Groq exige `MUSO_GROQ_ENABLED=1` e `GROQ_API_KEY`. O Gemini exige `MUSO_GEMINI
 
 O comando `plan` exige que o provedor seja selecionado explicitamente. Ele aceita somente JSON com seis campos definidos e valida os limites. A opção `--enqueue` grava a proposta como tarefa pendente, mas nunca executa comandos ou código. Propostas de risco alto precisam declarar aprovação do fundador.
 
-O comando `collab` exige dois provedores diferentes e selecionados explicitamente: `--primary` e `--reviewer`. Ele faz uma chamada ao primeiro provedor e, somente se houver orçamento para isso, faz uma segunda chamada para revisão. Não há fallback, repetição automática, chamadas paralelas nem execução de ações. Se o orçamento bloquear a revisão ou o segundo provedor falhar, o resultado primário continua sendo exibido. A colaboração ainda não foi testada com duas APIs reais; Groq permanece com HTTP 403.
+O comando `collab` exige dois provedores diferentes e selecionados explicitamente: `--primary` e `--reviewer`. Ele faz uma chamada ao primeiro provedor e, somente se houver orçamento para isso, faz uma segunda chamada para revisão. Não há fallback, repetição automática, chamadas paralelas nem execução de ações. Se o orçamento bloquear a revisão ou o segundo provedor falhar, o resultado primário continua sendo exibido. A colaboração ainda não foi testada com duas APIs reais; Groq permanece com HTTP 403. Cada execução também gera um relatório local em `data/collaboration_reports/`, com ID próprio, status de cada etapa, modelo, contagens de tokens e classe da falha. O relatório é salvo em checkpoints atômicos no início, antes de cada chamada e após cada etapa concluída; se o processo parar no meio, o status `in_progress` e a última etapa concluída permanecem consultáveis. A criação inicial não sobrescreve IDs existentes; atualizações do mesmo relatório substituem o arquivo atomicamente. O relatório padrão não armazena prompts, saídas dos modelos, mensagens de erro ou chaves. A opção explícita `--save-content` salva somente as saídas (nunca os prompts); como uma saída pode repetir dados da entrada, use-a apenas quando o conteúdo puder ficar no dispositivo. Consulte um relatório com `muso collab-report --id ID`; a consulta é somente leitura, não importa provedores, não acessa rede e não altera o orçamento. O caminho pode ser alterado por `MUSO_COLLAB_REPORT_DIR`. Os arquivos locais são ignorados pelo Git e recebem permissões restritivas quando o sistema operacional suporta. A criação inicial publica o arquivo sem sobrescrever IDs existentes; checkpoints substituem o mesmo arquivo de forma atômica. A leitura exige arquivo regular e respeita limite de 512.000 bytes.
 
 ### Orçamento local
 

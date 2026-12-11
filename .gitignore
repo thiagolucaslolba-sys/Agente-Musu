@@ -5,3 +5,4 @@
 
 # Local queue and privacy-preserving usage ledger
 data/*.json
+data/collaboration_reports/
