@@ -64,6 +64,29 @@ def _parse_queue(content: str) -> tuple[Counter, list[str], list[tuple[str, str]
     return counts, pending, blocked
 
 
+def _recent_completed(content: str, limit: int = 5) -> list[dict[str, str | None]]:
+    """Return only safe task identifiers/titles for completed official-queue entries."""
+    completed: list[dict[str, str | None]] = []
+    for line in content.splitlines():
+        match = _STATUS_RE.match(line)
+        if not match or match.group(1).lower() != "x":
+            continue
+        description = match.group(2).strip()
+        task_match = re.match(r"^\[(TASK-[A-Za-z0-9-]+)\]\s*(.*)$", description)
+        if task_match:
+            task_id, title = task_match.groups()
+        else:
+            task_id, title = None, description
+        # Queue annotations after an em dash are evidence/details, not dashboard titles.
+        title = title.split(" — ", 1)[0].split(" – ", 1)[0].strip()
+        title = re.sub(r"https?://\S+|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}", "[redacted]", title)
+        title = re.sub(r"[\x00-\x1f\x7f]", " ", title)
+        title = re.sub(r"\s+", " ", title).strip()[:120]
+        if title:
+            completed.append({"id": task_id, "title": title})
+    return completed[-limit:] if limit > 0 else []
+
+
 def _latest_memory_record(content: str) -> str:
     lines = content.splitlines()
     headings = [
@@ -204,6 +227,7 @@ def render_central_dashboard(root: str | Path = ".") -> str:
     memory_text = _read_required(memory_path)
 
     counts, pending, blocked = _parse_queue(queue_text)
+    recent_completed = _recent_completed(queue_text)
     health = central_health(repository_root)
     health_lines = [
         f"Saúde da central: {health['status']}",
@@ -233,6 +257,11 @@ def render_central_dashboard(root: str | Path = ".") -> str:
         lines.extend(f"- {title} | Motivo: {reason}" for title, reason in blocked)
     else:
         lines.append("- Nenhuma.")
+    lines.extend(["", "Últimas tarefas concluídas (fila oficial):"])
+    if recent_completed:
+        lines.extend(f"- {entry['id'] + ' — ' if entry['id'] else ''}{entry['title']}" for entry in recent_completed)
+    else:
+        lines.append("- Nenhuma tarefa concluída.")
     local_queue = _local_queue_json(repository_root)
     lines.extend(["", "Fila local do CLI (JSON auxiliar; separada da fila oficial):"])
     if local_queue is None:
@@ -462,9 +491,11 @@ def render_central_json(root: str | Path = ".") -> str:
     memory_text = _read_required(memory_path)
 
     counts, pending, blocked = _parse_queue(queue_text)
+    recent_completed = _recent_completed(queue_text)
     local_queue = _local_queue_json(repository_root)
     payload = {
         "schema_version": 1,
+        "recent_completed": recent_completed,
         "queue": {
             "counts": {
                 "pending": counts[" "],
@@ -515,6 +546,11 @@ def render_central_html(root: str | Path = ".") -> str:
     blocked_rows = "".join(
         item(entry["task"], entry["reason"]) for entry in queue["blocked"]
     ) or "<li>Nenhuma.</li>"
+
+    recent_rows = "".join(
+        item(entry["id"] or "Tarefa", entry["title"])
+        for entry in payload["recent_completed"]
+    ) or "<li>Nenhuma tarefa concluída.</li>"
 
     local = payload["local_queue"]
     if local is None:
@@ -635,6 +671,7 @@ def render_central_html(root: str | Path = ".") -> str:
         f"<section><h2>Fila oficial</h2><ul>{queue_rows}</ul>"
         f"<p><strong>Próxima tarefa:</strong> {esc(next_task)}</p>"
         f"<h3>Tarefas bloqueadas</h3><ul>{blocked_rows}</ul></section>"
+        f"<section><h2>Últimas tarefas concluídas (fila oficial)</h2><ul>{recent_rows}</ul></section>"
         f"<section><h2>Fila local do CLI (separada)</h2>{local_content}</section>"
         f"<section><h2>Último registro de memória</h2>{memory_content}</section>"
         f"<section><h2>Orçamento local</h2>{budget_content}</section>"
