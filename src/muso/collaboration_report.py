@@ -17,6 +17,7 @@ from uuid import uuid4
 
 REPORT_SCHEMA_VERSION = 1
 MAX_SAVED_OUTPUT_CHARS = 32_000
+MAX_REPORT_BYTES = 512_000
 _REPORT_ID = re.compile(r"collab-\d{8}T\d{6}Z-[0-9a-f]{12}\Z")
 _TASK_ID = re.compile(r"TASK-\d{8}-\d{3}\Z")
 _PROVIDER_NAME = re.compile(r"[a-z][a-z0-9_-]{0,39}\Z")
@@ -365,13 +366,17 @@ def load_collaboration_report(
     if path.is_symlink():
         raise CollaborationReportError("Relatório inválido: links simbólicos não são aceitos.")
     try:
+        if not path.is_file():
+            raise CollaborationReportError("Relatório não é um arquivo regular.")
+        if path.stat().st_size > MAX_REPORT_BYTES:
+            raise CollaborationReportError("Relatório excede o tamanho máximo permitido.")
         raw = path.read_text(encoding="utf-8")
     except FileNotFoundError as exc:
         raise CollaborationReportError("Relatório não encontrado.") from exc
+    except CollaborationReportError:
+        raise
     except (OSError, UnicodeError) as exc:
         raise CollaborationReportError("Não foi possível ler o relatório local.") from exc
-    if len(raw.encode("utf-8")) > 128_000:
-        raise CollaborationReportError("Relatório excede o tamanho máximo permitido.")
     try:
         report = json.loads(raw)
     except json.JSONDecodeError as exc:
