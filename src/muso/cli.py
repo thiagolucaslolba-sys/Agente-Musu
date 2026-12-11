@@ -273,25 +273,32 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
     except CollaborationReportError as exc:
         parser.error(str(exc))
 
+    report_exists = False
+
     def persist(
         status: str,
         *,
         failure_stage: str | None = None,
         failure: Exception | None = None,
+        final: bool = False,
     ) -> None:
+        nonlocal report_exists
         report["status"] = status
         report["failure_stage"] = failure_stage
         report["failure_type"] = type(failure).__name__ if failure else None
-        report["finished_at"] = utc_timestamp()
+        if final:
+            report["finished_at"] = utc_timestamp()
         try:
-            save_collaboration_report(report)
+            save_collaboration_report(report, replace_existing=report_exists)
         except CollaborationReportError as exc:
             print(
-                f"AVISO: relatório {report['id']} não foi persistido: {exc}",
+                f"AVISO: relatório {report['id']} não foi persistido/atualizado: {exc}",
                 file=sys.stderr,
             )
         else:
-            print(f"Relatório salvo: {report['id']}", file=sys.stderr)
+            action = "atualizado" if report_exists else "salvo"
+            report_exists = True
+            print(f"Relatório {action}: {report['id']}", file=sys.stderr)
 
     def capture_output(field: str, value: str) -> None:
         if not report["content_saved"]:
@@ -299,6 +306,9 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
         truncated = len(value) > MAX_SAVED_OUTPUT_CHARS
         report[field] = value[:MAX_SAVED_OUTPUT_CHARS]
         report[f"{field}_truncated"] = truncated
+
+    # Checkpoint 1: create an in-progress report before provider initialization.
+    persist("in_progress")
 
     primary_system = (
         "Você é o analista principal do Agente Muso. "
@@ -312,13 +322,13 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
         "Não execute ações nem invente validações."
     )
     original_prompt = " ".join(args.prompt)
-    primary_request = GenerationRequest(
-        system_prompt=primary_system,
-        user_prompt=original_prompt,
-        max_output_tokens=args.max_output_tokens,
-    )
 
     try:
+        primary_request = GenerationRequest(
+            system_prompt=primary_system,
+            user_prompt=original_prompt,
+            max_output_tokens=args.max_output_tokens,
+        )
         budget = UsageBudget.from_environment()
         primary_provider = _provider_from_name(args.primary)
         report["primary"]["estimated_input_tokens"] = estimate_input_tokens(
@@ -332,13 +342,15 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
             primary_request.max_output_tokens,
         )
         report["primary"]["reserved_output_tokens"] = args.max_output_tokens
+        # Checkpoint 2: record the reserved request before the network call.
+        persist("in_progress")
     except UsageBudgetError as exc:
         report["primary"]["status"] = "blocked"
-        persist("primary_blocked", failure_stage="primary", failure=exc)
+        persist("primary_blocked", failure_stage="primary", failure=exc, final=True)
         parser.exit(2, f"Colaboração bloqueada antes da análise: {exc}\n")
     except (ProviderError, ValueError) as exc:
         report["primary"]["status"] = "failed"
-        persist("primary_failed", failure_stage="primary", failure=exc)
+        persist("primary_failed", failure_stage="primary", failure=exc, final=True)
         parser.exit(2, f"Colaboração interrompida antes da revisão: {exc}\n")
 
     try:
@@ -346,7 +358,7 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
     except ProviderError as exc:
         budget.record_failure(primary_reservation)
         report["primary"]["status"] = "failed"
-        persist("primary_failed", failure_stage="primary", failure=exc)
+        persist("primary_failed", failure_stage="primary", failure=exc, final=True)
         parser.exit(2, f"Colaboração interrompida antes da revisão: {exc}\n")
 
     _record_usage(budget, primary_reservation, primary_result)
@@ -360,6 +372,8 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
         }
     )
     capture_output("primary_output", primary_result.text)
+    # Checkpoint 3: preserve the primary result before beginning the reviewer.
+    persist("in_progress")
 
     reviewer_prompt = (
         "Solicitação original:\n"
@@ -368,17 +382,16 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
         f"{primary_result.text}\n\n"
         "Faça uma revisão independente da análise acima."
     )
-    reviewer_request = GenerationRequest(
-        system_prompt=review_system,
-        user_prompt=reviewer_prompt,
-        max_output_tokens=args.max_output_tokens,
-    )
-    report["reviewer"]["estimated_input_tokens"] = estimate_input_tokens(
-        reviewer_request.system_prompt, reviewer_request.user_prompt
-    )
-    report["reviewer"]["status"] = "pending"
-
     try:
+        reviewer_request = GenerationRequest(
+            system_prompt=review_system,
+            user_prompt=reviewer_prompt,
+            max_output_tokens=args.max_output_tokens,
+        )
+        report["reviewer"]["estimated_input_tokens"] = estimate_input_tokens(
+            reviewer_request.system_prompt, reviewer_request.user_prompt
+        )
+        report["reviewer"]["status"] = "pending"
         reviewer_provider = _provider_from_name(args.reviewer)
         reviewer_reservation = budget.reserve(
             reviewer_provider.name,
@@ -387,15 +400,17 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
             reviewer_request.max_output_tokens,
         )
         report["reviewer"]["reserved_output_tokens"] = args.max_output_tokens
+        # Checkpoint 4: a pending reviewer is visible if the process stops now.
+        persist("in_progress")
     except UsageBudgetError as exc:
         report["reviewer"]["status"] = "blocked"
-        persist("reviewer_blocked", failure_stage="reviewer", failure=exc)
+        persist("reviewer_blocked", failure_stage="reviewer", failure=exc, final=True)
         print(f"ANÁLISE PRIMÁRIA ({primary_result.provider})\n{primary_result.text}")
         print(f"REVISÃO NÃO EXECUTADA: {exc}", file=sys.stderr)
         return 3
     except (ProviderError, ValueError) as exc:
         report["reviewer"]["status"] = "failed"
-        persist("reviewer_failed", failure_stage="reviewer", failure=exc)
+        persist("reviewer_failed", failure_stage="reviewer", failure=exc, final=True)
         print(f"ANÁLISE PRIMÁRIA ({primary_result.provider})\n{primary_result.text}")
         print(f"REVISÃO NÃO EXECUTADA: {exc}", file=sys.stderr)
         return 3
@@ -405,7 +420,7 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
     except ProviderError as exc:
         budget.record_failure(reviewer_reservation)
         report["reviewer"]["status"] = "failed"
-        persist("reviewer_failed", failure_stage="reviewer", failure=exc)
+        persist("reviewer_failed", failure_stage="reviewer", failure=exc, final=True)
         print(f"ANÁLISE PRIMÁRIA ({primary_result.provider})\n{primary_result.text}")
         print(f"REVISÃO FALHOU ({reviewer_provider.name}): {exc}", file=sys.stderr)
         return 3
@@ -421,7 +436,7 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
         }
     )
     capture_output("reviewer_output", reviewer_result.text)
-    persist("completed")
+    persist("completed", final=True)
 
     print(f"ANÁLISE PRIMÁRIA ({primary_result.provider})\n{primary_result.text}")
     print(f"\nREVISÃO INDEPENDENTE ({reviewer_result.provider})\n{reviewer_result.text}")
@@ -432,6 +447,7 @@ def _run_collaboration(args, parser: argparse.ArgumentParser) -> int:
         file=sys.stderr,
     )
     return 0
+
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = _build_parser()
