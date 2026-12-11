@@ -1,18 +1,27 @@
-"""Read-only local dashboard for the official Markdown queue and memory."""
+"""Read-only local dashboard for the official queue, memory, budget and collaboration."""
 
 from __future__ import annotations
 
+import os
 import re
 from collections import Counter
+from datetime import datetime
 from pathlib import Path
 
-_STATUS_RE = re.compile(r"^\s*-\s*\[([ ~x!])\]\s*(.*?)\s*$", re.IGNORECASE)
-_MEMORY_HEADING_RE = re.compile(r"^##\s+(M-\d{8}-\d{3}\b.*)$")
-_FIELD_RE = re.compile(r"^-\s*(Status|Próximo passo|Bloqueios):\s*(.*)$", re.IGNORECASE)
+from .budget import UsageBudget, UsageBudgetError
+from .collaboration_report import (
+    CollaborationReportError,
+    load_collaboration_report,
+)
+
+_STATUS_RE = re.compile(r"^\\s*-\\s*\\[([ ~x!])\\]\\s*(.*?)\\s*$", re.IGNORECASE)
+_MEMORY_HEADING_RE = re.compile(r"^##\\s+(M-\\d{8}-\\d{3}\\b.*)$")
+_FIELD_RE = re.compile(r"^-\\s*(Status|Próximo passo|Bloqueios):\\s*(.*)$", re.IGNORECASE)
+_REPORT_ID_RE = re.compile(r"collab-\\d{8}T\\d{6}Z-[0-9a-f]{12}\\.json\\Z")
 
 
 class CentralReadError(Exception):
-    """Raised when the official local central files cannot be read."""
+    """Raised when an official local central file cannot be read safely."""
 
 
 def _read_required(path: Path) -> str:
@@ -79,11 +88,112 @@ def _latest_memory_record(content: str) -> str:
         value = fields.get(key)
         if value:
             parts.append(f"{key.capitalize()}: {value}")
-    return "\n".join(parts)
+    return "\\n".join(parts)
+
+
+def _render_budget(root: Path) -> list[str]:
+    configured_path = os.getenv("MUSO_USAGE_FILE", str(root / "data" / "usage.json"))
+    try:
+        snapshot = UsageBudget.from_environment(storage_path=configured_path).snapshot()
+    except UsageBudgetError as exc:
+        raise CentralReadError(f"não foi possível consultar o orçamento local: {exc}") from exc
+
+    totals = snapshot["totals"]
+    limits = snapshot["limits"]
+    lines = [
+        "",
+        f"Orçamento local do dia (UTC {snapshot['date_utc']}):",
+        f"Limites: chamadas {limits['calls_per_day']}; entrada {limits['input_tokens_per_day']} tokens; saída {limits['output_tokens_per_day']} tokens; saída por chamada {limits['output_tokens_per_call']} tokens.",
+    ]
+    recorded = any(
+        totals[key] > 0
+        for key in (
+            "calls",
+            "estimated_input_tokens",
+            "reserved_output_tokens",
+            "reported_input_tokens",
+            "reported_output_tokens",
+            "failed_calls",
+        )
+    )
+    if not recorded:
+        lines.append("- Nenhum registro.")
+        return lines
+
+    lines.extend(
+        [
+            f"- Chamadas: {totals['calls']}/{limits['calls_per_day']} (falhas: {totals['failed_calls']}).",
+            f"- Entrada reservada/estimada: {totals['estimated_input_tokens']}/{limits['input_tokens_per_day']} tokens (reportada: {totals['reported_input_tokens']}).",
+            f"- Saída reservada: {totals['reserved_output_tokens']}/{limits['output_tokens_per_day']} tokens (reportada: {totals['reported_output_tokens']}).",
+        ]
+    )
+    return lines
+
+
+def _render_latest_collaboration(root: Path) -> list[str]:
+    configured_dir = os.getenv(
+        "MUSO_COLLAB_REPORT_DIR",
+        str(root / "data" / "collaboration_reports"),
+    )
+    directory = Path(configured_dir).expanduser()
+    lines = ["", "Último relatório de colaboração persistido:"]
+    if not directory.exists():
+        lines.append("- Nenhum registro.")
+        return lines
+    if not directory.is_dir():
+        raise CentralReadError(f"diretório de relatórios inválido: {directory}")
+
+    try:
+        candidates = [
+            path for path in directory.iterdir()
+            if _REPORT_ID_RE.fullmatch(path.name)
+        ]
+    except OSError as exc:
+        raise CentralReadError(f"não foi possível listar relatórios em {directory}") from exc
+
+    if not candidates:
+        lines.append("- Nenhum registro.")
+        return lines
+
+    reports = []
+    try:
+        for path in candidates:
+            report = load_collaboration_report(path.stem, directory=directory)
+            created = datetime.fromisoformat(report["created_at"].replace("Z", "+00:00"))
+            reports.append((created, report))
+    except CollaborationReportError as exc:
+        raise CentralReadError(f"relatório local inválido: {exc}") from exc
+
+    _, report = max(reports, key=lambda item: item[0])
+    primary = report["primary"]
+    reviewer = report["reviewer"]
+
+    def step(label: str, data: dict[str, object]) -> str:
+        estimated = data["estimated_input_tokens"]
+        reported_in = data["reported_input_tokens"]
+        reserved = data["reserved_output_tokens"]
+        reported_out = data["reported_output_tokens"]
+        return (
+            f"- {label}: {data['provider']} | entrada estimada={estimated if estimated is not None else 'n/d'}, "
+            f"entrada reportada={reported_in if reported_in is not None else 'n/d'}, "
+            f"saída reservada={reserved if reserved is not None else 'n/d'}, "
+            f"saída reportada={reported_out if reported_out is not None else 'n/d'} tokens."
+        )
+
+    lines.extend(
+        [
+            f"- ID: {report['id']}",
+            f"- Data (UTC): {report['created_at']}",
+            f"- Provedores: {primary['provider']} → {reviewer['provider']}",
+            step("Etapa primária", primary),
+            step("Etapa revisora", reviewer),
+        ]
+    )
+    return lines
 
 
 def render_central_dashboard(root: str | Path = ".") -> str:
-    """Render a deterministic summary without network access or filesystem writes."""
+    """Render a deterministic local summary without network access or writes."""
     repository_root = Path(root)
     queue_path = repository_root / "CENTRAL" / "QUEUE.md"
     memory_path = repository_root / "CENTRAL" / "MEMORY.md"
@@ -105,4 +215,6 @@ def render_central_dashboard(root: str | Path = ".") -> str:
     else:
         lines.append("- Nenhuma.")
     lines.extend(["", "Último registro de memória:", _latest_memory_record(memory_text)])
-    return "\n".join(lines)
+    lines.extend(_render_budget(repository_root))
+    lines.extend(_render_latest_collaboration(repository_root))
+    return "\\n".join(lines)
