@@ -136,6 +136,7 @@ def _budget_usage_percentages(
 def _format_usage_percentage(value: float | None) -> str:
     return f"{value:g}%" if value is not None else "n/d (limite zero)"
 
+
 def _render_budget(root: Path) -> list[str]:
     configured_path = os.getenv("MUSO_USAGE_FILE", str(root / "data" / "usage.json"))
     try:
@@ -651,7 +652,7 @@ def render_central_html(
     budget = payload["budget"]
     totals = budget["totals"]
     limits = budget["limits"]
-    usage = budget["usage_percent"]
+    usage = budget.get("usage_percent") or _budget_usage_percentages(totals, limits)
     budget_rows = "".join(
         item(label, value)
         for label, value in (
