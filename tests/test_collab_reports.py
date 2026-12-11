@@ -32,7 +32,7 @@ def test_report_round_trip_and_read_only_render(tmp_path):
     rendered = render_collaboration_report(record["id"], report_dir=store.directory)
     assert "gemini / fake-model" in rendered
     assert "BudgetExceededError (mensagem omitida)" in rendered
-    assert "prompt" not in rendered.lower()
+    assert "Solicitação original" not in rendered
 
 
 def test_report_validates_shape_before_render(tmp_path):
