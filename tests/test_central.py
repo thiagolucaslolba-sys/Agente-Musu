@@ -784,7 +784,7 @@ def test_central_html_health_section_shows_warning_at_80_percent(
     assert '<section class="health health-warning">' in output
     assert "<strong>Estado:</strong> warning" in output
     assert "Aviso:" in output
-    assert ">=80%" in output
+    assert "&gt;=80%" in output
     assert "Motivos" in output
 
 
