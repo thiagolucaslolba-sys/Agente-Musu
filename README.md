@@ -149,14 +149,14 @@ O HTML é estático e autocontido, sem JavaScript ou recursos externos. Erros de
 
 ### Verificação rápida de saúde — muso central --check
 
-O modo --check consulta somente a fila oficial CENTRAL/QUEUE.md e o ledger local de orçamento. Imprime um resumo curto e retorna código 0 quando não há tarefas [!] bloqueadas e chamadas/tokens permanecem abaixo de 100% dos respectivos limites diários. Retorna código 1 quando existe tarefa bloqueada ou qualquer limite diário de chamadas, tokens de entrada ou tokens de saída está em 100% ou mais. Arquivos ausentes ou inválidos geram erro de leitura e código 2.
+O modo --check consulta somente a fila oficial CENTRAL/QUEUE.md e o ledger local de orçamento. Imprime um resumo curto e retorna código 0 quando não há tarefas [!] bloqueadas e os limites diários permanecem abaixo de 100%. Ao atingir 80% ou mais (e permanecer abaixo de 100%) em chamadas, tokens de entrada ou tokens de saída, informa um aviso sem bloquear (exit 0). Retorna código 1 quando existe tarefa bloqueada ou qualquer limite diário chega a 100% ou mais. Arquivos ausentes ou inválidos geram erro de leitura e código 2.
 
 ```bash
 PYTHONPATH=src python -m muso central --check
 PYTHONPATH=src python -m muso central --check --json
 ```
 
-Com --json, o painel JSON existente recebe também o campo health, com ok, status, reasons, quantidade de tarefas bloqueadas e uso/limite de chamadas e tokens. Sem --check, as saídas textuais e JSON permanecem inalteradas. --check não acessa rede, não escreve arquivos, não executa código nem despacha tarefas/agentes; não pode ser combinado com --html.
+Com --json, o painel JSON existente recebe também o campo health, com ok, status (healthy, warning ou unhealthy), reasons, warnings, quantidade de tarefas bloqueadas e uso/limite de chamadas e tokens. Avisos a partir de 80% não alteram ok=true nem o exit 0; o estado unhealthy mantém exit 1. Sem --check, as saídas textuais e JSON permanecem inalteradas. --check não acessa rede, não escreve arquivos, não executa código nem despacha tarefas/agentes; não pode ser combinado com --html.
 
 ## Trabalhar pelo celular
 
