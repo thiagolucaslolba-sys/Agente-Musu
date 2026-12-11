@@ -175,6 +175,9 @@ def test_report_checkpoint_update_refuses_symlink_destination(tmp_path):
         pytest.skip("symlinks are unavailable on this platform")
 
     report["status"] = "reviewer_failed"
+    report["failure_stage"] = "reviewer"
+    report["failure_type"] = "ProviderError"
+    report["reviewer"]["status"] = "failed"
     with pytest.raises(CollaborationReportError, match="arquivo regular"):
         save_collaboration_report(
             report,
