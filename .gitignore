@@ -1,0 +1,8 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Local queue and privacy-preserving usage ledger
+data/*.json
+data/collaboration_reports/
