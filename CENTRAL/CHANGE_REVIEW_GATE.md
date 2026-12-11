@@ -62,7 +62,7 @@ CI pós-merge:
 Limitações / custo confirmado:
 ```
 
-A fila oficial permanece exclusivamente `CENTRAL/QUEUE.md`. Este documento não cria fila paralela nem transforma o CLI em dispatcher. O histórico de D-015 é preservado; sua exclusividade de aprovação de merge foi substituída prospectivamente pela delegação limitada registrada em D-019.
+`CENTRAL/QUEUE.md` é o backlog oficial apenas para tarefas exclusivamente locais do Muso; Linear é o registro canônico de trabalho global/cross-agent. O gate não cria uma fila paralela nem transforma o CLI em dispatcher. O histórico de D-015 é preservado; sua exclusividade de aprovação de merge foi substituída prospectivamente pela delegação limitada registrada em D-019.
 
 
 ## 7. Resposta obrigatória a incidente PR-only
