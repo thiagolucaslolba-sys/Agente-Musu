@@ -336,3 +336,14 @@
 - CI pós-merge: Tests #224 / run 48843050917, evento push, completed/success no commit de merge; o job `tests` e a etapa `Run tests` concluíram com sucesso.
 - Conteúdo integrado exclusivamente documental em COMMAND_CENTER.md, QUEUE.md, MEMORY.md e LOG.md. A seção operacional passou a datar 11/12/2026 e registra as evidências e os limites vigentes; a tarefa foi concluída.
 - A fila foi marcada [x] e M-20261211-009 atualizado com o merge e os dois runs. Esta PR de fechamento é separada e altera somente QUEUE.md, MEMORY.md e LOG.md; permanece sem merge até revisão e `AUTHORIZE_MERGE` específico de Thiago para sua PR/head/base/método.
+
+
+## 2026-12-11 — TASK-20261211-010: fluxo ponta a ponta offline/sintético
+
+- Thiago aprovou o ciclo às 15:07 -03, com Grok fora por limite de tokens; nenhuma tentativa de contato ou espera pelo Grok.
+- Revisão do código mostrou que `plan --enqueue` grava em `data/queue.json`, enquanto `central --json` mostrava somente a fila oficial `CENTRAL/QUEUE.md`. Para preservar a governança, não fundir as duas filas: adicionar `local_queue` com metadados seguros da fila JSON auxiliar, mantendo `queue` como a fila Markdown oficial.
+- Adicionado teste ponta a ponta em `tests/test_workflow_e2e_offline.py`: planejamento com provedor falso e enqueue; leitura de fila/orçamento por `central --json`; colaboração primário/revisor com dois provedores falsos; relatório persistido sem prompt ou saídas; leitura final dos metadados do relatório e do orçamento.
+- Nenhuma rede, chave, API real, executor, sandbox, despacho ou execução de código. A colaboração não usa `--save-content`; teste verifica ausência de prompt e saídas no arquivo persistido e no JSON da central.
+- PR #33 aberta: https://github.com/thiagolucaslolba-sys/Agente-Musu/pull/33. Base: `494cb360dc5a41ca5bae2770b510bbd00a890b83`. Em head intermediário `b62a3b34418597704ce0bfc64e01dbe600627a22`, Tests #232 / run 48844376738 concluiu success, incluindo o teste ponta a ponta. O diff consolidado antes deste fechamento documental tinha 5 arquivos, +208/-1; o head/diff finais serão confirmados após esta atualização.
+- A autorização de Thiago neste ciclo cobre a execução da tarefa e abertura da PR, não o merge. Nenhum `AUTHORIZE_MERGE` foi emitido. Se o Muse emitir parecer/autorização futura dentro de D-019, atribuir literalmente como “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”, nunca como autorização direta de Thiago.
+- Status: PR aberta/em validação; aguardar CI no head final e revisão de Thiago. Não integrar sem autorização específica para PR #33/head/base/método exatos.

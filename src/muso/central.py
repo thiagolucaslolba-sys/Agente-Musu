@@ -10,6 +10,7 @@ from datetime import datetime
 from pathlib import Path
 
 from .budget import UsageBudget, UsageBudgetError
+from .queue import TaskQueue, TaskQueueError
 from .collaboration_report import (
     CollaborationReportError,
     load_collaboration_report,
@@ -340,6 +341,44 @@ def _collaboration_json(root: Path) -> dict[str, object] | None:
     }
 
 
+def _local_queue_json(root: Path) -> dict[str, object] | None:
+    """Expose safe metadata from the CLI queue without replacing the official Markdown queue."""
+    configured_path = os.getenv("MUSO_QUEUE_FILE", str(root / "data" / "queue.json"))
+    path = Path(configured_path).expanduser()
+    if not path.exists():
+        return None
+    try:
+        tasks = TaskQueue(path).list_tasks()
+    except TaskQueueError as exc:
+        raise CentralReadError(f"não foi possível consultar a fila local do CLI: {exc}") from exc
+
+    counts = Counter({status: 0 for status in ("pending", "in_progress", "done", "blocked")})
+    pending = []
+    blocked = []
+    for task in tasks:
+        status = task["status"]
+        counts[status] += 1
+        if status == "pending" and not pending:
+            pending.append({"id": task["id"], "title": task["title"]})
+        elif status == "blocked":
+            blocked.append({
+                "id": task["id"],
+                "title": task["title"],
+                "reason": task.get("block_reason", ""),
+            })
+
+    return {
+        "counts": {
+            "pending": counts["pending"],
+            "in_progress": counts["in_progress"],
+            "completed": counts["done"],
+            "blocked": counts["blocked"],
+        },
+        "next": pending[0] if pending else None,
+        "blocked": blocked,
+    }
+
+
 def render_central_json(root: str | Path = ".") -> str:
     """Render the stable, read-only central summary as JSON without content fields."""
     repository_root = Path(root)
@@ -349,6 +388,7 @@ def render_central_json(root: str | Path = ".") -> str:
     memory_text = _read_required(memory_path)
 
     counts, pending, blocked = _parse_queue(queue_text)
+    local_queue = _local_queue_json(repository_root)
     payload = {
         "schema_version": 1,
         "queue": {
@@ -364,6 +404,7 @@ def render_central_json(root: str | Path = ".") -> str:
                 for title, reason in blocked
             ],
         },
+        "local_queue": local_queue,
         "last_memory": _memory_json(memory_text),
         "budget": _budget_json(repository_root),
         "last_collaboration": _collaboration_json(repository_root),

@@ -2,7 +2,7 @@
 
 Esta é a única fila operacional oficial do projeto. Uma tarefa pode ser iniciada em ciclo manual indicado por Thiago ou por automação externa explicitamente configurada/autorizada por ele. A automação externa seleciona a primeira tarefa pendente e desbloqueada, dentro do escopo já autorizado; não libera ações reservadas a Thiago. Se não houver tarefa desbloqueada ou se o próximo passo exigir aprovação específica, parar e solicitar a decisão. Uma tarefa por ciclo.
 
-`data/queue.json` é estado local auxiliar do CLI; não alimenta esta fila, não autoriza trabalho e não substitui seus estados. `muso complete` altera apenas a fila JSON local e não comprova conclusão oficial.
+`data/queue.json` é estado local auxiliar do CLI; não alimenta nem substitui esta fila oficial e não autoriza trabalho. `muso complete` altera apenas a fila JSON local e não comprova conclusão oficial. `muso central --json` pode exibir metadados dessa fila separadamente em `local_queue`; o campo `queue` continua representando exclusivamente esta fila Markdown oficial.
 
 Estados:
 - `[ ]` pendente
@@ -85,3 +85,7 @@ Não apagar itens concluídos. Registrar novas tarefas no final.
 ## Atualização do estado operacional
 
 - [x] [TASK-20261211-009] Atualizar o estado operacional do Command Center para 11/12/2026 — PR #31 integrada por squash no commit `d217b2ae5319f7cc4bd5b8694c81f7f97fb1d6f9`; head `2b00194cc53f239789dd5415c645a586613e79f7`; base `f234a4cdf7a98876571ec7d88db06035e32a56bf`; diff 4 arquivos, +41/-21. Revisão Muse `NO_BLOCKERS`; `AUTHORIZE_MERGE` específico do Muse sob delegação limitada D-019 de Thiago; Tests #223 / run 48842836993 success no head exato e Tests #224 / run 48843050917 push/success pós-merge no commit de merge. Fechamento documental desta tarefa registrado em PR separada.
+
+## Fluxo ponta a ponta offline
+
+- [~] [TASK-20261211-010] Validar ponta a ponta o fluxo sintético `plan --enqueue` → `central --json` → colaboração com provedores falsos → relatório persistido → `central --json` — PR #33 aberta para revisão; `local_queue` expõe somente metadados da fila JSON auxiliar sem substituir a fila oficial. Teste automatizado offline, sem rede/chaves/provedores reais, sem `--save-content`, executor, sandbox ou despacho. Aguardar CI no head final e revisão de Thiago; não integrar sem `AUTHORIZE_MERGE` específico.
