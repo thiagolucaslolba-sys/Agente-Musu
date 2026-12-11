@@ -194,3 +194,15 @@
 
 
 - Complemento da avaliação: a documentação do Cursor GitHub App lista permissões para clonar repositório/criar branches, criar PRs/comentários, Issues, checks/statuses, Actions/workflows e leitura de regras administrativas (https://docs.grok.com/build/agents-window/integrations/github). O setup requer admin do Grok Build e admin da organização GitHub. Não foi encontrada modalidade read-only isolada. Bugbot tem billing baseado em uso (https://docs.grok.com/build/agents-window/bugbot), sem cota gratuita garantida na documentação consultada. Isso reforça a decisão de não conectar sob R$ 0,00.
+
+
+## 2026-12-11 — Integração dos relatórios persistidos de colaboração (TASK-20261210-006)
+
+- Thiago autorizou diretamente a integração da PR #16 somente no head `2516c6e6bb268d53494aa058afe381759a8bab2a`; a PR foi integrada por squash.
+- Commit de merge na `main`: `0852e69a8c644f003b356f2a51b6fb5d4b36c42b`. A API do GitHub confirmou PR #16 fechada/merged e a branch `main` apontando para esse SHA.
+- CI do head da PR: Tests #156 / run `48679313371`, completed/success; job `tests` e etapa `Run tests` success.
+- CI pós-merge: Tests #157 / run `48681503799`, event `push`, completed/success no commit `0852e69a8c644f003b356f2a51b6fb5d4b36c42b`; job `tests` e etapa `Run tests` success.
+- O Muse confirmou NO_BLOCKERS na PONTE-MUSE-20261210-018 (Gmail `1a262739ff66cb07`), revisando schema fail-closed, privacidade, atomicidade, checkpoints, leitura somente local e o head exato.
+- Conteúdo integrado: relatórios locais por execução, metadados por etapa, gravação sem prompts/saídas por padrão, `--save-content` explícito para saídas, checkpoints fail-closed e comando `collab-report` somente leitura. PR #17 permaneceu fechada como duplicata, sem merge (comment `7604855714`).
+- Limitações conhecidas e não bloqueadoras: sem limite global/expurgo automático; falha de `_record_usage` depois de resposta pode deixar o último checkpoint `in_progress`; serialização dupla no save é redundância. Não há exclusão automática de relatórios.
+- Nenhum provedor de IA foi chamado durante este merge/validação; a autorização foi apenas para PR #16. PR #15 / TASK-20261210-005 não foi integrada.
