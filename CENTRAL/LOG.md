@@ -243,3 +243,22 @@
 - Nenhuma chamada real a provedor, acesso/alteração de credencial, gasto, alteração administrativa ou deploy foi realizado por esta sessão.
 - CI inicial Tests #171 / run 48808786168 falhou em tests/test_memory.py porque o campo Evidências do novo registro M-20261211-003 não continha um SHA verificável; o requisito não foi afrouxado. A memória foi corrigida para referenciar commits c79e080 (adaptador) e 75c0186 (teste); o novo head exige CI próprio.
 - CI Tests #175 / run 48809036875 no head f3137ff também falhou em tests/test_memory.py porque a evidência ainda não citava um número de run; o requisito não foi afrouxado. O campo Evidências agora referencia explicitamente o run histórico #171 como falha predecessor e preserva a explicação em LOG.md; novo head exige nova execução.
+
+
+## 2026-12-11 — Fechamento das TASK-20261211-004 e TASK-20261211-002
+
+### TASK-20261211-004 — correção do HTTP 403 do adaptador Groq
+- PR #21 integrada por squash; head `5b0323da92c5824a022c280e158916bf7981bee3`; merge `bff5f41d6d762418541482d844cc034c520fe041`.
+- CI do head: Tests #176 / run `48809176170`, success. CI pós-merge: Tests #177 / run `48818416945`, success no commit de merge.
+- Reteste local Windows relatado por Thiago/Muse: HTTP 200 e `CONEXAO_GROQ_OK`; consumo informado de 106 tokens de entrada e 58 de saída. Este resultado é um relato recebido, não uma execução reproduzida nesta sessão.
+- O painel de billing/cota não foi consultado; custo financeiro não confirmado. Nenhuma credencial foi lida, solicitada ou registrada neste fechamento.
+
+### TASK-20261211-002 — gate de revisão de diff e aprovação
+- PR #20 integrada por squash; head `f804df75fabd02fc5294b66959a76d9c7bb70371`; base `bff5f41d6d762418541482d844cc034c520fe041`; merge `454f6c6af6aa177ffd799a7108e6f70e9cafc509`.
+- CI do head: Tests #184 / run `48820738608`, success. Revisão independente Muse: `NO_BLOCKERS` e `AUTHORIZE_MERGE` específico, sob delegação limitada registrada por Thiago em 2026-12-11 13:01 -03. CI pós-merge: Tests #185 / run `48821040571`, success no commit de merge.
+- A autorização foi restrita à PR #20, head, base e método indicados; não autoriza futuras PRs nem ações fora de D-019.
+
+### Estado da validação multi-API
+- O bloqueio HTTP 403 do Groq foi resolvido pelo User-Agent explícito, mas a colaboração real com duas APIs continua bloqueada até confirmar um segundo provedor gratuito/sem cobrança para o uso pretendido.
+- Antes de qualquer chamada real, confirmar cotas e condições de cobrança do segundo provedor e obter autorização específica de Thiago para dados somente sintéticos/públicos. Nenhuma chamada real foi feita neste fechamento.
+- Esta atualização é documental e não inclui a TASK-20261211-003 (Command Center).
