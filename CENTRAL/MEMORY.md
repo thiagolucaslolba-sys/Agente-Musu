@@ -132,3 +132,13 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: head PR `5d1a26806656008fd32b752320fb86bd153cd3b7`; Tests #165 run 48684244069 success; Muse PONTE-MUSE-20261210-025 NO_BLOCKERS; autorização PONTE-MUSE-20261211-028 Gmail `1a2647aa3f185803`; merge `7507d8a5b9c83fa5f3c9884e8f5676f1a7e99f6c`; Tests #166 run 48758628354 push/success
 - Bloqueios: HTTP 403 da geração Groq no CLI local permanece sem causa confirmada; teste local sanitizado no Termux pelo fundador continua pendente; billing/cota do smoke test da Eloísa não foi consultado
 - Próximo passo: selecionar a próxima tarefa desbloqueada da QUEUE.md em ciclo separado; manter chamadas reais, credenciais e billing fora do escopo autorizado
+
+## M-20261211-003 — TASK-20261211-003: corrigir User-Agent do adaptador Groq
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-003 / corrigir HTTP 403 causado por ausência de User-Agent próprio no adaptador
+- Objetivo: enviar User-Agent estável e cobrir o cabeçalho em teste offline, sem chamada real ao provedor
+- Decisão: definir USER_AGENT = Agente-Muso/1.0 e incluí-lo no Request; preservar opt-in desativado por padrão e transporte simulado
+- Status: PR em validação; não integrada. O diagnóstico e os 134 testes locais foram relatados pelo Muse, não reproduzidos nesta sessão
+- Evidências: relato sanitizado de 2026-12-11: com UA próprio GET /models e POST /chat/completions retornaram HTTP 200; sem UA próprio o adaptador recebeu HTTP 403 / código 1010; modelo reportado: openai/gpt-oss-20b; teste atualizado em tests/test_groq_provider.py
+- Bloqueios: CI do novo head e revisão da PR pendentes; diagnóstico só fecha após aprovação direta de Thiago no head exato, merge e reteste local Windows com HTTP 200
+- Próximo passo: validar Actions no SHA exato, obter revisão independente e aguardar aprovação de Thiago; não acessar nem solicitar credenciais, não fazer chamada real nesta sessão
