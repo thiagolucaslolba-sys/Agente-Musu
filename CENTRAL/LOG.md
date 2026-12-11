@@ -378,3 +378,14 @@
 - TASK-20261211-011 concluída: painel texto apresenta a fila local JSON em seção separada da fila oficial Markdown, reutiliza `_local_queue_json()`, mostra contagens e próxima tarefa e trata arquivo ausente sem erro. Testes offline cobrem fila presente/ausente e preservação do JSON; schema/campos JSON permanecem inalterados. Nenhuma rede, escrita em runtime, execução, chamada a provedor ou despacho.
 - QUEUE marcada [x] e M-20261211-011 atualizado com head, base, diff, autorização do Muse sob delegação limitada D-019 de Thiago, merge SHA e CI pré/pós-merge.
 - Esta PR documental separada altera somente `CENTRAL/QUEUE.md`, `CENTRAL/MEMORY.md` e `CENTRAL/LOG.md`. Não integrar sem novo `AUTHORIZE_MERGE` específico de Thiago para a PR documental, head, base e método exatos.
+
+
+## 2026-12-11 — TASK-20261211-012: saída HTML estática / PR #37
+
+- Thiago emitiu AUTHORIZE_MERGE específico para PR #37, head e0e0172c3384eeb0bdf75c3d50676da4d66b1de0, base 4def23dd547e8d51eb50d9a5b916ab40bb3e196f, método squash. Revisão independente Muse: NO_BLOCKERS; autorização de merge atribuída ao Muse sob delegação limitada D-019 de Thiago, conforme governança registrada.
+- Revalidação imediatamente antes do merge confirmou PR #37 aberta e não integrada; head/base exatos; mergeable=true; compare 6 commits ahead / 0 behind; Tests #252 / run 48851573677 completed/success no head exato, evento pull_request.
+- Squash executado com expected_head_sha=e0e0172c3384eeb0bdf75c3d50676da4d66b1de0. GitHub confirmou merged=true; merge SHA 133a829e6d8e0f0c22b385b408ab5baf361b61f4; PR #37 fechada/merged.
+- CI pós-merge: Tests #253 / run 48851919618, evento push, completed/success no commit de merge 133a829e6d8e0f0c22b385b408ab5baf361b61f4; job tests e etapa Run tests concluíram success.
+- TASK-20261211-012 concluída: muso central --html gera HTML estático autocontido, CSS inline, sem JavaScript/rede/recursos externos; exibe fila oficial e local separadas, memória, orçamento e metadados de colaboração sem prompts/conteúdo. Texto e JSON preservados. Testes offline cobrem estrutura HTML, escape de conteúdo dinâmico e ausência de registros. Operação somente leitura.
+- QUEUE marcada [x] e M-20261211-012 atualizado com head, base, diff, revisão, atribuição correta de autorização, merge SHA e CI pré/pós-merge.
+- Esta PR documental separada altera somente CENTRAL/QUEUE.md, CENTRAL/MEMORY.md e CENTRAL/LOG.md. Não integrar sem novo AUTHORIZE_MERGE específico de Thiago para a PR documental, seu head, base e método.
