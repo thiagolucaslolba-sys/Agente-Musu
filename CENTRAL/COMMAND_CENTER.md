@@ -26,11 +26,11 @@ O protocolo de canais, IDs, handoffs, deduplicação e evidências está em [CEN
 | Claude (sessão de agente) | Apoio de arquitetura/revisão quando solicitado | Sem autoridade de merge ou execução persistente |
 | Gemini (adaptador de provedor) | Provedor opt-in acessado pelo CLI para inferência explicitamente solicitada | Não é, por si só, um papel de pesquisa nem recebe código privado/dados pessoais no Free Tier |
 
-Esses papéis são sessões sob demanda, não processos autônomos permanentes. Agentes externos não têm acesso automático uns aos outros. A Issue #7 e os artefatos versionados servem como registro assíncrono; não existe comunicação em tempo real entre modelos.
+Esses papéis são sessões sob demanda, não processos autônomos permanentes. A automação externa do ChatGPT configurada para esta operação executa ciclos horários e discretos; isso não mantém uma sessão viva entre ciclos nem transforma Muse ou Grok em serviços persistentes. Muse e Grok continuam sessões sob demanda. Agentes externos não têm acesso automático uns aos outros. A Issue #7 e os artefatos versionados servem como registro assíncrono; não existe comunicação em tempo real entre modelos.
 
 ## 3. Ciclo de trabalho
 
-Um ciclo pode começar por instrução manual de Thiago ou por uma automação externa que ele tenha configurado/autorizado expressamente. A agenda externa não é implementada nem garantida por este repositório. No ciclo manual, Thiago indica a tarefa. Em uma execução externa previamente autorizada, a automação seleciona a primeira tarefa pendente e desbloqueada de `CENTRAL/QUEUE.md`, registra a escolha e sua justificativa, e atua somente dentro do escopo concedido. A sessão deve:
+Um ciclo pode começar por instrução manual de Thiago ou por uma automação externa que ele tenha configurado/autorizado expressamente. A agenda externa não é implementada nem garantida por este repositório. A automação ChatGPT atualmente configurada executa uma vez por hora, em ciclos independentes; a frequência pode mudar na plataforma e não implica execução contínua. No ciclo manual, Thiago indica a tarefa. Em uma execução externa previamente autorizada, a automação seleciona a primeira tarefa pendente e desbloqueada de `CENTRAL/QUEUE.md`, registra a escolha e sua justificativa, e atua somente dentro do escopo concedido. A sessão deve:
 
 1. Ler este documento, a fila, as decisões e o estado mais recente do repositório.
 2. Executar somente a tarefa indicada por Thiago ou selecionada pela automação externa autorizada; não pedir confirmação repetida para passos reversíveis já incluídos no escopo concedido.
@@ -116,9 +116,9 @@ O fundador pode registrar uma nova solicitação:
 - criando uma Issue no GitHub; ou
 - adicionando uma tarefa ao fim de `CENTRAL/QUEUE.md`.
 
-Não existe consulta automática ou rotina horária no repositório. Issues com título iniciado por [TAREFA] não entram automaticamente na fila: uma pessoa deve revisar a solicitação e copiá-la para o fim de `CENTRAL/QUEUE.md`, com critério de pronto e dependências. A única fila operacional é `CENTRAL/QUEUE.md`; `data/queue.json` é estado local auxiliar do CLI e não autoriza trabalho.
+Não existe consulta automática ou rotina horária implementada no repositório. Separadamente, a automação externa do ChatGPT atualmente executa ciclos horários; isso não significa que o código do Muso consulte a fila, nem que Muse/Grok permaneçam ativos entre sessões. Issues com título iniciado por [TAREFA] não entram automaticamente na fila: uma pessoa deve revisar a solicitação e copiá-la para o fim de `CENTRAL/QUEUE.md`, com critério de pronto e dependências. A única fila operacional é `CENTRAL/QUEUE.md`; `data/queue.json` é estado local auxiliar do CLI e não autoriza trabalho.
 
-A central deve pedir aprovação nos limites definidos na seção 4. Nenhum agente fecha uma tarefa oficial ou uma Issue como concluída; a conclusão é registrada após integração autorizada conforme D-019 e CI verde no commit de merge.
+A central deve pedir aprovação nos limites definidos na seção 4. Nenhum agente fecha uma tarefa oficial ou uma Issue como concluída; a conclusão é registrada após integração autorizada conforme D-018 e o gate SHA-bound de D-019, com CI verde no commit de merge.
 
 ## 9. Estado operacional — 08/12/2026
 
