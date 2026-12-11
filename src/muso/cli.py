@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Sequence
 
 from .budget import UsageBudget, UsageBudgetError, estimate_input_tokens
-from .central import CentralReadError, render_central_dashboard, render_central_json
+from .central import CentralReadError, render_central_dashboard, render_central_html, render_central_json
 from .collaboration_report import (
     MAX_SAVED_OUTPUT_CHARS,
     CollaborationReportError,
@@ -152,8 +152,12 @@ def _build_parser() -> argparse.ArgumentParser:
     central_parser.add_argument(
         "--root", default=".", help="Raiz local do repositório (padrão: diretório atual)."
     )
-    central_parser.add_argument(
+    central_format = central_parser.add_mutually_exclusive_group()
+    central_format.add_argument(
         "--json", action="store_true", help="Emite o mesmo resumo em JSON estável."
+    )
+    central_format.add_argument(
+        "--html", action="store_true", help="Emite HTML estático autocontido, sem JavaScript ou rede."
     )
 
     report_parser = commands.add_parser(
@@ -496,7 +500,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "central":
         try:
             output = (
-                render_central_json(args.root)
+                render_central_html(args.root)
+                if args.html
+                else render_central_json(args.root)
                 if args.json
                 else render_central_dashboard(args.root)
             )

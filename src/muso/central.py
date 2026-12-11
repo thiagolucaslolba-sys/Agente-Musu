@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import json
 import os
 import re
@@ -429,3 +430,152 @@ def render_central_json(root: str | Path = ".") -> str:
     }
     return json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True)
 
+
+
+
+def render_central_html(root: str | Path = ".") -> str:
+    """Render the same safe local summary as a self-contained, read-only HTML page."""
+    payload = json.loads(render_central_json(root))
+
+    def esc(value: object) -> str:
+        return html.escape(str(value), quote=True)
+
+    def item(label: str, value: object) -> str:
+        return f"<li><strong>{esc(label)}:</strong> {esc(value)}</li>"
+
+    queue = payload["queue"]
+    counts = queue["counts"]
+    queue_rows = "".join(
+        item(label, counts[key])
+        for key, label in (
+            ("pending", "Pendentes"),
+            ("in_progress", "Em andamento"),
+            ("completed", "Concluídas"),
+            ("blocked", "Bloqueadas"),
+        )
+    )
+    next_task = queue["next"] if queue["next"] is not None else "Nenhuma identificada."
+    blocked_rows = "".join(
+        item(entry["task"], entry["reason"]) for entry in queue["blocked"]
+    ) or "<li>Nenhuma.</li>"
+
+    local = payload["local_queue"]
+    if local is None:
+        local_content = "<p>Arquivo ausente; nenhuma fila local configurada.</p>"
+    else:
+        local_counts = local["counts"]
+        local_rows = "".join(
+            item(label, local_counts[key])
+            for key, label in (
+                ("pending", "Pendentes"),
+                ("in_progress", "Em andamento"),
+                ("completed", "Concluídas"),
+                ("blocked", "Bloqueadas"),
+            )
+        )
+        local_next = local["next"]
+        local_next_text = (
+            "Nenhuma identificada."
+            if local_next is None
+            else f"{local_next['id']} — {local_next['title']}"
+        )
+        local_blocked = "".join(
+            item(f"{entry['id']} — {entry['title']}", entry["reason"])
+            for entry in local["blocked"]
+        ) or "<li>Nenhuma.</li>"
+        local_content = (
+            f"<ul>{local_rows}</ul><p><strong>Próxima tarefa:</strong> "
+            f"{esc(local_next_text)}</p><h3>Tarefas bloqueadas</h3><ul>{local_blocked}</ul>"
+        )
+
+    memory = payload["last_memory"]
+    if memory["heading"] is None:
+        memory_content = "<p>Nenhum registro M-AAAAMMDD-NNN encontrado.</p>"
+    else:
+        memory_content = "<ul>" + "".join(
+            item(label, memory[key])
+            for key, label in (
+                ("heading", "Registro"),
+                ("status", "Status"),
+                ("blocked", "Bloqueios"),
+                ("next_step", "Próximo passo"),
+            )
+            if memory[key] is not None
+        ) + "</ul>"
+
+    budget = payload["budget"]
+    totals = budget["totals"]
+    limits = budget["limits"]
+    budget_rows = "".join(
+        item(label, value)
+        for label, value in (
+            ("Limite diário de chamadas", limits["calls_per_day"]),
+            ("Limite diário de tokens de entrada", limits["input_tokens_per_day"]),
+            ("Limite diário de tokens de saída", limits["output_tokens_per_day"]),
+            ("Limite de saída por chamada", limits["output_tokens_per_call"]),
+            (
+                "Chamadas (falhas)",
+                f"{totals['calls']}/{limits['calls_per_day']} (falhas: {totals['failed_calls']})",
+            ),
+            (
+                "Entrada estimada/reservada (reportada)",
+                f"{totals['estimated_input_tokens']}/{limits['input_tokens_per_day']} "
+                f"(reportada: {totals['reported_input_tokens']})",
+            ),
+            (
+                "Saída reservada (reportada)",
+                f"{totals['reserved_output_tokens']}/{limits['output_tokens_per_day']} "
+                f"(reportada: {totals['reported_output_tokens']})",
+            ),
+        )
+    )
+    budget_content = (
+        f"<p>Data UTC: {esc(budget['date_utc'])}</p><ul>{budget_rows}</ul>"
+        + ("<p>Nenhum registro.</p>" if not budget["has_records"] else "")
+    )
+
+
+    collaboration = payload["last_collaboration"]
+    if collaboration is None:
+        collaboration_content = "<p>Nenhum registro.</p>"
+    else:
+        providers = collaboration["providers"]
+        steps = collaboration["steps"]
+        collaboration_content = (
+            "<ul>"
+            + item("ID", collaboration["id"])
+            + item("Data UTC", collaboration["created_at"])
+            + item("Provedores", f"{providers['primary']} → {providers['reviewer']}")
+            + item("Etapa primária", providers["primary"])
+            + item("Entrada estimada (primária)", steps["primary"]["estimated_input_tokens"])
+            + item("Entrada reportada (primária)", steps["primary"]["reported_input_tokens"])
+            + item("Saída reservada (primária)", steps["primary"]["reserved_output_tokens"])
+            + item("Saída reportada (primária)", steps["primary"]["reported_output_tokens"])
+            + item("Etapa revisora", providers["reviewer"])
+            + item("Entrada estimada (revisora)", steps["reviewer"]["estimated_input_tokens"])
+            + item("Entrada reportada (revisora)", steps["reviewer"]["reported_input_tokens"])
+            + item("Saída reservada (revisora)", steps["reviewer"]["reserved_output_tokens"])
+            + item("Saída reportada (revisora)", steps["reviewer"]["reported_output_tokens"])
+            + "</ul>"
+        )
+
+    return (
+        "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n"
+        "<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
+        "<title>Central do Agente Muso</title>\n"
+        "<style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;"
+        "line-height:1.5;color:#20242a;background:#f6f7f9}main{display:grid;gap:1rem}"
+        "section{background:#fff;border:1px solid #d9dee7;border-radius:10px;padding:1rem}"
+        "h1,h2,h3{line-height:1.2}ul{padding-left:1.4rem}li{margin:.3rem 0}"
+        ".muted{color:#5d6673;font-size:.9rem}</style>\n</head>\n<body>\n"
+        "<main><header><h1>Central do Agente Muso</h1>"
+        "<p class=\"muted\">Resumo local • somente leitura • sem conteúdo de prompts</p></header>"
+        f"<section><h2>Fila oficial</h2><ul>{queue_rows}</ul>"
+        f"<p><strong>Próxima tarefa:</strong> {esc(next_task)}</p>"
+        f"<h3>Tarefas bloqueadas</h3><ul>{blocked_rows}</ul></section>"
+        f"<section><h2>Fila local do CLI (separada)</h2>{local_content}</section>"
+        f"<section><h2>Último registro de memória</h2>{memory_content}</section>"
+        f"<section><h2>Orçamento local</h2>{budget_content}</section>"
+        f"<section><h2>Última colaboração</h2>{collaboration_content}</section>"
+        "</main></body>\n</html>\n"
+    )

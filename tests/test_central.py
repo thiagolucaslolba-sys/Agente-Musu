@@ -422,3 +422,94 @@ def test_dashboard_text_reuses_local_queue_summary_without_changing_json(
         },
         "blocked": [],
     }
+
+
+
+def test_cli_central_html_is_self_contained_and_valid_basic_html(
+    tmp_path, monkeypatch, capsys
+):
+    from html.parser import HTMLParser
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-1 — Próxima tarefa\n",
+        "## M-20261211-001 — Memória atual\n- Status: ativo\n",
+    )
+    monkeypatch.delenv("MUSO_USAGE_FILE", raising=False)
+    monkeypatch.delenv("MUSO_COLLAB_REPORT_DIR", raising=False)
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+
+    assert main(["central", "--root", str(tmp_path), "--html"]) == 0
+    output = capsys.readouterr().out
+
+    class BasicHTMLValidator(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.tags = []
+
+        def handle_starttag(self, tag, attrs):
+            self.tags.append(tag)
+
+    validator = BasicHTMLValidator()
+    validator.feed(output)
+    validator.close()
+
+    assert output.startswith("<!doctype html>")
+    assert output.rstrip().endswith("</html>")
+    assert {"html", "head", "body", "main", "section", "style"} <= set(validator.tags)
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+    assert "Fila oficial" in output
+    assert "Fila local do CLI" in output
+    assert "Último registro de memória" in output
+    assert "Orçamento local" in output
+    assert "Limite de saída por chamada" in output
+    assert "Entrada estimada/reservada" in output
+    assert "Saída reservada (reportada)" in output
+    assert "Última colaboração" in output
+    assert "Arquivo ausente" in output
+
+
+def test_central_html_escapes_file_and_local_queue_text(tmp_path, monkeypatch):
+    from muso.central import render_central_html
+    from muso.queue import TaskQueue
+
+    _write_central(
+        tmp_path,
+        "- [ ] <script>alert('queue')</script> & tarefa\n",
+        "## M-20261211-001 — <img src=x onerror=alert(1)>\n"
+        "- Status: <b>ativo</b> & seguro\n",
+    )
+    queue_path = tmp_path / "data" / "queue.json"
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(queue_path))
+    TaskQueue(queue_path).add_task("<svg onload=alert(2)> local & tarefa")
+    monkeypatch.delenv("MUSO_USAGE_FILE", raising=False)
+    monkeypatch.delenv("MUSO_COLLAB_REPORT_DIR", raising=False)
+
+    output = render_central_html(tmp_path)
+
+    assert "&lt;script&gt;alert(&#x27;queue&#x27;)&lt;/script&gt; &amp; tarefa" in output
+    assert "&lt;img src=x onerror=alert(1)&gt;" in output
+    assert "&lt;b&gt;ativo&lt;/b&gt; &amp; seguro" in output
+    assert "&lt;svg onload=alert(2)&gt; local &amp; tarefa" in output
+    assert "<script>" not in output
+    assert "<img src=x" not in output
+    assert "<svg onload" not in output
+
+
+def test_central_html_handles_absent_memory_fields_and_records_without_error(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(tmp_path, "- [ ] Tarefa sem registros\n", "Sem registros de memória.\n")
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    assert "Nenhum registro M-AAAAMMDD-NNN encontrado." in output
+    assert "Nenhum registro." in output
+    assert "Arquivo ausente; nenhuma fila local configurada." in output
