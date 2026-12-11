@@ -182,3 +182,24 @@ def test_report_checkpoint_update_refuses_symlink_destination(tmp_path):
             replace_existing=True,
         )
     assert target.read_text(encoding="utf-8") == "do not overwrite"
+
+
+def test_report_rejects_contradictory_terminal_and_in_progress_states(tmp_path):
+    completed = _completed_report()
+    completed["reviewer"]["status"] = "pending"
+    with pytest.raises(CollaborationReportError, match="contradiz"):
+        save_collaboration_report(completed, directory=tmp_path)
+
+    in_progress = new_collaboration_report("gemini", "groq", 64)
+    in_progress["finished_at"] = utc_timestamp()
+    with pytest.raises(CollaborationReportError, match="em andamento"):
+        save_collaboration_report(in_progress, directory=tmp_path / "in-progress")
+
+    failed = _completed_report()
+    failed["status"] = "reviewer_failed"
+    failed["failure_stage"] = "reviewer"
+    failed["failure_type"] = "ProviderError"
+    failed["reviewer"]["status"] = "failed"
+    failed["primary"]["status"] = "failed"
+    with pytest.raises(CollaborationReportError, match="contradiz"):
+        save_collaboration_report(failed, directory=tmp_path / "failed")
