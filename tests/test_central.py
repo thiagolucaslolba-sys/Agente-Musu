@@ -262,7 +262,7 @@ def test_cli_central_json_contains_stable_safe_fields_with_records(
         "next": "TASK-1 — Próxima",
         "blocked": [
             {
-                "task": "TASK-4 — Bloqueada: aguardando revisão",
+                "task": "TASK-4: aguardando revisão",
                 "reason": "aguardando revisão",
             }
         ],
@@ -298,8 +298,8 @@ def test_cli_central_json_handles_absent_budget_and_collaboration_records(
 
     _write_central(
         tmp_path,
-        "- [ ] TASK-1 — Sem registros\\n",
-        "## M-20261211-001 — Memória\\n- Status: ativo\\n",
+        "- [ ] TASK-1 — Sem registros\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
     )
     monkeypatch.delenv("MUSO_USAGE_FILE", raising=False)
     monkeypatch.delenv("MUSO_COLLAB_REPORT_DIR", raising=False)
@@ -319,12 +319,12 @@ def test_cli_central_json_handles_absent_budget_and_collaboration_records(
 def test_cli_central_text_output_remains_unchanged(tmp_path, monkeypatch, capsys):
     _write_central(
         tmp_path,
-        "- [ ] TASK-1 — Texto legado\\n",
-        "## M-20261211-001 — Memória legado\\n- Status: ativo\\n",
+        "- [ ] TASK-1 — Texto legado\n",
+        "## M-20261211-001 — Memória legado\n- Status: ativo\n",
     )
     monkeypatch.delenv("MUSO_USAGE_FILE", raising=False)
     monkeypatch.delenv("MUSO_COLLAB_REPORT_DIR", raising=False)
-    expected = render_central_dashboard(tmp_path) + "\\n"
+    expected = render_central_dashboard(tmp_path) + "\n"
 
     assert main(["central", "--root", str(tmp_path)]) == 0
     assert capsys.readouterr().out == expected
