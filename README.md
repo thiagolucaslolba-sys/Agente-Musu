@@ -117,7 +117,7 @@ O painel mostra:
 - **Geração:** as saídas texto, JSON (`generated_at`) e HTML exibem o instante de geração em UTC no formato ISO 8601; o JSON mantém `schema_version` e os campos existentes. O relógio é injetável nos renderizadores para testes offline determinísticos.
 - **Fila local do CLI:** contagens, próxima tarefa e bloqueios de `data/queue.json` (ou do caminho definido por `MUSO_QUEUE_FILE`). É um estado auxiliar e permanece separado da fila oficial; não substitui nem altera `CENTRAL/QUEUE.md`.
 - **Memória:** título do registro mais recente de `CENTRAL/MEMORY.md` e os campos seguros de status, bloqueios e próximo passo.
-- **Orçamento:** data UTC, limites e contadores locais de chamadas/tokens. É uma leitura do ledger local, não um extrato oficial de faturamento.
+- **Orçamento:** data UTC, limites e contadores locais de chamadas/tokens, além do percentual de uso diário de chamadas, tokens de entrada e tokens de saída em texto, JSON (budget.usage_percent) e HTML. Limite zero é exibido como não disponível (n/d), sem divisão por zero. É uma leitura do ledger local, não um extrato oficial de faturamento.
 - **Última colaboração:** ID, data, provedores/etapas e contagens de tokens do relatório persistido mais recente. O painel mostra apenas metadados; não exibe prompts, respostas ou conteúdo da colaboração.
 
 ### Formatos e exemplos
