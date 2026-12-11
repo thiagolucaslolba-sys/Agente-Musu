@@ -216,6 +216,6 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Objetivo: provar o fluxo ponta a ponta com provedores falsos, orçamento local e relatório persistido sem prompts ou saídas
 - Decisão: preservar QUEUE.md como fila oficial e expor a fila JSON auxiliar separadamente em local_queue; nenhuma chamada real, executor, sandbox ou despacho
 - Status: em validação; PR #33 aberta; merge não autorizado
-- Evidências: base 494cb360dc5a41ca5bae2770b510bbd00a890b83; implementação 7c6859262af98653cc6d3e284b2033cbd646959b; src/muso/central.py; tests/test_workflow_e2e_offline.py; CENTRAL/QUEUE.md; teste usa somente provedores falsos e não ativa --save-content; Tests #227 / run 48844144304 success no head inicial do código; CI final da PR #33 pendente
+- Evidências: base 494cb360dc5a41ca5bae2770b510bbd00a890b83; implementação 7c6859262af98653cc6d3e284b2033cbd646959b; src/muso/central.py; tests/test_workflow_e2e_offline.py; CENTRAL/QUEUE.md; teste usa somente provedores falsos e não ativa --save-content; Tests #227 / run 48844144304 success no head inicial do código; Tests #232 / run 48844376738 success no head b62a3b34418597704ce0bfc64e01dbe600627a22
 - Bloqueios: revisão de Thiago e CI verde no head final; sem autorização de merge nesta etapa
 - Próximo passo: aguardar revisão de Thiago; integrar somente após AUTHORIZE_MERGE específico sob D-019 para PR/head/base/método exatos
