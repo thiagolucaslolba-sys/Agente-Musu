@@ -430,7 +430,17 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Ciclo/Tarefa: Governança / commits diretos após PR #74.
 - Objetivo: Registrar 3c0813a e 8a852f3 gravados em main sem PR, revisão ou AUTHORIZE_MERGE específico.
 - Decisão: Reconhecer violação; preservar histórico, sem reset/rebase destrutivo/force-push; reforçar resposta PR-only no CHANGE_REVIEW_GATE.
-- Status: Regularização documental pela PR #75, aguardando revisão e autorização específica; não integrada.
+- Status: Regularizada pela PR #75, integrada por squash após revisão e autorização específica de Thiago; merge SHA `d066533c8451f94dfa545e357830535d9100f10e`. Histórico dos pushes diretos preservado.
 - Evidências: 3c0813a alterou 1 linha em QUEUE; 8a852f3 alterou 1 linha em MEMORY; push CI #383/run 48887223460 e #384/run 48887230878 success (não autorizam merge); LOG contém SHAs, pais, horários e diffs.
-- Bloqueios: Não mergear PR #75 sem AUTHORIZE_MERGE específico; HOLD nas demais tarefas.
-- Próximo passo: Thiago revisar PR #75; manter HOLD até fechamento autorizado.
+- Bloqueios: nenhum pendente para o incidente documentado.
+- Próximo passo: manter PR-only; não reescrever histórico.
+
+## M-20261211-032 — Fechamento TASK-20261211-031
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-031 / Command Center.
+- Objetivo: Fechar atualização operacional documental.
+- Decisão: PR #76 squash; QUEUE [x].
+- Status: Concluída; CI pós-merge success.
+- Evidências: head 372bfd5d19c34907329a5a3e69074338d18c5ad4/base d066533c8451f94dfa545e357830535d9100f10e; diff 2 (+21/-0); #388/run 48888890182 success (194); merge 260229ff89bfd3ef8fe6abaf7fd2206f9282eb84; #389/run 48889144761 push/success (194).
+- Bloqueios: nenhum.
+- Próximo passo: seguir fila/PR-only. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
