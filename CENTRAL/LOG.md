@@ -416,4 +416,8 @@
 - Segurança: nenhuma rede, JavaScript, execução de código, chamada a provedor ou despacho; sem alterações de credenciais ou billing.
 - Testes offline em diretório temporário: arquivo criado com HTML esperado e diretórios pais criados; erro de escrita tratado com stderr claro e exit 2. CI Tests #272 / run 48856696752 completed/success no head `9f93ab864db10df1f73e22e161a9424e56b441b3`, 157 testes.
 - PR #43 aberta: head `9f93ab864db10df1f73e22e161a9424e56b441b3`; base `cf9c048287f6830c8a20dbde0ff7fef8d4ea33c2`; diff 5 arquivos, +89/-1; `mergeable=true`.
-- Status: em revisão; nenhum merge executado. Aguardar revisão de Thiago e AUTHORIZE_MERGE específico para PR #43, head, base e método exatos. Atribuição canônica para eventual autorização de merge: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+- Revalidação imediata antes do merge: PR #43 aberta, head/base exatos, `mergeable=true`, compare 13 ahead/0 behind; Tests #273 / run 48856825715 completed/success no head exato, job `tests` e etapa `Run tests` success.
+- Autorização específica de Thiago executada por squash com `expected_head_sha=d251f1114faa9ca052801806e08530caf65f3b0e`; GitHub confirmou `merged=true`. Merge SHA: `3edbdea12bc74a0b18b3e5bbf5da732d68a596f6`; `main` confirmado nesse SHA.
+- CI pós-merge: Tests #274 / run 48856991209, evento push, completed/success no merge SHA; job `tests` e etapa `Run tests` success, 157 testes.
+- TASK-20261211-015 concluída; fila oficial alterada de [~] para [x], registro M-20261211-015 atualizado. Fechamento documental seguirá em PR separada e não será integrada sem novo AUTHORIZE_MERGE específico.
+- Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
