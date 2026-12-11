@@ -1326,7 +1326,7 @@ def test_central_html_includes_dark_theme_rules_and_preserves_health_colors(tmp_
 
     output = render_central_html(tmp_path)
 
-    assert "@media(prefers-color-scheme:dark)" in output
+    assert "@media (prefers-color-scheme: dark)" in output
     assert "--page-bg:#111827" in output
     assert "--text:#f3f4f6" in output
     assert "--muted:#cbd5e1" in output
