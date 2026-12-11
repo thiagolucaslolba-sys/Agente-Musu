@@ -9,9 +9,11 @@ Construir um agente pequeno que evolui por etapas verificáveis: recebe uma tare
 ## Central de comando
 
 - [Painel e regras operacionais](CENTRAL/COMMAND_CENTER.md)
-- [Fila oficial de trabalho](CENTRAL/QUEUE.md)
+- [Fila local do Muso](CENTRAL/QUEUE.md)
 - [Protocolo da Central de Comunicação IA](CENTRAL/COMMUNICATION_PROTOCOL.md)
 - [Registro de decisões](CENTRAL/DECISIONS.md)
+- [Envelope de eventos v1.2 (proposta)](CENTRAL/COMMUNICATIONS_EVENT_ENVELOPE_V1_2.schema.json)
+- [Plano da PoC offline (proposta)](CENTRAL/OFFLINE_EVENT_POC_PLAN.md)
 - [Memória operacional e evidências por ciclo](CENTRAL/MEMORY.md)
 - [Avaliação de provedores gratuitos](CENTRAL/PROVIDERS.md)
 - [Configuração segura do Groq](CENTRAL/GROQ_SETUP.md)
@@ -19,7 +21,7 @@ Construir um agente pequeno que evolui por etapas verificáveis: recebe uma tare
 
 ## Como o trabalho avança
 
-1. A fila em `CENTRAL/QUEUE.md` define o próximo trabalho.
+1. Linear é a fonte canônica de tarefas globais/cross-agent; `CENTRAL/QUEUE.md` contém apenas tarefas exclusivas do repositório Muso.
 2. A central escolhe apenas uma tarefa pequena por ciclo.
 3. Toda mudança precisa de teste e evidência.
 4. O GitHub Actions executa os testes automaticamente em cada push e pull request.
@@ -122,8 +124,8 @@ O comando `muso central` apresenta um resumo local do estado operacional do proj
 O painel mostra:
 
 - **Versão do Muso:** versão do pacote lida diretamente da fonte única `src/muso/_version.py`; exibida em texto, JSON (`version`) e HTML, sem alterar `schema_version`.
-- **Fila oficial:** contagens por estado, próxima tarefa pendente desbloqueada e tarefas bloqueadas, lidas de `CENTRAL/QUEUE.md`.
-- **Últimas tarefas concluídas:** até N identificadores e títulos curtos da fila oficial, preservando a ordem em que aparecem em `CENTRAL/QUEUE.md`. `--recent N` controla a quantidade em texto, JSON (`recent_completed`) e HTML; o padrão é 5 e a faixa válida é de 0 a 20. O valor 0 oculta a lista e 20 permite exibir até vinte tarefas. O painel não reproduz anotações/evidências completas e mantém escape HTML.
+- **Fila local oficial do Muso:** contagens por estado, próxima tarefa local pendente desbloqueada e bloqueios, lidos de `CENTRAL/QUEUE.md`.
+- **Últimas tarefas concluídas:** até N identificadores e títulos curtos das tarefas locais concluídas, preservando a ordem em que aparecem em `CENTRAL/QUEUE.md`. `--recent N` controla a quantidade em texto, JSON (`recent_completed`) e HTML; o padrão é 5 e a faixa válida é de 0 a 20. O valor 0 oculta a lista e 20 permite exibir até vinte tarefas. O painel não reproduz anotações/evidências completas e mantém escape HTML.
 - **Geração:** as saídas texto, JSON (`generated_at`) e HTML exibem o instante de geração em UTC no formato ISO 8601; o JSON mantém `schema_version` e os campos existentes. O relógio é injetável nos renderizadores para testes offline determinísticos.
 - **Fila local do CLI:** contagens, próxima tarefa e bloqueios de `data/queue.json` (ou do caminho definido por `MUSO_QUEUE_FILE`). É um estado auxiliar e permanece separado da fila oficial; não substitui nem altera `CENTRAL/QUEUE.md`.
 - **Memória:** título do registro mais recente de `CENTRAL/MEMORY.md` e os campos seguros de status, bloqueios e próximo passo.
@@ -165,7 +167,7 @@ A saída padrão em texto também apresenta, no topo, o estado `healthy`, `warni
 
 ### Verificação rápida de saúde — muso central --check
 
-O modo --check consulta somente a fila oficial CENTRAL/QUEUE.md e o ledger local de orçamento. Imprime um resumo curto e retorna código 0 quando não há tarefas [!] bloqueadas e os limites diários permanecem abaixo de 100%. Ao atingir 80% ou mais (e permanecer abaixo de 100%) em chamadas, tokens de entrada ou tokens de saída, informa um aviso sem bloquear (exit 0). Retorna código 1 quando existe tarefa bloqueada ou qualquer limite diário chega a 100% ou mais. Arquivos ausentes ou inválidos geram erro de leitura e código 2.
+O modo --check consulta somente a fila local oficial CENTRAL/QUEUE.md e o ledger local de orçamento. Imprime um resumo curto e retorna código 0 quando não há tarefas [!] bloqueadas e os limites diários permanecem abaixo de 100%. Ao atingir 80% ou mais (e permanecer abaixo de 100%) em chamadas, tokens de entrada ou tokens de saída, informa um aviso sem bloquear (exit 0). Retorna código 1 quando existe tarefa bloqueada ou qualquer limite diário chega a 100% ou mais. Arquivos ausentes ou inválidos geram erro de leitura e código 2.
 
 ```bash
 PYTHONPATH=src python -m muso central --check
@@ -176,7 +178,7 @@ Com --json, o painel sempre inclui o campo health, com ok, status (healthy, warn
 
 ## Trabalhar pelo celular
 
-Abra a [Central de comando (Issue #2)](https://github.com/thiagolucaslolba-sys/Agente-Musu/issues/2) para ter um ponto de entrada. Crie uma Issue usando o formulário **Nova tarefa para o Muso** para registrar solicitações; essas Issues são apenas uma entrada de solicitações e não são consultadas automaticamente pelo código do repositório. Este repositório não consulta Issues uma vez por hora nem avança a fila por conta própria. O workflow Tests é acionado por `push`, `pull_request` e `workflow_dispatch`, não por `schedule`. Qualquer automação agendada do ChatGPT ou de outra plataforma é externa ao repositório; sua existência, agenda e escopo devem ser verificados na plataforma que a administra. Consulte a [fila oficial](CENTRAL/QUEUE.md) e a aba **Actions** para acompanhar os testes.
+Abra a [Central de comando (Issue #2)](https://github.com/thiagolucaslolba-sys/Agente-Musu/issues/2) para ter um ponto de entrada. Use o formulário **Nova tarefa para o Muso** somente para solicitações exclusivas do repositório Muso; tarefas globais/cross-agent têm uma única issue Linear como registro canônico. Issues GitHub não são consultadas automaticamente nem iniciam trabalho. O workflow Tests é acionado por `push`, `pull_request` e `workflow_dispatch`, não por `schedule`. Qualquer automação agendada do ChatGPT ou de outra plataforma é externa ao repositório; verifique sua agenda e escopo na plataforma correspondente. Consulte a [fila local do Muso](CENTRAL/QUEUE.md) e a aba **Actions** para acompanhar os testes.
 
 Repositório: https://github.com/thiagolucaslolba-sys/Agente-Musu
 
