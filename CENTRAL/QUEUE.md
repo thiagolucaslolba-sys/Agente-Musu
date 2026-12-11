@@ -7,7 +7,7 @@ Esta é a única fila operacional oficial do projeto. Uma tarefa pode ser inicia
 Estados:
 - `[ ]` pendente
 - `[~]` PR aberto/em validação; incluir o número do PR
-- `[x]` concluída somente após integração autorizada conforme D-019, CI verde no commit de merge e evidência registrada em MEMORY.md
+- `[x]` concluída somente após integração autorizada conforme D-018 e D-019, CI verde no commit de merge e evidência registrada em MEMORY.md
 - `[!]` bloqueada; explicar o motivo
 
 
@@ -52,13 +52,13 @@ Estados:
 
 ## Critérios para marcar uma tarefa como concluída
 
-1. O diff recebeu revisão independente sem bloqueadores no head exato e, quando aplicável, `AUTHORIZE_MERGE` específico do Muse conforme D-019; ações fora da delegação continuam exigindo Thiago.
-2. O PR foi integrado pelo fluxo autorizado de D-019; commits apenas em branch ou PR aberto continuam em validação (`[~]`).
+1. O diff recebeu revisão independente sem bloqueadores no head exato e, quando aplicável, `AUTHORIZE_MERGE` específico do Muse conforme D-018 e D-019; ações fora da delegação continuam exigindo Thiago.
+2. O PR foi integrado pelo fluxo autorizado de D-018 e D-019; commits apenas em branch ou PR aberto continuam em validação (`[~]`).
 3. O workflow `Tests` passou no commit de merge que está na `main`; registrar SHA do commit de merge, número da run e resultado em `CENTRAL/MEMORY.md`.
 4. A evidência identifica os arquivos/testes relevantes e não reutiliza CI de um head anterior.
 5. Não houve gasto nem ampliação de permissões não autorizada.
 
-Esta regra é prospectiva. Itens `[x]` históricos preservam o status e as evidências aceitos na época; não os reclassificar retroativamente sem auditoria específica. A exclusividade histórica de merge humano em D-015 foi substituída pela delegação limitada e revogável de D-019; a exigência de PR e a proibição de push direto em `main` permanecem.
+Esta regra é prospectiva. Itens `[x]` históricos preservam o status e as evidências aceitos na época; não os reclassificar retroativamente sem auditoria específica. A exclusividade histórica de merge humano em D-015 foi substituída pela delegação limitada e revogável de D-018, operacionalizada pelo gate de D-019; a exigência de PR e a proibição de push direto em `main` permanecem.
 
 Não apagar itens concluídos. Registrar novas tarefas no final.
 
@@ -67,3 +67,8 @@ Não apagar itens concluídos. Registrar novas tarefas no final.
 
 - [x] [TASK-20261210-001] Estabelecer protocolo da Central de Comunicação IA — PR #12 integrado em `39c9ab5528804e8dbc0008db1f83a6c3cd8684f2`; Tests #129 / run `48658405197` passou no head e Tests #130 / run `48668805739` passou no commit de merge. Revisão independente do Muse PONTE-MUSE-20261210-002: sem bloqueadores. `CENTRAL/COMMUNICATION_PROTOCOL.md` define Gmail assíncrono, Issue #2 como painel, Issue #7 para Grok e `CENTRAL/QUEUE.md` como fila única; não há canal universal em tempo real.
 - [x] [TASK-20261210-003] Avaliar o e-mail sobre Grok Build / Cursor — pesquisa documental concluída. Cloud Agents não estão incluídos em Free/Plus e usam usage por modelo; GitHub connect exige admin do Grok Build e admin da organização. O Cursor GitHub App solicita acesso ao repo para clonar/criar branches, PRs (criar/comentar), Issues, checks/statuses, Actions/workflows e leitura de regras administrativas; não há modo read-only isolado documentado. Bugbot é usage-billed, sem cota gratuita garantida na documentação consultada. Decisão: não conectar no padrão R$ 0,00 nem conceder permissões administrativas. Fontes oficiais: https://docs.grok.com/build/agents-window/cloud-agent; https://docs.grok.com/build/agents-window/integrations/github; https://docs.grok.com/build/agents-window/cloud-agent/security-network; https://docs.grok.com/build/agents-window/bugbot; https://grok.com/help/security-and-privacy/privacy. E-mail: Gmail `1a260412b694f86e`.
+
+
+## Governança e delegação operacional
+
+- [~] [TASK-20261211-001] Separar a delegação limitada de merge (D-018) do gate técnico SHA-bound (D-019) e alinhar a cadência real dos agentes — PR #23 aberta para revisão independente. Escopo: `CENTRAL/COMMAND_CENTER.md`, `CENTRAL/COMMUNICATION_PROTOCOL.md`, `CENTRAL/DECISIONS.md` e esta fila. Critério de aceite: preservar PR obrigatória, proibição de push direto em main, limites não delegados e exigência de revisão/CI/autorização específica; registrar que a automação externa ChatGPT executa ciclos horários e que Muse/Grok são sessões sob demanda, sem afirmar 24/7.
