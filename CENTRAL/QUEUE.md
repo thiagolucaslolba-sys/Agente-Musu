@@ -62,6 +62,8 @@ Esta regra é prospectiva. Itens `[x]` históricos preservam o status e as evid�
 
 Não apagar itens concluídos. Registrar novas tarefas no final.
 
+- [~] [TASK-20261211-016] Documentar no README o painel central `muso central` (texto, `--json`, `--html`, `--html --output`, `--root`), os dados exibidos e os limites somente leitura/sem rede. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. PR documental aberta para revisão; manter em validação até revisão, CI no head exato e autorização específica de merge.
+
 
 ## Comunicação e coordenação
 
