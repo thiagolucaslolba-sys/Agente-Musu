@@ -72,3 +72,8 @@ Não apagar itens concluídos. Registrar novas tarefas no final.
 ## Command Center — primeiro incremento
 
 - [x] [TASK-20261211-003] Implementar primeiro incremento do Command Center (`muso central`) — PR #25 integrada por squash no commit `49c73b8eab3484c83f09684dc40e0cb40a862457`; head `0909b4a7c9963a1f159b8bfe6a6efaf08de95f1d`, base `3642090d88c41b98619c6d2f3504353125faf0ae`; revisão Muse `NO_BLOCKERS` e `AUTHORIZE_MERGE` específico do Muse sob delegação limitada D-019 de Thiago; Tests #200 / run `48836942411` success no head e Tests #201 / run `48837218743` success pós-merge na main. Diff: 4 arquivos, +219/-0; `src/muso/central.py`, integração em `src/muso/cli.py`, 5 testes offline em `tests/test_central.py` e este registro. Comando local somente leitura, `--root` configurável, sem rede/provedores/escrita/execução/despacho.
+
+
+## Command Center — segundo incremento
+
+- [~] [TASK-20261211-006] Estender `muso central` para exibir orçamento local diário e metadados do último relatório persistido de colaboração — PR #27 em validação. Somente leitura: chamadas, tokens de entrada estimados/reservados e saída reservada versus limites; ID/data/provedores/tokens por etapa do relatório, sem prompts, saídas ou conteúdo. Reutiliza `UsageBudget.snapshot()` e `load_collaboration_report()`; caminhos isoláveis por `--root` e configurações locais existentes. Sem rede, provedores, escrita, execução ou despacho. Testes offline cobrem presença e ausência de registros.
