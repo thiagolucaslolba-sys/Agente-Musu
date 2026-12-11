@@ -5,3 +5,6 @@
 
 # Local queue and privacy-preserving usage ledger
 data/*.json
+
+# Local collaboration reports (may contain opted-in provider outputs)
+data/collab-reports/
