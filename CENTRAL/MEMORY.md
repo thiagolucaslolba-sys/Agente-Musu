@@ -431,7 +431,7 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Objetivo: Commits diretos em QUEUE/MEMORY sem PR/revisão; SHAs/diffs no LOG.
 - Decisão: Preservar histórico; sem reescrita; reforçar CHANGE_REVIEW_GATE.
 - Status: Regularizado pela PR #75 squash autorizada; merge `d066533`.
-- Evidências: #383/48887223460 e #384/48887230878 success; CI não autoriza merge; LOG guarda pais/horários/diffs.
+- Evidências: #383/run 48887223460 e #384/run 48887230878 success; CI não autoriza merge; LOG guarda pais/horários/diffs.
 - Bloqueios: Nenhum.
 - Próximo passo: Manter PR-only.
 
