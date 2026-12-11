@@ -376,3 +376,13 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #63; head `85a6c1cb1c94ce39263f9480d580a80e6e5f3e45`; base `09949be99b69e429c0244735468b3c7c2c016846`; diff 5 arquivos (+153/-11); Tests #341 / run 48878978051 success no head exato (185 testes); merge SHA `95c27957e82de586ae4bf948e01e8f5afc83fb6e`; Tests #342 / run 48879184760 push/success pós-merge no merge SHA (185 testes)
 - Bloqueios: nenhum no escopo implementado
 - Próximo passo: aguardar revisão e novo `AUTHORIZE_MERGE` específico para a PR documental de fechamento; não integrar sem autorização própria
+
+## M-20261211-026 — TASK-20261211-026: percentual de uso do orçamento diário
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-026 / painel central com percentuais de uso do orçamento diário
+- Objetivo: mostrar percentual de uso diário de chamadas, tokens de entrada e tokens de saída nas saídas texto, JSON e HTML, mantendo somente leitura e `schema_version: 1`
+- Decisão: calcular cada percentual a partir dos totais efetivos e limites diários; limite positivo gera percentual arredondado a uma casa decimal; limite zero retorna `null` no JSON e `n/d (limite zero)` na apresentação, sem divisão por zero; HTML mantém compatibilidade com adaptadores que não fornecem `usage_percent`; README atualizado
+- Status: concluído e integrado pela PR #65 por squash após revisão Muse `NO_BLOCKERS` e autorização específica de Thiago. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
+- Evidências: PR #65; head `81f2007ce46fcc64173ebcc66083bd53dda7f7fc`; base `ecf549e1ab065db8f35bf34be3b755bb9486831d`; diff 4 arquivos (+103/-1); Tests #347 / run `48880107559` success no head exato (187 testes); merge SHA `495c048ed6725a7123c5000d3798b57f0b373990`; CI pós-merge Tests #348 / run `48880427861` evento `push`, completed/success no merge SHA (187 testes)
+- Bloqueios: nenhum no escopo implementado
+- Próximo passo: aguardar revisão e novo `AUTHORIZE_MERGE` específico para a PR documental de fechamento; não integrar sem autorização própria
