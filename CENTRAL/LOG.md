@@ -317,3 +317,4 @@
 - CI pós-merge: Tests #214 / run 48841365427, evento push, completed/success no SHA de merge; job tests e etapa Run tests success.
 - Testes offline: JSON parseável/schema/campos; registros presentes e ausentes; nenhum prompt/conteúdo exposto; arquivos preservados; saída textual legada idêntica.
 - Fila marcada [x] e memória M-20261211-008 registrada nesta PR documental separada. Esta PR documental altera somente CENTRAL/QUEUE.md, CENTRAL/MEMORY.md e CENTRAL/LOG.md; não foi e não será integrada sem nova revisão e AUTHORIZE_MERGE específico de Thiago.
+- Nota de validação documental: a primeira execução de CI desta PR apontou que M-20261211-008 continha um campo extra fora do schema canônico de memória. O registro foi ajustado para os oito campos aceitos antes da validação final; o resultado de CI da revisão corrigida será o critério de fechamento desta PR.
