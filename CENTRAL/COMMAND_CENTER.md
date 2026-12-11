@@ -95,7 +95,7 @@ Uma API gratuita ainda pode ter limites, restrições de privacidade ou exigir u
 - O orçamento é compartilhado entre Groq e Gemini, reseta por dia UTC e bloqueia chamadas quando a reserva ultrapassaria os tetos. Use uma invocação do CLI por vez.
 - A estimativa de tokens de entrada é aproximada; tokens informados pela API são guardados separadamente. A reserva de saída usa o máximo solicitado mesmo se o modelo responder com menos.
 - O comando `collab` chama no máximo dois provedores diferentes, somente quando ambos foram selecionados explicitamente. O revisor recebe a solicitação original e a resposta primária. Usar apenas dados sintéticos/públicos; nenhuma coordenação em segundo plano acontece.
-- O comando `collab` grava por padrão somente metadados do ciclo (ID, status por etapa, provedor/modelo, contagens e classe da falha), sem prompts, saídas ou mensagens de erro. `--save-content` é opt-in e armazena somente saídas; uma saída pode ecoar dados de entrada. `muso collab-report --id ID` é uma consulta local somente leitura, sem rede, provedores ou escrita no ledger.
+- O comando `collab` grava por padrão somente metadados do ciclo (ID, status por etapa, provedor/modelo, contagens e classe da falha), sem prompts, saídas ou mensagens de erro. Os checkpoints são gravados no início e após cada etapa; interrupções deixam o estado `in_progress` consultável. A criação é sem sobrescrita de ID; atualizações do mesmo arquivo são atômicas. `--save-content` é opt-in e armazena somente saídas; uma saída pode ecoar dados de entrada. `muso collab-report --id ID` é uma consulta local somente leitura, sem rede, provedores ou escrita no ledger.
 
 ## 7. Evidência e prestação de contas
 
