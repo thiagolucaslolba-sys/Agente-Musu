@@ -469,3 +469,15 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #82 head 0499ff385ec1de5e8d19cb3fb45f790bd81c7e9e; Tests #407 run 48894417376 success; merge a7793a5d85c9544e0f6dfb52bd021aeb8e3d2e7f; Tests #408 run 48894942285 success.
 - Bloqueios: Nenhum conhecido.
 - Próximo passo: Revisar PR #83; não integrar sem novo AUTHORIZE_MERGE específico.
+
+
+## M-20261211-036 — Fechamento TASK-20261211-035
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-035 / CSS de impressão do painel central.
+- Objetivo: CSS inline em `@media print`, fundo claro, sem sombras, quebras de página sensatas; sem JS/rede; teste offline e README.
+- Decisão: CSS autocontido; cabeçalhos/seções/listas com regras de paginação; impressão com margens e contraste claros.
+- Status: PR #84 integrada por squash após revisão Muse `NO_BLOCKERS` e autorização específica de Thiago; TASK-035 marcada [x] na QUEUE. Fechamento documental em PR separada.
+- Evidências: PR #84 head `cc4c5f7edcbb96f9de287edf7da3bf0fd415cff4`, base `e0a47b5c59264590ff3fff74d482e407c73021ad`, 4 arquivos (+45/-1); Tests #414/run `48895944878` pull_request/success (196 testes); merge SHA `285d08e9bc6fcb84951024ce55b13e9a8da271c8`; Tests #416/run `48896099752` push/success no merge SHA (196 testes).
+- Bloqueios: nenhum conhecido na implementação.
+- Próximo passo: revisão da PR documental de fechamento; não integrar sem novo `AUTHORIZE_MERGE` específico.
+- Atribuição: Executor ChatGPT; coordenação/revisão Muse; autorização de merge sob delegação limitada D-019 de Thiago.
