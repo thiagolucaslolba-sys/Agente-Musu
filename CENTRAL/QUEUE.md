@@ -53,7 +53,7 @@ Estados:
 ## Critérios para marcar uma tarefa como concluída
 
 1. O diff recebeu revisão independente sem bloqueadores no head exato e, quando aplicável, `AUTHORIZE_MERGE` específico do Muse conforme D-018 e D-019; ações fora da delegação continuam exigindo Thiago.
-2. O PR foi integrado pelo fluxo autorizado de D-019; commits apenas em branch ou PR aberto continuam em validação (`[~]`).
+2. O PR foi integrado pelo fluxo autorizado de D-018 e D-019; commits apenas em branch ou PR aberto continuam em validação (`[~]`).
 3. O workflow `Tests` passou no commit de merge que está na `main`; registrar SHA do commit de merge, número da run e resultado em `CENTRAL/MEMORY.md`.
 4. A evidência identifica os arquivos/testes relevantes e não reutiliza CI de um head anterior.
 5. Não houve gasto nem ampliação de permissões não autorizada.
