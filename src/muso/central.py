@@ -783,8 +783,8 @@ def render_central_html(
         ".health-healthy,.health-warning,.health-unhealthy{background:#fff!important}"
         ".progress-track{border:1px solid #888}.progress-fill{-webkit-print-color-adjust:exact;print-color-adjust:exact}"
         "a{color:#111;text-decoration:none}}}</style>\n</head>\n<body>\n"
-        "<a class=\\"skip-link\\" href=\\"#main-content\\">Pular para o conteúdo principal</a>"
-        \"<main id=\\\"main-content\\\" tabindex=\\\"-1\\\"><header><h1>Central do Agente Muso</h1>\"
+        '<a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>'
+        '<main id="main-content" tabindex="-1"><header><h1>Central do Agente Muso</h1>'
         f"<p><strong>Versão do Muso:</strong> {esc(payload['version'])}</p>"
         f"<p class=\"muted\">Gerado em (UTC): {esc(payload['generated_at'])} • somente leitura • sem conteúdo de prompts</p></header>"
         f"<section class=\"health health-{esc(health['status'])}\"><h2>Saúde da central</h2>"
