@@ -63,3 +63,8 @@ Limitações / custo confirmado:
 ```
 
 A fila oficial permanece exclusivamente `CENTRAL/QUEUE.md`. Este documento não cria fila paralela nem transforma o CLI em dispatcher. O histórico de D-015 é preservado; sua exclusividade de aprovação de merge foi substituída prospectivamente pela delegação limitada registrada em D-019.
+
+
+## 7. Resposta obrigatória a incidente PR-only
+
+Se qualquer commit aparecer em `main` sem PR e autorização aplicável, interromper imediatamente novas tarefas (HOLD), não tratar CI verde como autorização e não repetir a escrita direta. Preservar os commits e SHAs; não usar reset, rebase destrutivo, force-push nem apagar histórico. Registrar em `CENTRAL/LOG.md` e `CENTRAL/MEMORY.md` a sequência, autores/committer conforme GitHub, pais, arquivos/diff, ausência de PR/revisão/autorização e CI observado. Qualquer correção deve partir do SHA atual da `main`, em branch própria, por PR, com CI no head exato; aguardar revisão de Thiago e `AUTHORIZE_MERGE` específico para PR/head/base/método. A autorização anterior não se estende a commits de correção. Manter HOLD nas demais tarefas até o fechamento autorizado do incidente.

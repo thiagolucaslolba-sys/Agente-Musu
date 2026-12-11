@@ -345,42 +345,40 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Bloqueios: nenhum no escopo documental
 - Próximo passo: manter o Command Center alinhado ao comportamento efetivamente implementado; novas capacidades exigem tarefa e evidência próprias.
 
-## M-20261211-023 — Painel central: tarefas concluídas recentes
+## M-20261211-023 — Painel: concluídas recentes
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-023 / painel central com tarefas concluídas recentes
-- Objetivo: Exibir até cinco tarefas concluídas da fila oficial em texto, JSON (recent_completed) e HTML, sem conteúdo privado e em modo somente leitura
-- Decisão: Selecionar as cinco tarefas mais recentes preservando a ordem da fila; retornar todas quando houver menos de cinco e lista vazia quando não houver concluídas; limitar a identificador/título curto e manter escape HTML
-- Status: concluído e integrado pela PR #59 após revisão Muse NO_BLOCKERS e autorização específica de Thiago
-- Evidências: PR #59; head 1804cd72e96e3d46b0cde5c5f2127978c6512efc; base 56548f7b1051bf813086eae5ad4cadae3d4ebc63; Tests #326, run 48875652878, success no head exato (179 testes); squash merge fbaa30bd49fc52c1dffdfb0a2664dd6381c9214f; Tests #327, run 48875996467, push/success pós-merge no merge SHA
-- Bloqueios: nenhum no escopo da entrega
-- Próximo passo: somente novas tarefas autorizadas; ações reservadas continuam com Thiago
+- Ciclo/Tarefa: TASK-023 / recentes concluídas no painel.
+- Objetivo: Até 5 concluídas da fila em texto, JSON (recent_completed) e HTML; sem dados privados, somente leitura.
+- Decisão: Preservar ordem da fila; retornar menos de 5 ou lista vazia; limitar a ID/título curto; escape HTML.
+- Status: PR #59 squash após NO_BLOCKERS e autorização de Thiago.
+- Evidências: head 1804cd72e96e3d46b0cde5c5f2127978c6512efc/base 56548f7b1051bf813086eae5ad4cadae3d4ebc63; #326/run 48875652878 success (179); merge fbaa30bd49fc52c1dffdfb0a2664dd6381c9214f; #327/run 48875996467 push/success pós-merge. LOG.
+- Bloqueios: nenhum.
+- Próximo passo: novas tarefas autorizadas; ações reservadas com Thiago.
 
-
-## M-20261211-024 — TASK-20261211-024: timestamp UTC no painel central
+## M-20261211-024 — TASK-024: timestamp UTC
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-024 / incluir data/hora de geração UTC ISO nas saídas texto, JSON e HTML do painel central
-- Objetivo: expor o instante de geração no texto, JSON (`generated_at`) e HTML, com relógio injetável, preservando `schema_version: 1` e os campos existentes
-- Decisão: relógio injetável nos três renderizadores; timestamps normalizados para UTC com sufixo Z; HTML exibe o mesmo valor do JSON e texto apresenta o instante no topo; testes offline determinísticos cobrem os três formatos, normalização de fuso e relógio sem timezone (interpretado como UTC); README atualizado
-- Status: implementação concluída e integrada pela PR #61 por squash após revisão Muse `NO_BLOCKERS` e autorização específica D-019 de Thiago; atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
-- Evidências: PR #61; head `fd4a2a0dff9df6000be491fd65896af7380de265`; base `ece1173660cf92a8b4bc16b198ee669d8d541712`; diff 4 arquivos (+87/-10); Tests #335 / run 48877360311 success no head exato (181 testes); merge SHA `f1f8f16a42dc40f37c8ed74405f600bf59f1b8e5`; CI pós-merge Tests #336 / run 48877895447 push/success no merge SHA (181 testes)
-- Bloqueios: nenhum no escopo implementado
-- Próximo passo: aguardar revisão e novo `AUTHORIZE_MERGE` específico para a PR documental #62, sem integrar antes da autorização
+- Ciclo/Tarefa: TASK-024 / timestamp de geração no painel central.
+- Objetivo: generated_at em texto/JSON/HTML; relógio injetável; schema_version 1 e campos existentes preservados.
+- Decisão: Normalizar para UTC/Z; HTML igual ao JSON; texto no topo; testes offline de formatos/fuso/relógio sem timezone; README.
+- Status: PR #61 squash após NO_BLOCKERS e autorização D-019 de Thiago.
+- Evidências: head fd4a2a0dff9df6000be491fd65896af7380de265/base ece1173660cf92a8b4bc16b198ee669d8d541712; 4 arquivos (+87/-10); #335/run 48877360311 success (181); merge f1f8f16a42dc40f37c8ed74405f600bf59f1b8e5; pós #336/run 48877895447 push/success (181). LOG.
+- Bloqueios: nenhum.
+- Próximo passo: PR documental #62 exigia autorização própria; não integrar sem ela.
 
-
-## M-20261211-025 — TASK-20261211-025: limite configurável de tarefas recentes
+## M-20261211-025 — TASK-025: limite de recentes
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-025 / adicionar `muso central --recent N`
-- Objetivo: controlar quantas tarefas concluídas recentes aparecem no painel central, com padrão 5 e faixa inclusiva de 0 a 20, nas saídas texto, JSON e HTML
-- Decisão: implementar `--recent N` como opção somente leitura; 0 oculta a lista, 20 permite até vinte itens e valores inválidos são rejeitados com mensagem clara e código 2; `schema_version` e campos existentes preservados; README atualizado; testes offline determinísticos cobrem os três formatos, padrão, limites, erro e ausência de mutações
-- Status: concluído e integrado pela PR #63 por squash após revisão Muse `NO_BLOCKERS` e autorização específica de Thiago. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
-- Evidências: PR #63; head `85a6c1cb1c94ce39263f9480d580a80e6e5f3e45`; base `09949be99b69e429c0244735468b3c7c2c016846`; diff 5 arquivos (+153/-11); Tests #341 / run 48878978051 success no head exato (185 testes); merge SHA `95c27957e82de586ae4bf948e01e8f5afc83fb6e`; Tests #342 / run 48879184760 push/success pós-merge no merge SHA (185 testes)
-- Bloqueios: nenhum no escopo implementado
-- Próximo passo: aguardar revisão e novo `AUTHORIZE_MERGE` específico para a PR documental de fechamento; não integrar sem autorização própria
+- Ciclo/Tarefa: TASK-025 / opção muso central --recent N.
+- Objetivo: Padrão 5, faixa 0–20, nas saídas texto/JSON/HTML.
+- Decisão: Somente leitura; 0 oculta, 20 permite até 20; inválidos geram mensagem/código 2; schema/campos preservados; testes offline de formatos, padrão, limites, erro e ausência de mutação; README.
+- Status: PR #63 squash após NO_BLOCKERS e autorização D-019 de Thiago.
+- Evidências: head 85a6c1cb1c94ce39263f9480d580a80e6e5f3e45/base 09949be99b69e429c0244735468b3c7c2c016846; 5 arquivos (+153/-11); #341/run 48878978051 success (185); merge 95c27957e82de586ae4bf948e01e8f5afc83fb6e; pós #342/run 48879184760 push/success (185). LOG.
+- Bloqueios: nenhum.
+- Próximo passo: PR documental de fechamento exige autorização própria.
 
 ## M-20261211-026 — Percentuais de orçamento
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-026 / percentuais chamadas/tokens.
-- Objetivo: Exibir percentuais em texto, JSON e HTML; schema preservado.
+- Ciclo/Tarefa: TASK-026 / percentuais de chamadas e tokens.
+- Objetivo: Exibir percentuais nas saídas texto, JSON e HTML, preservando schema.
 - Decisão: Somente leitura; limite zero null/n/d; sem divisão por zero; README atualizado.
 - Status: PR #65 squash após NO_BLOCKERS e autorização D-019 de Thiago.
 - Evidências: head 81f2007/base ecf549e; +103/-1; #347/run 48880107559 e pós #348/run 48880427861 success (187); merge 495c048. LOG.
@@ -389,19 +387,19 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 
 ## M-20261211-027 — Barras acessíveis HTML
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-027 / barras do orçamento HTML.
-- Objetivo: Barras via usage_percent, largura 0–100 e ARIA.
-- Decisão: Texto/aria-valuetext reais; largura/aria-valuenow limitados; limite zero indeterminado; CSS, sem JS/externos.
+- Ciclo/Tarefa: TASK-027 / barras de orçamento HTML.
+- Objetivo: Barras para chamadas/tokens via usage_percent, com largura 0–100 e ARIA.
+- Decisão: Percentual real em texto/aria-valuetext; largura/aria-valuenow limitados; limite zero indeterminado; CSS inline, sem JS/externos; testes 0/80/100/>100/zero.
 - Status: PR #67 squash após NO_BLOCKERS e autorização D-019.
-- Evidências: head 3c5287c/base 9e4a7a6; +98/-6; #352/run 48881574938 e pós #353/run 48881769197 success (188); merge 501ec73. LOG.
-- Bloqueios: nenhum na implementação; fechamento documental #68 pendente naquele ciclo.
+- Evidências: head 3c5287c/base 9e4a7a6; +98/-6; #352/run 48881574938 e pós #353/run 48881769197 success (188); merge 501ec73. LOG; fechamento documental #68 pendente naquele ciclo.
+- Bloqueios: nenhum na implementação.
 - Próximo passo: novas ordens de Thiago.
 
 ## M-20261211-028 — Cores semânticas
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-028 / cores de saúde e orçamento.
-- Objetivo: healthy/warning/unhealthy distinguíveis, texto e acessibilidade preservados.
-- Decisão: Cores por estado/faixa; limite zero neutro; ARIA, CSS, sem JS/externos; README.
+- Objetivo: Distinguir healthy/warning/unhealthy e faixas de orçamento.
+- Decisão: <80% verde, 80–<100% amarelo, >=100% vermelho; zero neutro; texto/ARIA preservados; CSS inline, sem JS/externos; testes dos estados.
 - Status: PR #69 squash após NO_BLOCKERS e autorização D-019.
 - Evidências: head 2d51908/base 973a886; +41/-5; #359/run 48882902063 e pós #360/run 48883180790 success (189); merge 632199c. LOG.
 - Bloqueios: nenhum.
@@ -409,9 +407,9 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 
 ## M-20261211-029 — Tema escuro
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-029 / tema escuro automático no painel HTML.
-- Objetivo: Adaptar preferência do sistema sem perder contraste/cores semânticas.
-- Decisão: prefers-color-scheme: dark; textos, superfícies, bordas e barras adaptados; cores semânticas preservadas; CSS, sem JS/externos; teste/README.
+- Ciclo/Tarefa: TASK-029 / tema escuro automático do painel HTML.
+- Objetivo: Seguir prefers-color-scheme sem perder contraste ou cores semânticas.
+- Decisão: Adaptar textos, superfícies, bordas e barras; preservar cores semânticas; CSS inline, sem JS/externos; teste e README.
 - Status: PR #71 squash após NO_BLOCKERS e autorização D-019.
 - Evidências: head ac5a93a/base df5ab2d; +59/-11; #372/run 48884602594 success (190); merge 75205ec; pós #373/run 48884864797 success (193). LOG.
 - Bloqueios: nenhum.
@@ -423,6 +421,16 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Objetivo: Melhorar telas estreitas sem alterar texto/JSON, temas ou cores.
 - Decisão: viewport; CSS inline/media até 600 px; box sizing, minmax(0,1fr), min-width:0, overflow-x:clip, quebra de conteúdo; tipografia/espaçamento/barras ajustados; temas, saúde, orçamento e ARIA preservados; sem JS/externos; README.
 - Status: PR #73 squash após NO_BLOCKERS e autorização D-019 de Thiago.
-- Evidências: head e595b337bebcd0be90e17e37f9b46d77ae2ce5c0/base 72a93e08855c21ac3067842e7788992c019d0852; 4 arquivos (+49/-5); #379/run 48886225195 success (194); merge 0d3cc5b050e3f040f3bd6f424c4a4be61a5daca0; pós #380/run 48886489572 push/success (194).
+- Evidências: head e595b337bebcd0be90e17e37f9b46d77ae2ce5c0/base 72a93e08855c21ac3067842e7788992c019d0852; 4 arquivos (+49/-5); #379/run 48886225195 success (194); merge 0d3cc5b050e3f040f3bd6f424c4a4be61a5daca0; pós #380/run 48886489572 push/success (194); PR #74 documental squash, merge b1633e8c29c8207050be63178674106dc754906f, pós #382/run 48887117487 push/success (194).
 - Bloqueios: nenhum no escopo.
-- Próximo passo: novas ordens; PR documental #74 integrada por squash; merge SHA b1633e8c29c8207050be63178674106dc754906f; CI pós-merge Tests #382/run 48887117487 push/success (194 testes).
+- Próximo passo: novas ordens; PR #74 integrada, sem pendência de autorização.
+
+## M-20261211-031 — Incidente PR-only: commits diretos em main
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: Governança / commits diretos após PR #74.
+- Objetivo: Registrar 3c0813a e 8a852f3 gravados em main sem PR, revisão ou AUTHORIZE_MERGE específico.
+- Decisão: Reconhecer violação; preservar histórico, sem reset/rebase destrutivo/force-push; reforçar resposta PR-only no CHANGE_REVIEW_GATE.
+- Status: Regularização documental pela PR #75, aguardando revisão e autorização específica; não integrada.
+- Evidências: 3c0813a alterou 1 linha em QUEUE; 8a852f3 alterou 1 linha em MEMORY; push CI #383/run 48887223460 e #384/run 48887230878 success (não autorizam merge); LOG contém SHAs, pais, horários e diffs.
+- Bloqueios: Não mergear PR #75 sem AUTHORIZE_MERGE específico; HOLD nas demais tarefas.
+- Próximo passo: Thiago revisar PR #75; manter HOLD até fechamento autorizado.
