@@ -464,6 +464,9 @@ def test_cli_central_html_is_self_contained_and_valid_basic_html(
     assert "Fila local do CLI" in output
     assert "Último registro de memória" in output
     assert "Orçamento local" in output
+    assert "Limite de saída por chamada" in output
+    assert "Entrada estimada/reservada" in output
+    assert "Saída reservada (reportada)" in output
     assert "Última colaboração" in output
     assert "Arquivo ausente" in output
 
