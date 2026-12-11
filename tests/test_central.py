@@ -1479,8 +1479,8 @@ def test_central_html_has_keyboard_accessible_skip_link_without_scripts_or_netwo
 
     _write_central(
         tmp_path,
-        "- [ ] TASK-SKIP — Link de salto\\n",
-        "## M-20261211-001 — Memória\\n- Status: ativo\\n",
+        "- [ ] TASK-SKIP — Link de salto\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
     )
     monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
     monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
