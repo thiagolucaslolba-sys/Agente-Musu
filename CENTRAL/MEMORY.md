@@ -428,39 +428,36 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 ## M-20261211-031 — Incidente PR-only
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: Incidente pós-PR #74.
-- Objetivo: Registrar commits diretos fora do fluxo PR.
+- Objetivo: Commits fora do fluxo PR.
 - Decisão: Preservar histórico; reforçar CHANGE_REVIEW_GATE.
-- Status: Regularizado pela PR #75; merge `d066533`.
-- Evidências: #383/run 48887223460 e #384/run 48887230878; detalhes no LOG.
+- Status: PR #75 regularizou; merge `d066533`.
+- Evidências: #383/run 48887223460; #384/run 48887230878.
 - Bloqueios: Nenhum.
-- Próximo passo: Manter PR-only.
-
+- Próximo passo: PR-only.
 ## M-20261211-032 — Fechamento TASK-031
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-031 / Command Center.
 - Objetivo: Fechamento documental.
 - Decisão: PR #76 squash autorizada; QUEUE [x].
 - Status: Concluída.
-- Evidências: head `372bfd5`/base `d066533`; +21/-0; #388/run 48888890182 success (194); merge `260229f`; #389/run 48889144761 push/success (194).
+- Evidências: +21/-0; #388/run 48888890182 success (194); merge `260229f`; #389/run 48889144761 push/success (194). LOG.
 - Bloqueios: Nenhum.
 - Próximo passo: PR-only.
-
 ## M-20261211-033 — Fechamento TASK-032
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-032 / versão CLI.
-- Objetivo: Adicionar `muso --version` e `-V`.
-- Decisão: `src/muso/_version.py` fonte única; metadados dinâmicos, testes offline e README.
+- Objetivo: `muso --version` e `-V`.
+- Decisão: `src/muso/_version.py` fonte única; metadados dinâmicos, testes offline, README.
 - Status: PR #78 integrada; QUEUE [x].
-- Evidências: head `d9f3c5f`/base `4c2c5ea`; +57/-1; #394/run 48890596283 success (197); merge `8fa05b5`; #395/run 48890892152 push/success (197).
+- Evidências: +57/-1; #394/run 48890596283 success (197); merge `8fa05b5`; #395/run 48890892152 push/success (197). LOG.
 - Bloqueios: Nenhum.
 - Próximo passo: PR-only.
-
 ## M-20261211-034 — Fechamento TASK-033
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-033 / versão no painel.
-- Objetivo: Exibir versão em texto, JSON e HTML.
-- Decisão: Fonte única `src/muso/_version.py`; JSON `version`, schema_version 1 preservado; README e testes offline.
-- Status: PR #80 integrada por squash; QUEUE [x].
-- Evidências: head `df87260c`/base `4f52046`; 4 arquivos (+41/-1); #403/run 48893005611 pull_request/success (195); merge `5ad4cad`; #404/run 48893314054 push/success (195).
+- Ciclo/Tarefa: TASK-20261211-033 / versão painel.
+- Objetivo: Versão em texto, JSON e HTML.
+- Decisão: `src/muso/_version.py` fonte única; JSON `version`, schema_version 1; README/testes offline.
+- Status: PR #80 integrada; QUEUE [x].
+- Evidências: +41/-1; #403/run 48893005611 PR; merge `5ad4cad`; #404/run 48893314054 push (195). LOG.
 - Bloqueios: Nenhum.
-- Próximo passo: PR-only; atribuição D-019 registrada no LOG.
+- Próximo passo: PR-only; D-019.
