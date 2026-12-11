@@ -202,3 +202,22 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - `main`: `fe3d37fb204b37be723e5e82208723816aaf61bf`; PR #56 integrada e CI pós-merge Tests #318 / run `48873714354` completed/success.
 - Suíte offline: 175 testes aprovados no estado integrado da funcionalidade do painel/health. Esta atualização é documental e não afirma que foram executados novos testes de produto.
 - Grok permanece fora da operação atual; não contatar nem atribuir tarefas.
+
+## Atualização operacional — 11/12/2026 (main d066533c8451)
+
+### Command Center — estado integrado verificado
+- O painel `muso central` oferece três representações locais: texto (padrão), JSON (`--json`) e HTML estático (`--html`). Mantém a separação entre fila oficial e fila local e opera somente em leitura.
+- Saúde: texto, JSON e HTML exibem `healthy`, `warning` ou `unhealthy`, com motivos/avisos. `--check` verifica fila e orçamento sem mutação; avisos começam em 80%, limites atingidos (>=100%) ou fila bloqueada produzem unhealthy/exit 1, erros de leitura exit 2.
+- Recentes: o painel mostra tarefas concluídas recentes; `--recent N` controla a quantidade (padrão 5, faixa 0–20) nas saídas texto, JSON e HTML.
+- Geração: data/hora UTC ISO é exibida nas saídas texto e HTML e no campo JSON `generated_at`; o relógio é injetável para testes determinísticos, mantendo `schema_version`.
+- Orçamento: percentuais de uso de chamadas, tokens de entrada e tokens de saída aparecem em texto, JSON e HTML. No HTML há barras com largura limitada a 0–100 e semântica ARIA; cores distinguem <80%, 80–<100% e >=100%.
+- Apresentação HTML: cores semânticas de saúde (healthy/verde, warning/amarelo, unhealthy/vermelho), suporte a tema escuro via `prefers-color-scheme` e layout responsivo móvel até 600 px. CSS inline; sem JavaScript ou recursos externos.
+- O HTML pode ser gravado por `--html --output CAMINHO`; `--html` sem `--output` continua emitindo em stdout. `--check` e todas as saídas permanecem somente leitura.
+- Limites: o painel não é serviço hospedado, não executa código, não chama provedores, não despacha agentes, não lê Gmail/Issues/GitHub por conta própria e não altera a fila oficial. O estado exibido depende dos arquivos locais disponíveis no ambiente que executa o CLI.
+
+### Governança e evidência
+- Incidente de commits diretos na main (`3c0813a9dd105b56406d1edb0776461ee98ad932` e `8a852f3e7eb6f03ff140138af4fbef1bdc1dbbea`) registrado em LOG/MEMORY e regularizado documentalmente pela PR #75, integrada por squash no merge SHA `d066533c8451f94dfa545e357830535d9100f10e`. O histórico foi preservado; a regularização não apaga nem reescreve os commits.
+- A regra PR-only foi reforçada em `CENTRAL/CHANGE_REVIEW_GATE.md`: toda alteração, inclusive documental, deve ocorrer em branch e PR; nunca fazer push direto em `main`. CI verde não substitui revisão nem autorização específica. Merge exige revisão independente, CI verde no head exato, revalidação imediata e `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- A suíte do repositório no estado-base integrado passou com 194 testes em Tests #387 / run `48888533485` (evento push, success) no merge SHA `d066533c8451f94dfa545e357830535d9100f10e`. Esta atualização é documental; não afirma que foram executados novos testes de produto.
+- Grok permanece fora da operação atual; não contatar nem atribuir tarefas.
+- A atribuição canônica de merge é: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. A autorização de uma tarefa não autoriza o merge da PR; aguardar revisão de Thiago e `AUTHORIZE_MERGE` específico para esta PR.
