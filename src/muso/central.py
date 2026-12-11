@@ -760,7 +760,7 @@ def render_central_html(
         "@media(prefers-color-scheme:dark){:root{--page-bg:#111827;--text:#f3f4f6;--muted:#cbd5e1;"
         "--surface:#1f2937;--surface-border:#4b5563;--track:#374151;--healthy-bg:#123326;--healthy-border:#4ade80;"
         "--warning-bg:#3b2f12;--warning-border:#facc15;--unhealthy-bg:#3b1d24;--unhealthy-border:#f87171;"
-        "--healthy-fill:#4ade80;--warning-fill:#facc15;--unhealthy-fill:#f87171;--unavailable-fill:#9ca3af}}</style>\\n</head>\\n<body>\\n"
+        "--healthy-fill:#4ade80;--warning-fill:#facc15;--unhealthy-fill:#f87171;--unavailable-fill:#9ca3af}}</style>\n</head>\n<body>\n"
         "<main><header><h1>Central do Agente Muso</h1>"
         f"<p class=\"muted\">Gerado em (UTC): {esc(payload['generated_at'])} • somente leitura • sem conteúdo de prompts</p></header>"
         f"<section class=\"health health-{esc(health['status'])}\"><h2>Saúde da central</h2>"
