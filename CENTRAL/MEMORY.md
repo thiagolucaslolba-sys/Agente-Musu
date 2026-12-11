@@ -139,7 +139,7 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Objetivo: enviar User-Agent estável e validar o cabeçalho offline, mantendo chamadas reais opt-in e desativadas por padrão
 - Decisão: integrar o patch mínimo em `src/muso/providers/groq.py` e o teste simulado em `tests/test_groq_provider.py`; registrar o reteste Windows como relato de Thiago/Muse, não como execução desta sessão
 - Status: concluído; PR #21 integrada por squash
-- Evidências: head PR `5b0323da92c5824a022c280e158916bf7981bee3`; Tests #176 run `48809176170` success; merge `bff5f41d6d762418541482d844cc034c520fe041`; Tests #177 run `48818416945` success pós-merge; reteste Windows relatado: HTTP 200, `CONEXAO_GROQ_OK`, 106 tokens de entrada/58 de saída
+- Evidências: head PR `5b0323da92c5824a022c280e158916bf7981bee3`; Tests #176 run 48809176170 success; merge `bff5f41d6d762418541482d844cc034c520fe041`; Tests #177 run 48818416945 success pós-merge; reteste Windows relatado: HTTP 200, `CONEXAO_GROQ_OK`, 106 tokens de entrada/58 de saída
 - Bloqueios: nenhum no escopo do adaptador; billing/cota não foi consultado, portanto custo financeiro não confirmado; o reteste local é relato externo e não foi reproduzido nesta sessão
 - Próximo passo: manter chamadas reais desativadas por padrão; colaboração multi-API continua bloqueada até confirmação do segundo provedor e autorização específica para dados sintéticos/públicos
 
@@ -149,7 +149,7 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Objetivo: exigir revisão do diff e autorização vinculada a PR, head, base e método antes de merge
 - Decisão: integrar o gate documental e alinhar COMMAND_CENTER, COMMUNICATION_PROTOCOL, DECISIONS e QUEUE à delegação limitada, específica e revogável de D-019; sem push direto em main
 - Status: concluído; PR #20 integrada por squash
-- Evidências: head PR `f804df75fabd02fc5294b66959a76d9c7bb70371`; base `bff5f41d6d762418541482d844cc034c520fe041`; Tests #184 run `48820738608` success; revisão independente Muse `NO_BLOCKERS` + `AUTHORIZE_MERGE` específico, sob delegação registrada por Thiago em 2026-12-11 13:01 -03; merge `454f6c6af6aa177ffd799a7108e6f70e9cafc509`; Tests #185 run `48821040571` success pós-merge
+- Evidências: head PR `f804df75fabd02fc5294b66959a76d9c7bb70371`; base `bff5f41d6d762418541482d844cc034c520fe041`; Tests #184 run 48820738608 success; revisão independente Muse `NO_BLOCKERS` + `AUTHORIZE_MERGE` específico, sob delegação registrada por Thiago em 2026-12-11 13:01 -03; merge `454f6c6af6aa177ffd799a7108e6f70e9cafc509`; Tests #185 run 48821040571 success pós-merge
 - Bloqueios: nenhum no escopo da entrega documental; autorização valeu somente para PR #20/head/base/método especificados e não constitui autorização genérica para futuras integrações
 - Próximo passo: aplicar o gate em mudanças futuras; revalidar head/base/diff/CI e obter autorização SHA-bound antes de qualquer merge
 
