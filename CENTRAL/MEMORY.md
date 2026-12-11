@@ -230,3 +230,14 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #35; base f0029a1984ec8c348cfeee2be7fd47fdf28f83b8; head 4daefe18a9e04d7a9c934417300c3d0b89ab9f34; diff final 5 arquivos, +138/-0; Tests #241 / run 48846941667 success no head exato (148 testes); squash merge d1fe26af55f840d5b5d1fdde447e6bcc2c0b6a94; Tests #242 / run 48847262864 push/success no commit de merge; revisão/autorizações: Muse emitiu `AUTHORIZE_MERGE` sob delegação limitada D-019 de Thiago
 - Bloqueios: nenhum no escopo concluído; a PR documental de fechamento aguarda revisão e novo AUTHORIZE_MERGE específico de Thiago
 - Próximo passo: manter o painel textual e os testes offline; não ampliar escopo, rede, escrita, execução ou despacho sem autorização específica.
+
+
+## M-20261211-012 — TASK-20261211-012: saída HTML estática do Command Center
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-012 / adicionar muso central --html
+- Objetivo: gerar painel HTML estático autocontido com fila oficial e local separadas, última memória, orçamento e metadados da colaboração sem prompts ou conteúdo
+- Decisão: CSS inline; sem JavaScript, rede ou recursos externos; escapar texto dinâmico com html.escape; somente leitura; preservar saídas textual e JSON
+- Status: concluído; PR #37 integrada por squash após revisão Muse NO_BLOCKERS e autorização de merge emitida pelo Muse sob delegação limitada D-019 de Thiago; Thiago também autorizou explicitamente PR #37, head/base e método squash
+- Evidências: PR #37; head e0e0172c3384eeb0bdf75c3d50676da4d66b1de0; base 4def23dd547e8d51eb50d9a5b916ab40bb3e196f; diff 4 arquivos, +255/-3; Tests #252/run 48851573677 success no head exato, 151 testes; squash merge 133a829e6d8e0f0c22b385b408ab5baf361b61f4; CI pós-merge Tests #253/run 48851919618 push/success no commit de merge
+- Bloqueios: nenhum no escopo técnico concluído; fechamento documental em PR #38, ainda sujeito à revisão e autorização específica de Thiago
+- Próximo passo: revisar a PR documental #38; não integrar sem novo AUTHORIZE_MERGE específico para a PR, head, base e método exatos
