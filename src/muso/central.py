@@ -431,14 +431,6 @@ def central_health(root: str | Path = ".") -> dict[str, object]:
     }
 
 
-def render_central_check(root: str | Path = ".") -> str:
-    """Render a short human-readable health result without changing local state."""
-    health = central_health(root)
-    if health["ok"]:
-        return "Central saudável: fila oficial sem bloqueios; orçamento diário abaixo de 100%."
-    return f"Central não saudável: {'; '.join(health['reasons'])}."
-
-
 
 def render_central_json(
     root: str | Path = ".", *, include_health: bool = False
