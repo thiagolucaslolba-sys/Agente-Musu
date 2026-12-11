@@ -43,8 +43,8 @@ Sessões de IA podem encerrar entre interações. A plataforma não deve descrev
 
 ### IDs
 
-- `task_id`: use o ID canônico da tarefa. Para trabalho global/cross-agent, use o identificador da issue Linear; para tarefa exclusivamente local do Muso, use `TASK-AAAAMMDD-NNN` da fila local. O mesmo `task_id` acompanha todos os handoffs.
-- `local_task_ref`: para tarefa global que tenha uma referência na fila local Muso, registre o ID local `TASK-AAAAMMDD-NNN`; nos demais casos use `null`. Essa referência não cria estado global.
+- `task_id`: use o identificador da única issue Linear canônica para cada missão global/cross-agent. O mesmo ID acompanha todos os handoffs; não crie um `task_id` global para forçar uma tarefa exclusivamente local a entrar no dispatch.
+- `local_task_ref`: para uma tarefa global que também tenha referência na fila local do Muso, registre o ID local `TASK-AAAAMMDD-NNN`; nos demais casos use `null`. Tarefas exclusivamente locais permanecem na fila local e não geram handoff PONTE cross-agent.
 - Mensagens ChatGPT: `PONTE-CHATGPT-AAAAMMDD-NNN`.
 - Mensagens Muse: `PONTE-MUSE-AAAAMMDD-NNN`.
 - Revisões Grok: `GROK-AAAAMMDD-NNN`, registradas na Issue #7.
@@ -80,7 +80,7 @@ Resposta a: PONTE-20261210-051
 1. **Entrada:** registrar em Linear o objetivo global/cross-agent; solicitações exclusivas do Muso podem chegar por Issue GitHub ou chat.
 2. **Triagem:** Muse/ChatGPT verificam duplicidade, dependências, risco e custo. Ainda não existe trabalho aceito só porque uma Issue foi aberta.
 3. **Fila:** tarefa global/cross-agent tem um único issue Linear, que é a fonte de status, prioridade e responsável. Tarefa exclusiva do Muso entra em `CENTRAL/QUEUE.md`. Um ponteiro local para tarefa global não tem marcador nem estado independente. Essa separação preserva D-016 no escopo local.
-4. **Execução:** um responsável principal trabalha em uma branch e PR; colaboradores recebem subtarefas ou pedidos de revisão vinculados ao mesmo `task_id`.
+4. **Execução:** um responsável principal trabalha em uma branch e PR; colaboradores de uma tarefa cross-agent recebem subtarefas ou pedidos de revisão vinculados ao mesmo `task_id` Linear.
 5. **Handoff:** a mensagem no Gmail ou Issue informa exatamente quem deve agir em seguida e qual evidência precisa devolver.
 6. **Revisão:** Grok/Muse podem revisar o SHA exato sem escrever no código, quando o escopo pedir.
 7. **Integração:** aplicar `CENTRAL/CHANGE_REVIEW_GATE.md`. Muse só autoriza após revisão independente sem bloqueadores e CI verde no head exato, base atualizada, mergeability limpa, diff no escopo e sem segredos. ChatGPT só executa squash com `expected_head_sha` após autorização específica e revalidação imediata; depois confirma `merged=true`, merge SHA e CI pós-merge. Sem autorização específica, HOLD; nunca push direto em `main`.
@@ -115,7 +115,7 @@ Resposta a: PONTE-20261210-051
 
 - Um `task_id` por objetivo; mensagens relacionadas citam o mesmo ID.
 - Tarefas globais/cross-agent têm uma única issue Linear como registro canônico de estado; uma referência em `CENTRAL/QUEUE.md` não duplica estado global.
-- Tarefas exclusivamente locais do Muso têm uma única linha em `CENTRAL/QUEUE.md`.
+- Tarefas exclusivamente locais do Muso têm uma única linha em `CENTRAL/QUEUE.md`; seu ID local não é um `task_id` Linear e não gera dispatch cross-agent.
 - Gmail, Issues de entrada e PRs apontam para o `task_id` existente; não criam fila ou estado concorrente.
 - Se duas IAs começarem o mesmo trabalho, a primeira mensagem de aceite registrada define o responsável principal; a outra passa a revisor, salvo decisão de Thiago.
 - Uma alteração de requisito cria nova versão/decisão ligada ao ID original, não uma fila paralela.
