@@ -147,6 +147,9 @@ def _build_parser() -> argparse.ArgumentParser:
         prog="muso",
         description="Central de tarefas do Agente Muso (sem API externa por padrão).",
     )
+    parser.add_argument(
+        "-V", "--version", action="version", version=f"%(prog)s {__import__("muso._version", fromlist=["__version__"]).__version__}"
+    )
     commands = parser.add_subparsers(dest="command", required=True)
 
     commands.add_parser("status", help="Mostra o resumo da fila.")
