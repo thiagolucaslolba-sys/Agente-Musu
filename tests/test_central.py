@@ -88,3 +88,97 @@ def test_cli_central_reports_missing_file(tmp_path, capsys):
     captured = capsys.readouterr()
     assert "Erro na central" in captured.err
     assert "QUEUE.md" in captured.err
+
+
+def test_dashboard_shows_budget_and_latest_collaboration_metadata_read_only(
+    tmp_path, monkeypatch
+):
+    import json
+
+    from muso.budget import UsageBudget
+    from muso.collaboration_report import (
+        new_collaboration_report,
+        save_collaboration_report,
+        utc_timestamp,
+    )
+
+    central = _write_central(
+        tmp_path,
+        "- [ ] TASK-1 — Testar central\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.delenv("MUSO_USAGE_FILE", raising=False)
+    monkeypatch.delenv("MUSO_COLLAB_REPORT_DIR", raising=False)
+
+    usage_path = tmp_path / "data" / "usage.json"
+    budget = UsageBudget(usage_path)
+    reservation = budget.reserve("groq", "system", "synthetic", 40)
+    budget.record_result(reservation, input_tokens=12, output_tokens=18)
+
+    report = new_collaboration_report("groq", "gemini", 64)
+    report["finished_at"] = utc_timestamp()
+    report["status"] = "completed"
+    report["primary"].update(
+        {
+            "model": "model-a",
+            "estimated_input_tokens": 21,
+            "reported_input_tokens": 19,
+            "reserved_output_tokens": 64,
+            "reported_output_tokens": 32,
+            "status": "completed",
+        }
+    )
+    report["reviewer"].update(
+        {
+            "model": "model-b",
+            "estimated_input_tokens": 34,
+            "reported_input_tokens": 29,
+            "reserved_output_tokens": 64,
+            "reported_output_tokens": 27,
+            "status": "completed",
+        }
+    )
+    report_dir = tmp_path / "data" / "collaboration_reports"
+    report_path = save_collaboration_report(report, directory=report_dir)
+
+    before = {
+        path: path.read_bytes()
+        for path in (usage_path, report_path, *central.iterdir())
+    }
+    output = render_central_dashboard(tmp_path)
+
+    assert "Chamadas: 1/10" in output
+    assert "Entrada reservada/estimada: 3/12000" in output
+    assert "Saída reservada: 40/2048" in output
+    assert report["id"] in output
+    assert report["created_at"] in output
+    assert "Provedores: groq → gemini" in output
+    assert "Etapa primária: groq" in output
+    assert "entrada estimada=21" in output
+    assert "saída reportada=32" in output
+    assert "Etapa revisora: gemini" in output
+    assert "entrada reportada=29" in output
+    assert "prompt" not in output.lower()
+    assert "synthetic" not in output
+    assert "model-a" not in output
+    assert {
+        path: path.read_bytes()
+        for path in (usage_path, report_path, *central.iterdir())
+    } == before
+
+
+def test_dashboard_shows_no_records_without_creating_files(tmp_path, monkeypatch):
+    central = _write_central(
+        tmp_path,
+        "- [ ] TASK-1 — Sem registros\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.delenv("MUSO_USAGE_FILE", raising=False)
+    monkeypatch.delenv("MUSO_COLLAB_REPORT_DIR", raising=False)
+
+    output = render_central_dashboard(tmp_path)
+
+    assert output.count("- Nenhum registro.") == 2
+    assert not (tmp_path / "data" / "usage.json").exists()
+    assert not (tmp_path / "data" / "collaboration_reports").exists()
+    assert {path.name for path in central.iterdir()} == {"QUEUE.md", "MEMORY.md"}
