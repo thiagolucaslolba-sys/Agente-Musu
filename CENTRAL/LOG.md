@@ -206,3 +206,16 @@
 - Conteúdo integrado: relatórios locais por execução, metadados por etapa, gravação sem prompts/saídas por padrão, `--save-content` explícito para saídas, checkpoints fail-closed e comando `collab-report` somente leitura. PR #17 permaneceu fechada como duplicata, sem merge (comment `7604855714`).
 - Limitações conhecidas e não bloqueadoras: sem limite global/expurgo automático; falha de `_record_usage` depois de resposta pode deixar o último checkpoint `in_progress`; serialização dupla no save é redundância. Não há exclusão automática de relatórios.
 - Nenhum provedor de IA foi chamado durante este merge/validação; a autorização foi apenas para PR #16. PR #15 / TASK-20261210-005 não foi integrada.
+
+
+
+## 2026-12-10 — TASK-20261210-005: verificação da integração Groq da Eloísa
+
+- Verificado o checkout do site publicado: `app/src/routes/api/chat.ts` usa `openai/gpt-oss-20b`; `app/src/lib/bindings.server.ts` declara `GROQ_API_KEY`. A lista de secrets confirmou o nome configurado, sem leitura de valores.
+- Status do site: `deployed`. Smoke test no endpoint de produção: GET /api/chat HTTP 200 com `configured=true` e `consent=false`; um único POST sintético, sem contexto e sem consentimento de memória, retornou HTTP 200 e `CONEXAO_GROQ_OK`.
+- O backend usa limite de até 200 tokens de saída nessa rota. O teste não persistiu mensagens de conversa porque consentimento foi falso; o contador operacional de requisições pode ter recebido um registro. O cookie temporário do teste foi removido do sandbox ao final.
+- Resultado: o modelo do site coincide com o padrão do Muso (`openai/gpt-oss-20b`); divergência de ID foi eliminada como hipótese. A integração do site está respondendo, mas isso não comprova que a chave/projeto local do Muso tenha as mesmas permissões.
+- Não realizado: chamada real pelo CLI do Muso, pois a chave do Muso está no ambiente Termux do fundador e não está acessível nesta sessão. Nenhuma credencial foi solicitada ou exposta.
+- Não houve alteração de código, secrets, billing, conta, permissões ou produção; nenhum deploy. O painel de billing/cota não foi consultado, portanto o custo financeiro do smoke test não foi confirmado nesta sessão.
+- CI do head anterior b594345: Tests #162 / run 48682351251 passou, mas essa execução não valida o novo head rebaseado sobre a main ea2c2c1. O CI do head reconstruído será verificado separadamente.
+- Estado: documentação em PR #15 para revisão independente; bloqueio HTTP 403 do Muso permanece até teste sintético local.

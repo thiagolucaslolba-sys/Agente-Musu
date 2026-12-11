@@ -101,3 +101,29 @@ Como o Groq já funciona no site Eloísa, a primeira hipótese a verificar no Mu
 6. Códigos de erro: https://console.groq.com/docs/errors
 
 Não faça upgrade, não cadastre cartão e não habilite faturamento para contornar o bloqueio. A próxima chamada real só deve ocorrer depois de confirmar o modelo e o projeto; use um prompt sintético curto e o orçamento local.
+
+
+
+## Verificação com o site Eloísa — 2026-12-10
+
+Evidências observadas:
+- No checkout do site Eloísa, `app/src/routes/api/chat.ts` define `MODEL = "openai/gpt-oss-20b"` e envia esse valor ao endpoint Groq Chat Completions.
+- `app/src/lib/bindings.server.ts` declara o binding de servidor `GROQ_API_KEY`; a consulta de configuração do site confirmou que existe um segredo com esse nome. Nenhum valor foi lido ou exibido.
+- O status de produção do site estava `deployed`.
+- Smoke test sintético no endpoint publicado: `GET /api/chat` → HTTP 200, `configured=true`, `consent=false`; em seguida, um único `POST /api/chat` com `consent=false`, contexto vazio e a mensagem não privada “Responda apenas: CONEXAO_GROQ_OK.” → HTTP 200 e resposta `CONEXAO_GROQ_OK`.
+- O POST não inseriu mensagens de conversa no histórico porque o consentimento foi falso. O endpoint pode registrar a requisição no contador operacional `chat_requests`; o teste não reutilizou nem acessou histórico de visitante.
+- Nenhuma chave foi consultada, copiada, impressa ou enviada.
+
+Interpretação:
+- O site e o padrão atual do Muso usam o mesmo identificador: `openai/gpt-oss-20b`. Portanto, divergência do nome do modelo não explica o HTTP 403 do Muso.
+- A geração do site respondeu com sua própria configuração Groq. Isso não comprova que a chave local do Muso pertença ao mesmo projeto nem que tenha as mesmas permissões de geração.
+- O bloqueio do Muso permanece aberto até uma chamada sintética local, pelo CLI do Muso, usando a chave que já está no ambiente local. Não trocar `GROQ_MODEL`: o padrão já coincide.
+- Não houve alteração de código, upgrade, cadastro de cartão, mudança de faturamento nem deploy. O painel de billing/cota não foi consultado; não afirmar custo financeiro zero com base apenas no HTTP 200.
+
+Próximo teste local, quando o ambiente Termux estiver disponível:
+
+```bash
+PYTHONPATH=src python -m muso ask --provider groq "Responda apenas: CONEXAO_GROQ_OK." --max-output-tokens 64
+```
+
+Executar somente com `MUSO_GROQ_ENABLED=1` e `GROQ_API_KEY` já configurados localmente. Não copiar a chave para o chat, Gmail, Issue ou Git.
