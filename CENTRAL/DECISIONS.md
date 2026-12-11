@@ -104,9 +104,9 @@
 
 **Evidência:** `CENTRAL/CHANGE_REVIEW_GATE.md`; tarefa TASK-20261211-002; decisão direta de Thiago registrada no chat do Muse em 2026-12-11 13:01 -03:00.
 
-## D-020 — Escopo das filas global e local (proposta)
+## D-020 — Escopo das filas global e local
 **Data:** 2026-12-11  
-**Status:** proposta documental no escopo da ALM-31; aguarda revisão e integração. Base: contrato vigente da Central de Execução — Orquestra v1.2. Não autoriza despacho nem altera permissões.  
-**Decisão proposta:** Linear é o registro canônico de tarefas globais/cross-agent, prioridades, responsáveis, dependências e estado. `CENTRAL/QUEUE.md` permanece a única fila oficial para tarefas exclusivamente locais do Muso, conforme D-016. Uma referência local a trabalho cross-agent deve apontar para o mesmo issue Linear sem manter estado global independente. Se houver divergência, HOLD até reconciliação.  
-**Efeito proposto:** D-016 continua válido para o backlog local do repositório; nenhum intake ou dispatcher cross-agent é habilitado por esta proposta.  
+**Status:** alinhamento documental da política vigente da Central de Execução — Orquestra v1.2. Não ativa runtime/dispatcher nem concede novas permissões.  
+**Decisão:** Linear é o registro canônico de tarefas globais/cross-agent, prioridades, responsáveis, dependências e estado. `CENTRAL/QUEUE.md` permanece a única fila oficial para tarefas exclusivamente locais do Muso, conforme D-016. Um ponteiro local para tarefa global referencia o mesmo issue Linear e não mantém estado, prioridade ou autorização concorrentes.  
+**Efeito:** D-016 permanece válido no escopo do backlog local do repositório. Até que o protocolo e a fila estejam sincronizados e uma ponte real seja validada em Dev/Preview, intake, retry e dispatch cross-agent permanecem bloqueados.  
 **Evidência:** [Central de Execução v1.2](https://app.notion.com/p/433800dda6bb81ffae59daa1fc77099c); [Linear ALM-31](https://linear.app/almoxarifado-central/issue/ALM-31/validar-a-ponte-operacional-chatgpt-muse-agente-c).
