@@ -221,3 +221,17 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - A suíte do repositório no estado-base integrado passou com 194 testes em Tests #387 / run `48888533485` (evento push, success) no merge SHA `d066533c8451f94dfa545e357830535d9100f10e`. Esta atualização é documental; não afirma que foram executados novos testes de produto.
 - Grok permanece fora da operação atual; não contatar nem atribuir tarefas.
 - A atribuição canônica de merge é: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. A autorização de uma tarefa não autoriza o merge da PR; aguardar revisão de Thiago e `AUTHORIZE_MERGE` específico para esta PR.
+
+## Atualização operacional — 11/12/2026 (main 6ef9e173d055; estado após Tests #406)
+
+### Versão do CLI e do painel
+- O CLI aceita `muso --version` e o alias curto `muso -V`; ambos exibem a versão do pacote. A fonte única é `src/muso/_version.py`, atualmente `0.1.0`; os metadados do pacote consomem essa mesma fonte.
+- O painel `muso central` exibe a versão em suas três representações já implementadas: texto (rótulo `Versão do Muso`), JSON (campo `version`) e HTML.
+- O campo JSON `schema_version` permanece preservado. A consulta de versão e o painel são locais; não fazem verificação remota de atualização nem transformam o CLI em serviço persistente.
+
+### Estado verificado
+- Base integrada desta atualização: `main` em `6ef9e173d055b1f24434f9e515448444e36717b7`.
+- CI pós-merge da base: workflow Tests #406 / run `48894043628`, evento `push`, `success` no SHA exato acima; 195 testes offline aprovados.
+- Os 195 testes descrevem o estado-base verificado nesta data; não são promessa sobre execuções futuras. Esta atualização do documento é documental e não afirma que novos testes de produto foram executados por ela.
+- Grok permanece fora da operação; não contatar nem atribuir tarefas. Alterações continuam em branch + PR, sem push direto em `main`; merge depende de revisão e autorização específica conforme D-019.
+
