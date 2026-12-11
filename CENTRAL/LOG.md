@@ -295,3 +295,14 @@
 - Tests #197 / run 48836016784 success no head final; Tests #198 / run 48836214989 push/success pós-merge na main.
 - Relatório sanitizado `collab-20261211T172133Z-3c6f45837c05` é relato recebido do Muse/Windows, não reproduzido nesta sessão. Groq e Gemini retornaram `COLAB_OK` com dados sintéticos e sem salvar conteúdo; os tokens reportados permanecem registrados em M-20261211-005.
 - Gemini foi observado em Free Tier e sem pré-pagamento configurado; billing não foi auditado, portanto custo financeiro zero não está comprovado. Nenhuma chamada real adicional, alteração de credenciais, configuração, billing ou deploy foi realizada neste fechamento.
+
+
+## 2026-12-11 — Fechamento da TASK-20261211-006: segundo incremento do Command Center
+
+- A PR #27 adicionou ao `muso central` o orçamento local UTC do dia e os metadados do relatório de colaboração persistido mais recente. O orçamento reutiliza `UsageBudget.snapshot()`; o relatório reutiliza `load_collaboration_report()`. Nenhum prompt, saída ou conteúdo de modelo é exibido.
+- Revalidação imediatamente antes da integração: PR #27 aberta e não integrada; head `95e7634ed74cb1749a8d33bd604004a123e9f116`; base `57da82076bc0a6a94b14e1a16993b92c8ab893bc`; mergeable=true; diff 5 arquivos, +221/-6; Tests #206 / run `48839342825` completed/success no head exato.
+- Revisão independente Muse: `NO_BLOCKERS`. Thiago emitiu `AUTHORIZE_MERGE` específico para PR #27, head/base indicados e método squash.
+- Squash executado com `expected_head_sha=95e7634ed74cb1749a8d33bd604004a123e9f116`. GitHub confirmou `merged=true`; commit de merge `6439d5de2b2c9256780875c121d750b59b78b6f9`; PR #27 fechada/merged.
+- CI pós-merge: Tests #207 / run `48839596744`, evento push, completed/success no SHA de merge; job `tests` e etapa `Run tests` success.
+- Testes offline novos cobrem registros presentes/ausentes, resumo sem conteúdo e preservação dos arquivos durante a consulta. O comando permanece local, somente leitura, sem rede/provedores/escrita/execução/despacho.
+- Fila atualizada para [x] e memória registrada em M-20261211-007. Esta PR de fechamento altera somente QUEUE.md, MEMORY.md e LOG.md; aguarda revisão e autorização específica de merge, sem integração automática.
