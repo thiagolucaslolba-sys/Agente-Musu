@@ -169,3 +169,8 @@ Com --json, o painel sempre inclui o campo health, com ok, status (healthy, warn
 Abra a [Central de comando (Issue #2)](https://github.com/thiagolucaslolba-sys/Agente-Musu/issues/2) para ter um ponto de entrada. Crie uma Issue usando o formulário **Nova tarefa para o Muso** para registrar solicitações; essas Issues são apenas uma entrada de solicitações e não são consultadas automaticamente pelo código do repositório. Este repositório não consulta Issues uma vez por hora nem avança a fila por conta própria. O workflow Tests é acionado por `push`, `pull_request` e `workflow_dispatch`, não por `schedule`. Qualquer automação agendada do ChatGPT ou de outra plataforma é externa ao repositório; sua existência, agenda e escopo devem ser verificados na plataforma que a administra. Consulte a [fila oficial](CENTRAL/QUEUE.md) e a aba **Actions** para acompanhar os testes.
 
 Repositório: https://github.com/thiagolucaslolba-sys/Agente-Musu
+
+### Painel HTML responsivo
+
+A saída `muso central --html` inclui `meta viewport` e CSS inline responsivo para telas estreitas (até 600 px), com dimensionamento previsível, conteúdo quebrável, grade sem largura mínima implícita, prevenção de rolagem horizontal e espaçamento/tipografia legíveis em dispositivos móveis. O tema claro/escuro e as cores semânticas de saúde e orçamento permanecem preservados. Não há JavaScript nem recursos externos; a verificação correspondente roda offline.
+

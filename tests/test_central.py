@@ -1348,3 +1348,35 @@ def test_central_html_includes_dark_theme_rules_and_preserves_health_colors(tmp_
     assert "<script" not in output.lower()
     assert "http://" not in output.lower()
     assert "https://" not in output.lower()
+
+
+def test_central_html_is_responsive_and_readable_on_mobile(tmp_path, monkeypatch):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [x] TASK-1 — Concluída\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    assert '<meta name="viewport" content="width=device-width, initial-scale=1">' in output
+    assert "*,*::before,*::after{box-sizing:border-box}" in output
+    assert "html{max-inline-size:100%;overflow-x:clip}" in output
+    assert "inline-size:100%;min-width:0;max-inline-size:900px" in output
+    assert "grid-template-columns:minmax(0,1fr);min-width:0" in output
+    assert "overflow-wrap:anywhere" in output
+    assert "font-size:1rem" in output
+    assert "@media (max-width: 600px)" in output
+    assert "padding:.75rem" in output
+    assert "h1{font-size:1.5rem}" in output
+    assert "h2{font-size:1.2rem}" in output
+    assert "li{margin:.55rem 0;line-height:1.55}" in output
+    assert ".progress-track{height:1rem}" in output
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
