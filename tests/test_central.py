@@ -1515,8 +1515,8 @@ def test_central_html_uses_named_semantic_landmarks_for_every_section(tmp_path, 
 
     _write_central(
         tmp_path,
-        "- [x] TASK-LANDMARKS — Landmarks semânticos\\n",
-        "## M-20261211-001 — Memória\\n- Status: ativo\\n",
+        "- [x] TASK-LANDMARKS — Landmarks semânticos\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
     )
     monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
     monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
