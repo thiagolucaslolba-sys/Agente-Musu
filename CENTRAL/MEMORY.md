@@ -469,3 +469,14 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #82 head 0499ff385ec1de5e8d19cb3fb45f790bd81c7e9e; Tests #407 run 48894417376 success; merge a7793a5d85c9544e0f6dfb52bd021aeb8e3d2e7f; Tests #408 run 48894942285 success.
 - Bloqueios: Nenhum conhecido.
 - Próximo passo: Revisar PR #83; não integrar sem novo AUTHORIZE_MERGE específico.
+
+
+## M-20261211-036 — Fechamento TASK-20261211-035
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-035 / CSS print painel.
+- Objetivo: Impressão HTML; @media print inline, claro, sem sombras, paginação; sem JS/rede.
+- Decisão: Teste offline e README atualizados.
+- Status: PR #84 squash; QUEUE [x]; Muse NO_BLOCKERS; D-019 Thiago.
+- Evidências: PR #84 head cc4c5f7 base e0a47b5; run 48895944878 success (196); merge 285d08e; pós run 48896099752 success (196).
+- Bloqueios: Nenhum.
+- Próximo passo: PR documental aguarda autorização específica.
