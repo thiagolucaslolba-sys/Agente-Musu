@@ -389,3 +389,5 @@
 - TASK-20261211-012 concluída: muso central --html gera HTML estático autocontido, CSS inline, sem JavaScript/rede/recursos externos; exibe fila oficial e local separadas, memória, orçamento e metadados de colaboração sem prompts/conteúdo. Texto e JSON preservados. Testes offline cobrem estrutura HTML, escape de conteúdo dinâmico e ausência de registros. Operação somente leitura.
 - QUEUE marcada [x] e M-20261211-012 atualizado com head, base, diff, revisão, atribuição correta de autorização, merge SHA e CI pré/pós-merge.
 - Esta PR documental separada altera somente CENTRAL/QUEUE.md, CENTRAL/MEMORY.md e CENTRAL/LOG.md. Não integrar sem novo AUTHORIZE_MERGE específico de Thiago para a PR documental, seu head, base e método.
+
+<!-- D-019 attribution guard: entries appended after this marker must use canonical merge attribution. -->
