@@ -1470,3 +1470,37 @@ def test_central_html_respects_reduced_motion_and_visible_keyboard_focus(
     assert "<script" not in output.lower()
     assert "http://" not in output.lower()
     assert "https://" not in output.lower()
+
+
+def test_central_html_has_keyboard_accessible_skip_link_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-SKIP — Link de salto\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    assert (
+        '<a class="skip-link" href="#main-content">'
+        "Pular para o conteúdo principal</a>"
+    ) in output
+    assert '<main id="main-content" tabindex="-1">' in output
+    assert (
+        ".skip-link{position:absolute;inset-inline-start:-10000px;"
+        "inset-block-start:auto;width:1px;height:1px;overflow:hidden}"
+    ) in output
+    assert (
+        ".skip-link:focus-visible{position:static;display:inline-block;"
+        "width:auto;height:auto;overflow:visible"
+    ) in output
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()

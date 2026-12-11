@@ -194,3 +194,8 @@ O HTML autocontido de `muso central --html` também inclui regras CSS inline em 
 ### Acessibilidade do painel HTML
 
 O HTML de `muso central --html` respeita `prefers-reduced-motion: reduce`, desativando animações e transições e mantendo a rolagem automática para evitar movimento não essencial. Elementos que recebem foco por teclado exibem um contorno visível via `:focus-visible`, com cor ajustada também no tema escuro. As regras são CSS inline, sem JavaScript ou recursos externos; a cobertura correspondente é executada em testes offline.
+
+
+### Link para pular ao conteúdo principal
+
+O HTML de `muso central --html` inclui um link de salto acessível no início do corpo da página. Ele fica visualmente oculto até receber foco por teclado, quando se torna visível; ativa o destino principal identificado por `main-content`. O destino aceita foco programático via `tabindex="-1"`. A implementação usa somente HTML semântico e CSS inline, sem JavaScript, rede ou recursos externos; a cobertura é executada em testes offline.
