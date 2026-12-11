@@ -3,6 +3,7 @@ import json
 import pytest
 
 from muso.cli import main
+from muso.collaboration_report import CollaborationReportError
 from muso.providers import GenerationResult, GroqProviderError
 
 
@@ -201,3 +202,70 @@ def test_collab_checkpoints_primary_before_reviewer_process_interruption(
     assert report["primary_output"] is None
     assert private_prompt not in raw
     assert "Saída não persistida." not in raw
+
+
+def test_collab_fails_closed_when_initial_report_cannot_be_saved(
+    monkeypatch, tmp_path, capsys
+):
+    _configure(monkeypatch, tmp_path)
+    provider_calls = []
+    monkeypatch.setattr(
+        "muso.cli.save_collaboration_report",
+        lambda *args, **kwargs: (_ for _ in ()).throw(
+            CollaborationReportError("Falha simulada de armazenamento.")
+        ),
+    )
+    monkeypatch.setattr(
+        "muso.cli._provider_from_name",
+        lambda name: provider_calls.append(name),
+    )
+
+    with pytest.raises(SystemExit) as exc:
+        main([
+            "collab", "Tarefa sintética",
+            "--primary", "gemini", "--reviewer", "groq",
+            "--max-output-tokens", "64",
+        ])
+
+    output = capsys.readouterr()
+    assert exc.value.code == 2
+    assert provider_calls == []
+    assert "Nenhum provedor foi chamado" in str(exc.value)
+    assert "AVISO: relatório" in output.err
+
+
+def test_collab_does_not_call_primary_without_reserved_checkpoint(
+    monkeypatch, tmp_path, capsys
+):
+    _configure(monkeypatch, tmp_path)
+    provider_calls = []
+    save_calls = 0
+    real_save = __import__("muso.collaboration_report", fromlist=["save_collaboration_report"]).save_collaboration_report
+
+    def fail_second_checkpoint(*args, **kwargs):
+        nonlocal save_calls
+        save_calls += 1
+        if save_calls == 2:
+            raise CollaborationReportError("Falha simulada no checkpoint de reserva.")
+        return real_save(*args, **kwargs)
+
+    monkeypatch.setattr("muso.cli.save_collaboration_report", fail_second_checkpoint)
+    monkeypatch.setattr(
+        "muso.cli._provider_from_name",
+        lambda name: provider_calls.append(name),
+    )
+
+    with pytest.raises(SystemExit) as exc:
+        main([
+            "collab", "Tarefa sintética",
+            "--primary", "gemini", "--reviewer", "groq",
+            "--max-output-tokens", "64",
+        ])
+
+    output = capsys.readouterr()
+    _, report = _report(tmp_path)
+    assert exc.value.code == 2
+    assert provider_calls == ["gemini"]
+    assert report["status"] == "in_progress"
+    assert "A reserva local foi mantida" in str(exc.value)
+    assert "Nenhum provedor foi chamado" in str(exc.value)
