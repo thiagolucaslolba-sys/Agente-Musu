@@ -82,7 +82,7 @@
 ## D-016 — Fila oficial única
 **Data:** 2026-12-08  
 **Status:** aprovada por Thiago.  
-**Decisão:** `CENTRAL/QUEUE.md` é a única fila operacional de trabalho. `data/queue.json` permanece como estado local auxiliar do CLI; não autoriza trabalho, não alimenta o ciclo manual e não comprova conclusão oficial. Uma tarefa só é concluída após merge humano, CI verde no commit de merge e evidência registrada.
+**Decisão:** `CENTRAL/QUEUE.md` é a única fila operacional de trabalho. `data/queue.json` permanece como estado local auxiliar do CLI; não autoriza trabalho, não alimenta o ciclo manual e não comprova conclusão oficial. Uma tarefa só é concluída após integração autorizada conforme D-019, CI verde no commit de merge e evidência registrada. Esta formulação substitui prospectivamente a expressão histórica “merge humano”; a fila única e os demais controles de D-016 permanecem.
 
 ## D-017 — Sem dispatcher automático implementado no repositório
 **Data:** 2026-12-08  
