@@ -10,6 +10,8 @@ from collections import Counter
 from pathlib import Path
 from typing import Sequence
 
+from ._version import __version__
+
 from .budget import UsageBudget, UsageBudgetError, estimate_input_tokens
 from .central import (
     CentralReadError,
@@ -148,7 +150,7 @@ def _build_parser() -> argparse.ArgumentParser:
         description="Central de tarefas do Agente Muso (sem API externa por padrão).",
     )
     parser.add_argument(
-        "-V", "--version", action="version", version=f"%(prog)s {__import__("muso._version", fromlist=["__version__"]).__version__}"
+        "-V", "--version", action="version", version=f"%(prog)s {__version__}"
     )
     commands = parser.add_subparsers(dest="command", required=True)
 
