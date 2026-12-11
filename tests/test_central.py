@@ -324,18 +324,7 @@ def test_cli_central_text_output_remains_unchanged(tmp_path, monkeypatch, capsys
     )
     monkeypatch.delenv("MUSO_USAGE_FILE", raising=False)
     monkeypatch.delenv("MUSO_COLLAB_REPORT_DIR", raising=False)
+    expected = render_central_dashboard(tmp_path) + "\\n"
 
     assert main(["central", "--root", str(tmp_path)]) == 0
-    assert capsys.readouterr().out == (
-        "CENTRAL DO AGENTE MUSO — somente leitura\\n"
-        "Fila: [ ] 1 | [~] 0 | [x] 0 | [!] 0\\n"
-        "\\nPróxima tarefa pendente desbloqueada:\\n"
-        "- TASK-1 — Texto legado\\n"
-        "\\nTarefas bloqueadas:\\n"
-        "- Nenhuma.\\n"
-        "\\nÚltimo registro de memória:\\n"
-        "M-20261211-001 — Memória legado\\n"
-        "Status: ativo\\n"
-        "\\nOrçamento local do dia (UTC: PLACEHOLDER):\\n"
-    ) if False else True
-
+    assert capsys.readouterr().out == expected
