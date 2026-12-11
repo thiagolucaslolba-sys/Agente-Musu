@@ -437,10 +437,10 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 
 ## M-20261211-032 — Fechamento TASK-20261211-031
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-031 / estado operacional Command Center.
-- Objetivo: Registrar fechamento documental do painel e governança.
-- Decisão: PR #76 integrada por squash; atualizar QUEUE para [x].
-- Status: Concluída; CI pós-merge verde.
-- Evidências: head 372bfd5d19c34907329a5a3e69074338d18c5ad4; base d066533c8451f94dfa545e357830535d9100f10e; diff 2 (+21/-0); Tests #388/run 48888890182 success (194); merge 260229ff89bfd3ef8fe6abaf7fd2206f9282eb84; Tests #389/run 48889144761 push/success (194).
-- Bloqueios: nenhum no escopo.
-- Próximo passo: novas tarefas somente pela fila e fluxo PR-only. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+- Ciclo/Tarefa: TASK-20261211-031 / Command Center.
+- Objetivo: Fechar atualização operacional documental.
+- Decisão: PR #76 squash; QUEUE [x].
+- Status: Concluída; CI pós-merge success.
+- Evidências: head 372bfd5d19c34907329a5a3e69074338d18c5ad4/base d066533c8451f94dfa545e357830535d9100f10e; diff 2 (+21/-0); #388/run 48888890182 success (194); merge 260229ff89bfd3ef8fe6abaf7fd2206f9282eb84; #389/run 48889144761 push/success (194).
+- Bloqueios: nenhum.
+- Próximo passo: seguir fila/PR-only. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
