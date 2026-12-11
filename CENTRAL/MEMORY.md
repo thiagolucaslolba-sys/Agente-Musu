@@ -289,12 +289,9 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 ## M-20261211-017 — TASK-20261211-017: verificação de saúde do Command Center
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-20261211-017 / adicionar `muso central --check`
-- Objetivo: fornecer uma verificação local e somente leitura da fila oficial e dos limites diários de chamadas/tokens, com saída curta e código de saída utilizável por automação
-- Decisão: saudável retorna 0; tarefa oficial `[!]` ou uso de chamadas/tokens em >=100% retorna 1; erro de leitura/configuração retorna 2. `--check --json` acrescenta `health` ao JSON existente; sem `--check`, comportamento preservado
-- Segurança: não acessa rede, não escreve no estado consultado, não executa código nem despacha tarefas/agentes; sem Grok, chamadas a provedores, credenciais ou gastos
-- Status: concluído; PR #47 integrada por squash após revisão Muse `NO_BLOCKERS` e autorização específica de Thiago
-- Evidências: PR #47; head `afe41b460165525a1bd53684f9b975898fc237e0`; base `ea04199246c9a19a2331750703d8d0f6d3b7b988`; diff 5 arquivos, +182/-3; Tests #285 / run `48866396205` success no head exato; merge SHA `0603f271a51520c1598e9441adbad65c680accbd`
-- Testes offline: saudável/exit 0; tarefa bloqueada/exit !=0; orçamento exatamente em 100%/exit !=0; JSON contém saúde; leitura isolada sem exigir arquivos do painel completo
-- Bloqueios: nenhum conhecido na implementação integrada; CI pós-merge registrado no fechamento operacional após confirmação do workflow
-- Próximo passo: fechamento documental em PR separada; não integrar essa PR sem revisão e novo `AUTHORIZE_MERGE` específico para PR, head, base e método
-- Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
+- Objetivo: verificar localmente e em modo somente leitura a fila oficial e os limites diários de chamadas/tokens, com resumo curto e código de saída utilizável por automação
+- Decisão: saudável retorna 0; tarefa oficial `[!]` ou chamadas/tokens em >=100% retornam 1; erro de leitura/configuração retorna 2; `--check --json` acrescenta `health`; sem `--check`, comportamento preservado; sem rede, escrita, execução, despacho, Grok ou provedores
+- Status: concluído; PR #47 integrada por squash após revisão Muse `NO_BLOCKERS` e autorização específica de Thiago; atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
+- Evidências: PR #47; head afe41b460165525a1bd53684f9b975898fc237e0; base ea04199246c9a19a2331750703d8d0f6d3b7b988; diff 5 arquivos, +182/-3; Tests #285 / run 48866396205 success no head exato; merge SHA 0603f271a51520c1598e9441adbad65c680accbd; Tests #286 / run 48866586343 push/success pós-merge no merge SHA
+- Bloqueios: nenhum na implementação integrada; a PR documental de fechamento permanece aberta e aguarda revisão e CI verde no head exato
+- Próximo passo: revisar a PR documental separada; não integrar sem novo `AUTHORIZE_MERGE` específico para PR, head, base e método
