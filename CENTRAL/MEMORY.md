@@ -186,3 +186,14 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: head `95e7634ed74cb1749a8d33bd604004a123e9f116`; base `57da82076bc0a6a94b14e1a16993b92c8ab893bc`; Muse `NO_BLOCKERS`; `AUTHORIZE_MERGE` específico do Muse sob delegação limitada D-019 de Thiago; Tests #206 run 48839342825 success; merge `6439d5de2b2c9256780875c121d750b59b78b6f9`; Tests #207 run 48839596744 push/success pós-merge; diff 5 arquivos, +221/-6; 2 testes offline novos
 - Bloqueios: nenhum no escopo; painel não mostra prompts/saídas, não chama provedores, não grava, executa ou despacha; sem registros exibe “Nenhum registro.”
 - Próximo passo: manter futuras ampliações como tarefas separadas e exigir revisão/autorização SHA-bound conforme D-019
+
+## M-20261211-008 — TASK-20261211-007: saída JSON do Command Center
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-007 / adicionar muso central --json
+- Objetivo: oferecer saída JSON estável com schema_version, contagens/próxima tarefa/bloqueios da fila, última memória, orçamento diário e metadados da última colaboração, mantendo o painel textual padrão inalterado
+- Decisão: reutilizar somente dados locais; não expor prompts, conteúdo ou saídas de modelos; ausência de registros não cria arquivos; sem rede, provedores, escrita em runtime, execução ou despacho
+- Status: concluído; PR #29 integrada por squash; fechamento documental em PR separada
+- Evidências: PR #29; head 44652addd0379a45277836bed47e2cfecfc7c46b; base ccbb0776e73168e1e28c7c870efaf4a75a163dc9; diff 4 arquivos, +312/-2; revisão independente Muse NO_BLOCKERS; Thiago emitiu AUTHORIZE_MERGE específico para PR #29, head/base e método squash sob delegação limitada D-019; revalidação imediata confirmou PR aberta, mergeable=true, base atualizada e CI exato; squash executado com expected_head_sha; GitHub confirmou merged=true; merge SHA 7efc319e3dba4e24fc897406a0913f6660ffa2cd; Tests #213 / run 48841124038 success no head; Tests #214 / run 48841365427 push/success no commit de merge
+- Testes: JSON parseável e campos obrigatórios; orçamento/relatório presentes e ausentes; exclusão de prompts e conteúdo; preservação dos arquivos durante leitura; compatibilidade da saída textual padrão
+- Bloqueios: nenhum no escopo implementado; o comando continua local e somente leitura
+- Próximo passo: evoluções futuras devem ser tarefas independentes; esta entrada documental ainda aguarda revisão e autorização própria antes de merge
