@@ -121,3 +121,14 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #16 head `2516c6e6bb268d53494aa058afe381759a8bab2a`; Tests #156 run 48679313371 success no head; merge `0852e69a8c644f003b356f2a51b6fb5d4b36c42b`; Tests #157 run 48681503799 success pós-merge; revisão Muse PONTE-MUSE-20261210-018 sem bloqueadores
 - Bloqueios: sem limite global de quantidade nem expurgo automático; falha de `_record_usage` após resposta pode deixar o último checkpoint `in_progress`; sem exclusão automática de evidências
 - Próximo passo: avaliar listagem/arquivamento/remoção explícita por ID com confirmação e política de limite que bloqueie novas criações sem apagar relatórios antigos
+
+
+## M-20261211-002 — TASK-20261210-005: fechamento documental da evidência Groq
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261210-005 / registrar evidência Eloísa e delimitar o HTTP 403 local do Muso
+- Objetivo: preservar evidência documental do smoke test sintético e separar a integração do site do diagnóstico da chave local
+- Decisão: integrar somente a PR #15 por squash após autorização específica do Muse baseada na confirmação direta de Thiago; não realizar chamadas adicionais a provedores
+- Status: concluído; PR #15 integrada e CI pós-merge aprovado
+- Evidências: head PR `5d1a26806656008fd32b752320fb86bd153cd3b7`; Tests #165 run 48684244069 success; Muse PONTE-MUSE-20261210-025 NO_BLOCKERS; autorização PONTE-MUSE-20261211-028 Gmail `1a2647aa3f185803`; merge `7507d8a5b9c83fa5f3c9884e8f5676f1a7e99f6c`; Tests #166 run 48758628354 push/success
+- Bloqueios: HTTP 403 da geração Groq no CLI local permanece sem causa confirmada; teste local sanitizado no Termux pelo fundador continua pendente; billing/cota do smoke test da Eloísa não foi consultado
+- Próximo passo: selecionar a próxima tarefa desbloqueada da QUEUE.md em ciclo separado; manter chamadas reais, credenciais e billing fora do escopo autorizado
