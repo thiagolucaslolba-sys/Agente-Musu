@@ -191,3 +191,19 @@ A saída `muso central --html` inclui `meta viewport` e CSS inline responsivo pa
 ### Impressão do painel central
 
 O HTML autocontido de `muso central --html` também inclui regras CSS inline em `@media print`: fundo claro para impressão, texto legível, remoção de sombras e margens de página definidas. Cabeçalhos e blocos de conteúdo usam regras de quebra para reduzir divisões inconvenientes entre páginas. A impressão não depende de JavaScript, fontes ou recursos de rede; os testes correspondentes executam offline.
+
+
+### Acessibilidade do painel HTML
+
+O HTML de `muso central --html` respeita `prefers-reduced-motion: reduce`, desativando animações e transições e mantendo a rolagem automática para evitar movimento não essencial. Elementos que recebem foco por teclado exibem um contorno visível via `:focus-visible`, com cor ajustada também no tema escuro. As regras são CSS inline, sem JavaScript ou recursos externos; a cobertura correspondente é executada em testes offline.
+
+
+### Link para pular ao conteúdo principal
+
+O HTML de `muso central --html` inclui um link de salto acessível no início do corpo da página. Ele fica visualmente oculto até receber foco por teclado, quando se torna visível; ativa o destino principal identificado por `main-content`. O destino aceita foco programático via `tabindex="-1"`. A implementação usa somente HTML semântico e CSS inline, sem JavaScript, rede ou recursos externos; a cobertura é executada em testes offline.
+
+
+
+### Landmarks semânticos do painel HTML
+
+O HTML estático do painel identifica o cabeçalho como landmark `banner` e a área de conteúdo como landmark `main`. Cada uma das sete seções operacionais recebe um nome acessível por `aria-labelledby`, ligado ao identificador único do respectivo título; o título de contexto do conteúdo principal permanece visualmente oculto, mas disponível às tecnologias assistivas. A implementação é inline, sem JavaScript, rede ou recursos externos, e é verificada por teste offline.

@@ -233,6 +233,36 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - Os 195 testes descrevem o estado-base verificado nesta data; não são promessa sobre execuções futuras. Esta atualização do documento é documental e não afirma que novos testes de produto foram executados por ela.
 - Grok permanece fora da operação; não contatar nem atribuir tarefas. Alterações continuam em branch + PR, sem push direto em `main`; merge depende de revisão e autorização específica conforme D-019.
 
+## Atualização operacional — 11/12/2026 (main fe264c36f3ce; estado após Tests #427)
+
+### Command Center — apresentação e acessibilidade integradas
+- O painel HTML estático mantém CSS de impressão em `@media print`: fundo claro, remoção de sombras e regras de quebra de página para impressão. O CSS é inline; não depende de JavaScript nem de recursos de rede.
+- Acessibilidade de movimento: `prefers-reduced-motion: reduce` reduz/desativa animações e transições e evita rolagem suave quando a preferência do sistema solicita movimento reduzido.
+- Acessibilidade de teclado: `:focus-visible` apresenta contorno de foco perceptível, com tratamento de contraste também no tema escuro.
+- Esses recursos complementam o painel local já documentado em texto, JSON e HTML, incluindo versão, estado de saúde, recentes, orçamento, tema escuro e layout responsivo. As mudanças descritas aqui são as implementações já integradas nas PRs #84 e #87; esta atualização é somente documental.
+- O painel continua estático/local e somente leitura. Esta documentação não afirma hospedagem, execução persistente, comunicação instantânea, automação 24/7 ou funcionalidades além das já implementadas.
+
+### Estado-base verificado
+- Base informada e verificada: `main` em `fe264c36f3cec1e813cb2b47c936ba18bec1de17`.
+- CI pós-merge da base: workflow Tests #427 / run `48897651351`, evento `push`, `completed/success` no SHA exato; 197 testes offline aprovados.
+- Os 197 testes são a evidência do estado-base integrado, não uma promessa de resultado futuro. Esta PR é documental e não declara que executou novamente a suíte de produto.
+- Grok permanece fora da operação; não contatar nem atribuir tarefas. Toda alteração continua em branch + PR, sem push direto em `main`; integração exige revisão e `AUTHORIZE_MERGE` específico, com revalidação SHA-bound conforme D-019.
+
+## Atualização operacional — 11/12/2026 (main fa14d16ecabc; estado após Tests #445)
+
+### Command Center — skip link e memória
+- O HTML estático do painel inclui o link de salto **“Pular para o conteúdo principal”** no início do `body`, apontando para `#main-content`. O destino é `<main id="main-content" tabindex="-1">`, permitindo que usuários de teclado avancem diretamente ao conteúdo principal.
+- O link fica visualmente fora da área de leitura normal e torna-se visível quando recebe foco por teclado (`:focus-visible`). A implementação usa HTML semântico e CSS inline; não adiciona JavaScript, chamadas de rede ou recursos externos.
+- A memória operacional versionada fica em `CENTRAL/MEMORY.md`. Os registros históricos preservados que foram arquivados ficam em `CENTRAL/MEMORY_ARCHIVE.md`; o arquivo ativo continua sujeito ao limite de 50 KiB definido pelos testes de memória. `CENTRAL/LOG.md` permanece como diário narrativo, separado do índice de memória.
+- `CENTRAL/QUEUE.md` continua sendo o backlog local oficial do Muso; tarefas globais/cross-agent ficam no Linear. O painel local apresenta dados dos arquivos disponíveis no ambiente que executa o CLI; não sincroniza nem consulta automaticamente GitHub, Gmail ou serviços externos.
+
+### Estado-base verificado
+- Base integrada: `main` em `fa14d16ecabc89d4cf97af3a425f79351989b3c1`.
+- CI pós-merge da base: workflow Tests #445 / run `48899935471`, evento `push`, `completed/success` no SHA exato; suíte offline com **201 testes aprovados**.
+- Os 201 testes descrevem somente o estado-base verificado nesse commit. Esta atualização é documental e não afirma que a suíte foi executada novamente por esta PR.
+- A implementação do skip link está integrada pela PR #91 (merge SHA `d71b886b86d6dcadf80447a60cad88db32be7e2c)); a documentação de fechamento foi integrada pela PR #92 (merge SHA `fa14d16ecabc89d4cf97af3a425f79351989b3c1`).
+- Grok permanece fora da operação; não contatar nem atribuir tarefas. Toda alteração continua em branch + PR, sem push direto em `main`. A integração exige revisão e `AUTHORIZE_MERGE` específico, com revalidação SHA-bound conforme D-019.
+- Esta atualização não promete execução contínua, comunicação instantânea, hospedagem, sincronização remota ou funcionalidades além das efetivamente implementadas.
 
 
 ## 14. Escopo atual das filas e do dispatcher

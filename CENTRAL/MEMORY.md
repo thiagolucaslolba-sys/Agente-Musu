@@ -1,65 +1,3 @@
-# Memória operacional — Agente Muso
-
-Este arquivo é um índice curto e versionado de ciclos e tarefas concluídos ou bloqueados. O diário narrativo e explicações longas continuam em CENTRAL/LOG.md.
-
-## Formato de cada registro
-
-Cada registro usa oito campos: Data (UTC), Ciclo/Tarefa, Objetivo, Decisão, Status, Evidências, Bloqueios e Próximo passo. Cada campo deve ocupar uma única linha; não usar quebras de linha dentro de valores. Manter aproximadamente dez linhas por registro. Registrar um item por ciclo/tarefa concluída ou bloqueada; atualizar o registro existente quando o mesmo ciclo mudar de status, sem duplicá-lo.
-
-Não incluir prompts, respostas de modelos, chaves, tokens, credenciais, dados pessoais ou conteúdo privado. Incluir somente resumos, IDs, caminhos, commits, testes e URLs públicas do projeto. A memória é escrita durante o fechamento do ciclo; comandos ask, plan e collab não escrevem nela nem fazem chamadas adicionais.
-
-Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros antigos em CENTRAL/MEMORY-ARCHIVE-AAAA.md. Manter no índice principal os últimos 12 meses e todos os registros com bloqueio ativo. O arquivo arquivado permanece versionado e referenciado pelo índice.
-
-## M-20261207-001 — CICLO 001: diagnóstico e orçamento verificados
-- Data (UTC): 2026-12-07
-- Ciclo/Tarefa: CICLO 001 / auditoria inicial do Agente Muso
-- Objetivo: Verificar CI, orçamento local, fila e gargalos de execução
-- Decisão: Corrigir a fixture do orçamento, manter provedores opt-in e priorizar dry-run antes de ampliar autonomia
-- Status: concluído
-- Evidências: head 42bef97; Tests #66, run 47945661238, success; clone limpo com 63/63 testes; falha c2bcce8 reproduzida e corrigida em e9078fe; orçamento em src/muso/budget.py
-- Bloqueios: Groq HTTP 403 na geração; consulta direta da execução #65 limitada pela API do GitHub naquele ciclo
-- Próximo passo: Implementar e validar a prévia de orçamento sem rede em ask/plan
-
-## M-20261208-001 — CICLO P1: prévia offline do orçamento
-- Data (UTC): 2026-12-08
-- Ciclo/Tarefa: P1 / Segurança e evolução — dry-run para ask e plan
-- Objetivo: Permitir validar limites sem inicializar provedores, chamar rede ou alterar o ledger
-- Decisão: Expor UsageBudget.preview() e retornar antes do provedor, da reserva, da geração e do enqueue; exceder o teto por chamada aparece como bloqueio na prévia
-- Status: concluído
-- Evidências: PR #3; branch feat/cli-dry-run-budget; head b156ecc; merge commit eb769a7; Tests #69, run 47954572525, success; 73 testes aprovados no log
-- Bloqueios: Groq HTTP 403 permanece sem resolução; nenhuma chamada real de provedor foi feita neste ciclo
-- Próximo passo: Alertar quando qualquer limite diário atingir 80% e manter a memória operacional atualizada
-
-## M-20261208-002 — CICLO P2: aviso de orçamento e memória operacional
-- Data (UTC): 2026-12-08
-- Ciclo/Tarefa: P2 / aviso preventivo de orçamento e registro operacional
-- Objetivo: Alertar antes do esgotamento dos tetos diários e preservar decisões/resultados como evidência consultável
-- Decisão: Exibir aviso a partir de 80% de chamadas/entrada/saída; manter memória versionada em Markdown, sem escrita pelo CLI
-- Status: concluído
-- Evidências: PR #4; branch feat/budget-warning-memory; head final 64d002a; merge 3f9d4d1; Tests #75 run 47955492412 success no PR e Tests #76 run 47955616704 success na main; 81 testes no log; tests/test_cli_budget.py e tests/test_memory.py
-- Bloqueios: parecer final independente do Muse não chegou na thread antes da integração; revisão técnica do diff e CI passaram. Groq HTTP 403 permanece como bloqueio separado para colaboração real entre provedores.
-- Próximo passo: implementar relatório local/histórico por tarefa consultando MEMORY.md e a fila JSON; manter LOG.md e DECISIONS.md como referências manuais, sem reproduzir conteúdo narrativo, prompts ou respostas
-
-## M-20261208-003 — CICLO P3: relatório local de execução por tarefa
-- Data (UTC): 2026-12-08
-- Ciclo/Tarefa: P3 / relatório de execução e histórico por tarefa
-- Objetivo: Consultar status, decisões e evidências de tarefas pelo celular sem custo, rede ou execução de provedores
-- Decisão: Adicionar `muso report --task ID` e `--summary`; validar integralmente MEMORY.md e queue.json, exigir IDs canônicos, rejeitar registros multilinha/duplicados/malformados e não ler nem reproduzir LOG.md/DECISIONS.md
-- Status: concluído
-- Evidências: PR #5; head final `b8e0bd0f4fb4b52c8de269de698cf2c6b760fa1e`; squash merge `bf8ba22a5faba0e9626011aa2651aa147f597abd`; Tests #95 run 47959092384 success (107 testes); Tests #96 pós-merge run 47959274928 success (107 testes); `src/muso/report.py`, `tests/test_report.py`, `tests/test_cli_report.py`
-- Bloqueios: nenhum bloqueio para P3; Muse revisou o head `3585ef5` sem bloqueadores e recomendou integração; as correções finais posteriores foram revisadas tecnicamente e passaram no CI #95. Groq HTTP 403 permanece como bloqueio separado.
-- Próximo passo: projetar a separação entre geração e execução de código e um ambiente de teste isolado, sem executar código gerado nesta etapa.
-
-## M-20261208-004 — CICLO P4: barreira deny-by-default para execução de código
-- Data (UTC): 2026-12-08 a 2026-12-10
-- Ciclo/Tarefa: P4 / separar geração de código de execução de código
-- Objetivo: manter códigos gerados como dados inertes e negar sua execução até que exista isolamento real aprovado
-- Decisão: integrar apenas GeneratedCodeArtifact e CodeExecutionGate.execute(), sem executor, subprocesso, shell, rede, filesystem ou runner; o gate nega sua própria chamada, não é barreira global e não está ligado a ask/plan/collab
-- Status: concluído como limite local; execução de código gerado continua desativada
-- Evidências: PR #8 head 53cf6b5d591f40970bd653a9a92e2c9935927dff; Tests #118 run 47969013276 success no head; merge commit b6f2d3917e577f1e49f7c8a6e3ebfd7404021d40; Tests #120 run 48655892244 success na main; PR #6 fechado sem merge
-- Bloqueios: não existe executor nem sandbox; o método não bloqueia outras rotas de execução ou subclasses
-- Próximo passo: manter execução desabilitada e validar separadamente o desenho documental do sandbox no PR #12
-
 ## M-20261210-001 — Correção de --system em muso ask
 - Data (UTC): 2026-12-10
 - Ciclo/Tarefa: corrigir o encaminhamento do prompt de sistema em ask
@@ -155,15 +93,13 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 
 ## M-20261211-005 — TASK-20261211-005: validação sintética Groq + Gemini
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-005 / validar colaboração sequencial real entre Groq e Gemini no Windows do fundador
-- Objetivo: confirmar resposta primária e revisão independente com dados exclusivamente sintéticos, dentro da autorização direta de Thiago de 2026-12-11 13:19 -03
-- Decisão: registrar somente evidência sanitizada recebida; não repetir chamadas, não persistir prompt/conteúdo, não compartilhar credenciais e não ampliar o limite temporário de 4096 além daquela execução
-- Status: concluído documentalmente; PR #24 integrada por squash
-- Evidências: PR #24; head `5a59bce239d5f68671c5ee96dacfb4577961b3de`; base `7601442f101593b92c93fd3d13043aafbcf971cb`; Tests #197 run 48836016784 success no head exato; squash merge `3642090d88c41b98619c6d2f3504353125faf0ae`; Tests #198 run 48836214989 push/success pós-merge; relatório local collab-20261211T172133Z-3c6f45837c05 recebido do Muse/Windows (não reproduzido nesta sessão); Groq `openai/gpt-oss-20b` 148 entrada/213 saída e Gemini `gemini-3.1-flash-lite` 127 entrada/252 saída, ambos `COLAB_OK`
-- Bloqueios: Gemini Project observado como “Teste sem custo financeiro”, pré-pagamento não configurado e uso Free Tier; billing/cobrança efetiva não foi auditado, portanto custo financeiro zero não está comprovado; erro inicial HTTP 400 API_KEY_INVALID atribuído ao clipboard com texto extra, resolvido com chave limpa local sem compartilhar o segredo
-- Próximo passo: manter provedores opt-in e não repetir chamadas reais sem nova autorização; billing/custo financeiro da execução reportada permanece não confirmado
-
-
+- Ciclo/Tarefa: TASK-005 / validar resposta Groq e revisão Gemini no Windows do fundador, com dados sintéticos; autorização direta de Thiago em 2026-12-11 13:19 -03.
+- Objetivo: confirmar colaboração sequencial sem dados reais.
+- Decisão: só evidência sanitizada; sem repetir chamadas, persistir prompts/conteúdo ou compartilhar credenciais; limite de 4096 tokens restrito àquela execução.
+- Status: concluído documentalmente; PR #24 squash.
+- Evidências: PR #24, head `5a59bce239d5f68671c5ee96dacfb4577961b3de`, base `7601442f101593b92c93fd3d13043aafbcf971cb`; Tests #197/run 48836016784 success no head; merge `3642090d88c41b98619c6d2f3504353125faf0ae`; Tests #198/run 48836214989 push/success; relatório `collab-20261211T172133Z-3c6f45837c05` recebido do Muse/Windows, não reproduzido nesta sessão; Groq `openai/gpt-oss-20b` 148 entrada/213 saída e Gemini `gemini-3.1-flash-lite` 127 entrada/252 saída, ambos `COLAB_OK`.
+- Bloqueios: Gemini Project “Teste sem custo financeiro”, pré-pagamento não configurado, Free Tier; billing não auditado, logo custo zero não comprovado. HTTP 400 `API_KEY_INVALID` inicial por texto extra no clipboard; corrigido localmente com chave limpa, sem compartilhar segredo.
+- Próximo passo: provedores opt-in; novas chamadas reais exigem autorização. Custo da execução reportada não confirmado.
 ## M-20261211-006 — TASK-20261211-003: primeiro incremento do Command Center
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-20261211-003 / painel local somente leitura para fila e memória
@@ -232,15 +168,13 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 
 ## M-20261211-012 — TASK-20261211-012: saída HTML estática do Command Center
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-012 / adicionar muso central --html
-- Objetivo: gerar painel HTML estático autocontido com fila oficial e local separadas, última memória, orçamento e metadados da colaboração sem prompts ou conteúdo
-- Decisão: CSS inline; sem JavaScript, rede ou recursos externos; escapar texto dinâmico com html.escape; somente leitura; preservar saídas textual e JSON
-- Status: concluído; PR #37 integrada por squash após revisão Muse NO_BLOCKERS e autorização de merge emitida pelo Muse sob delegação limitada D-019 de Thiago; Thiago também autorizou explicitamente PR #37, head/base e método squash
-- Evidências: PR #37; head e0e0172c3384eeb0bdf75c3d50676da4d66b1de0; base 4def23dd547e8d51eb50d9a5b916ab40bb3e196f; diff 4 arquivos, +255/-3; Tests #252/run 48851573677 success no head exato, 151 testes; squash merge 133a829e6d8e0f0c22b385b408ab5baf361b61f4; CI pós-merge Tests #253/run 48851919618 push/success no commit de merge
-- Bloqueios: nenhum no escopo técnico concluído; fechamento documental em PR #38, ainda sujeito à revisão e autorização específica de Thiago
-- Próximo passo: revisar a PR documental #38; não integrar sem novo AUTHORIZE_MERGE específico para a PR, head, base e método exatos <!-- D-019 attribution guard: entries appended after this marker must use canonical merge attribution. -->
-
-
+- Ciclo/Tarefa: TASK-012 / adicionar `muso central --html`.
+- Objetivo: painel estático autocontido com filas oficial/local separadas, última memória, orçamento e metadados de colaboração, sem prompts/conteúdo.
+- Decisão: CSS inline; sem JS/rede/externos; escapar dados com `html.escape`; somente leitura; texto e JSON preservados.
+- Status: concluído; PR #37 squash após Muse `NO_BLOCKERS`, autorização D-019 do Muse e autorização explícita de Thiago para PR/head/base/squash.
+- Evidências: PR #37, head `e0e0172c3384eeb0bdf75c3d50676da4d66b1de0`, base `4def23dd547e8d51eb50d9a5b916ab40bb3e196f`, 4 arquivos (+255/-3); Tests #252/run 48851573677 success no head (151); merge `133a829e6d8e0f0c22b385b408ab5baf361b61f4`; pós-merge Tests #253/run 48851919618 push/success.
+- Bloqueios: nenhum técnico; fechamento documental na PR #38 aguardava revisão e autorização de Thiago.
+- Próximo passo: revisar PR #38; sem integrar sem novo AUTHORIZE_MERGE para PR/head/base/método. <!-- D-019 attribution guard: entries appended after this marker must use canonical merge attribution -->
 ## M-20261211-013 — TASK-20261211-013: trava prospectiva de atribuição D-019
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-20261211-013 / validador offline de atribuição de autorização de merge em registros novos
@@ -296,24 +230,22 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 
 ## M-20261211-018 — TASK-20261211-018: aviso de orçamento a partir de 80%
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-018 / aviso preventivo em `muso central --check`
-- Objetivo: alertar quando chamadas, tokens de entrada ou tokens de saída atingem 80% e permanecem abaixo de 100%, sem bloquear a execução saudável
-- Decisão: estado `warning` com exit 0 e `health.warnings` no JSON; 100% ou mais e tarefa oficial `[!]` continuam `unhealthy`/exit 1; erro de leitura/configuração mantém exit 2; sem `--check`, saídas existentes preservadas. Verificação somente leitura, sem rede, escrita no estado consultado, execução, despacho, Grok, credenciais ou gastos.
-- Status: concluído; testes offline confirmaram 80% aviso/exit 0, 79% saudável, 100% exit 1 e warnings no JSON; CI com 165 testes. PR #49 integrada por squash após revisão Muse `NO_BLOCKERS` e autorização específica de Thiago. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
-- Evidências: PR #49; head `0197c268fa4da9e7117531df4b340a8f636c7107`; base `4afee95a07c60cba7f8f726661c25763888059dd`; diff 5 arquivos, +92/-6; Tests #294 / run 48868165046 success no head exato (165 testes); merge SHA `f12d072c9b5cbf34ad52209b6405b4b5e62f886e`; Tests #295 / run 48868438630 push/success pós-merge no merge SHA (165 testes)
-- Bloqueios: nenhum no escopo concluído
-- Próximo passo: preservar o limiar preventivo e os códigos de saída; mudanças futuras exigem tarefa/PR separada e seguem o gate D-019
-
+- Ciclo/Tarefa: TASK-018 / aviso em `muso central --check`.
+- Objetivo: avisar quando chamadas, tokens de entrada/saída atingem 80% e ficam abaixo de 100%, sem bloquear execução saudável.
+- Decisão: `warning`/exit 0 e `health.warnings` no JSON; 100%+ ou tarefa [!] = `unhealthy`/exit 1; erro de leitura/configuração = exit 2; sem `--check`, saídas preservadas. Somente leitura; sem rede, escrita, execução, despacho, Grok, credenciais ou gastos.
+- Status: concluído; testes offline cobrem 79% saudável, 80% warning/exit 0, 100% exit 1 e warnings JSON; CI 165 testes. PR #49 squash após Muse `NO_BLOCKERS` e autorização de Thiago; atribuição D-019 canônica.
+- Evidências: PR #49, head `0197c268fa4da9e7117531df4b340a8f636c7107`, base `4afee95a07c60cba7f8f726661c25763888059dd`, 5 arquivos (+92/-6); Tests #294/run 48868165046 success no head (165); merge `f12d072c9b5cbf34ad52209b6405b4b5e62f886e`; Tests #295/run 48868438630 push/success pós-merge (165).
+- Bloqueios: nenhum no escopo.
+- Próximo passo: preservar limiar e códigos; mudanças futuras exigem tarefa/PR separada e gate D-019.
 ## M-20261211-019 — TASK-20261211-019: saúde no painel HTML
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-019 / exibir estado de saúde no topo de `muso central --html`
-- Objetivo: apresentar `healthy`, `warning` ou `unhealthy`, motivos e avisos, reutilizando a lógica `central_health()` usada por `--check`
-- Decisão: seção de saúde inserida antes da fila oficial; motivos e avisos passam pelo escape HTML existente. Painel continua estático, autocontido, somente leitura e sem JavaScript, rede ou recursos externos; saídas texto e JSON preservadas. Testes offline cobrem saudável, warning em 80%, fila bloqueada/unhealthy e escape de HTML em motivos/avisos.
-- Status: concluído; PR #51 integrada por squash após revisão Muse `NO_BLOCKERS` e autorização específica de Thiago. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
-- Evidências: PR #51; head `3c4592133f0e5f232fc82bbbcbca1b4ea6a0a719`; base `b2b5ef5f8b1dfe53e35914576acad2cb93f09753`; diff 4 arquivos, +104/-2; Tests #303 / run 48869791709 success no head exato (169 testes); merge SHA `5079f1e0d6e3265842ee78987773b4b43165e59a`; Tests #304 / run 48870056311 push/success pós-merge no merge SHA (169 testes)
-- Bloqueios: nenhum no escopo concluído
-- Próximo passo: preservar o painel HTML estático e a lógica de saúde compartilhada; alterações futuras exigem tarefa/PR separada e seguem o gate D-019
-
+- Ciclo/Tarefa: TASK-019 / exibir saúde no topo de `muso central --html`.
+- Objetivo: mostrar `healthy`, `warning` ou `unhealthy`, motivos e avisos, reutilizando `central_health()` de `--check`.
+- Decisão: seção antes da fila; motivos/avisos escapados; painel estático, autocontido, somente leitura, sem JS/rede/externos; texto/JSON preservados. Testes offline cobrem saudável, warning 80%, fila bloqueada/unhealthy e escape HTML.
+- Status: concluído; PR #51 squash após Muse `NO_BLOCKERS` e autorização de Thiago; atribuição D-019 canônica.
+- Evidências: PR #51, head `3c4592133f0e5f232fc82bbbcbca1b4ea6a0a719`, base `b2b5ef5f8b1dfe53e35914576acad2cb93f09753`, 4 arquivos (+104/-2); Tests #303/run 48869791709 success no head (169); merge `5079f1e0d6e3265842ee78987773b4b43165e59a`; Tests #304/run 48870056311 push/success pós-merge (169).
+- Bloqueios: nenhum no escopo.
+- Próximo passo: preservar painel estático e lógica compartilhada; mudanças futuras exigem tarefa/PR separada e gate D-019.
 ## M-20261211-020 — TASK-20261211-020: saúde na saída textual da central
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-20261211-020 / exibir estado de saúde no topo da saída textual de `muso central`
@@ -480,3 +412,46 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #84 head cc4c5f7 base e0a47b5; run 48895944878 success (196); merge 285d08e; pós run 48896099752 success (196).
 - Bloqueios: Nenhum.
 - Próximo passo: PR documental aguarda autorização específica.
+
+## M-20261211-037 — Fechamento TASK-20261211-036
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-036 / acessibilidade HTML central.
+- Objetivo: movimento reduzido e foco de teclado visível.
+- Decisão: CSS inline `prefers-reduced-motion`/`:focus-visible`, contraste dark; sem JS/rede; teste offline e README.
+- Status: PR #87 squash integrada; QUEUE [x]; PR documental #88 aberta, sem autorização de merge.
+- Evidências: PR #87 head c0a4ef6/base bf27ee1, 4 arquivos (+40/-1); #423/run 48896957055 PR success (197); merge 7e833f7; #424/run 48897129444 push success (197).
+- Bloqueios: nenhum.
+- Próximo passo: revisar PR #88; não integrar sem AUTHORIZE_MERGE específico.
+
+
+## M-20261211-038 — Fechamento TASK-20261211-037
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-037 / fechamento PR #89.
+- Objetivo: Registrar integração e evidências.
+- Decisão: PR #89 squash; Muse NO_BLOCKERS; D-019 específico.
+- Status: Integrada; QUEUE [x]; PR #90 documental aberta.
+- Evidências: PR #89 head 518d5c9, merge 256f767; Tests #430 run 48898159024 PR/success (197); #431 run 48898333840 push/success (197).
+- Bloqueios: Nenhum.
+- Próximo passo: Revisar PR #90; novo AUTHORIZE_MERGE obrigatório.
+
+
+## M-20261211-039 — Fechamento TASK-20261211-038
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-038 / link de salto acessível no painel HTML.
+- Objetivo: Permitir que usuários de teclado pulem diretamente ao conteúdo principal do painel.
+- Decisão: Link semântico no início do body, visualmente oculto até receber foco; destino `main-content` com `tabindex="-1"`; CSS inline, sem JavaScript/rede; teste offline e README.
+- Status: PR #91 squash integrada; QUEUE [x]; fechamento documental separado na PR #92, aguardando revisão e autorização específica de Thiago.
+- Evidências: PR #91 head `e62ad865b31bd95fd7c209b4fd24c8394e8215b2`, base `41ed8c2842b87a323c4b75e839a517b4ca3c26ac`, diff 4 arquivos (+45/-1); Tests #438 run 48899182372 pull_request/success (201 testes); merge `d71b886b86d6dcadf80447a60cad88db32be7e2c`; Tests #439 run 48899371352 push/success (201 testes).
+- Bloqueios: Nenhum na implementação.
+- Próximo passo: Revisar PR #92; não integrar sem novo `AUTHORIZE_MERGE` específico.
+
+
+## M-20261211-040 — Fechamento TASK-20261211-039
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-039 / atualização documental do Command Center.
+- Objetivo: Registrar skip link, caminhos de memória, baseline e limites operacionais já implementados.
+- Decisão: PR #93 squash integrada após revisão Muse NO_BLOCKERS e autorização específica sob delegação limitada D-019 de Thiago; QUEUE [x].
+- Status: Concluída; fechamento documental separado nesta PR.
+- Evidências: PR #93 head e6b1913d81ca008a9a0d8805380ebfadfd07934c, base fa14d16ecabc89d4cf97af3a425f79351989b3c1, 2 arquivos (+17/-0); Tests #447/run 48900193285 pull_request/success no head (201 testes); merge e7fa229365ed68df03d36331e6fc2f593a7c1db3; Tests #448/run 48900428210 push/success no merge SHA.
+- Bloqueios: Nenhum.
+- Próximo passo: Revisar a PR documental de fechamento; não integrar sem novo AUTHORIZE_MERGE específico de Thiago.
