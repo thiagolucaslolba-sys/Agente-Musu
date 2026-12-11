@@ -88,3 +88,10 @@
 **Data:** 2026-12-08  
 **Status:** aprovada por Thiago.  
 **Decisão:** não existe rotina horária nem dispatcher automático implementado neste repositório; os workflows não definem `schedule`, e o código não consulta Issues nem avança a fila por conta própria. Automações agendadas configuradas em plataformas externas (como ChatGPT) podem existir fora do repositório; sua agenda, autorização e escopo são governados na plataforma correspondente e não constituem funcionalidade deste código. Um ciclo pode começar manualmente por instrução de Thiago ou por automação externa expressamente configurada/autorizada por ele, sempre dentro dos limites documentados. Issues [TAREFA] são entrada de solicitações e só entram na fila oficial após revisão/cópia conforme o processo definido. A documentação não pode atribuir ao repositório automação que não esteja implementada e comprovada.
+
+
+## D-018 — Gate de revisão de diff vinculado ao SHA
+**Data:** 2026-12-11  
+**Decisão:** toda mudança deve passar por branch e PR, revisão independente do diff no head SHA exato, CI verde no mesmo SHA, base atualizada e mergeability limpa. Qualquer mudança de head/base invalida revisão, CI e autorização anteriores. A autorização de integração, quando delegada operacionalmente por Thiago, deve identificar PR, head SHA, base SHA e método; sem decisão específica, manter HOLD. ChatGPT só integra por squash com `expected_head_sha` após revalidar todos os critérios. Push direto em `main` é proibido.  
+**Limites:** esta decisão processual não delega gastos, chamadas reais a provedores, credenciais, permissões/configurações administrativas, deploy/publicação, migrações externas, exclusões destrutivas, execução de código gerado ou ativação de executor/worker/sandbox. Não altera proteções administrativas do GitHub.  
+**Evidência:** `CENTRAL/CHANGE_REVIEW_GATE.md`; tarefa TASK-20261211-002. Esta decisão trata do gate de revisão; a delegação operacional de merge deve continuar limitada à instrução vigente do fundador e às autorizações específicas por PR/SHA.
