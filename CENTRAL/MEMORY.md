@@ -300,11 +300,8 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-20261211-018 / aviso preventivo em `muso central --check`
 - Objetivo: alertar quando chamadas, tokens de entrada ou tokens de saída atingem 80% e permanecem abaixo de 100%, sem bloquear a execução saudável
-- Decisão: estado `warning` com exit 0 e `health.warnings` no JSON; 100% ou mais e tarefa oficial `[!]` continuam `unhealthy`/exit 1; erro de leitura/configuração mantém exit 2; sem `--check`, saídas existentes preservadas
-- Segurança: verificação somente leitura; sem rede, escrita no estado consultado, execução, despacho, Grok, credenciais ou gastos
-- Testes offline: 80% gera aviso/exit 0; 79% permanece saudável; 100% retorna exit 1; JSON inclui warnings; CI executou 165 testes
-- Status: concluído; PR #49 integrada por squash após revisão Muse `NO_BLOCKERS` e autorização específica de Thiago. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
-- Evidências: PR #49; head `0197c268fa4da9e7117531df4b340a8f636c7107`; base `4afee95a07c60cba7f8f726661c25763888059dd`; diff 5 arquivos, +92/-6; Tests #294 / run `48868165046` success no head exato (165 testes); merge SHA `f12d072c9b5cbf34ad52209b6405b4b5e62f886e`; Tests #295 / run `48868438630` push/success pós-merge no merge SHA (165 testes)
+- Decisão: estado `warning` com exit 0 e `health.warnings` no JSON; 100% ou mais e tarefa oficial `[!]` continuam `unhealthy`/exit 1; erro de leitura/configuração mantém exit 2; sem `--check`, saídas existentes preservadas. Verificação somente leitura, sem rede, escrita no estado consultado, execução, despacho, Grok, credenciais ou gastos.
+- Status: concluído; testes offline confirmaram 80% aviso/exit 0, 79% saudável, 100% exit 1 e warnings no JSON; CI com 165 testes. PR #49 integrada por squash após revisão Muse `NO_BLOCKERS` e autorização específica de Thiago. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
+- Evidências: PR #49; head `0197c268fa4da9e71153684f9b975898fc237e0`; base `4afee95a07c60cba7f8f726661c25763888059dd`; diff 5 arquivos, +92/-6; Tests #294 / run 48868165046 success no head exato (165 testes); merge SHA `f12d072c9b5cbf34ad52209b6405b4b5e62f886e`; Tests #295 / run 48868438630 push/success pós-merge no merge SHA (165 testes)
 - Bloqueios: nenhum no escopo concluído
 - Próximo passo: preservar o limiar preventivo e os códigos de saída; mudanças futuras exigem tarefa/PR separada e seguem o gate D-019
-
