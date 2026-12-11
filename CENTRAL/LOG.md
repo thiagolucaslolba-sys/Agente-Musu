@@ -519,3 +519,13 @@
 - Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
 
 - Validação da PR documental #62: primeira execução Tests / run 48878131372 falhou por formato do registro M-20261211-024 em MEMORY.md (campos obrigatórios ausentes e quebra de linha/estrutura não canônica). Corrigido o registro para os oito campos padronizados, cada um em linha única; nova execução de CI no HEAD atualizado é obrigatória antes de considerar a PR pronta.
+
+
+## 2026-12-11 — Fechamento da TASK-20261211-025 / PR #63
+
+- Implementação: `muso central --recent N` controla a quantidade de tarefas concluídas recentes nas saídas texto, JSON (`recent_completed`) e HTML; padrão 5, faixa 0–20, 0 oculta a lista e valores inválidos retornam erro claro/código 2. Somente leitura; `schema_version` preservado; README atualizado.
+- Testes offline cobrem padrão 5, limites 0 e 20, valor customizado 2 nos três formatos, rejeição de valores fora da faixa e ausência de mutações. PR #63: head `85a6c1cb1c94ce39263f9480d580a80e6e5f3e45`; base `09949be99b69e429c0244735468b3c7c2c016846`; diff 5 arquivos (+153/-11); revisão Muse `NO_BLOCKERS`; Tests #341 / run `48878978051` completed/success no head exato (185 testes).
+- Revalidação imediata confirmou PR #63 aberta, head/base exatos, `mergeable=true` e CI verde. Squash executado com `expected_head_sha=85a6c1cb1c94ce39263f9480d580a80e6e5f3e45`; GitHub confirmou `merged=true`. Merge SHA `95c27957e82de586ae4bf948e01e8f5afc83fb6e`; branch `main` confirmada nesse SHA.
+- CI pós-merge: Tests #342 / run `48879184760`, evento `push`, completed/success no merge SHA; job `tests` e etapa `Run tests` concluíram success (185 testes).
+- TASK-20261211-025 concluída; `CENTRAL/QUEUE.md` alterada de [~] para [x], registro M-20261211-025 incluído em `CENTRAL/MEMORY.md`. Esta PR documental separada altera somente QUEUE, MEMORY e LOG; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
