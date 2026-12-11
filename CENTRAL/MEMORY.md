@@ -427,30 +427,37 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 
 ## M-20261211-031 — Incidente PR-only
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: Incidente após PR #74.
-- Objetivo: Commits diretos em QUEUE/MEMORY sem PR/revisão; SHAs/diffs no LOG.
-- Decisão: Preservar histórico; sem reescrita; reforçar CHANGE_REVIEW_GATE.
-- Status: Regularizado pela PR #75 squash autorizada; merge `d066533`.
-- Evidências: #383/run 48887223460 e #384/run 48887230878 success; LOG guarda pais/horários/diffs.
+- Ciclo/Tarefa: Incidente pós-PR #74.
+- Objetivo: Commits fora do fluxo PR.
+- Decisão: Preservar histórico; reforçar CHANGE_REVIEW_GATE.
+- Status: PR #75 regularizou; merge `d066533`.
+- Evidências: #383/run 48887223460; #384/run 48887230878.
 - Bloqueios: Nenhum.
-- Próximo passo: Manter PR-only.
-
+- Próximo passo: PR-only.
 ## M-20261211-032 — Fechamento TASK-031
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-031 / Command Center.
 - Objetivo: Fechamento documental.
 - Decisão: PR #76 squash autorizada; QUEUE [x].
 - Status: Concluída.
-- Evidências: head `372bfd5`/base `d066533`; 2 arquivos (+21/-0); #388/run 48888890182 success (194); merge `260229f`; #389/run 48889144761 push/success (194).
+- Evidências: +21/-0; #388/run 48888890182 success (194); merge `260229f`; #389/run 48889144761 push/success (194). LOG.
 - Bloqueios: Nenhum.
-- Próximo passo: Manter PR-only.
-
+- Próximo passo: PR-only.
 ## M-20261211-033 — Fechamento TASK-032
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-032 / versão CLI.
-- Objetivo: Adicionar `muso --version` e `-V`.
-- Decisão: `src/muso/_version.py` fonte única nos metadados dinâmicos; sem rede/escrita; testes offline e README.
-- Status: PR #78 squash autorizada; QUEUE [x].
-- Evidências: Head `d9f3c5fbec58a2c1715b50b501d3f3d98bd79925` / base `4c2c5ea71e4754724524e02b29318a1a2f708e08`; 6 arquivos (+57/-1); #394/run 48890596283 pull_request/success (197); merge `8fa05b5da498583d3862d0c43276dacc17b125dc`; #395/run 48890892152 push/success (197).
+- Ciclo/Tarefa: TASK-032 / versão CLI.
+- Objetivo: `muso --version` e `-V`.
+- Decisão: `src/muso/_version.py` fonte única; metadados dinâmicos, testes offline, README.
+- Status: PR #78 integrada; QUEUE [x].
+- Evidências: +57/-1; #394/run 48890596283 success (197); merge `8fa05b5`; #395/run 48890892152 push/success (197). LOG.
 - Bloqueios: Nenhum.
-- Próximo passo: PR-only; “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+- Próximo passo: PR-only.
+## M-20261211-034 — Fechamento TASK-033
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-033 / versão painel.
+- Objetivo: Versão em texto, JSON e HTML.
+- Decisão: `src/muso/_version.py` fonte única; JSON `version`, schema_version 1; README/testes offline.
+- Status: PR #80 integrada; QUEUE [x].
+- Evidências: +41/-1; #403/run 48893005611 PR; merge `5ad4cad`; #404/run 48893314054 push (195). LOG.
+- Bloqueios: Nenhum.
+- Próximo passo: PR-only; D-019.

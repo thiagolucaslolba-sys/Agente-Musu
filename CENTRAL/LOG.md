@@ -609,3 +609,12 @@
 - CI pós-merge Tests #395/run 48890892152 push/success no merge SHA; job tests concluído com sucesso (197 testes).
 - TASK-032 concluída; QUEUE [x], MEMORY M-20261211-033 e LOG registrados. Sem push direto; PR-only preservado; sem Grok.
 - Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+
+## Fechamento TASK-20261211-033 — 2026-12-11
+
+- Implementada a exibição da versão do pacote no painel central: texto `Versão do Muso`, JSON `version` e HTML. Fonte única `src/muso/_version.py`; `schema_version: 1` e demais campos preservados. README e teste offline dos três formatos atualizados.
+- PR #80: head `df87260c66b3d7bf1d492e2a360db47bc2743431`; base `4f5204640f3ce35b75ac97e51d20eb876f54c671`; diff 4 arquivos (+41/-1). Revisão Muse `NO_BLOCKERS`; revalidação imediata confirmou PR aberta, head/base exatos, main na base, mergeable=true e Tests #403/run `48893005611` pull_request/success no head exato (195 testes).
+- Squash autorizado por Thiago e executado com `expected_head_sha`; GitHub confirmou `merged=true`. Merge SHA `5ad4cad5533c573c0eb234dc70a55e25a3e02c09`; PR fechada/integrada e main atualizada.
+- CI pós-merge Tests #404/run `48893314054` push/success no merge SHA; job tests concluído com sucesso (195 testes).
+- TASK-033 concluída; QUEUE [x], MEMORY M-20261211-034 e LOG registrados em PR documental separada. Sem push direto; sem Grok.
+- Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
