@@ -377,41 +377,42 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Bloqueios: nenhum no escopo implementado
 - Próximo passo: aguardar revisão e novo `AUTHORIZE_MERGE` específico para a PR documental de fechamento; não integrar sem autorização própria
 
-## M-20261211-026 — TASK-20261211-026: percentual de uso do orçamento
+## M-20261211-026 — TASK-20261211-026: percentual de orçamento
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-026 / percentuais de chamadas e tokens
-- Objetivo: percentuais em texto, JSON e HTML, somente leitura; schema_version 1 preservado.
-- Decisão: cálculo por totais/limites; limite zero = null/n/d, sem divisão por zero; compatibilidade HTML e README preservados.
-- Status: integrada pela PR #65 por squash, revisão NO_BLOCKERS e autorização específica de Thiago; atribuição D-019.
-- Evidências: PR #65; head 81f2007ce46fcc64173ebcc66083bd53dda7f7fc; base ecf549e1ab065db8f35bf34be3b755bb9486831d; +103/-1; Tests #347/run 48880107559 e pós-merge #348/run 48880427861, ambos success (187 testes); merge 495c048ed6725a7123c5000d3798b57f0b373990. Detalhes no LOG.
+- Ciclo/Tarefa: TASK-20261211-026 / percentuais de chamadas e tokens.
+- Objetivo: Exibir percentuais em texto, JSON e HTML sem alterar schema_version.
+- Decisão: Cálculo somente leitura; limite zero = null/n/d, sem divisão por zero; README e compatibilidade preservados.
+- Status: integrada por squash na PR #65 após NO_BLOCKERS e autorização específica de Thiago (D-019).
+- Evidências: PR #65 head 81f2007, base ecf549e; +103/-1; Tests #347/run 48880107559 e pós-merge #348/run 48880427861 success (187); merge 495c048. Detalhes no LOG.
 - Bloqueios: nenhum.
-- Próximo passo: ver LOG para histórico e fechamento documental.
- 
-## M-20261211-027 — TASK-20261211-027: barras de progresso acessíveis no painel HTML
+- Próximo passo: consultar LOG para evidências integrais.
+
+## M-20261211-027 — TASK-20261211-027: barras acessíveis no painel HTML
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-027 / barras de orçamento no painel HTML
-- Objetivo: barras para chamadas e tokens via usage_percent, largura 0–100, ARIA, CSS inline, sem JS/recursos externos e escape HTML.
-- Decisão: percentual real em texto/aria-valuetext; largura/aria-valuenow limitados a 100; limite zero indeterminado, sem aria-valuenow.
-- Status: PR #67 integrada por squash após NO_BLOCKERS e autorização de Thiago; PR documental #68 permaneceu pendente de autorização.
-- Evidências: PR #67 head 3c5287ce8653d5d40883eecd12781397e4742cae, base 9e4a7a64823be8016b449a3b1865f3a88481880a, +98/-6, Tests #352/run 48881574938 (188), merge 501ec735326225b6537f18beda5ec0018da96f5f, Tests #353/run 48881769197 pós-merge (188). Fechamento documental #68 e CI #355/run 48882048402 detalhados no LOG.
-- Bloqueios: nenhum na implementação; PR documental #68 aguardava autorização própria.
-- Próximo passo: consultar LOG para histórico e evidências integrais da TASK-027.
- 
-## M-20261211-028 — TASK-20261211-028: cores de saúde e orçamento no painel HTML
+- Ciclo/Tarefa: TASK-20261211-027 / barras de orçamento no painel HTML.
+- Objetivo: Barras de chamadas/tokens via usage_percent, largura 0–100 e ARIA.
+- Decisão: Percentual real em texto/aria-valuetext; largura/aria-valuenow limitados; limite zero indeterminado; CSS inline, sem JS/recursos externos.
+- Status: PR #67 integrada por squash após NO_BLOCKERS e autorização de Thiago (D-019).
+- Evidências: PR #67 head 3c5287c, base 9e4a7a6; +98/-6; Tests #352/run 48881574938 e pós-merge #353/run 48881769197 success (188); merge 501ec73. Fechamento #68: LOG.
+- Bloqueios: nenhum na implementação; fechamento documental #68 teve autorização própria pendente no ciclo.
+- Próximo passo: consultar LOG para evidências integrais da TASK-027.
+
+## M-20261211-028 — TASK-20261211-028: cores de saúde e orçamento
 - Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-028 / cores por estado de saúde e percentual nas barras do painel HTML
-- Objetivo: diferenciar visualmente os estados healthy (verde), warning (amarelo) e unhealthy (vermelho), incluindo as barras de orçamento, sem depender exclusivamente da cor e preservando acessibilidade.
-- Decisão: aplicar cores de saúde à seção e às barras conforme percentual (<80% verde, 80% a <100% amarelo, >=100% vermelho); limite zero mantém cor neutra. Texto visível, role=progressbar, aria-valuetext e atributos ARIA mantidos; CSS inline, sem JavaScript/recursos externos; README atualizado.
-- Status: implementação concluída e integrada pela PR #69 por squash após revisão Muse NO_BLOCKERS e autorização específica de Thiago. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
-- Evidências: PR #69 head 2d51908bb94f1c37a4d954c564a04da097896f16, base 973a8868e18fb9779214e6b18fb459c43729b90c, diff 4 arquivos (+41/-5); Tests #359 / run 48882902063 completed/success no head exato (189 testes); merge SHA 632199cccb07edaf0caa85f7771be8b1eef6a305; CI pós-merge Tests #360 / run 48883180790 evento push, completed/success no merge SHA (189 testes).
+- Ciclo/Tarefa: TASK-20261211-028 / cores por estado de saúde e percentual nas barras HTML.
+- Objetivo: Diferenciar healthy (verde), warning (amarelo) e unhealthy (vermelho), preservando texto e acessibilidade.
+- Decisão: Cores semânticas na seção e barras (<80%, 80–<100%, >=100%); limite zero neutro; ARIA, CSS inline, sem JS/recursos externos; README atualizado.
+- Status: PR #69 integrada por squash após NO_BLOCKERS e autorização de Thiago (D-019).
+- Evidências: PR #69 head 2d51908, base 973a886; +41/-5; Tests #359/run 48882902063 e pós-merge #360/run 48883180790 success (189); merge 632199c. Detalhes no LOG.
 - Bloqueios: nenhum.
-- Próximo passo: aguardar revisão e novo AUTHORIZE_MERGE específico para a PR documental de fechamento; não integrar sem autorização própria.
+- Próximo passo: consultar LOG para evidências integrais.
 
 ## M-20261211-029 — TASK-20261211-029: tema escuro no painel HTML
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-20261211-029 / tema escuro automático no painel central HTML.
-- Decisão: CSS inline com `prefers-color-scheme: dark`, variáveis de fundo/superfície/texto/bordas/barras; cores semânticas healthy/warning/unhealthy e orçamento preservadas nos dois temas; sem JavaScript ou recursos externos. Teste offline verifica media query, tokens de contraste, classes e ausência de scripts/URLs; README atualizado.
-- Status: integrada pela PR #71 por squash após revisão Muse `NO_BLOCKERS` e autorização específica de Thiago. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
-- Evidências: PR #71 head `ac5a93a2f566727e46d8b5d96dd7f6429a805b4e`, base `df5ab2d1c73b4f63672e094340d992841d8f6e1c`, diff 4 arquivos (+59/-11); Tests #372/run `48884602594` success no head exato (190 testes); merge SHA `75205eced48d88baca257d3431d3af61d3603c9b`; CI pós-merge Tests #373/run `48884864797` evento push/success no merge SHA (193 testes).
+- Objetivo: Adaptar o painel à preferência de tema do sistema, mantendo contraste legível e cores semânticas.
+- Decisão: CSS inline com `prefers-color-scheme: dark`; superfícies, textos, bordas e barras adaptados; cores healthy/warning/unhealthy preservadas; sem JS/recursos externos; teste offline e README.
+- Status: integrada por squash na PR #71 após revisão Muse NO_BLOCKERS e autorização específica de Thiago (D-019).
+- Evidências: PR #71 head ac5a93a, base df5ab2d; +59/-11; Tests #372/run 48884602594 success (190); merge 75205ec; pós-merge Tests #373/run 48884864797 push/success (193). Detalhes no LOG.
 - Bloqueios: nenhum.
-- Próximo passo: aguardar revisão e novo AUTHORIZE_MERGE específico para a PR documental de fechamento; não integrar sem autorização própria.
+- Próximo passo: aguardar revisão e novo AUTHORIZE_MERGE específico para PR documental de fechamento; não integrar sem autorização própria.
