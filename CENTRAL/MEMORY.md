@@ -310,9 +310,8 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-20261211-019 / exibir estado de saúde no topo de `muso central --html`
 - Objetivo: apresentar `healthy`, `warning` ou `unhealthy`, motivos e avisos, reutilizando a lógica `central_health()` usada por `--check`
-- Decisão: seção de saúde inserida antes da fila oficial; motivos e avisos passam pelo escape HTML existente. Painel continua estático, autocontido, somente leitura e sem JavaScript, rede ou recursos externos; saídas texto e JSON preservadas.
-- Testes: quatro cenários offline — saudável, warning em 80%, fila bloqueada/unhealthy e escape de HTML em motivos/avisos.
+- Decisão: seção de saúde inserida antes da fila oficial; motivos e avisos passam pelo escape HTML existente. Painel continua estático, autocontido, somente leitura e sem JavaScript, rede ou recursos externos; saídas texto e JSON preservadas. Testes offline cobrem saudável, warning em 80%, fila bloqueada/unhealthy e escape de HTML em motivos/avisos.
 - Status: concluído; PR #51 integrada por squash após revisão Muse `NO_BLOCKERS` e autorização específica de Thiago. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
-- Evidências: PR #51; head `3c4592133f0e5f232fc82bbbcbca1b4ea6a0a719`; base `b2b5ef5f8b1dfe53e35914576acad2cb93f09753`; diff 4 arquivos, +104/-2; Tests #303 / run `48869791709` success no head exato (169 testes); merge SHA `5079f1e0d6e3265842ee78987773b4b43165e59a`; Tests #304 / run `48870056311` push/success pós-merge no merge SHA (169 testes)
+- Evidências: PR #51; head `3c4592133f0e5f232fc82bbbcbca1b4ea6a0a719`; base `b2b5ef5f8b1dfe53e35914576acad2cb93f09753`; diff 4 arquivos, +104/-2; Tests #303 / run 48869791709 success no head exato (169 testes); merge SHA `5079f1e0d6e3265842ee78987773b4b43165e59a`; Tests #304 / run 48870056311 push/success pós-merge no merge SHA (169 testes)
 - Bloqueios: nenhum no escopo concluído
 - Próximo passo: preservar o painel HTML estático e a lógica de saúde compartilhada; alterações futuras exigem tarefa/PR separada e seguem o gate D-019
