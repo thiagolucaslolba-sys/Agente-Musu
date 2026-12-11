@@ -1026,3 +1026,122 @@ def test_central_generation_timestamp_treats_naive_injected_clock_as_utc(tmp_pat
     )
     assert payload["generated_at"] == "2026-12-11T21:30:45Z"
     assert payload["schema_version"] == 1
+
+
+
+def _recent_tasks_queue(count):
+    return "".join(
+        f"- [x] [TASK-20261211-{index:03d}] Tarefa concluída {index}\n"
+        for index in range(1, count + 1)
+    )
+
+
+def _assert_recent_output(output, output_format, expected_ids):
+    if output_format == "json":
+        import json
+        payload = json.loads(output)
+        assert [entry["id"] for entry in payload["recent_completed"]] == expected_ids
+    else:
+        for task_id in expected_ids:
+            assert task_id in output
+        if expected_ids:
+            all_ids = [f"TASK-20261211-{index:03d}" for index in range(1, 8)]
+            first_expected = all_ids.index(expected_ids[0])
+            for task_id in all_ids[:first_expected]:
+                assert task_id not in output
+
+
+def test_central_recent_limit_controls_text_json_and_html_and_is_read_only(
+    tmp_path, monkeypatch, capsys
+):
+    central = _write_central(
+        tmp_path,
+        _recent_tasks_queue(7),
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+    before = {path.name: path.read_bytes() for path in central.iterdir()}
+
+    for output_format, flags in (
+        ("text", []),
+        ("json", ["--json"]),
+        ("html", ["--html"]),
+    ):
+        assert main(["central", "--root", str(tmp_path), *flags, "--recent", "2"]) == 0
+        _assert_recent_output(
+            capsys.readouterr().out,
+            output_format,
+            ["TASK-20261211-006", "TASK-20261211-007"],
+        )
+
+    assert {path.name: path.read_bytes() for path in central.iterdir()} == before
+    assert not (tmp_path / "missing-usage.json").exists()
+    assert not (tmp_path / "missing-queue.json").exists()
+
+
+def test_central_recent_limit_defaults_to_five_in_all_formats(tmp_path, monkeypatch, capsys):
+    _write_central(
+        tmp_path,
+        _recent_tasks_queue(7),
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+    expected = [f"TASK-20261211-{index:03d}" for index in range(3, 8)]
+
+    for output_format, flags in (
+        ("text", []),
+        ("json", ["--json"]),
+        ("html", ["--html"]),
+    ):
+        assert main(["central", "--root", str(tmp_path), *flags]) == 0
+        _assert_recent_output(capsys.readouterr().out, output_format, expected)
+
+
+def test_central_recent_limit_zero_and_twenty_are_supported(tmp_path, monkeypatch, capsys):
+    _write_central(
+        tmp_path,
+        _recent_tasks_queue(7),
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    for output_format, flags in (
+        ("text", []),
+        ("json", ["--json"]),
+        ("html", ["--html"]),
+    ):
+        assert main(["central", "--root", str(tmp_path), *flags, "--recent", "0"]) == 0
+        _assert_recent_output(capsys.readouterr().out, output_format, [])
+
+        assert main(["central", "--root", str(tmp_path), *flags, "--recent", "20"]) == 0
+        _assert_recent_output(
+            capsys.readouterr().out,
+            output_format,
+            [f"TASK-20261211-{index:03d}" for index in range(1, 8)],
+        )
+
+
+def test_central_recent_rejects_values_outside_zero_to_twenty_with_exit_two(
+    tmp_path, capsys
+):
+    _write_central(
+        tmp_path,
+        "- [x] [TASK-20261211-001] Concluída\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    for value in ("-1", "21"):
+        try:
+            main(["central", "--root", str(tmp_path), "--recent", value])
+        except SystemExit as exc:
+            assert exc.code == 2
+        else:
+            raise AssertionError(f"--recent {value} deveria falhar com código 2")
+        error = capsys.readouterr().err
+        assert "--recent" in error
+        assert "invalid choice" in error

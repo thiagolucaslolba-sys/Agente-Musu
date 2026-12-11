@@ -113,7 +113,7 @@ O comando `muso central` apresenta um resumo local do estado operacional do proj
 O painel mostra:
 
 - **Fila oficial:** contagens por estado, próxima tarefa pendente desbloqueada e tarefas bloqueadas, lidas de `CENTRAL/QUEUE.md`.
-- **Últimas tarefas concluídas:** até cinco identificadores e títulos curtos da fila oficial, preservando a ordem em que aparecem em `CENTRAL/QUEUE.md`. O painel não reproduz anotações/evidências completas; JSON expõe a lista em `recent_completed`, e texto/HTML exibem a mesma lista com escape HTML mantido.
+- **Últimas tarefas concluídas:** até N identificadores e títulos curtos da fila oficial, preservando a ordem em que aparecem em `CENTRAL/QUEUE.md`. `--recent N` controla a quantidade em texto, JSON (`recent_completed`) e HTML; o padrão é 5 e a faixa válida é de 0 a 20. O valor 0 oculta a lista e 20 permite exibir até vinte tarefas. O painel não reproduz anotações/evidências completas e mantém escape HTML.
 - **Geração:** as saídas texto, JSON (`generated_at`) e HTML exibem o instante de geração em UTC no formato ISO 8601; o JSON mantém `schema_version` e os campos existentes. O relógio é injetável nos renderizadores para testes offline determinísticos.
 - **Fila local do CLI:** contagens, próxima tarefa e bloqueios de `data/queue.json` (ou do caminho definido por `MUSO_QUEUE_FILE`). É um estado auxiliar e permanece separado da fila oficial; não substitui nem altera `CENTRAL/QUEUE.md`.
 - **Memória:** título do registro mais recente de `CENTRAL/MEMORY.md` e os campos seguros de status, bloqueios e próximo passo.
@@ -131,6 +131,10 @@ PYTHONPATH=src python -m muso central
 # Mesmo resumo em JSON estruturado
 PYTHONPATH=src python -m muso central --json
 
+# Mostrar até dez tarefas concluídas recentes (em texto, JSON ou HTML)
+PYTHONPATH=src python -m muso central --recent 10
+PYTHONPATH=src python -m muso central --json --recent 10
+
 # HTML estático autocontido, impresso no terminal
 PYTHONPATH=src python -m muso central --html
 
@@ -145,7 +149,7 @@ PYTHONPATH=src python -m muso central --root /caminho/para/Agente-Musu --json
 PYTHONPATH=src python -m muso central --root /caminho/para/Agente-Musu --html
 ```
 
-`--json` e `--html` são formatos alternativos; não podem ser usados juntos. `--output` só é válido com `--html`; quando informado, grava o HTML no caminho indicado e imprime uma confirmação curta. Sem `--output`, a saída HTML é impressa em stdout. `--root` aponta para a raiz local que contém `CENTRAL/QUEUE.md` e `CENTRAL/MEMORY.md`; não muda o diretório-base do caminho passado a `--output`. Sem `--root`, o diretório atual é usado.
+`--recent N` aceita somente inteiros de 0 a 20, com padrão 5, e controla a mesma lista nas três saídas. Valores fora da faixa ou não inteiros são rejeitados pelo CLI com mensagem de uso e código 2. `--json` e `--html` são formatos alternativos; não podem ser usados juntos. `--output` só é válido com `--html`; quando informado, grava o HTML no caminho indicado e imprime uma confirmação curta. Sem `--output`, a saída HTML é impressa em stdout. `--root` aponta para a raiz local que contém `CENTRAL/QUEUE.md` e `CENTRAL/MEMORY.md`; não muda o diretório-base do caminho passado a `--output`. Sem `--root`, o diretório atual é usado.
 
 A saída padrão em texto também apresenta, no topo, o estado `healthy`, `warning` ou `unhealthy`, com motivos e avisos calculados por `central_health()`, a mesma verificação usada por `muso central --check`. A saída JSON sempre inclui o campo `health` (status, reasons, warnings e métricas), calculado pela mesma função, inclusive sem `--check`; todos os campos anteriores e `schema_version` permanecem preservados. O HTML é estático e autocontido, sem JavaScript ou recursos externos; sua seção **Saúde da central** já apresenta os mesmos estados, motivos e avisos. Erros de leitura do painel, uso de `--output` sem `--html` ou falhas ao gravar o arquivo retornam código de saída 2. O painel não faz sincronização com GitHub, Gmail, Issues ou outros agentes: ele apenas apresenta os dados locais disponíveis.
 
