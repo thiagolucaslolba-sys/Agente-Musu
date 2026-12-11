@@ -13,7 +13,7 @@ from typing import Sequence
 from .budget import UsageBudget, UsageBudgetError, estimate_input_tokens
 from .central import (
     CentralReadError,
-    render_central_check,
+    central_health,
     render_central_dashboard,
     render_central_html,
     render_central_json,
@@ -520,8 +520,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 2
         try:
             if args.check and not args.json:
-                health = json.loads(render_central_json(args.root, include_health=True))["health"]
-                print(render_central_check(args.root))
+                health = central_health(args.root)
+                if health["ok"]:
+                    print("Central saudável: fila oficial sem bloqueios; orçamento diário abaixo de 100%.")
+                else:
+                    print(f"Central não saudável: {'; '.join(health['reasons'])}.")
                 return 0 if health["ok"] else 1
             output = (
                 render_central_html(args.root)
