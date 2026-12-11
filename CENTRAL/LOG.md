@@ -280,3 +280,18 @@
 - O Gemini Project foi observado como “Teste sem custo financeiro”, com pré-pagamento não configurado. Registrar apenas que o projeto estava configurado/observado no Free Tier e sem pré-pagamento configurado; não concluir custo financeiro zero, pois não houve auditoria completa de billing.
 - O relatório foi gerado sem `--save-content`; prompt e conteúdo não foram persistidos. Nenhuma chave foi compartilhada.
 - Esta sessão não fez chamadas reais adicionais. A entrega atual é exclusivamente documental, em PR separada; sem mudança de código, configuração, credenciais, billing, permissões, deploy ou executor. TASK-20261211-003 (Command Center) não faz parte deste trabalho.
+
+
+## 2026-12-11 — Fechamento documental TASK-20261211-003 e TASK-20261211-005
+
+### TASK-20261211-003 — primeiro incremento do Command Center
+- PR #25 integrada por squash após revalidação imediata de PR/head/base/mergeability/CI e `AUTHORIZE_MERGE` específico do Muse sob delegação limitada D-019 de Thiago.
+- Head: `0909b4a7c9963a1f159b8bfe6a6efaf08de95f1d`; base: `3642090d88c41b98619c6d2f3504353125faf0ae`; diff: 4 arquivos, +219/-0.
+- Revisão independente Muse: `NO_BLOCKERS`; Tests #200 / run 48836942411 success no head exato; squash merge `49c73b8eab3484c83f09684dc40e0cb40a862457`; Tests #201 / run 48837218743 success no commit de merge.
+- Implementação: `muso central --root PATH`, somente leitura, consome QUEUE.md e MEMORY.md locais, conta marcadores de estado, identifica a primeira tarefa pendente, bloqueios e último registro de memória. Cinco testes offline cobrem parsing, root configurável, preservação dos arquivos e arquivos ausentes. Nenhuma chamada de rede/provedor, escrita, execução ou despacho.
+
+### TASK-20261211-005 — validação sintética Groq + Gemini
+- PR #24 integrada por squash no commit `3642090d88c41b98619c6d2f3504353125faf0ae`; head `5a59bce239d5f68671c5ee96dacfb4577961b3de`, base `7601442f101593b92c93fd3d13043aafbcf971cb`.
+- Tests #197 / run 48836016784 success no head final; Tests #198 / run 48836214989 push/success pós-merge na main.
+- Relatório sanitizado `collab-20261211T172133Z-3c6f45837c05` é relato recebido do Muse/Windows, não reproduzido nesta sessão. Groq e Gemini retornaram `COLAB_OK` com dados sintéticos e sem salvar conteúdo; os tokens reportados permanecem registrados em M-20261211-005.
+- Gemini foi observado em Free Tier e sem pré-pagamento configurado; billing não foi auditado, portanto custo financeiro zero não está comprovado. Nenhuma chamada real adicional, alteração de credenciais, configuração, billing ou deploy foi realizada neste fechamento.
