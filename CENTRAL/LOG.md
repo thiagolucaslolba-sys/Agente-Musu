@@ -677,3 +677,13 @@
 - CI pós-merge: Tests #448/run `48900428210`, evento `push`, completed/success no merge SHA exato; job `tests` e etapa `Run tests` concluíram success.
 - TASK-20261211-039 marcada [x] nesta PR documental separada; registro M-20261211-040 incluído em `CENTRAL/MEMORY.md`. Esta PR altera somente `CENTRAL/QUEUE.md`, `CENTRAL/MEMORY.md` e `CENTRAL/LOG.md`; aguarda revisão e não deve ser integrada sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
 - Governança: nenhum push direto em `main`; sem Grok. Executor: ChatGPT; coordenação/revisão: Muse; autorização de merge sob delegação limitada D-019 de Thiago.
+
+
+## Fechamento TASK-20261211-040 / PR #95 — 2026-12-11
+
+- Implementados landmarks semânticos no painel HTML: header `banner`, main nomeado e sete seções com `aria-labelledby`/IDs únicos; HTML/CSS inline, sem JavaScript, rede ou recursos externos; teste offline e README.
+- PR #95: head `963839aa36f0dc188c2d6eb8371898251d4bb99e`, base `a518e690391aaa7095faac52861288e43d301f54`, 5 arquivos (+80/-14); Muse `NO_BLOCKERS`; Tests #455/run `48901458472` pull_request/completed/success no head exato (202 testes).
+- Squash com `expected_head_sha`; GitHub confirmou `merged=true`. Merge SHA `a986a59a268037541213df087455f7f40526b01c`; PR #95 fechada/integrada.
+- CI pós-merge Tests #456/run `48901681621`, evento push, completed/success no merge SHA exato; job `tests` e etapa `Run tests` success (202 testes).
+- TASK-20261211-040 marcada [x]; M-20261211-041 registrado em `CENTRAL/MEMORY.md`. PR documental #96 altera somente QUEUE/MEMORY/LOG e aguarda revisão; não integrar sem novo `AUTHORIZE_MERGE` específico.
+- Governança: sem push direto em main; sem Grok. Executor ChatGPT; coordenação/revisão Muse; autorização sob delegação limitada D-019 de Thiago.
