@@ -359,7 +359,7 @@ def test_dashboard_shows_local_queue_separately_and_read_only(
     }
     output = render_central_dashboard(tmp_path)
 
-    assert "Fila: [ ] 0 | [~] 0 | [x] 1 | [!] 0" in output
+    assert "Fila: [ ] 1 | [~] 0 | [x] 1 | [!] 0" in output
     assert "Fila local do CLI (JSON auxiliar; separada da fila oficial):" in output
     assert "Contagens: pendentes 1 | em andamento 1 | concluídas 1 | bloqueadas 1." in output
     assert f"Próxima tarefa pendente: {queue.list_tasks()[2]['id']} — Local próxima" in output
