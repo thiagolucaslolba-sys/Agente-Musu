@@ -401,3 +401,13 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Evidências: head 126383465a0a658e69945e645c8fd01a1ceffb68; base a74775a430686b88514b4997dd08a3013b2f2bec; merge fdd2bcd125f77ae7eb0b660e2ab9e5670fed26eb; run 48927354055 (PR, 210 testes) e run 48927543663 (push, 210 testes).
 - Bloqueios: nenhum na implementação; fechamento documental aguarda CI/autorização.
 - Próximo passo: revisar PR documental; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok/push direto em main.
+
+## M-20261212-065 — TASK-023
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-023 / viewport-fit=cover.
+- Objetivo: registrar integração da PR #143.
+- Decisão: viewport existente atualizada sem duplicação; teste offline/README.
+- Status: PR #143 integrada; TASK-023 [x].
+- Evidências: head 95ab6403cb3052992a700bff1cde925b0d048485; base 81e4acb556cd23023fd944ba54224a2f70b301d9; merge 58afa098e63d83be1131f4a34faa17e23f74f833; run 48923219141 e run 48923323445 (207 testes).
+- Bloqueios: nenhum.
+- Próximo passo: D-019; sem Grok/push direto em main.

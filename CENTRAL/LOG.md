@@ -1022,3 +1022,10 @@
 - TASK-20261212-031 marcada [x] na QUEUE; registro M-20261212-073 em MEMORY.md; M-20261212-071 arquivada integralmente em MEMORY_ARCHIVE.md para manter MEMORY abaixo do limite.
 - PR documental separada #160 aberta para registrar fechamento; não integrar sem novo AUTHORIZE_MERGE específico para PR/head/base/método.
 - Governança: atribuição “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok; sem push direto em main; executor ChatGPT, coordenação/revisão Muse.
+
+## 2026-12-12 — TASK-20261212-032 / PR #161
+- Atualização documental do Command Center integrada por squash. Revalidação: PR aberta, mergeable=true; head 0a99d1115900760f67587ca76cf02eaf278518b3, base d2628e9fe9ca3025c5f691a904ad81ae3689aa13; Tests #654/run 48929365089 pull_request/success no head exato (211 testes).
+- Merge com expected_head_sha; GitHub confirmou merged=true. Merge SHA c433f485398d423dd86e885ac74c7a2db62e281d; main no mesmo SHA. CI pós-merge Tests #655/run 48929526961 push/completed/success no merge SHA exato (211 testes).
+- TASK-032 [x] na QUEUE; M-20261212-074 em MEMORY. M-065 arquivada integralmente em MEMORY_ARCHIVE.md para manter MEMORY abaixo de 51.200 bytes.
+- PR #162 aberta separadamente para fechamento documental; aguarda CI no head exato. Não integrar sem novo AUTHORIZE_MERGE específico de Thiago.
+- Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
