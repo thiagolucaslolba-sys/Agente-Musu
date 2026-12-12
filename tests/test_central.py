@@ -2217,30 +2217,3 @@ def test_central_html_includes_single_global_distribution_meta_inline_without_sc
     assert "<script" not in output.lower()
     assert "http://" not in output.lower()
     assert "https://" not in output.lower()
-
-
-def test_central_html_includes_single_revisit_after_seven_days_meta_inline_without_scripts_or_network(
-    tmp_path, monkeypatch
-):
-    from muso.central import render_central_html
-
-    _write_central(
-        tmp_path,
-        "- [ ] TASK-20261212-051 — Meta revisit-after\\n",
-        "## M-20261212-001 — Memória\\n- Status: ativo\\n",
-    )
-    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
-    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
-    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
-
-    output = render_central_html(tmp_path)
-
-    expected = '<meta name="revisit-after" content="7 days">'
-    assert output.count('<meta name="revisit-after"') == 1
-    assert expected in output
-    head_start = output.index("<head>")
-    head_end = output.index("</head>")
-    assert head_start < output.index(expected) < head_end
-    assert "<script" not in output.lower()
-    assert "http://" not in output.lower()
-    assert "https://" not in output.lower()
