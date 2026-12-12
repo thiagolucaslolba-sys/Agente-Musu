@@ -281,3 +281,5 @@ Não apagar itens concluídos. Registrar novas tarefas no final.
 
 
 - [x] [TASK-20261212-078] Atualização do Command Center: coverage=Brasil e estados das PRs #251/#252, sem promessas não implementadas. PR #253 integrada por squash com autorização Muse/D-019: head 3ac1a3c53c1007ed6d2e19a33d24c3069aebea0d; base d014052da18ee97dc96cb7dfed16e8b153f90047; diff 2 arquivos (+18/-1); Tests #884 run 48959076755 pull_request/success no head (233 testes); merge SHA 0bdce34a2248d3aa9c57bb97cf87203e1ee0d62b; main nesse SHA; Tests #885 run 48959359287 push/success no merge SHA (233 testes). Fechamento documental nesta PR; novo NO_BLOCKERS e AUTHORIZE_MERGE D-019 exigidos. Sem Grok; PR-only.
+
+- [~] [TASK-20261212-079] Adicionar meta declarativa `audience=Brasil` ao `<head>` do painel HTML local; teste offline de unicidade, conteúdo, posição após `coverage` e antes de `creator`, ausência de scripts e referências HTTP(S); README atualizado. PR em validação; não integrar sem revisão independente Muse `NO_BLOCKERS` e `AUTHORIZE_MERGE` específico sob D-019 de Thiago. Sem Grok; nunca push direto em `main`.
