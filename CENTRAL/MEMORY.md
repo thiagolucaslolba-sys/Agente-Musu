@@ -444,17 +444,6 @@
 - Bloqueios: nenhum na implementação; PR documental #124 não autorizada para merge.
 - Próximo passo: revisão da PR #124; exigir novo `AUTHORIZE_MERGE` específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em `main`.
 
-## M-20261212-056 — Fechamento TASK-20261212-014
-- Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-014 / atualização documental do estado operacional do meta generator no Command Center.
-- Objetivo: registrar a integração autorizada da PR #125 e o CI pós-merge com evidências vinculadas aos SHAs exatos.
-- Decisão: manter a tarefa [x] após squash autorizado; fechar documentalmente em PR separada, preservando a memória ativa abaixo de 51.200 bytes por arquivamento integral de M-20261211-008.
-- Status: PR #125 integrada por squash; TASK-20261212-014 concluída [x]; PR documental #126 aberta, sem autorização de merge.
-- Evidências: PR #125 head `66fedb2235a4bfe089a0cc73855adc292490cea1`, base `03584616616278245021d36374c202f3dae41d92`; Tests #559, run 48916154680, pull_request/success no head exato (203 testes); merge SHA `71b3f004886bcfdbc7805cdb383deb83d29168ca`, main idêntica; Tests #560, run 48916264403, push/success no merge SHA exato (203 testes).
-- Bloqueios: nenhum na integração da PR #125; o fechamento documental #126 aguarda CI verde no head vigente e revisão de Thiago.
-- Próximo passo: revisar PR #126 e exigir novo `AUTHORIZE_MERGE` específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em `main`.
-
-
 ## M-20261212-057 — Fechamento TASK-20261212-015
 - Data (UTC): 2026-12-12
 - Ciclo/Tarefa: TASK-20261212-015 / meta robots noindex,nofollow no HTML local do painel.
@@ -474,3 +463,14 @@
 - Evidências: head f2adf03ab14f2a3ceed40fceee4e8d7b14e3536e; base 15a65af6cb3b0923f56d34869076fccc21bfe6d3; diff 4 arquivos (+36/-2); Tests #587/run 48920077397 pull_request/success (206); merge/main d87bd9ee0a4d63288f83a7e9a9d7736edc26d723; Tests #588/run 48920241321 push/success no merge SHA (206).
 - Bloqueios: nenhum conhecido na implementação; fechamento documental não pode ser integrado sem nova autorização específica.
 - Próximo passo: revisar PR #136; não integrar sem AUTHORIZE_MERGE para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok; sem push direto em main.
+
+## M-20261212-062 — Fechamento TASK-20261212-020
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-020 / atualização documental do Command Center com CSP e correção de estados históricos de PRs.
+- Objetivo: registrar integração autorizada da atualização documental e CI pós-merge, com evidências vinculadas aos SHAs exatos.
+- Decisão: PR #137 integrada por squash com `expected_head_sha`; atualização restrita a `CENTRAL/COMMAND_CENTER.md` e `CENTRAL/QUEUE.md`, sem mudança de produto.
+- Status: PR #137 integrada; TASK-20261212-020 concluída [x]. Fechamento documental separado nesta PR, aguardando CI e revisão; não integrar sem novo `AUTHORIZE_MERGE`.
+- Evidências: PR #137 head `a1dc3929691bb1a405cdef2676fdb08a3309d8b6`, base `9bcc4718fc3881ad09fe435e4e97e8f80c858cd6`, diff 2 arquivos (+30/-16); Tests #591/run `48920797286`, pull_request/completed/success no head exato (206 testes). Squash autorizado; GitHub confirmou `merged=true`, merge SHA `1b2d1139c7544f30acf886de2d9f80f0c8b7bbc9`, main confirmada no mesmo SHA. CI pós-merge Tests #592/run `48920955687`, evento push, completed/success no merge SHA exato (206 testes).
+- Bloqueios: nenhum conhecido na integração da PR #137; esta PR documental aguarda CI verde no head exato e revisão de Thiago.
+- Próximo passo: revisar esta PR documental; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em `main`.
+
