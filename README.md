@@ -416,3 +416,14 @@ identidade, autoria humana ou participação verificável, nem garante interpret
 por navegadores ou mecanismos de busca. Não adiciona JavaScript, dependências ou
 recursos de rede. Um teste offline verifica unicidade, conteúdo exato, posição no
 `<head>` e ausência de scripts ou referências HTTP(S).
+
+
+### Meta sponsor do painel HTML
+
+O HTML autocontido gerado por `muso central --html` declara uma única meta inline
+`<meta name="sponsor" content="Agente Muso">` no `<head>`, como metadado
+declarativo de patrocinador informado pelo projeto. A declaração não comprova
+patrocínio financeiro, relação comercial ou endosso por terceiros, nem garante
+interpretação por navegadores ou mecanismos de busca. Não adiciona JavaScript,
+dependências ou recursos de rede. Um teste offline verifica unicidade, conteúdo
+exato, posição no `<head>` e ausência de scripts ou referências HTTP(S).
