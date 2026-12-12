@@ -497,3 +497,13 @@
 - Evidências: head 126383465a0a658e69945e645c8fd01a1ceffb68; base a74775a430686b88514b4997dd08a3013b2f2bec; merge fdd2bcd125f77ae7eb0b660e2ab9e5670fed26eb; run 48927354055 (PR, 210 testes) e run 48927543663 (push, 210 testes).
 - Bloqueios: nenhum na implementação; fechamento documental aguarda CI/autorização.
 - Próximo passo: revisar PR documental; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok/push direto em main.
+
+## M-20261212-072 — Fechamento TASK-20261212-030
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-030 / atualização do Command Center sobre mobile-web-app-capable e correção de estado.
+- Objetivo: registrar a atualização documental integrada e seu CI.
+- Decisão: PR #157 squash com expected_head_sha após revalidação imediata; fechamento desta tarefa em PR documental separada.
+- Status: PR #157 integrada; TASK-030 [x]; PR #158 de fechamento aguarda CI/revisão/autorização próprias.
+- Evidências: head 5c56a245919e2d6402ea58c114fa59eb4dd1971c; base a509a80a248f91a52565ae02fc3a81169a8bf621; merge 74ade6fcca93f73774f9912f7eb09246d6fed328; run 48928058739 (PR, 210 testes) e run 48928188893 (push, 210 testes).
+- Bloqueios: nenhum na atualização principal; fechamento documental #158 não integrado.
+- Próximo passo: revisar PR #158; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok/push direto em main.
