@@ -1038,3 +1038,13 @@
 - TASK-20261212-033 marcada [x] na QUEUE; registro M-20261212-075 em MEMORY.md; M-20261211-012 e M-20261211-013 arquivadas integralmente em MEMORY_ARCHIVE.md para manter MEMORY abaixo de 51.200 bytes.
 - PR documental separada #164 aberta para registrar o fechamento; não integrar sem novo AUTHORIZE_MERGE específico para PR/head/base/método.
 - Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main; executor ChatGPT, coordenação/revisão Muse.
+
+## TASK-20261212-034 — integração documental PR #165
+- PR #165 atualizou CENTRAL/COMMAND_CENTER.md com apple-mobile-web-app-status-bar-style (content=default), estado verificado das PRs #163/#164 e correção de referência obsoleta à PR #162; CENTRAL/QUEUE.md recebeu registro da tarefa [~].
+- Revalidação pré-merge: PR #165 aberta, merged=false, mergeable=true; head 20ba9aa9647cdacec0ecef2be9c5619a284025e1; base b4ea88c2451a489295bf97adf10b50a31d27d4c0; compare ahead_by=2, behind_by=0; Tests #664 run 48931016386 pull_request/completed/success no head exato (212 testes).
+- Autorização específica de Thiago: AUTHORIZE_MERGE para PR #165, head 20ba9aa9647cdacec0ecef2be9c5619a284025e1, base b4ea88c2451a489295bf97adf10b50a31d27d4c0, método squash.
+- Merge executado com expected_head_sha 20ba9aa9647cdacec0ecef2be9c5619a284025e1; GitHub confirmou merged=true. Merge SHA acb0368bb1bacab14f3ad165abd84d18856e5c80; PR fechada e main confirmada no mesmo SHA.
+- CI pós-merge Tests #665 run 48931116037, evento push/completed/success no merge SHA exato (212 testes).
+- TASK-20261212-034 marcada [x] na QUEUE. Registro M-20261212-076 adicionado à MEMORY.md com oito campos em linhas separadas; M-20261211-014 movido integralmente para MEMORY_ARCHIVE.md para manter o índice abaixo de 51.200 bytes.
+- PR documental separada de fechamento aberta; não integrar sem novo AUTHORIZE_MERGE específico para PR/head/base/método.
+- Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
