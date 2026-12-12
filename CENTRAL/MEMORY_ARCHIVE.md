@@ -309,3 +309,15 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Evidências: PR #125 head `66fedb2235a4bfe089a0cc73855adc292490cea1`, base `03584616616278245021d36374c202f3dae41d92`; Tests #559, run 48916154680, pull_request/completed/success no head exato (203 testes); merge SHA `71b3f004886bcfdbc7805cdb383deb83d29168ca`, main confirmada no mesmo SHA. CI pós-merge Tests #560, run 48916264403, evento push, completed/success no merge SHA exato (203 testes).
 - Bloqueios: nenhum conhecido na integração da PR #125; o fechamento documental #126 aguarda CI verde no head vigente e revisão de Thiago.
 - Próximo passo: revisar PR #126 e exigir novo `AUTHORIZE_MERGE` específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em `main`.
+
+## Registro integral arquivado — M-20261212-055
+
+## M-20261212-055 — Fechamento TASK-20261212-013
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-013 / meta generator com versão atual no HTML do painel.
+- Objetivo: registrar a integração e seu CI pós-merge com evidência SHA-bound.
+- Decisão: `<meta name="generator">` única no `<head>`, versão derivada de `src/muso/_version.py`; implementação Python inline, sem JavaScript, rede ou recursos externos; teste offline e README atualizados.
+- Status: PR #123 integrada por squash; tarefa [x] na QUEUE. Fechamento documental em PR #124, aguardando CI e nova revisão/autorização.
+- Evidências: PR #123 head `c808685c746d87e9c1fdd95c9a74939922660f25`, base `7bcfbf414be5d3f728c670257f89ca3d6232a542`, diff 4 arquivos (+14/-1); Tests #551, run 48915140520, pull_request/success (199 testes); merge `dae04b1cc1ec035a2cd3d560d3ea524fdc2f3867`; main idêntica ao merge SHA; Tests #552, run 48915264133, push/success no merge SHA (199 testes).
+- Bloqueios: nenhum na implementação; PR documental #124 não autorizada para merge.
+- Próximo passo: revisão da PR #124; exigir novo `AUTHORIZE_MERGE` específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em `main`.
