@@ -391,3 +391,13 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Evidências: PR #35; base f0029a1984ec8c348cfeee2be7fd47fdf28f83b8; head 4daefe18a9e04d7a9c934417300c3d0b89ab9f34; diff final 5 arquivos, +138/-0; Tests #241 / run 48846941667 success no head exato (148 testes); squash merge d1fe26af55f840d5b5d1fdde447e6bcc2c0b6a94; Tests #242 / run 48847262864 push/success no commit de merge; revisão/autorizações: Muse emitiu `AUTHORIZE_MERGE` sob delegação limitada D-019 de Thiago
 - Bloqueios: nenhum no escopo concluído; a PR documental de fechamento aguarda revisão e novo AUTHORIZE_MERGE específico de Thiago
 - Próximo passo: manter o painel textual e os testes offline; não ampliar escopo, rede, escrita, execução ou despacho sem autorização específica.
+
+## M-20261212-071 — Fechamento TASK-20261212-029
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-029 / meta mobile-web-app-capable no HTML local.
+- Objetivo: registrar PR #155 integrada e CI pós-merge.
+- Decisão: squash com expected_head_sha; meta única, teste offline, README; sem JS/rede.
+- Status: PR #155 integrada; TASK-029 [x]; PR documental separada aguarda CI e autorização própria.
+- Evidências: head 126383465a0a658e69945e645c8fd01a1ceffb68; base a74775a430686b88514b4997dd08a3013b2f2bec; merge fdd2bcd125f77ae7eb0b660e2ab9e5670fed26eb; run 48927354055 (PR, 210 testes) e run 48927543663 (push, 210 testes).
+- Bloqueios: nenhum na implementação; fechamento documental aguarda CI/autorização.
+- Próximo passo: revisar PR documental; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok/push direto em main.

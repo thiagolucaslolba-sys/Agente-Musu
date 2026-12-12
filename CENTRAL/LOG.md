@@ -1012,3 +1012,13 @@
 - TASK-20261212-030 marcada [x] na QUEUE; registro M-20261212-072 em MEMORY.md.
 - PR documental separada #158 aberta para registrar o fechamento; não integrar sem novo AUTHORIZE_MERGE específico para PR/head/base/método.
 - Governança: atribuição “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok; sem push direto em main; executor ChatGPT, coordenação/revisão Muse.
+
+
+## 2026-12-12 — Fechamento TASK-20261212-031
+- Meta `apple-mobile-web-app-capable=yes` adicionada uma única vez ao HTML local; teste offline e README atualizados, sem JavaScript, dependências ou rede.
+- PR #159 revalidada imediatamente: aberta, não integrada, mergeable=true, head e51ed9a3cdda40b6eb35f389bcfa9f55c41d832e, base 24f6ac9ba1cfcdb03987b8436d5b36d88a057f9f; Tests #650/run 48928795470 pull_request/completed/success no head exato (211 testes).
+- Merge squash com expected_head_sha; GitHub confirmou merged=true. Merge SHA d296d8313e0aa76b8cc3a3db350081096e690540; main confirmada no mesmo SHA.
+- CI pós-merge Tests #651/run 48928917799, push/completed/success no merge SHA exato; job tests e etapa Run tests success (211 testes).
+- TASK-20261212-031 marcada [x] na QUEUE; registro M-20261212-073 em MEMORY.md; M-20261212-071 arquivada integralmente em MEMORY_ARCHIVE.md para manter MEMORY abaixo do limite.
+- PR documental separada #160 aberta para registrar fechamento; não integrar sem novo AUTHORIZE_MERGE específico para PR/head/base/método.
+- Governança: atribuição “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok; sem push direto em main; executor ChatGPT, coordenação/revisão Muse.

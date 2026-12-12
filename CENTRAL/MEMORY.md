@@ -1,4 +1,4 @@
-<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061. -->
+<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-071. -->
 
 
 ## M-20261211-012 — TASK-20261211-012: saída HTML estática do Command Center
@@ -477,15 +477,6 @@
 - Próximo passo: não integrar PR #154 sem AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok/push direto.
 
 
-## M-20261212-071 — Fechamento TASK-20261212-029
-- Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-029 / meta mobile-web-app-capable no HTML local.
-- Objetivo: registrar PR #155 integrada e CI pós-merge.
-- Decisão: squash com expected_head_sha; meta única, teste offline, README; sem JS/rede.
-- Status: PR #155 integrada; TASK-029 [x]; PR documental separada aguarda CI e autorização própria.
-- Evidências: head 126383465a0a658e69945e645c8fd01a1ceffb68; base a74775a430686b88514b4997dd08a3013b2f2bec; merge fdd2bcd125f77ae7eb0b660e2ab9e5670fed26eb; run 48927354055 (PR, 210 testes) e run 48927543663 (push, 210 testes).
-- Bloqueios: nenhum na implementação; fechamento documental aguarda CI/autorização.
-- Próximo passo: revisar PR documental; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok/push direto em main.
 
 ## M-20261212-072 — Fechamento TASK-20261212-030
 - Data (UTC): 2026-12-12
@@ -496,3 +487,13 @@
 - Evidências: head 5c56a245919e2d6402ea58c114fa59eb4dd1971c; base a509a80a248f91a52565ae02fc3a81169a8bf621; merge 74ade6fcca93f73774f9912f7eb09246d6fed328; run 48928058739 (PR, 210 testes) e run 48928188893 (push, 210 testes).
 - Bloqueios: nenhum na atualização principal; fechamento documental #158 não integrado.
 - Próximo passo: revisar PR #158; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok/push direto em main.
+
+## M-20261212-073 — Fechamento TASK-20261212-031
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-031 / meta apple-mobile-web-app-capable no HTML local.
+- Objetivo: registrar integração da PR #159 e CI pós-merge.
+- Decisão: squash com expected_head_sha após revalidação imediata; meta única, teste offline e README; sem JS/rede.
+- Status: PR #159 integrada; TASK-031 [x]; fechamento documental em PR #160, aguardando revisão e autorização próprias.
+- Evidências: head e51ed9a3cdda40b6eb35f389bcfa9f55c41d832e; base 24f6ac9ba1cfcdb03987b8436d5b36d88a057f9f; merge d296d8313e0aa76b8cc3a3db350081096e690540; run 48928795470 (PR, 211 testes) e run 48928917799 (push, 211 testes).
+- Bloqueios: nenhum na implementação; fechamento documental #160 não integrado.
+- Próximo passo: revisar PR #160; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok/push direto em main.
