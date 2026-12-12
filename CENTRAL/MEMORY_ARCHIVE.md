@@ -411,3 +411,23 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Evidências: head 95ab6403cb3052992a700bff1cde925b0d048485; base 81e4acb556cd23023fd944ba54224a2f70b301d9; merge 58afa098e63d83be1131f4a34faa17e23f74f833; run 48923219141 e run 48923323445 (207 testes).
 - Bloqueios: nenhum.
 - Próximo passo: D-019; sem Grok/push direto em main.
+
+## M-20261211-012 — TASK-20261211-012: saída HTML estática do Command Center
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-012 / adicionar `muso central --html`.
+- Objetivo: painel estático autocontido com filas oficial/local separadas, última memória, orçamento e metadados de colaboração, sem prompts/conteúdo.
+- Decisão: CSS inline; sem JS/rede/externos; escapar dados com `html.escape`; somente leitura; texto e JSON preservados.
+- Status: concluído; PR #37 squash após Muse `NO_BLOCKERS`, autorização D-019 do Muse e autorização explícita de Thiago para PR/head/base/squash.
+- Evidências: PR #37, head `e0e0172c3384eeb0bdf75c3d50676da4d66b1de0`, base `4def23dd547e8d51eb50d9a5b916ab40bb3e196f`, 4 arquivos (+255/-3); Tests #252/run 48851573677 success no head (151); merge `133a829e6d8e0f0c22b385b408ab5baf361b61f4`; pós-merge Tests #253/run 48851919618 push/success.
+- Bloqueios: nenhum técnico; fechamento documental na PR #38 aguardava revisão e autorização de Thiago.
+- Próximo passo: revisar PR #38; sem integrar sem novo AUTHORIZE_MERGE para PR/head/base/método. <!-- D-019 attribution guard: entries appended after this marker must use canonical merge attribution -->
+
+## M-20261211-013 — TASK-20261211-013: trava prospectiva de atribuição D-019
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-013 / validador offline de atribuição de autorização de merge em registros novos
+- Objetivo: impedir atribuição direta a Thiago para merges sob D-019, exigir a frase canônica e preservar registros históricos anteriores aos marcadores prospectivos
+- Decisão: adicionar `scripts/validate_merge_attribution.py` e testes offline; validar MEMORY.md, QUEUE.md e LOG.md somente após marcadores; erro informa a frase esperada; sem rede, chaves, provedores ou execução
+- Status: concluído; PR #39 integrada por squash após revisão Muse NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago
+- Evidências: PR #39; head d22fd750a90345b14c79bdaa146754ef0a0cd3f2; base db368c1132822f3383855b115f17245bbbd2e03c; diff 5 arquivos, +137/-1; Tests #259 / run 48853665189 success no head exato, 155 testes; merge SHA 8686b9dd261efadf48030730d201ddf1608ba445; Tests #260 / run 48854043565 push/success no commit de merge
+- Bloqueios: nenhum no escopo; PR documental de fechamento separada aguarda revisão e autorização específica de Thiago
+- Próximo passo: manter a validação prospectiva nos registros novos; não integrar a PR documental sem AUTHORIZE_MERGE específico de Thiago para PR, head, base e método exatos

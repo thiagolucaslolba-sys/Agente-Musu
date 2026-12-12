@@ -1,26 +1,8 @@
-<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071. -->
+<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013. -->
 
 
-## M-20261211-012 — TASK-20261211-012: saída HTML estática do Command Center
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-012 / adicionar `muso central --html`.
-- Objetivo: painel estático autocontido com filas oficial/local separadas, última memória, orçamento e metadados de colaboração, sem prompts/conteúdo.
-- Decisão: CSS inline; sem JS/rede/externos; escapar dados com `html.escape`; somente leitura; texto e JSON preservados.
-- Status: concluído; PR #37 squash após Muse `NO_BLOCKERS`, autorização D-019 do Muse e autorização explícita de Thiago para PR/head/base/squash.
-- Evidências: PR #37, head `e0e0172c3384eeb0bdf75c3d50676da4d66b1de0`, base `4def23dd547e8d51eb50d9a5b916ab40bb3e196f`, 4 arquivos (+255/-3); Tests #252/run 48851573677 success no head (151); merge `133a829e6d8e0f0c22b385b408ab5baf361b61f4`; pós-merge Tests #253/run 48851919618 push/success.
-- Bloqueios: nenhum técnico; fechamento documental na PR #38 aguardava revisão e autorização de Thiago.
-- Próximo passo: revisar PR #38; sem integrar sem novo AUTHORIZE_MERGE para PR/head/base/método. <!-- D-019 attribution guard: entries appended after this marker must use canonical merge attribution -->
-## M-20261211-013 — TASK-20261211-013: trava prospectiva de atribuição D-019
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-013 / validador offline de atribuição de autorização de merge em registros novos
-- Objetivo: impedir atribuição direta a Thiago para merges sob D-019, exigir a frase canônica e preservar registros históricos anteriores aos marcadores prospectivos
-- Decisão: adicionar `scripts/validate_merge_attribution.py` e testes offline; validar MEMORY.md, QUEUE.md e LOG.md somente após marcadores; erro informa a frase esperada; sem rede, chaves, provedores ou execução
-- Status: concluído; PR #39 integrada por squash após revisão Muse NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago
-- Evidências: PR #39; head d22fd750a90345b14c79bdaa146754ef0a0cd3f2; base db368c1132822f3383855b115f17245bbbd2e03c; diff 5 arquivos, +137/-1; Tests #259 / run 48853665189 success no head exato, 155 testes; merge SHA 8686b9dd261efadf48030730d201ddf1608ba445; Tests #260 / run 48854043565 push/success no commit de merge
-- Bloqueios: nenhum no escopo; PR documental de fechamento separada aguarda revisão e autorização específica de Thiago
-- Próximo passo: manter a validação prospectiva nos registros novos; não integrar a PR documental sem AUTHORIZE_MERGE específico de Thiago para PR, head, base e método exatos
 
-
+<!-- D-019 attribution guard: entries appended after this marker must use canonical merge attribution -->
 ## M-20261211-014 — TASK-20261211-014: atualização operacional sem Grok
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-20261211-014 / atualizar Command Center e refletir papéis, painel e D-019
@@ -498,3 +480,13 @@
 - Evidências: head 0a99d1115900760f67587ca76cf02eaf278518b3; base d2628e9fe9ca3025c5f691a904ad81ae3689aa13; diff 2 arquivos (+19/-2); Tests #654/run 48929365089 pull_request/success no head (211); merge c433f485398d423dd86e885ac74c7a2db62e281d; Tests #655/run 48929526961 push/success no merge SHA (211).
 - Bloqueios: PR #162 aguarda CI, revisão e autorização próprias.
 - Próximo passo: revisar #162; sem novo AUTHORIZE_MERGE específico, sem Grok e sem push direto em main.
+
+## M-20261212-075 — Fechamento TASK-20261212-033
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-033 / meta apple-mobile-web-app-status-bar-style no painel HTML local.
+- Objetivo: registrar a integração autorizada da PR #163 e a validação pós-merge.
+- Decisão: PR #163 squash com expected_head_sha; meta única com content=default, teste offline e README; sem JavaScript, dependências ou rede.
+- Status: PR #163 integrada; TASK-033 [x]; PR documental #164 aberta e pendente de CI/revisão/autorização próprias.
+- Evidências: head e3a016a44cea2d7d8693f30f6cabddc2c7e14f34; base 29d99be66a69252936c33d85f522ddbcb756c9b5; diff 4 arquivos (+39/-1); Tests #660/run 48930442581 pull_request/success (212 testes); merge b39c3525dc1f4a7e03f69f03a1d8b55272b83db8; Tests #661/run 48930546197 push/success no merge SHA (212 testes).
+- Bloqueios: nenhum na implementação; fechamento documental aguarda CI, revisão e autorização específica.
+- Próximo passo: revisar PR #164; não integrar sem novo AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok; nunca push direto em main.
