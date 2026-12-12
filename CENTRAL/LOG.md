@@ -1468,7 +1468,7 @@
 - PR documental separada aberta para QUEUE, MEMORY e LOG; não integrar sem CI verde no head exato, revisão independente Muse NO_BLOCKERS e novo AUTHORIZE_MERGE específico. Atribuição correta: AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago. Sem Grok; nunca push direto em main.
 
 ## TASK-20261212-080 — integração e fechamento documental
-- Revisão independente Muse: NO_BLOCKERS e AUTHORIZE_MERGE específico sob delegação limitada D-019 de Thiago para PR #257, head b5950fabd0b6aeb1f047261bba524ff97756a21b, base ecdb9c624a654301b1bb344ba2cc5bc1680bb39, método squash.
+- Revisão independente Muse: NO_BLOCKERS e AUTHORIZE_MERGE específico sob delegação limitada D-019 de Thiago para PR #257, head b5950fabd0b6aeb1f047261bba524ff97756a21b, base ecdb9c624a654301b1bb609146884267928335af, método squash.
 - Revalidação imediata: PR #257 aberta, merged=false, mergeable=true; head/base exatos; Tests #896 / run 48961831213 pull_request/completed/success no head exato (234 testes).
 - Merge squash executado com expected_head_sha b5950fabd0b6aeb1f047261bba524ff97756a21b; GitHub confirmou merged=true; merge SHA 7f4cf520adbf1a3966464184db0172d7b9f29e5d.
 - Pós-merge: PR #257 fechada/merged=true; compare main...merge SHA retornou identical, ahead_by=0 e behind_by=0, confirmando main no SHA exato. Tests #897 / run 48962050176 push/completed/success no merge SHA exato; job tests e etapa Run tests success (234 testes).
