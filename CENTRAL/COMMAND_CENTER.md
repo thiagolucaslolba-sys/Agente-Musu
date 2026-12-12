@@ -636,3 +636,17 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 ### Governança e atribuição
 - A TASK-20261212-045 está concluída [x], com PRs #187/#188 integradas. Não há autorização pendente para essas PRs.
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Toda alteração segue branch + PR; nunca push direto em `main`. Sem Grok.
+
+## Atualização operacional — 12/12/2026 (main 0260d214c0d657d28d920ee166c2322b7d03282f; TASK-20261212-048)
+
+### Command Center — meta rating e estado atual das PRs #191/#192
+- O HTML local, estático, autocontido e somente leitura gerado por `muso central --html` contém uma única meta `<meta name="rating" content="general">` dentro de `<head>`. A declaração informa uma classificação geral; não é verificação de idade, controle de acesso, restrição de conteúdo nem garantia de classificação por mecanismos de busca.
+- A implementação funcional foi integrada pela PR #191 por squash: head `fb40bc57ed4ac9b89e8670b15085f0b35dc2c43b`, base `8d3b258b702f62a4eb3241549a9a636883e0bf07`, diff 4 arquivos (+44/-1). Tests #724 / run `48938076373`, `pull_request/completed/success` no head exato (219 testes). Merge SHA `021ab288b5521b2b4e5fde5833f9c1d79f8424ae`; CI pós-merge Tests #725 / run `48938177254`, `push/completed/success` no merge SHA exato (219 testes).
+- O fechamento documental da TASK-20261212-047 foi integrado separadamente pela PR #192 por squash: head `e12d7e57264b06078fcd95d8d9b7730457aba0bc`, base `021ab288b5521b2b4e5fde5833f9c1d79f8424ae`, diff 4 arquivos (+45/-22). Tests #726 / run `48938338303`, `pull_request/completed/success` no head exato (219 testes). Merge SHA `0260d214c0d657d28d920ee166c2322b7d03282f`; main confirmada nesse SHA; CI pós-merge Tests #727 / run `48938437652`, `push/completed/success` no merge SHA exato (219 testes).
+- Correção de estado vigente: PRs #191 e #192 estão fechadas e integradas; TASK-20261212-047 está concluída [x]. A PR #191 implementou a meta e testes; a PR #192 encerrou a documentação separadamente. Referências anteriores neste documento que apresentem #191/#192 como abertas, pendentes de CI, revisão, autorização ou integração são snapshots históricos superados.
+- Esta seção é a referência atual para essas PRs; os registros de ciclos anteriores permanecem como histórico, não como indicação do estado presente. O painel continua local, estático, autocontido e somente leitura; não se promete suporte universal nem efeitos adicionais da meta.
+
+### Governança e atribuição
+- Estado-base desta atualização: `main` em `0260d214c0d657d28d920ee166c2322b7d03282f`; PRs #191/#192 fechadas e integradas; Tests #727 / run `48938437652`, evento `push`, `completed/success`, 219 testes.
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Toda alteração segue branch + PR; nunca push direto em `main`. Sem Grok.
+
