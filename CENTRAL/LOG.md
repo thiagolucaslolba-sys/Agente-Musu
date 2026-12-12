@@ -1455,6 +1455,6 @@
 - Muse: NO_BLOCKERS e AUTHORIZE_MERGE específico D-019 de Thiago para PR #253, head 3ac1a3c53c1007ed6d2e19a33d24c3069aebea0d, base d014052da18ee97dc96cb7dfed16e8b153f90047, squash.
 - Revalidação imediata: aberta, merged=false, mergeable=true; Tests #884 / run 48959076755 pull_request/success no head exato (233 testes).
 - Squash com expected_head_sha 3ac1a3c53c1007ed6d2e19a33d24c3069aebea0d; merged=true; merge SHA 0bdce34a2248d3aa9c57bb97cf87203e1ee0d62b.
-- PR #253 fechada; branch main consultada e confirmada no merge SHA. Tests #885 / run 48959359287 push/success no merge SHA exato (237 testes); job tests e Run tests success.
+- PR #253 fechada; branch main consultada e confirmada no merge SHA. Tests #885 / run 48959359287 push/success no merge SHA exato (233 testes); job tests e Run tests success.
 - QUEUE [x]; MEMORY M-20261212-120 em oito campos, uma linha cada, run 48959359287 sem crases; arquivo 50998 bytes (<51200).
 - Esta PR documental não deve ser integrada sem CI verde no head exato, NO_BLOCKERS e novo AUTHORIZE_MERGE específico do Muse sob D-019 de Thiago para PR/head/base/método. Sem Grok; nunca push direto em main.
