@@ -1571,3 +1571,14 @@
 - Pós-merge: PR #278 closed/merged=true; main comparada ao merge SHA, status identical. Tests #966 run 48981486616 push/completed/success no merge SHA; job tests e Run tests success (252 testes).
 - QUEUE TASK-20261212-089 passa a [x]; MEMORY M-20261212-131 atualizado com os oito campos; tamanho 50875 bytes (<51200).
 - PR #275 permanece closed/merged=false; nenhum artefato sintético integrado. Worker manual-only; schedule não ativado; sem push direto em main.
+
+
+## TASK-20261212-090 — especificação e suporte offline da Fase 2
+- Base de trabalho: main 505fafc8417427990897d5dfe59741edc11aa050; nenhum commit direto em main.
+- CENTRAL/WORKER_FASE2.md especifica a primeira prova: uma tarefa pequena e reversível, dados sintéticos, Groq executor, Gemini revisor, secrets GROQ_API_KEY/GEMINI_API_KEY apenas via GitHub Secrets, egress de aplicação limitado aos dois endpoints aprovados, workflow futuro somente workflow_dispatch, branch worker/<task-id>, PR e parada pré-merge.
+- Identificada particularidade do UsageBudget: _read() trata ledger ausente como estrutura vazia; o helper src/muso/worker_phase2.py exige arquivo preexistente regular, valida snapshot e reserva antes de chamada. Ledger ausente/corrompido/inválido ou orçamento excedido bloqueia.
+- TASK-20261212-091 adicionada à QUEUE como pendente e não executada: somente fixture JSON de três registros sintéticos e teste pytest em dois arquivos, reversível por remoção.
+- Testes offline em tests/test_worker_phase2_contract.py cobrem spec/fila, workflow manual atual sem secrets, pytest/CodeExecutionGate, endpoints/nomes de secrets e preflight de ledger/limites/allowlist sem rede.
+- Escopo: não criar/configurar secrets; não chamar Groq/Gemini; não disparar workflow algum; não ativar schedule; não executar TASK-091; não alterar workflow existente; não mergear; main permanece inalterada.
+- CI/run/head e metadados da PR serão acrescentados após criação e validação. Evidências deste ciclo permanecem em branch e PR documental separada.
+
