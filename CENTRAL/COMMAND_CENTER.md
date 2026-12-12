@@ -371,7 +371,7 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - Esta PR atualiza somente a documentação e a fila oficial; não altera o gerador HTML, o schema JSON ou o comportamento do painel. A funcionalidade descrita é a já integrada pela PR #119; não implica SEO amplo, hospedagem, indexação garantida, sincronização remota ou serviço persistente.
 
 ### Governança e atualização documental
-- Esta atualização está registrada como [~] em `CENTRAL/QUEUE.md` enquanto aguarda CI no head exato, revisão de Thiago e autorização específica.
+- Esta atualização está registrada como [~] na TASK-20261212-012 de `CENTRAL/QUEUE.md` e na PR #121; aguarda CI no head final exato, revisão de Thiago e autorização específica.
 - Toda alteração permanece em branch + PR; sem push direto em `main`. Não integrar sem revisão de Thiago e `AUTHORIZE_MERGE` específico para PR/head/base/método, sob delegação limitada D-019.
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Grok permanece fora da operação atual.
 
