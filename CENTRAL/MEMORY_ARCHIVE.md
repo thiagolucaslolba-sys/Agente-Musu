@@ -137,4 +137,12 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Bloqueios: sem limite global de quantidade nem expurgo automático; falha de `_record_usage` após resposta pode deixar o último checkpoint `in_progress`; sem exclusão automática de evidências
 - Próximo passo: avaliar listagem/arquivamento/remoção explícita por ID com confirmação e política de limite que bloqueie novas criações sem apagar relatórios antigos
 
-
+## M-20261212-048 — Fechamento TASK-20261212-006
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-006 / atualização documental do Command Center sobre foco de teclado e estado atual.
+- Objetivo: Registrar no Command Center o foco visível de teclado já integrado, o estado atual e os limites implementados, sem promessas adicionais.
+- Decisão: PR #109 revisada pelo Muse (NO_BLOCKERS) e integrada por squash após AUTHORIZE_MERGE específico de Thiago sob delegação limitada D-019. A alteração documental foi validada em Tests #502 no head exato; o fechamento da tarefa fica nesta PR separada.
+- Status: PR #109 integrada; TASK-20261212-006 marcada [x] na QUEUE. Esta PR de fechamento documental aguarda CI e revisão; não integrar sem novo AUTHORIZE_MERGE específico para PR/head/base/método.
+- Evidências: PR #109 head 7b5b98814c9e09d9b979b11a1be23c9e49041fa6, base a3245652f0680d034c74ba9ffb197fa920e254bc, diff 2 arquivos (+17/-0); Tests #502/run 48908622011 pull_request/completed/success no head exato (202 testes); squash com expected_head_sha exato e GitHub merged=true; merge SHA dd58e8d612bfa8a55ea8dffdd25eeefd7c06a163; main confirmada no mesmo SHA; Tests #503/run 48908777743 evento push/completed/success no merge SHA exato; job tests e etapa Run tests success (202 testes).
+- Bloqueios: Nenhum na integração técnica. O fechamento documental aguarda revisão e autorização próprias.
+- Próximo passo: Revisar esta PR documental; não integrar sem novo AUTHORIZE_MERGE específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em main.
