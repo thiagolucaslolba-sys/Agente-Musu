@@ -784,3 +784,13 @@
 - CI pós-merge Tests #522/run `48911334057`, evento `push`, completed/success no merge SHA exato; job `tests` e etapa `Run tests` success (202 testes).
 - TASK-20261212-009 marcada [x] e registro M-20261212-051 adicionado em `CENTRAL/MEMORY.md`. Esta PR documental separada altera somente `CENTRAL/QUEUE.md`, `CENTRAL/MEMORY.md` e `CENTRAL/LOG.md`; aguarda CI/revisão e não deve ser integrada sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
 - Governança: nenhum push direto em `main`; sem Grok. Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse.
+
+
+## Integração TASK-20261212-010 / PR #117 — 2026-12-12
+
+- Escopo: atualização de `CENTRAL/COMMAND_CENTER.md` com as metas `theme-color` claro/escuro já integradas e o estado real do Command Center, sem promessas adicionais. `CENTRAL/QUEUE.md` registrou a tarefa durante execução.
+- PR #117: head `a8130d7c7321156cbd15a47c95966f9a5480352a`; base `5918ca6647568b1415e192903dffa9588934133f`; diff 2 arquivos (+18/-0). Revalidação imediata confirmou PR aberta, `merged=false`, `mergeable=true`, head/base exatos, `main` na base e Tests #528/run `48912126101` pull_request/completed/success no head exato; job `tests` e etapa `Run tests` success (202 testes). Revisão Muse informada: `NO_BLOCKERS`; autorização específica de Thiago sob D-019.
+- Squash executado com `expected_head_sha=a8130d7c7321156cbd15a47c95966f9a5480352a`; GitHub confirmou `merged=true`. Merge SHA `5dfa8ec90e4d566bab6841496671bc55f20f9485`; PR #117 fechada/integrada e `main` confirmada no mesmo SHA.
+- CI pós-merge: Tests #529/run `48912350179`, evento `push`, completed/success no merge SHA exato; job `tests` e etapa `Run tests` success.
+- TASK-20261212-010 marcada [x] e registro M-20261212-052 adicionado em `CENTRAL/MEMORY.md`. Esta PR documental separada altera somente `CENTRAL/QUEUE.md`, `CENTRAL/MEMORY.md` e `CENTRAL/LOG.md`; aguarda CI/revisão e não deve ser integrada sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Governança: sem Grok, sem push direto em `main`. Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse.
