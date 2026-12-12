@@ -297,5 +297,5 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - CI pós-merge da base: workflow Tests #474 / run `48904537338`, evento `push`, `completed/success` no SHA exato acima.
 - A execução reportou **200 testes offline aprovados**. Esse número descreve somente o estado-base verificado; não é promessa para execuções futuras.
 - Esta atualização é documental e não afirma que a suíte de produto foi executada novamente por esta PR. O CI desta PR deve ser avaliado separadamente no head exato.
-- Esta atualização documental está em validação na PR #101. Toda alteração segue branch + PR, sem push direto em `main`; merge exige revisão de Thiago e `AUTHORIZE_MERGE` específico, com revalidação SHA-bound conforme D-019.
+- A PR #101 está aberta; Tests #476/run `48904846975` concluiu com `success` no head exato `8f96c3c90f58e8b3b6b5c5866bd376b3b025b62c` (200 testes offline). Permanece aguardando revisão de Thiago e `AUTHORIZE_MERGE` específico. Toda alteração segue branch + PR, sem push direto em `main`; a integração exige revalidação SHA-bound conforme D-019.
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Sem Grok; não contatar nem atribuir tarefas.
