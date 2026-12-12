@@ -1432,3 +1432,12 @@
 - Pós-merge: PR #247 closed/merged=true; main confirmada exatamente no merge SHA. CI Tests #873 / run 48955961357 push/completed/success no merge SHA exato; job tests e etapa Run tests success (232 testes).
 - TASK-20261212-075 marcada [x] na QUEUE; MEMORY M-20261212-117 registrado com oito campos, um por linha, evidência run 48955961357 sem crases e memória abaixo do limite de 51200 bytes.
 - PR documental separada aberta para registrar o fechamento em QUEUE, MEMORY e LOG. Não integrar sem CI verde no head exato, revisão independente NO_BLOCKERS e novo AUTHORIZE_MERGE específico. Atribuição correta: AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago. Sem Grok; nunca push direto em main.
+
+
+## TASK-20261212-076 — integração e fechamento documental
+- Revisão independente do Muse: NO_BLOCKERS. AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago recebido para PR #249, head eac5a5688aed20f46ccf48a8c4a663f70dbdfde0, base ae170e500a53fb0c776bb344ba2cc5bc1680bb39, método squash.
+- Revalidação imediata: head exato e base autorizada confirmados; CI pré-merge Tests #876 / run 48956970723 pull_request/completed/success no head exato (232 testes).
+- Squash executado com expected_head_sha eac5a5688aed20f46ccf48a8c4a663f70dbdfde0; GitHub confirmou merged=true; merge SHA 01757805b0ab23a829f9b5dd6a963d00fd017aea.
+- Pós-merge: main confirmada exatamente no merge SHA. CI Tests #877 / run 48957595521 push/completed/success no merge SHA exato; job tests e etapa Run tests concluídos com sucesso (232 testes).
+- TASK-20261212-076 marcada [x] na QUEUE; MEMORY M-20261212-118 registrado com oito campos, um por linha e evidência run 48957595521 sem crases. MEMORY medida em 50050 bytes, abaixo do limite de 51200 bytes.
+- PR documental separada aberta para registrar o fechamento em QUEUE, MEMORY e LOG. Não integrar sem CI verde no head exato, revisão independente NO_BLOCKERS e novo AUTHORIZE_MERGE específico. Atribuição correta: AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago. Sem Grok; nunca push direto em main.

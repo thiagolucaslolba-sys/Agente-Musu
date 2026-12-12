@@ -390,3 +390,14 @@
 - Evidências: PR #247 head 36194621e93e6e182ca75df90d2ce1aca6ac519d; base d20b6fa087c657b5ed2463ca1ca27a9fec05f151; diff 4 arquivos (+44/-1); Tests #872 run 48955681110 pull_request/completed/success no head exato, 232 testes; merge SHA 38294004ce9cbcb144425913a2ebe5e3d6c5c743; main confirmada nesse SHA; Tests #873 run 48955961357 push/completed/success no merge SHA exato, 232 testes.
 - Bloqueios: nenhum na implementação integrada; fechamento documental aguarda CI verde no head exato, revisão independente Muse NO_BLOCKERS e novo AUTHORIZE_MERGE específico para a PR documental.
 - Próximo passo: revisão independente do Muse para a PR documental; somente após NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago poderá ser considerada a integração. Executor ChatGPT; coordenação/revisão Muse; sem Grok; nunca push direto em main.
+
+
+## M-20261212-118 — Fechamento TASK-20261212-076
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-076 — atualizar CENTRAL/COMMAND_CENTER.md com funding e estado confirmado das PRs #247/#248.
+- Objetivo: Corrigir snapshots históricos, registrar os estados verificados e documentar a integração autorizada da atualização operacional.
+- Decisão: PR #249 integrada por squash com expected_head_sha após revalidação imediata; revisão independente Muse NO_BLOCKERS e AUTHORIZE_MERGE específico sob delegação limitada D-019 de Thiago.
+- Status: PR #249 merged=true; main confirmada no merge SHA 01757805b0ab23a829f9b5dd6a963d00fd017aea; TASK-20261212-076 marcada [x] na QUEUE; fechamento documental aberto em PR separada, sem autorização de merge.
+- Evidências: PR #249 head eac5a5688aed20f46ccf48a8c4a663f70dbdfde0; base ae170e500a53fb0c776bb344ba2cc5bc1680bb39; diff 2 arquivos (+19/-2); Tests #876 run 48956970723 pull_request/completed/success no head exato (232 testes); merge SHA 01757805b0ab23a829f9b5dd6a963d00fd017aea; Tests #877 run 48957595521 push/completed/success no merge SHA exato (232 testes).
+- Bloqueios: Nenhum na atualização integrada; fechamento documental aguarda CI verde no head exato, revisão independente NO_BLOCKERS e novo AUTHORIZE_MERGE específico sob D-019.
+- Próximo passo: Revisão independente Muse da PR documental; somente após NO_BLOCKERS e AUTHORIZE_MERGE específico para PR/head/base/método poderá ser considerada a integração. Executor ChatGPT; coordenação e revisão Muse; sem Grok; nunca push direto em main.
