@@ -1599,3 +1599,11 @@
 - data/usage.json e teste offline adicionados; teste usa cópia temporária, comprova reserva persistida e preserva fixture versionado; nenhum provedor é invocado.
 - Escopo: somente ledger, teste e QUEUE/MEMORY/LOG; sem produção, workflow, adaptador, limite, secret, dispatch ou schedule.
 - Tests #979 / run 49002505674 pull_request/failure: teste de memória apontou ausência de referência run no campo Evidências de M-133; corrigido nesta atualização documental. TASK-091 continua pendente e não executada; PR #282 aguarda novo CI, sem merge.
+
+
+## TASK-20261212-092 — fechamento documental após integração da PR #282
+- Revalidação da integração: PR #282 closed/merged=true; head e846d4aa5f506ca1121cf91322c0757ad58d3300; base 96f8a71f61fc3d363c670a9b4fc77877a2f4fc5e; merge SHA 97b44634bc2c3da55673921824eb646a3e5fc080.
+- Squash executado com expected_head_sha exato; main comparada ao merge SHA: identical, ahead_by=0, behind_by=0.
+- CI pré-merge Tests #981 / run 49002661495 pull_request/completed/success no head exato (262 testes); CI pós-merge Tests #982 / run 49002889357 push/completed/success no merge SHA exato (262 testes).
+- QUEUE TASK-092 atualizada para [x]; TASK-091 preservada como [ ] e não executada. MEMORY M-133 atualizado em oito campos, uma linha cada; tamanho 50888 bytes (<51200).
+- Salvaguardas: PR documental separada; nenhuma alteração direta em main; nenhum secret configurado/lido; nenhuma chamada a provedor; nenhum worker dispatch ou schedule ativado; sem merge nesta rodada.
