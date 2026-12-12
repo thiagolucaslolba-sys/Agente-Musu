@@ -368,10 +368,10 @@
 
 ## M-20261212-133 — Ledger inicial para preflight Fase 2
 - Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-092 / ledger inicial e teste offline do preflight.
-- Objetivo: permitir reserva em data/usage.json preexistente sem alterar produção.
-- Decisão: fixture version 1/days vazio; teste usa cópia temporária, sem rede.
-- Status: PR aberta sem merge; TASK-091 segue pendente e não executada.
-- Evidências: base 96f8a71f61fc3d363c670a9b4fc77877a2f4fc5e; ledger e teste offline adicionados; Tests #979 run 49002505674 falhou por evidência run ausente; corrigido. Tests #980 run 49002569455 pull_request/success no head 26a5da3744dea13d0d82e9f45f228decb37f9d63 (262 testes).
-- Bloqueios: sem secrets, provedores, dispatch, schedule ou código gerado.
-- Próximo passo: validar CI/PR; merge somente com autorização D-019; TASK-091 exige autorização própria.
+- Ciclo/Tarefa: TASK-092 / fechamento documental após integração da PR #282.
+- Objetivo: registrar ledger inicial preexistente e teste offline de reserva.
+- Decisão: PR #282 integrada por squash; TASK-092 concluída; TASK-091 permanece pendente.
+- Status: merge SHA 97b44634bc2c3da55673921824eb646a3e5fc080; main confirmada nesse SHA.
+- Evidências: PR #282 head e846d4aa5f506ca1121cf91322c0757ad58d3300/base 96f8a71f61fc3d363c670a9b4fc77877a2f4fc5e; diff 5 arquivos (+67/-9); Tests #981 run 49002661495 pull_request/success (262); Tests #982 run 49002889357 push/success no merge SHA (262).
+- Bloqueios: nenhum para TASK-092; sem secrets, provedores, dispatch, schedule ou execução da TASK-091.
+- Próximo passo: TASK-091 exige autorização própria e todos os gates da Fase 2; PR-only.
