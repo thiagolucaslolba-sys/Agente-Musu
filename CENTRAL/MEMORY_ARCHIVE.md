@@ -463,3 +463,24 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Evidências: PR #45; head `1db8342ad9d712de73379f0fa085eda278d2ecc4`; base `8af5895d4ce61c5fbaf92f7dbd0bddf77d5dfea8`; diff 2 arquivos, +43/-0; Tests #278 / run 48860264478 success no head exato (160 testes); merge SHA `48abf71f32e02344486f88b84d25c7a5ae6c1458`; Tests #279 / run 48860461118 push/success pós-merge no merge SHA (160 testes)
 - Bloqueios: nenhum no escopo concluído
 - Próximo passo: manter o README alinhado ao comportamento implementado; qualquer alteração futura exige tarefa/PR própria e segue o gate D-019
+
+
+## M-20261211-017 — TASK-20261211-017: verificação de saúde do Command Center
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-017 / adicionar `muso central --check`
+- Objetivo: verificar localmente e em modo somente leitura a fila oficial e os limites diários de chamadas/tokens, com resumo curto e código de saída utilizável por automação
+- Decisão: saudável retorna 0; tarefa oficial `[!]` ou chamadas/tokens em >=100% retornam 1; erro de leitura/configuração retorna 2; `--check --json` acrescenta `health`; sem `--check`, comportamento preservado; sem rede, escrita, execução, despacho, Grok ou provedores
+- Status: concluído; PR #47 integrada por squash após revisão Muse `NO_BLOCKERS` e autorização específica de Thiago; atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
+- Evidências: PR #47; head afe41b460165525a1bd53684f9b975898fc237e0; base ea04199246c9a19a2331750703d8d0f6d3b7b988; diff 5 arquivos, +182/-3; Tests #285 / run 48866396205 success no head exato; merge SHA 0603f271a51520c1598e9441adbad65c680accbd; Tests #286 / run 48866586343 push/success pós-merge no merge SHA
+- Bloqueios: nenhum na implementação integrada; a PR documental de fechamento permanece aberta e aguarda revisão e CI verde no head exato
+- Próximo passo: revisar a PR documental separada; não integrar sem novo `AUTHORIZE_MERGE` específico para PR, head, base e método
+
+## M-20261211-018 — TASK-20261211-018: aviso de orçamento a partir de 80%
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-018 / aviso em `muso central --check`.
+- Objetivo: avisar quando chamadas, tokens de entrada/saída atingem 80% e ficam abaixo de 100%, sem bloquear execução saudável.
+- Decisão: `warning`/exit 0 e `health.warnings` no JSON; 100%+ ou tarefa [!] = `unhealthy`/exit 1; erro de leitura/configuração = exit 2; sem `--check`, saídas preservadas. Somente leitura; sem rede, escrita, execução, despacho, Grok, credenciais ou gastos.
+- Status: concluído; testes offline cobrem 79% saudável, 80% warning/exit 0, 100% exit 1 e warnings JSON; CI 165 testes. PR #49 squash após Muse `NO_BLOCKERS` e autorização de Thiago; atribuição D-019 canônica.
+- Evidências: PR #49, head `0197c268fa4da9e7117531df4b340a8f636c7107`, base `4afee95a07c60cba7f8f726661c25763888059dd`, 5 arquivos (+92/-6); Tests #294/run 48868165046 success no head (165); merge `f12d072c9b5cbf34ad52209b6405b4b5e62f886e`; Tests #295/run 48868438630 push/success pós-merge (165).
+- Bloqueios: nenhum no escopo.
+- Próximo passo: preservar limiar e códigos; mudanças futuras exigem tarefa/PR separada e gate D-019.
