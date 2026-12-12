@@ -955,3 +955,14 @@
 - TASK-20261212-024 marcada [x] na QUEUE. Registro ativo M-20261212-066 em MEMORY.md.
 - Fechamento documental separado aberto nesta PR: QUEUE, MEMORY e LOG. Não integrar esta PR sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
 - Governança: atribuição “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok; sem push direto em main; executor ChatGPT, coordenação/revisão Muse.
+
+## Fechamento TASK-20261212-025 / PR #147 — 2026-12-12
+
+- Escopo: adicionar padding CSS inline com `env(safe-area-inset-*)` nas regras gerais e móveis do HTML local; preservar declarações anteriores como fallback; adicionar teste offline e documentar no README.
+- Revalidação imediatamente antes do merge: PR #147 aberta, não integrada, mergeable=true; head `28c33d6785ecb33bda4d25c973060da68945e79c`, base `99b682723182d7dc165419b86c4ff37899b45b17`. Tests #618/run `48924400697`, evento pull_request, completed/success no head exato; job tests concluído (208 testes).
+- Autorização: `AUTHORIZE_MERGE` específico de Thiago, revisão Muse `NO_BLOCKERS`, método squash, PR/head/base exatos. Merge executado com `expected_head_sha`; GitHub confirmou `merged=true`.
+- Merge SHA: `6edbcb68943680982931714fc655960cf67a339d`; PR #147 fechada/integrada; branch `main` confirmada no mesmo SHA.
+- CI pós-merge: Tests #619/run `48924535205`, evento push, completed/success no merge SHA exato; job tests e etapas concluídas com sucesso (208 testes).
+- TASK-20261212-025 marcada [x] na QUEUE. Registro ativo M-20261212-067 em MEMORY.md.
+- Fechamento documental separado aberto nesta PR: QUEUE, MEMORY e LOG. Não integrar esta PR sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Governança: atribuição “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok; sem push direto em main; executor ChatGPT, coordenação/revisão Muse.
