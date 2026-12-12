@@ -1,4 +1,4 @@
-<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-071. -->
+<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071. -->
 
 
 ## M-20261211-012 — TASK-20261211-012: saída HTML estática do Command Center
@@ -420,15 +420,6 @@
 - Bloqueios: nenhum conhecido na integração da PR #137; esta PR documental aguarda CI verde no head exato e revisão de Thiago.
 - Próximo passo: revisar esta PR documental; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em `main`.
 
-## M-20261212-065 — TASK-023
-- Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-023 / viewport-fit=cover.
-- Objetivo: registrar integração da PR #143.
-- Decisão: viewport existente atualizada sem duplicação; teste offline/README.
-- Status: PR #143 integrada; TASK-023 [x].
-- Evidências: head 95ab6403cb3052992a700bff1cde925b0d048485; base 81e4acb556cd23023fd944ba54224a2f70b301d9; merge 58afa098e63d83be1131f4a34faa17e23f74f833; run 48923219141 e run 48923323445 (207 testes).
-- Bloqueios: nenhum.
-- Próximo passo: D-019; sem Grok/push direto em main.
 ## M-20261212-066 — TASK-024
 - Data (UTC): 2026-12-12
 - Ciclo/Tarefa: TASK-20261212-024 / atualização Command Center.
@@ -497,3 +488,10 @@
 - Evidências: head e51ed9a3cdda40b6eb35f389bcfa9f55c41d832e; base 24f6ac9ba1cfcdb03987b8436d5b36d88a057f9f; merge d296d8313e0aa76b8cc3a3db350081096e690540; run 48928795470 (PR, 211 testes) e run 48928917799 (push, 211 testes).
 - Bloqueios: nenhum na implementação; fechamento documental #160 não integrado.
 - Próximo passo: revisar PR #160; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok/push direto em main.
+
+## M-20261212-074 — TASK-032
+- Data UTC: 2026-12-12. Registro do fechamento documental da atualização Command Center apple-mobile-web-app-capable.
+- Status: PR #161 integrada por squash; TASK-032 [x]; fechamento documental separado na PR #162, sem autorização de merge.
+- Evidências: head 0a99d1115900760f67587ca76cf02eaf278518b3; base d2628e9fe9ca3025c5f691a904ad81ae3689aa13; merge c433f485398d423dd86e885ac74c7a2db62e281d. Tests #654/run 48929365089 pull_request/success no head (211); Tests #655/run 48929526961 push/success no merge SHA (211).
+- Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+- M-065 preservada integralmente em MEMORY_ARCHIVE.md para respeitar o limite de 51.200 bytes.
