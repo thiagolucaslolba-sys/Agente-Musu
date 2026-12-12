@@ -874,3 +874,5 @@
 - CI pós-merge: Tests #575/run `48918173552`, evento push, completed/success no merge SHA exato; job `tests` e etapa `Run tests` success (205 testes).
 - Fechamento documental aberto em PR separada: QUEUE [x], MEMORY M-20261212-059 e LOG. Não integrar essa PR sem novo `AUTHORIZE_MERGE` específico.
 - Governança: sem Grok, sem push direto em `main`. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; executor ChatGPT, coordenação/revisão Muse.
+
+- Correção de CI documental: Tests #576/run 48918295330 falhou porque o resumo ativo M-20261212-058 não preservava os oito campos obrigatórios. O registro foi reformatado com os oito campos em M-058/M-059; o conteúdo integral anterior de M-058 permanece em MEMORY_ARCHIVE.md. MEMORY.md recalculado em 51.108 bytes (< 51.200). Aguardar CI no novo head da PR #132; não integrar sem nova autorização específica.
