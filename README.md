@@ -352,3 +352,15 @@ O HTML autocontido gerado por `muso central --html` declara uma única meta inli
 o autor declarado do painel. A declaração é estática e não adiciona JavaScript,
 dependências ou recursos de rede. Um teste offline verifica presença única,
 conteúdo exato, posição no `<head>` e ausência de scripts ou referências HTTP(S).
+
+
+### Idioma declarado no painel HTML
+
+O HTML autocontido de `muso central --html` inclui uma única meta inline
+`<meta name="language" content="pt-BR">` no `<head>`, declarando o idioma
+português do Brasil para agentes que reconheçam esse metadado. O atributo
+`lang="pt-BR"` no elemento raiz continua sendo a declaração semântica
+principal do idioma do documento. A meta não adiciona JavaScript, dependências
+ou recursos de rede. Um teste offline verifica unicidade, valor exato, posição
+no `<head>`, consistência com `html lang` e ausência de scripts ou referências
+HTTP(S).
