@@ -458,3 +458,14 @@
 - Evidências: PR #105 head `134b7975d785df5bd8d38547882054e1aa0060bd`, base `5baff3c83a808dccfce57304a52b51d8495d5161`, 2 arquivos (+16/-0); Tests #490 run 48907002169, pull_request/completed/success no head exato (201 testes); squash com `expected_head_sha` exato e GitHub `merged=true`; merge SHA `ee65e85253c317f2021519cf72a88d8a07d202f6`; Tests #491 run 48907136785, evento push, completed/success no merge SHA exato (201 testes).
 - Bloqueios: Nenhum na integração da PR #105. Esta PR documental aguarda CI e revisão/autorização próprias.
 - Próximo passo: Revisar esta PR documental; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em main.
+
+
+## M-20261212-047 — Fechamento TASK-20261212-005
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-005 / foco visível explícito para links do HTML do painel.
+- Objetivo: Destacar o foco de teclado em links do painel sem adicionar JavaScript, rede ou recursos externos.
+- Decisão: CSS inline com regra `a:focus-visible`, contorno de 3 px com afastamento e sublinhado reforçado; a cor do contorno é ajustada no tema escuro. Teste offline cobre os estilos nos dois temas e confirma ausência de dependências de rede/JavaScript. README atualizado.
+- Status: PR #107 integrada por squash após revisão Muse `NO_BLOCKERS` e `AUTHORIZE_MERGE` específico sob delegação limitada D-019 de Thiago. TASK-20261212-005 marcada [x] na QUEUE. Fechamento documental nesta PR separada, aguardando CI e revisão/autorização próprias.
+- Evidências: PR #107 head `f5c5170bc4251b843e03d93f09dcfda9ea119170`, base `b391cd42fea45d2f50543547882054a7`, diff 4 arquivos (+42/-1); Tests #498 run 48907789858, pull_request/completed/success no head exato (202 testes); squash com `expected_head_sha` exato e GitHub `merged=true`; merge SHA `dc592480aa90062959f25e780c54422943995c3d`; Tests #499 run 48907949130, evento push, completed/success no merge SHA exato (202 testes).
+- Bloqueios: Nenhum na integração técnica. A PR documental aguarda CI e revisão/autorização próprias.
+- Próximo passo: Revisar a PR documental; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em main.
