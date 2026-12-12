@@ -29,8 +29,8 @@ def test_worker_design_documents_all_phases_and_safe_boundary():
 def test_worker_schedule_matches_thiago_local_window_and_utc_cron():
     design = DESIGN.read_text(encoding="utf-8")
     assert "America/Sao_Paulo" in design
-    assert "08:00, 10:00, 12:00, 14:00, 16:00, 18:00 e 20:00" in design
-    assert "`0 11,13,15,17,19,21,23 * * *`" in design
+    assert "08:00, 08:30, 09:00, 09:30, 10:00, 10:30, 11:00, 11:30, 12:00, 12:30, 13:00, 13:30, 14:00, 14:30, 15:00, 15:30, 16:00, 16:30, 17:00, 17:30, 18:00, 18:30, 19:00, 19:30 e 20:00" in design
+    assert "`*/30 11-23 * * *`" in design
     assert "`workflow_dispatch`" in design
 
 
