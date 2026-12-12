@@ -1847,3 +1847,26 @@ def test_central_html_includes_single_restrictive_inline_content_security_policy
     assert "http://" not in output.lower()
     assert "https://" not in output.lower()
 
+def test_central_html_disables_automatic_telephone_detection_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-20261212-021 — Desativar detecção automática de telefone no HTML local\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="format-detection" content="telephone=no">'
+    assert output.count('<meta name="format-detection"') == 1
+    assert expected in output
+    assert output.index(expected) < output.index("</head>")
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
