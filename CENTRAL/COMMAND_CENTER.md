@@ -461,3 +461,19 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Toda alteração segue branch + PR; nunca push direto em `main`.
 - Esta atualização descreve somente a meta viewport, testes, PRs e estado efetivamente verificados. Não promete suporte universal a safe areas, alterações de layout/padding, autenticação, hospedagem, execução contínua ou comunicação instantânea.
 - Sem Grok. A autonomia do Muse permite iniciar ciclos quando a sessão e o ambiente estão disponíveis, mas não representa execução persistente 24/7.
+
+
+## Atualização operacional — 12/12/2026 (main f855fc38a1c8; após PR #148 / Tests #621)
+
+### Command Center — safe-area e estado verificado
+- O HTML local gerado por `muso central --html` mantém a meta viewport com `viewport-fit=cover` e agora inclui padding CSS com `env(safe-area-inset-top)`, `env(safe-area-inset-right)`, `env(safe-area-inset-bottom)` e `env(safe-area-inset-left)` nas regras gerais e móveis. As declarações de padding anteriores permanecem como fallback quando os insets não forem suportados ou forem zero.
+- A implementação está na PR #147: head `28c33d6785ecb33bda4d25c973060da68945e79c`, base `99b682723182d7dc165419b86c4ff37899b45b17`, diff 4 arquivos (+34/-2). Tests #618 / run `48924400697`, evento `pull_request`, `completed/success` no head exato (208 testes). Squash merge SHA `6edbcb68943680982931714fc655960cf67a339d`; CI pós-merge Tests #619 / run `48924535205`, evento `push`, `completed/success` no merge SHA exato (208 testes).
+- O fechamento documental da TASK-20261212-025 foi integrado pela PR #148: head `8f23091c75eb8896b4b24bd635f6c0bd3a6acc8c`, base `6edbcb68943680982931714fc655960cf67a339d`, diff 3 arquivos (+22/-1). Tests #620 / run `48924668727`, evento `pull_request`, `completed/success` no head exato (208 testes). Merge SHA `f855fc38a1c89c4dd4c028ef688bef9a6d747498`; Tests #621 / run `48924796473`, evento `push`, `completed/success` no merge SHA exato (208 testes).
+- Correção explícita de estado: PRs #145, #146, #147 e #148 estão fechadas e integradas. PR #145 integrou a atualização documental sobre `viewport-fit=cover` (merge SHA `7629b97b1e92c58cb2c9245904fc61ce026500b1`); PR #146 fechou documentalmente a TASK-20261212-024 (merge SHA `99b682723182d7dc165419b86c4ff37899b45b17`); PR #147 implementou safe-area padding; PR #148 fechou a TASK-20261212-025. Qualquer texto histórico que apresente essas PRs como abertas, aguardando CI, revisão ou autorização está superado; não há PRs #145–#148 pendentes.
+- Estado-base confirmado antes desta atualização: `main` em `f855fc38a1c89c4dd4c028ef688bef9a6d747498`; Tests #621 / run `48924796473`, evento `push`, `completed/success`, 208 testes. Antes do registro desta tarefa, a fila oficial não tinha itens ativos; esta atualização está registrada como [~] enquanto sua própria PR aguarda CI e revisão de Thiago.
+- O padding usa somente CSS inline já gerado pelo painel. Não adiciona JavaScript, rede, recursos externos, autenticação, hospedagem ou execução contínua. `viewport-fit=cover` expõe a viewport estendida em navegadores compatíveis; o padding aplica os insets disponíveis, sem prometer suporte universal ou comportamento idêntico em todos os navegadores/dispositivos.
+
+### Governança e atribuição
+- A tarefa documental atual é `TASK-20261212-026`; seu estado permanece [~] até revisão, autorização específica e integração conforme o gate.
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Toda alteração segue branch + PR; nunca push direto em `main`. Não integrar esta PR sem revisão de Thiago e `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Sem Grok. Esta atualização registra somente funcionalidades e evidências já verificadas; não amplia a autonomia para ações reservadas nem promete capacidades não implementadas.
