@@ -1,7 +1,7 @@
 # Central de Comando — Agente Muso
 
 **Dono da direção e autoridade final:** Thiago  
-**Software/projeto identificado no painel:** Agente Muso (meta declarativa `owner=Agente Muso` no HTML local)  
+**Metadados declarativos do painel:** `owner=Agente Muso` e `creator=Agente Muso` no HTML local; não representam autenticação, comprovação de autoria ou propriedade legal  
 **Gerente de trabalho:** Muse (orquestração)  
 **Projeto:** Agente Muso  
 **Repositório oficial:** https://github.com/thiagolucaslolba-sys/Agente-Musu  
@@ -783,3 +783,19 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 ### Governança e atribuição
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. As autorizações das PRs #227/#228 eram específicas àquelas PRs e não se estendem a esta atualização.
 - Esta atualização segue branch + PR; nunca push direto em `main`. Sem Grok. Não fazer merge desta PR sem revisão independente `NO_BLOCKERS` e novo `AUTHORIZE_MERGE` específico para PR/head/base/método sob D-019.
+
+
+
+## Atualização operacional — 12/12/2026 (TASK-20261212-068; creator e estado das PRs #231/#232)
+
+### Metadado creator e estado confirmado
+- O HTML local gerado por `muso central --html` contém uma única declaração `<meta name="creator" content="Agente Muso">` dentro do `<head>`. A PR #231 adicionou o metadado e teste offline que verifica unicidade, valor, posição no head e ausência de scripts e URLs HTTP(S); o README foi atualizado. O campo é declarativo: não autentica identidade, não comprova autoria humana ou propriedade legal e não garante indexação, SEO ou comportamento específico de consumidores.
+- **PR #231 — implementação de creator:** fechada e integrada por squash. Head `eaceb235fb1fa00c8bb477f6ad261324bc357352`; base `39d4504563119cd2702d17c7e6cb383ef2cf91d2`; diff 4 arquivos (+32/-2). Tests #830 / run `48950254747`, evento `pull_request`, `completed/success` no head exato (229 testes). Merge SHA `03fb44448d73e05f51e7b3240826d16f842e1fb8`; CI pós-merge Tests #831 / run `48950340343`, evento `push`, `completed/success` no merge SHA exato (229 testes).
+- **PR #232 — fechamento documental da TASK-20261212-067:** fechada e integrada por squash. Head `2fceadb13c5d56df315de5394ee24309f1929b9e`; base `03fb44448d73e05f51e7b3240826d16f842e1fb8`; diff 3 arquivos (+19/-1). Tests #832 / run `48950449957`, evento `pull_request`, `completed/success` no head exato. Merge SHA `31bf47b4d983c2f05c79d771de5332d5d1f2b0c3`; CI pós-merge Tests #833 / run `48950592962`, evento `push`, `completed/success` no merge SHA exato.
+- **Correção de estado vigente:** PRs #231 e #232 estão fechadas e integradas; a #231 implementou o metadado creator e a #232 registrou o fechamento documental da TASK-20261212-067. Não descrevê-las como abertas, aguardando revisão, CI ou autorização. A fila oficial `CENTRAL/QUEUE.md` é a fonte do estado das tarefas.
+- Estado-base confirmado após a PR #232: `main` em `31bf47b4d983c2f05c79d771de5332d5d1f2b0c3`; o CI pós-merge #833 confirmou sucesso nesse SHA.
+- O painel permanece local, estático, autocontido e somente leitura. O metadado creator não adiciona autenticação, validação de autoria, scripts, chamadas de rede, publicação, hospedagem ou execução em segundo plano.
+
+### Governança e atribuição
+- A atribuição canônica permanece: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. As autorizações das PRs #231/#232 eram específicas àquelas PRs e não se estendem a esta atualização.
+- Esta tarefa segue branch + PR; nenhuma alteração direta em `main`. Sem Grok. Não fazer merge desta PR sem revisão independente `NO_BLOCKERS` e novo `AUTHORIZE_MERGE` específico para PR/head/base/método sob D-019.
