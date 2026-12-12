@@ -1548,3 +1548,9 @@
 - Pós-merge: PR #276 fechada/merged=true; main confirmada exatamente no merge SHA; compare main...merge SHA identical, ahead_by=0 e behind_by=0. Tests #960 / run 48979948838 push/completed/success no merge SHA; job tests e Run tests success (252 testes).
 - Fila corrigida: TASK-20261212-088 marcada [x], PR documental #276 registrada como integrada; M-20261212-129 atualizado com o resultado final e os oito campos de uma linha cada.
 - Salvaguardas: PR #274 continua closed/merged=false; nenhum push direto em main; nenhum schedule ativado; worker segue manual-only; sem segredo, provedor, tarefa real ou execução de código gerado.
+
+## TASK-20261212-086 — fechamento documental revalidado sobre main 4976376
+- PR #268 foi integrada antes dos disparos manuais: merge SHA b64d197b4d8ef9d2775b008e3fa31084105af577; Tests #945 / run 48972222431 pull_request/success no head e Tests #946 / run 48972590039 push/success no merge SHA (252 testes).
+- A afirmação “worker não disparado” vale somente para o estado na conclusão da TASK-086; não descreve o estado posterior. O run 48972816794 workflow_dispatch avançou até publicar branch e CI, mas gh pr create foi bloqueado pela política do GITHUB_TOKEN; a correção fail-closed foi integrada na TASK-087/PR #272.
+- O primeiro disparo manual completo bem-sucedido foi posteriormente confirmado pelo run 48975938322 workflow_dispatch/success; a prova sintética #274 foi encerrada sem merge e Tests #954 / run 48975952016 passou no head exato (252 testes), conforme TASK-088 e M-20261212-129.
+- Worker permanece manual-only; schedule não ativado; nenhuma tarefa real reivindicada, chamada a provedor, execução de código gerado ou alteração direta na main.
