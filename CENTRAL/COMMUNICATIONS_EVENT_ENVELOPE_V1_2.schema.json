@@ -1,0 +1,416 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orquestra:communications-event-envelope:v1.2",
+  "title": "Orquestra Communications Event Envelope v1.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "event_id", "event_type", "message_id", "task_id", "local_task_ref", "operation_id",
+    "run_id", "attempt", "retry_limit", "from", "to", "type", "state",
+    "reply_to_message_id", "action", "acceptance", "evidence_refs", "limits",
+    "cost_cap_brl", "cumulative_cost_brl", "created_at_utc", "occurred_at_utc",
+    "received_at_utc", "source", "causation_id", "correlation_id", "subject", "payload",
+    "payload_sha256", "envelope_sha256"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "event_id": { "type": "string", "format": "uuid", "description": "Unique event identity, distinct from the PONTE message_id." },
+    "event_type": { "enum": ["TASK_STARTED", "TASK_COMPLETED", "TASK_BLOCKED", "TASK_FAILED", "TASK_ACCEPTED", "PR_OPENED", "CI_FINISHED"] },
+    "message_id": {
+      "type": "string",
+      "pattern": "^PONTE-(CHATGPT|MUSE|MUSO|AGENTE-A|AGENTE-C)-[0-9]{8}-[0-9]{3}$"
+    },
+    "task_id": { "type": "string", "pattern": "^[A-Z][A-Z0-9]{1,9}-[1-9][0-9]*$" },
+    "local_task_ref": {
+      "type": ["string", "null"],
+      "pattern": "^(TASK-[0-9]{8}-[0-9]{3}|[A-Za-z0-9][A-Za-z0-9._:-]{0,79})$"
+    },
+    "operation_id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$" },
+    "run_id": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$" },
+    "attempt": { "type": "integer", "minimum": 0, "description": "0 means not started; real attempts begin at 1." },
+    "retry_limit": { "type": "integer", "minimum": 1, "description": "Maximum total attempts, including the first attempt." },
+    "from": {
+      "enum": ["chatgpt", "muse", "muso", "agent_a", "eve", "agent_c"]
+    },
+    "to": {
+      "enum": ["thiago", "chatgpt", "muse", "muso", "agent_a", "eve", "agent_c"]
+    },
+    "type": {
+      "enum": ["dispatch", "ack", "status", "blocker", "review_request", "review_result", "decision_request", "completion"]
+    },
+    "state": {
+      "enum": ["INTAKE", "ACKNOWLEDGED", "IN_PROGRESS", "BLOCKED", "READY_FOR_REVIEW", "DONE", "HOLD"]
+    },
+    "reply_to_message_id": {
+      "type": ["string", "null"],
+      "pattern": "^PONTE-(CHATGPT|MUSE|MUSO|AGENTE-A|AGENTE-C)-[0-9]{8}-[0-9]{3}$"
+    },
+    "action": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "acceptance": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["system", "identifier"],
+        "properties": {
+          "system": { "enum": ["github", "linear", "notion", "supabase", "vercel", "gmail", "local"] },
+          "identifier": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:#/-]{0,159}$" },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://(github\\.com|linear\\.app|app\\.notion\\.com|vercel\\.com|supabase\\.com)/[^@?#\\s]{1,2048}$"
+          },
+          "revision": { "type": "string", "pattern": "^[a-fA-F0-9]{7,64}$" }
+        }
+      },
+      "uniqueItems": true
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["environment", "scope", "allowed_actions"],
+      "properties": {
+        "environment": { "enum": ["offline", "development", "preview", "production"] },
+        "scope": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,199}$" }
+        },
+        "allowed_actions": {
+          "type": "array",
+          "items": { "enum": ["read", "document", "edit", "local_test", "provider_call", "dispatch", "merge", "deploy"] }
+        }
+      }
+    },
+    "cost_cap_brl": { "type": "number", "minimum": 0, "multipleOf": 0.01 },
+    "cumulative_cost_brl": { "type": "number", "minimum": 0, "multipleOf": 0.01 },
+    "created_at_utc": { "type": "string", "format": "date-time" },
+    "occurred_at_utc": { "type": "string", "format": "date-time" },
+    "received_at_utc": { "type": "string", "format": "date-time" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system", "account", "delivery_id"],
+      "properties": {
+        "system": { "enum": ["chatgpt", "muse", "muso", "agent_a", "eve", "agent_c", "github", "vercel", "supabase", "notion", "linear", "gmail"] },
+        "account": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,159}$" },
+        "delivery_id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,199}$" }
+      }
+    },
+    "causation_id": {
+      "type": ["string", "null"],
+      "pattern": "^PONTE-(CHATGPT|MUSE|MUSO|AGENTE-A|AGENTE-C)-[0-9]{8}-[0-9]{3}$"
+    },
+    "correlation_id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$" },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "id", "revision"],
+      "properties": {
+        "type": { "enum": ["task", "pull_request", "commit", "workflow", "document", "decision"] },
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:#/-]{0,159}$" },
+        "revision": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$" }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "For TASK_ACCEPTED, Agente C PASS evidence must refer to the exact top-level subject id and revision; the receiver checks that equality semantically.",
+      "required": ["reviewer", "result", "subject_type", "subject_id", "subject_revision", "evidence_ref"],
+      "properties": {
+        "reviewer": { "const": "agent_c" },
+        "result": { "enum": ["PASS", "FAIL"] },
+        "subject_type": { "enum": ["task", "pull_request", "commit", "workflow", "document", "decision"] },
+        "subject_id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:#/-]{0,159}$" },
+        "subject_revision": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$" },
+        "evidence_ref": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["system", "identifier"],
+          "properties": {
+            "system": { "enum": ["github", "linear", "notion", "supabase", "vercel", "local"] },
+            "identifier": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:#/-]{0,159}$" }
+          }
+        }
+      }
+    },
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assessment", "records"],
+      "properties": {
+        "assessment": { "enum": ["not_required", "verified", "unverified", "conflict", "hold"] },
+        "records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["principal", "principal_verified", "action", "target", "issued_at_utc", "action_at_utc", "evidence_ref"],
+            "properties": {
+              "principal": { "enum": ["thiago", "chatgpt", "muse", "muso", "agent_a", "eve", "agent_c"] },
+              "principal_verified": { "type": "boolean" },
+              "action": { "enum": ["MERGE", "DEPLOY", "PAID_PROVIDER_CALL", "CREDENTIAL_CHANGE", "PERMISSION_CHANGE", "DELETE", "OTHER"] },
+              "decision_id": { "type": "string", "pattern": "^D-[0-9]{3}$" },
+              "decision_effective_at_utc": { "type": "string", "format": "date-time" },
+              "decision_evidence_ref": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["system", "identifier", "revision"],
+                "properties": {
+                  "system": { "const": "github" },
+                  "identifier": { "const": "CENTRAL/DECISIONS.md#D-019" },
+                  "revision": { "type": "string", "pattern": "^[a-f0-9]{7,64}$" }
+                }
+              },
+              "target": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "For MERGE, repository, pull request number, head SHA, base SHA and merge method identify the exact authorized target.",
+                "required": ["system", "resource", "revision"],
+                "properties": {
+                  "system": { "enum": ["github", "vercel", "supabase", "linear", "notion", "gmail", "local"] },
+                  "resource": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:#/-]{0,199}$" },
+                  "revision": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$" },
+                  "repository": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+                  "pull_request_number": { "type": "integer", "minimum": 1 },
+                  "head_sha": { "type": "string", "pattern": "^[a-f0-9]{7,64}$" },
+                  "base_sha": { "type": "string", "pattern": "^[a-f0-9]{7,64}$" },
+                  "merge_method": { "enum": ["merge", "squash", "rebase"] }
+                }
+              },
+              "issued_at_utc": { "type": "string", "format": "date-time" },
+              "action_at_utc": {
+                "type": ["string", "null"],
+                "format": "date-time",
+                "description": "Null means not yet executed or observed. When present it must be no earlier than issued_at_utc; the receiver checks this ordering."
+              },
+              "evidence_ref": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["system", "identifier"],
+                "properties": {
+                  "system": { "enum": ["github", "linear", "notion", "supabase", "vercel", "gmail", "local"] },
+                  "identifier": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:#/-]{0,159}$" }
+                }
+              }
+            },
+            "allOf": [
+              {
+                "if": { "properties": { "action": { "enum": ["DEPLOY", "PAID_PROVIDER_CALL", "CREDENTIAL_CHANGE", "PERMISSION_CHANGE", "DELETE", "OTHER"] } } },
+                "then": { "properties": { "principal": { "const": "thiago" } } }
+              },
+              {
+                "if": { "properties": { "action": { "const": "MERGE" } } },
+                "then": { "properties": { "principal": { "enum": ["thiago", "muse"] } } }
+              },
+              {
+                "if": { "properties": { "action": { "const": "MERGE" } } },
+                "then": {
+                  "properties": {
+                    "target": {
+                      "required": ["repository", "pull_request_number", "head_sha", "base_sha", "merge_method"],
+                      "properties": { "system": { "const": "github" } }
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "required": ["action", "principal"],
+                  "properties": { "action": { "const": "MERGE" }, "principal": { "const": "muse" } }
+                },
+                "then": {
+                  "required": ["decision_id", "decision_effective_at_utc", "decision_evidence_ref"],
+                  "properties": {
+                    "decision_id": { "const": "D-019" },
+                    "decision_effective_at_utc": { "const": "2026-12-11T16:01:00Z" },
+                    "target": {
+                      "properties": {
+                        "repository": { "const": "thiagolucaslolba-sys/Agente-Musu" }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "hold_reason": {
+      "enum": ["authorization_conflict", "source_not_verified", "queue_authority_conflict", "identity_mismatch", "other"]
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "blocker": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "failure_code": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]{1,63}$" },
+        "pull_request": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["number", "url", "head_sha", "base_sha"],
+          "properties": {
+            "number": { "type": "integer", "minimum": 1 },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://github\\.com/[^@?#\\s]{1,2048}$"
+            },
+            "head_sha": { "type": "string", "pattern": "^[a-f0-9]{7,64}$" },
+            "base_sha": { "type": "string", "pattern": "^[a-f0-9]{7,64}$" }
+          }
+        },
+        "ci": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["run_id", "conclusion", "head_sha"],
+          "properties": {
+            "run_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+            "conclusion": { "enum": ["success", "failure", "cancelled", "skipped"] },
+            "head_sha": { "type": "string", "pattern": "^[a-f0-9]{7,64}$" },
+            "workflow": { "type": "string", "minLength": 1, "maxLength": 200 }
+          }
+        }
+      }
+    },
+    "payload_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 of the RFC 8785 canonical JSON representation of payload. This digest does not authenticate the source."
+    },
+    "envelope_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 of the RFC 8785 canonical JSON representation of all immutable envelope fields, excluding received_at_utc and envelope_sha256. Recompute on receipt; this digest does not authenticate the source."
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "state": { "enum": ["INTAKE", "ACKNOWLEDGED"] } } },
+      "then": { "properties": { "run_id": { "type": "null" }, "attempt": { "const": 0 } } }
+    },
+    {
+      "if": { "properties": { "state": { "enum": ["IN_PROGRESS", "READY_FOR_REVIEW", "DONE"] } } },
+      "then": { "properties": { "run_id": { "type": "string" }, "attempt": { "minimum": 1 } } }
+    },
+    {
+      "if": { "properties": { "state": { "const": "DONE" } } },
+      "then": {
+        "required": ["review"],
+        "properties": {
+          "event_type": { "const": "TASK_ACCEPTED" },
+          "from": { "const": "muse" },
+          "type": { "const": "completion" },
+          "evidence_refs": { "minItems": 1 },
+          "review": { "properties": { "reviewer": { "const": "agent_c" }, "result": { "const": "PASS" } } }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "state": { "const": "HOLD" } } },
+      "then": { "required": ["hold_reason"], "properties": { "to": { "const": "thiago" } } }
+    },
+    {
+      "if": {
+        "required": ["authorization"],
+        "properties": { "authorization": { "required": ["assessment"], "properties": { "assessment": { "const": "conflict" } } } }
+      },
+      "then": {
+        "required": ["hold_reason"],
+        "properties": {
+          "state": { "const": "HOLD" },
+          "to": { "const": "thiago" },
+          "hold_reason": { "const": "authorization_conflict" },
+          "authorization": { "properties": { "records": { "minItems": 2 } } }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["authorization"],
+        "properties": { "authorization": { "required": ["assessment"], "properties": { "assessment": { "const": "unverified" } } } }
+      },
+      "then": {
+        "required": ["hold_reason"],
+        "properties": {
+          "state": { "const": "HOLD" },
+          "to": { "const": "thiago" },
+          "hold_reason": { "const": "source_not_verified" }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["authorization"],
+        "properties": { "authorization": { "required": ["assessment"], "properties": { "assessment": { "const": "hold" } } } }
+      },
+      "then": { "properties": { "state": { "const": "HOLD" }, "to": { "const": "thiago" } }, "required": ["hold_reason"] }
+    },
+    {
+      "if": {
+        "required": ["authorization"],
+        "properties": { "authorization": { "required": ["assessment"], "properties": { "assessment": { "const": "verified" } } } }
+      },
+      "then": {
+        "properties": {
+          "authorization": {
+            "properties": {
+              "records": {
+                "minItems": 1,
+                "items": { "properties": { "principal_verified": { "const": true } } }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "completion" } } },
+      "then": { "properties": { "evidence_refs": { "minItems": 1 } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "blocker" } } },
+      "then": { "properties": { "state": { "const": "BLOCKED" }, "payload": { "required": ["blocker"] } } }
+    },
+    {
+      "if": { "properties": { "event_type": { "const": "TASK_STARTED" } } },
+      "then": { "properties": { "state": { "const": "IN_PROGRESS" }, "run_id": { "type": "string" }, "attempt": { "minimum": 1 } } }
+    },
+    {
+      "if": { "properties": { "event_type": { "const": "TASK_COMPLETED" } } },
+      "then": { "properties": { "evidence_refs": { "minItems": 1 }, "state": { "const": "READY_FOR_REVIEW" } } }
+    },
+    {
+      "if": { "properties": { "event_type": { "const": "TASK_ACCEPTED" } } },
+      "then": {
+        "required": ["review"],
+        "properties": {
+          "from": { "const": "muse" },
+          "type": { "const": "completion" },
+          "evidence_refs": { "minItems": 1 },
+          "state": { "const": "DONE" },
+          "review": { "properties": { "reviewer": { "const": "agent_c" }, "result": { "const": "PASS" } } }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "event_type": { "const": "TASK_BLOCKED" } } },
+      "then": { "properties": { "state": { "const": "BLOCKED" }, "payload": { "required": ["blocker"] } } }
+    },
+    {
+      "if": { "properties": { "event_type": { "const": "TASK_FAILED" } } },
+      "then": { "properties": { "state": { "const": "BLOCKED" }, "payload": { "required": ["failure_code"] } } }
+    },
+    {
+      "if": { "properties": { "event_type": { "const": "PR_OPENED" } } },
+      "then": { "properties": { "payload": { "required": ["pull_request"] } } }
+    },
+    {
+      "if": { "properties": { "event_type": { "const": "CI_FINISHED" } } },
+      "then": { "properties": { "payload": { "required": ["ci"] } } }
+    }
+  ]
+}
+

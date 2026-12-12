@@ -9,9 +9,11 @@ Construir um agente pequeno que evolui por etapas verificáveis: recebe uma tare
 ## Central de comando
 
 - [Painel e regras operacionais](CENTRAL/COMMAND_CENTER.md)
-- [Fila oficial de trabalho](CENTRAL/QUEUE.md)
+- [Fila local do Muso](CENTRAL/QUEUE.md)
 - [Protocolo da Central de Comunicação IA](CENTRAL/COMMUNICATION_PROTOCOL.md)
 - [Registro de decisões](CENTRAL/DECISIONS.md)
+- [Envelope de eventos v1.2 (proposta)](CENTRAL/COMMUNICATIONS_EVENT_ENVELOPE_V1_2.schema.json)
+- [Plano da PoC offline (proposta)](CENTRAL/OFFLINE_EVENT_POC_PLAN.md)
 - [Memória operacional e evidências por ciclo](CENTRAL/MEMORY.md)
 - [Avaliação de provedores gratuitos](CENTRAL/PROVIDERS.md)
 - [Configuração segura do Groq](CENTRAL/GROQ_SETUP.md)
@@ -21,7 +23,7 @@ O painel HTML local é gerado pelo comando `muso central --html caminho/arquivo.
 
 ## Como o trabalho avança
 
-1. A fila em `CENTRAL/QUEUE.md` define o próximo trabalho.
+1. Linear é a fonte canônica de tarefas globais/cross-agent; `CENTRAL/QUEUE.md` contém apenas tarefas exclusivas do repositório Muso.
 2. A central escolhe apenas uma tarefa pequena por ciclo.
 3. Toda mudança precisa de teste e evidência.
 4. O GitHub Actions executa os testes automaticamente em cada push e pull request.
@@ -125,10 +127,10 @@ O painel mostra:
 
 - **Versão do Muso:** versão do pacote lida diretamente da fonte única `src/muso/_version.py`; exibida em texto, JSON (`version`) e HTML, sem alterar `schema_version`.
 - **Compatibilidade mobile web:** o HTML local inclui a meta `mobile-web-app-capable` com valor `yes`, declarada inline no `<head>`; não adiciona JavaScript, dependências nem acesso à rede. A presença única é verificada por teste offline.
-- **Fila oficial:** contagens por estado, próxima tarefa pendente desbloqueada e tarefas bloqueadas, lidas de `CENTRAL/QUEUE.md`.
-- **Últimas tarefas concluídas:** até N identificadores e títulos curtos da fila oficial, preservando a ordem em que aparecem em `CENTRAL/QUEUE.md`. `--recent N` controla a quantidade em texto, JSON (`recent_completed`) e HTML; o padrão é 5 e a faixa válida é de 0 a 20. O valor 0 oculta a lista e 20 permite exibir até vinte tarefas. O painel não reproduz anotações/evidências completas e mantém escape HTML.
+- **Fila local do Muso:** contagens por estado, próxima tarefa pendente desbloqueada e tarefas bloqueadas, lidas de `CENTRAL/QUEUE.md`.
+- **Últimas tarefas locais concluídas:** até N identificadores e títulos curtos das tarefas locais da fila do Muso, preservando a ordem em que aparecem em `CENTRAL/QUEUE.md`. `--recent N` controla a quantidade em texto, JSON (`recent_completed`) e HTML; o padrão é 5 e a faixa válida é de 0 a 20. O valor 0 oculta a lista e 20 permite exibir até vinte tarefas. O painel não reproduz anotações/evidências completas e mantém escape HTML.
 - **Geração:** as saídas texto, JSON (`generated_at`) e HTML exibem o instante de geração em UTC no formato ISO 8601; o JSON mantém `schema_version` e os campos existentes. O relógio é injetável nos renderizadores para testes offline determinísticos.
-- **Fila local do CLI:** contagens, próxima tarefa e bloqueios de `data/queue.json` (ou do caminho definido por `MUSO_QUEUE_FILE`). É um estado auxiliar e permanece separado da fila oficial; não substitui nem altera `CENTRAL/QUEUE.md`.
+- **Fila local do CLI:** contagens, próxima tarefa e bloqueios de `data/queue.json` (ou do caminho definido por `MUSO_QUEUE_FILE`). É um estado auxiliar e permanece separado da fila local oficial do Muso; não substitui nem altera `CENTRAL/QUEUE.md`.
 - **Memória:** título do registro mais recente de `CENTRAL/MEMORY.md` e os campos seguros de status, bloqueios e próximo passo.
 - **Orçamento:** data UTC, limites e contadores locais de chamadas/tokens, além do percentual de uso diário de chamadas, tokens de entrada e tokens de saída em texto, JSON (`budget.usage_percent`) e HTML. O HTML apresenta barras de progresso acessíveis (`role=progressbar`, limites ARIA de 0 a 100), com largura visual limitada a 0–100% mesmo quando o uso ultrapassa o limite. Limite zero é exibido como não disponível (n/d), sem divisão por zero. As barras usam CSS inline, sem JavaScript ou recursos externos; a saída mantém escape HTML. É uma leitura do ledger local, não um extrato oficial de faturamento. As cores reforçam o estado sem substituí-lo: verde abaixo de 80%, amarelo de 80% a menos de 100% e vermelho a partir de 100%; o percentual permanece em texto visível e em `aria-valuetext`. Limite zero usa preenchimento neutro. O HTML também acompanha a preferência do sistema por tema escuro via `prefers-color-scheme: dark`, com variáveis de cor para fundo, superfícies, texto, bordas e barras; o tema claro permanece como padrão e as cores semânticas de saúde/orçamento são preservadas nos dois temas. O texto secundário e as bordas recebem contraste reforçado nos dois temas: texto secundário com razão mínima de 4,5:1 e bordas de componentes com pelo menos 3:1 em relação à superfície. O CSS inline usa `#4b5563`/`#778391` no tema claro e `#d1d5db`/`#9ca3af` no escuro; as variáveis são verificadas por teste offline. A seção de saúde também usa verde (`healthy`), amarelo (`warning`) ou vermelho (`unhealthy`), mantendo o nome do estado e motivos/avisos em texto.
 - **Última colaboração:** ID, data, provedores/etapas e contagens de tokens do relatório persistido mais recente. O painel mostra apenas metadados; não exibe prompts, respostas ou conteúdo da colaboração.
@@ -168,7 +170,7 @@ A saída padrão em texto também apresenta, no topo, o estado `healthy`, `warni
 
 ### Verificação rápida de saúde — muso central --check
 
-O modo --check consulta somente a fila oficial CENTRAL/QUEUE.md e o ledger local de orçamento. Imprime um resumo curto e retorna código 0 quando não há tarefas [!] bloqueadas e os limites diários permanecem abaixo de 100%. Ao atingir 80% ou mais (e permanecer abaixo de 100%) em chamadas, tokens de entrada ou tokens de saída, informa um aviso sem bloquear (exit 0). Retorna código 1 quando existe tarefa bloqueada ou qualquer limite diário chega a 100% ou mais. Arquivos ausentes ou inválidos geram erro de leitura e código 2.
+O modo --check consulta somente a fila local oficial CENTRAL/QUEUE.md e o ledger local de orçamento. Imprime um resumo curto e retorna código 0 quando não há tarefas [!] bloqueadas e os limites diários permanecem abaixo de 100%. Ao atingir 80% ou mais (e permanecer abaixo de 100%) em chamadas, tokens de entrada ou tokens de saída, informa um aviso sem bloquear (exit 0). Retorna código 1 quando existe tarefa bloqueada ou qualquer limite diário chega a 100% ou mais. Arquivos ausentes ou inválidos geram erro de leitura e código 2.
 
 ```bash
 PYTHONPATH=src python -m muso central --check
@@ -179,7 +181,7 @@ Com --json, o painel sempre inclui o campo health, com ok, status (healthy, warn
 
 ## Trabalhar pelo celular
 
-Abra a [Central de comando (Issue #2)](https://github.com/thiagolucaslolba-sys/Agente-Musu/issues/2) para ter um ponto de entrada. Crie uma Issue usando o formulário **Nova tarefa para o Muso** para registrar solicitações; essas Issues são apenas uma entrada de solicitações e não são consultadas automaticamente pelo código do repositório. Este repositório não consulta Issues uma vez por hora nem avança a fila por conta própria. O workflow Tests é acionado por `push`, `pull_request` e `workflow_dispatch`, não por `schedule`. Qualquer automação agendada do ChatGPT ou de outra plataforma é externa ao repositório; sua existência, agenda e escopo devem ser verificados na plataforma que a administra. Consulte a [fila oficial](CENTRAL/QUEUE.md) e a aba **Actions** para acompanhar os testes.
+Abra a [Central de comando (Issue #2)](https://github.com/thiagolucaslolba-sys/Agente-Musu/issues/2) para ter um ponto de entrada. Use o formulário **Nova tarefa para o Muso** somente para solicitações exclusivas do repositório Muso; tarefas globais/cross-agent têm uma única issue Linear como registro canônico. Issues GitHub não são consultadas automaticamente nem iniciam trabalho. O workflow Tests é acionado por `push`, `pull_request` e `workflow_dispatch`, não por `schedule`. Qualquer automação agendada do ChatGPT ou de outra plataforma é externa ao repositório; verifique sua agenda e escopo na plataforma correspondente. Consulte a [fila local do Muso](CENTRAL/QUEUE.md) e a aba **Actions** para acompanhar os testes.
 
 Repositório: https://github.com/thiagolucaslolba-sys/Agente-Musu
 
@@ -213,6 +215,7 @@ O HTML estático do painel identifica o cabeçalho como landmark `banner` e a á
 ### Foco visível específico para links
 
 No HTML de `muso central --html`, links recebem uma regra explícita `:focus-visible`: contorno de 3 px com afastamento, sublinhado reforçado e espessura de 2 px. A cor do contorno muda no tema escuro para manter a indicação visual perceptível. A regra é CSS inline, sem JavaScript ou recursos externos; um teste offline verifica os estilos dos dois temas e a ausência de dependências de rede.
+
 
 
 ### Meta description do painel HTML

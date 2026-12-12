@@ -1,8 +1,8 @@
-# Fila oficial — Agente Muso
+# Fila oficial local — Agente Muso
 
-Esta é a única fila operacional oficial do projeto. Uma tarefa pode ser iniciada em ciclo manual indicado por Thiago ou por automação externa explicitamente configurada/autorizada por ele. A automação externa seleciona a primeira tarefa pendente e desbloqueada, dentro do escopo já autorizado; não libera ações reservadas a Thiago. Se não houver tarefa desbloqueada ou se o próximo passo exigir aprovação específica, parar e solicitar a decisão. Uma tarefa por ciclo.
+Esta é a fila operacional oficial para tarefas exclusivamente locais do repositório Muso. Tarefas globais/cross-agent têm um único issue Linear como registro canônico de estado, prioridade, responsável e dependências; esta fila pode apontar para esse issue sem manter estado global paralelo. Uma tarefa local pode ser iniciada em ciclo manual indicado por Thiago ou por automação externa explicitamente configurada/autorizada por ele. A automação seleciona apenas tarefa local pendente e desbloqueada, dentro do escopo já autorizado; não libera ações reservadas a Thiago nem despacha trabalho cross-agent. Se não houver tarefa local desbloqueada ou se o próximo passo exigir aprovação específica, parar e solicitar a decisão. Uma tarefa por ciclo.
 
-`data/queue.json` é estado local auxiliar do CLI; não alimenta nem substitui esta fila oficial e não autoriza trabalho. `muso complete` altera apenas a fila JSON local e não comprova conclusão oficial. `muso central --json` pode exibir metadados dessa fila separadamente em `local_queue`; o campo `queue` continua representando exclusivamente esta fila Markdown oficial.
+`data/queue.json` é estado local auxiliar do CLI; não alimenta nem substitui esta fila local oficial e não autoriza trabalho. `muso complete` altera apenas a fila JSON local e não comprova conclusão oficial. `muso central --json` pode exibir metadados dessa fila separadamente em `local_queue`; o campo `queue` continua representando exclusivamente esta fila Markdown oficial.
 
 Estados:
 - `[ ]` pendente
@@ -13,7 +13,7 @@ Estados:
 
 ## Fundação da central
 
-- [x] Criar o repositório e estabelecer este documento como fila oficial.
+- [x] Criar o repositório e estabelecer este documento como fila local oficial.
 - [x] Definir regras de autonomia, aprovações e segurança.
 - [x] Criar núcleo Python determinístico para cadastrar, listar, selecionar e concluir tarefas. (evidência: `src/muso/queue.py`, commit `38f7047`; sete testes passaram)
 - [x] Criar testes automatizados para o núcleo de tarefas. (evidência: `tests/test_queue.py`, commit `a9e81e1`; GitHub Actions run `47928021122` concluído com sucesso)
@@ -154,6 +154,7 @@ Não apagar itens concluídos. Registrar novas tarefas no final.
 
 
 - [x] [TASK-20261211-040] Landmarks semânticos no painel HTML: header `banner`, main nomeado e sete seções com `aria-labelledby`/IDs únicos; CSS inline, sem JS/rede, teste offline e README. PR #95 squash integrada após Muse `NO_BLOCKERS` e `AUTHORIZE_MERGE` específico D-019. Head `963839aa36f0dc188c2d6eb8371898251d4bb99e`, base `a518e690391aaa7095faac52861288e43d301f54`, diff 5 arquivos (+80/-14); Tests #455/run `48901458472` pull_request success (202 testes). Merge `a986a59a268037541213df087455f7f40526b01c`; Tests #456/run `48901681621` push success no merge SHA (202 testes). Fechamento documental separado na PR #96; não integrar sem novo `AUTHORIZE_MERGE`. Atribuição: Muse sob delegação limitada D-019 de Thiago; executor ChatGPT. Sem Grok; sem push direto.
+
 
 - [x] [TASK-20261211-041] Atualização documental do Command Center sobre landmarks semânticos concluída pela PR #97, integrada por squash após revisão Muse `NO_BLOCKERS` e `AUTHORIZE_MERGE` específico sob delegação limitada D-019 de Thiago. Head `3483f681e42c5fa76a031f67da86d7ba8f23d7f9`, base `e377b35789f1af6876d70f7f8909a6ba63dfac73`, diff 2 arquivos (+19/-0); Tests #461/run `48902359242` pull_request/completed/success no head exato. Merge SHA `6f6048b40bed7bf2c19980216f1f17e2c45957a0`; CI pós-merge Tests #463/run `48902797669`, evento push, completed/success no merge SHA exato. Fechamento documental separado nesta PR; não integrar sem novo `AUTHORIZE_MERGE` específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse. Sem Grok; sem push direto em `main`.
 
