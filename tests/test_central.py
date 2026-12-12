@@ -1983,7 +1983,7 @@ def test_central_html_includes_single_apple_status_bar_style_meta_inline_without
     _write_central(
         tmp_path,
         "- [ ] TASK-20261212-033 — Meta apple-mobile-web-app-status-bar-style\\n",
-        "## M-20261212-001 — Memória\\n- Status: ativo\\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
     )
     monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
     monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
@@ -2036,7 +2036,7 @@ def test_central_html_includes_single_msapplication_tilecolor_meta_inline_withou
 
     _write_central(
         tmp_path,
-        "- [ ] TASK-20261212-037 — Meta msapplication-TileColor\\n",
+        "- [ ] TASK-20261212-037 — Meta msapplication-TileColor\n",
         "## M-20261212-001 — Memória\\n- Status: ativo\\n",
     )
     monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
