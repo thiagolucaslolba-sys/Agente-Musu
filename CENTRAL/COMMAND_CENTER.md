@@ -523,6 +523,22 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - O painel continua local, autocontido e somente leitura. A meta Apple não garante comportamento idêntico em todos os navegadores/dispositivos e não implica instalação, publicação, notificações, execução contínua ou capacidades nativas.
 
 ### Governança e atribuição
-- Esta atualização é a TASK-20261212-032 e permanece [~] enquanto sua própria PR aguarda CI verde no head exato e revisão de Thiago. Não integrar sem revisão e `AUTHORIZE_MERGE` específico para PR/head/base/método, seguido de revalidação imediata.
+- Correção de estado: a TASK-20261212-032 foi concluída pela PR #162, integrada por squash no merge SHA `29d99be66a69252936c33d85f522ddbcb756c9b5`; Tests #657 / run `48929995728` passou no head da PR e Tests #658 / run `48930181613` passou no evento `push` no merge SHA. A referência anterior a fechamento documental ainda pendente está superada.
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Toda alteração segue branch + PR; nunca push direto em `main`. Sem Grok.
 - Esta atualização registra somente o estado e as funcionalidades verificadas; não promete capacidades não implementadas.
+
+
+## Atualização operacional — 12/12/2026 (main b4ea88c2451a; após PRs #163/#164 e Tests #663)
+
+### Command Center — Apple status bar style e estado das PRs
+- O HTML local e autocontido gerado por `muso central --html` inclui uma única meta estática no `<head>`: `<meta name="apple-mobile-web-app-status-bar-style" content="default">`. O valor documentado é `default`; a tag não adiciona JavaScript, rede, dependências, instalação de aplicativo, hospedagem ou capacidades nativas.
+- A implementação foi integrada pela PR #163 por squash: head `e3a016a44cea2d7d8693f30f6cabddc2c7e14f34`, base `29d99be66a69252936c33d85f522ddbcb756c9b5`, diff 4 arquivos (+39/-1). Tests #660 / run `48930442581`, evento `pull_request`, `completed/success` no head exato (212 testes). Merge SHA `b39c3525dc1f4a7e03f69f03a1d8b55272b83db8`; Tests #661 / run `48930546197`, evento `push`, `completed/success` no merge SHA (212 testes).
+- O fechamento documental da TASK-20261212-033 foi integrado separadamente pela PR #164 por squash: head `8061e5f8d71800ba1cc84cf2f32b07a98a3b6b6c`, base `b39c3525dc1f4a7e03f69f03a1d8b55272b83db8`, diff 4 arquivos (+42/-21). Tests #662 / run `48930698042`, evento `pull_request`, `completed/success` no head exato (212 testes). Merge SHA `b4ea88c2451a489295bf97adf10b50a31d27d4c0`; Tests #663 / run `48930788998`, evento `push`, `completed/success` no merge SHA. GitHub confirmou `merged=true`, PR #164 fechada e `main` no mesmo merge SHA.
+- Correção explícita de estado: PRs #163 e #164 estão fechadas e integradas; TASK-20261212-033 está concluída [x]. Qualquer texto que indique PR #164 aguardando CI, revisão, autorização ou integração está superado. A PR #163 implementou a meta; a PR #164 registrou o fechamento documental, memória, fila e log.
+- A PR #162 também está fechada e integrada; o texto anterior desta seção que a apresentava como fechamento documental pendente foi corrigido. PR #162: head `1e33289eacaff1b609efffe94a58362ec8ce5c9f`, base `c433f485398d423dd86e885ac74c7a2db62e281d`, merge SHA `29d99be66a69252936c33d85f522ddbcb756c9b5`; Tests #657 / run `48929995728` no head e #658 / run `48930181613` pós-merge.
+- Estado-base desta atualização: `main` em `b4ea88c2451a489295bf97adf10b50a31d27d4c0`; Tests #663 / run `48930788998`, evento `push`, `completed/success`. A tarefa documental atual é TASK-20261212-034 e permanece [~] enquanto sua PR aguarda CI no head exato e revisão; não integrar sem `AUTHORIZE_MERGE` específico para PR/head/base/método e revalidação imediata.
+- A descrição limita-se à meta estática e aos estados das PRs verificados. Não promete suporte universal, instalação, notificações, execução em segundo plano, hospedagem ou comportamento idêntico em todos os navegadores/dispositivos.
+
+### Governança
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Toda alteração segue branch + PR; nunca push direto em `main`.
+- Sem Grok. Esta atualização é documental e não altera código, configurações, credenciais, billing, provedores ou produção.
