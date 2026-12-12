@@ -729,3 +729,14 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Evidências: #211 head 3974dbb8564a375c25c3a5a7b461eb95ea6d7d3e/base 01b1ccc60af0b7b0487dad887951d76d819ce5c8; merge 08b3b6426bf0fcf2fc79bf89f2963dcccf44ffde; #780 run 48944908330 push success, 224 testes. #212 head bd10c09a0f4f5e733b53a5806947d44259e45f1c/base 08b3b6426bf0fcf2fc79bf89f2963dcccf44ffde; merge c3ae419a09405e4500c9edf51e5580756d7b0186; #783 run 48945274371 push success, 224 testes.
 - Bloqueios: Nenhum.
 - Próximo passo: Tarefa concluída. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. PR-only.
+
+
+## M-20261212-098 — TASK-20261212-056
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-056 — Command Center.
+- Objetivo: Registrar integração e fechamento documental.
+- Decisão: #209 squash após NO_BLOCKERS e autorização D-019 específica.
+- Status: Implementação integrada; PR #210 de fechamento aguarda CI/autorização.
+- Evidências: #209 head 57b7cdb21429a4e528d36754116b53babfee1f14; merge f5ea9232df8646196bd04df65975d6bde630d7ea; Tests #775 run 48944153052 push/success, 223 testes.
+- Bloqueios: #210 requer CI verde e nova autorização.
+- Próximo passo: NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob D-019 de Thiago para #210. Sem Grok; sem push direto.
