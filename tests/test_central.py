@@ -1327,11 +1327,16 @@ def test_central_html_includes_dark_theme_rules_and_preserves_health_colors(tmp_
     output = render_central_html(tmp_path)
 
     assert "@media (prefers-color-scheme: dark)" in output
+    assert '<meta name="color-scheme" content="light dark">' in output
+    assert output.count('<meta name="color-scheme"') == 1
+    assert '<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9">' in output
+    assert '<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111827">' in output
+    assert output.count('<meta name="theme-color"') == 2
     assert "--page-bg:#111827" in output
     assert "--text:#f3f4f6" in output
-    assert "--muted:#cbd5e1" in output
+    assert "--muted:#d1d5db" in output
     assert "--surface:#1f2937" in output
-    assert "--surface-border:#4b5563" in output
+    assert "--surface-border:#9ca3af" in output
     assert "--track:#374151" in output
     assert "--healthy-bg:#123326" in output
     assert "--warning-bg:#3b2f12" in output
@@ -1345,6 +1350,60 @@ def test_central_html_includes_dark_theme_rules_and_preserves_health_colors(tmp_
     assert ".progress-healthy" in output
     assert ".progress-warning" in output
     assert ".progress-unhealthy" in output
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+def test_central_html_secondary_text_and_borders_meet_contrast_in_both_themes(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [x] TASK-1 — Concluída\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    def contrast_ratio(foreground, background):
+        def luminance(color):
+            channels = [int(color[index:index + 2], 16) / 255 for index in (1, 3, 5)]
+            linear = [
+                channel / 12.92
+                if channel <= 0.04045
+                else ((channel + 0.055) / 1.055) ** 2.4
+                for channel in channels
+            ]
+            return sum(
+                channel * weight
+                for channel, weight in zip(linear, (0.2126, 0.7152, 0.0722))
+            )
+
+        lighter, darker = sorted(
+            (luminance(foreground), luminance(background)), reverse=True
+        )
+        return (lighter + 0.05) / (darker + 0.05)
+
+    theme_colors = (
+        ("#4b5563", "#778391", "#ffffff"),
+        ("#d1d5db", "#9ca3af", "#1f2937"),
+    )
+    for muted, border, surface in theme_colors:
+        assert contrast_ratio(muted, surface) >= 4.5
+        assert contrast_ratio(border, surface) >= 3.0
+        assert f"--muted:{muted}" in output
+        assert f"--surface-border:{border}" in output
+
+    assert ".muted{color:var(--muted)" in output
+    assert "border:1px solid var(--surface-border)" in output
+    assert "border-bottom:1px solid var(--surface-border)" in output
+    assert "@media (prefers-color-scheme: dark)" in output
     assert "<script" not in output.lower()
     assert "http://" not in output.lower()
     assert "https://" not in output.lower()
@@ -1472,6 +1531,40 @@ def test_central_html_respects_reduced_motion_and_visible_keyboard_focus(
     assert "https://" not in output.lower()
 
 
+
+def test_central_html_styles_link_focus_visibly_in_light_and_dark_themes(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-LINK-FOCUS — Foco visível em links\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    assert (
+        "a:focus-visible{outline:3px solid #1d4ed8;"
+        "outline-offset:3px;border-radius:2px;text-decoration:underline;"
+        "text-decoration-thickness:2px}"
+    ) in output
+    assert (
+        "a:focus-visible{outline-color:#93c5fd}"
+    ) in output
+    assert output.index("a:focus-visible{outline:3px") < output.index(
+        "@media (prefers-color-scheme: dark)"
+    )
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+
 def test_central_html_has_keyboard_accessible_skip_link_without_scripts_or_network(
     tmp_path, monkeypatch
 ):
@@ -1555,6 +1648,90 @@ def test_central_html_uses_named_semantic_landmarks_for_every_section(tmp_path, 
         parser.landmarks["main"]["aria-labelledby"],
     ))
     assert "class=\"visually-hidden\"" in output
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+def test_central_html_uses_semantic_tables_definition_lists_and_item_lists(
+    tmp_path, monkeypatch
+):
+    from html.parser import HTMLParser
+
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-SEMANTICS — Próxima tarefa\n"
+        "- [!] TASK-BLOCKED — Tarefa bloqueada\n"
+        "- [x] TASK-DONE — Tarefa concluída\n",
+        "## M-20261212-001 — Memória semântica\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    class StructureParser(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.tables = []
+            self.current_table = None
+            self.scopes = []
+            self.definition_terms = 0
+            self.definition_values = 0
+            self.list_depth = 0
+            self.list_items = 0
+            self.items_outside_lists = 0
+
+        def handle_starttag(self, tag, attrs):
+            attributes = dict(attrs)
+            if tag == "table":
+                self.current_table = {"caption": False, "scopes": []}
+                self.tables.append(self.current_table)
+            elif tag == "caption" and self.current_table is not None:
+                self.current_table["caption"] = True
+            elif tag == "th" and self.current_table is not None:
+                self.current_table["scopes"].append(attributes.get("scope"))
+            elif tag == "dl":
+                pass
+            elif tag == "dt":
+                self.definition_terms += 1
+            elif tag == "dd":
+                self.definition_values += 1
+            elif tag == "ul":
+                self.list_depth += 1
+            elif tag == "li":
+                self.list_items += 1
+                if self.list_depth == 0:
+                    self.items_outside_lists += 1
+
+        def handle_endtag(self, tag):
+            if tag == "table":
+                self.current_table = None
+            elif tag == "ul":
+                self.list_depth -= 1
+
+    parser = StructureParser()
+    parser.feed(output)
+    parser.close()
+
+    assert len(parser.tables) == 2  # fila oficial e orçamento
+    assert all(table["caption"] for table in parser.tables)
+    assert all(
+        scope in {"row", "col"}
+        for table in parser.tables
+        for scope in table["scopes"]
+    )
+    assert all(
+        "col" in table["scopes"] and "row" in table["scopes"]
+        for table in parser.tables
+    )
+    assert parser.definition_terms == parser.definition_values
+    assert parser.definition_terms >= 2
+    assert parser.list_items >= 3
+    assert parser.items_outside_lists == 0
     assert "<script" not in output.lower()
     assert "http://" not in output.lower()
     assert "https://" not in output.lower()

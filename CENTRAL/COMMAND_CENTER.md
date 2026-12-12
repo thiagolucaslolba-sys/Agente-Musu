@@ -265,9 +265,90 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - Esta atualização não promete execução contínua, comunicação instantânea, hospedagem, sincronização remota ou funcionalidades além das efetivamente implementadas.
 
 
+
+## Atualização operacional — 11/12/2026 (main e377b35789f1; estado após Tests #460)
+
+### Command Center — landmarks semânticos e acessibilidade
+- O HTML estático do painel inclui o cabeçalho como landmark `banner` e a área principal como landmark `main`, nomeada por `aria-labelledby`.
+- As sete seções do painel têm nomes acessíveis associados aos respectivos títulos por `aria-labelledby`, com IDs nos títulos.
+- A implementação foi integrada pela PR #95; usa HTML/CSS inline, sem JavaScript, chamadas de rede ou recursos externos. A atualização documental de fechamento foi integrada separadamente pela PR #96.
+- Esta anotação descreve somente os elementos efetivamente implementados. Não afirma conformidade integral com padrões de acessibilidade, nem acrescenta funcionalidades ao painel.
+
+### Estado-base verificado
+- Base integrada: `main` em `e377b35789f1af6876d70f7f8909a6ba63dfac73`.
+- CI pós-merge: workflow Tests #460 / run `48902104679`, evento `push`, `completed/success` no SHA exato acima.
+- A suíte offline reportou **202 testes aprovados** no estado-base. Esse número é evidência dessa execução, não promessa de resultado futuro.
+- Esta PR é documental: não declara que novos testes de produto foram executados por esta atualização. O CI desta própria PR deve ser avaliado separadamente no head exato.
+- Grok permanece fora da operação; não contatar nem atribuir tarefas. Toda alteração segue branch + PR, sem push direto em `main`; integração exige revisão, CI verde no head exato, revalidação e `AUTHORIZE_MERGE` específico conforme D-019.
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Esta PR aguarda revisão de Thiago e autorização específica; não deve ser integrada sem ela.
+
+
+## Atualização operacional — 12/12/2026 (main a74d79ee99df; estado após Tests #474)
+
+### Command Center — semântica de tabelas e listas
+- O HTML do painel mantém as tabelas de contagens da fila oficial e do orçamento com `caption`; os cabeçalhos de coluna usam `scope="col"` e os cabeçalhos de linha usam `scope="row"`.
+- Conjuntos de tarefas, bloqueios e avisos permanecem representados como listas HTML. Os metadados de memória e colaboração usam a estrutura de definição `dl`, `dt` e `dd`, em vez de pares genéricos sem semântica.
+- A implementação está integrada pela PR #99. O CSS permanece inline, incluindo regras responsivas e de impressão. O teste estrutural é offline; a mudança não introduz JavaScript, chamadas de rede ou recursos externos.
+- O painel local continua disponível nas saídas texto, JSON e HTML e mantém seu escopo somente leitura. A semântica descrita refere-se ao HTML efetivamente implementado; não afirma conformidade integral com padrões de acessibilidade nem acrescenta comportamento interativo.
+
+### Estado-base verificado
+- `main`: `a74d79ee99dfacd810a7435de69a78bb82128f5c`.
+- CI pós-merge da base: workflow Tests #474 / run `48904537338`, evento `push`, `completed/success` no SHA exato acima.
+- A execução reportou **200 testes offline aprovados**. Esse número descreve somente o estado-base verificado; não é promessa para execuções futuras.
+- Esta atualização é documental e não afirma que a suíte de produto foi executada novamente por esta PR. O CI desta PR deve ser avaliado separadamente no head exato.
+- A PR #101 está aberta e aguarda revisão de Thiago e `AUTHORIZE_MERGE` específico. Toda alteração segue branch + PR, sem push direto em `main`; a integração exige revalidação SHA-bound conforme D-019.
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Sem Grok; não contatar nem atribuir tarefas.
+
+## Atualização operacional — 11/12/2026 (main 5baff3c83a80; estado após Tests #489)
+
+### Command Center — contraste e estado atual
+- O HTML estático do painel aplica contraste reforçado ao texto secundário e às bordas nos temas claro e escuro. Os critérios cobertos pelos testes offline são razão mínima de 4,5:1 para texto secundário e 3:1 para bordas.
+- A implementação de contraste foi integrada pela PR #103 (merge SHA `b6314cea29633e05fd4dc74bc62962c938b9f3b2`). O fechamento documental correspondente foi integrado separadamente pela PR #104 (merge SHA `5baff3c83a808dccfce57304a52b51d8495d5161`).
+- O contraste usa CSS inline no HTML; a mudança não adiciona JavaScript, chamadas de rede ou recursos externos. Os limiares acima descrevem as verificações implementadas, não uma declaração de conformidade integral do painel com WCAG.
+- O painel permanece local e somente leitura nas saídas texto, JSON e HTML, conforme as capacidades já descritas nesta central. Esta atualização não adiciona hospedagem, sincronização remota, execução persistente, despacho de agentes ou comunicação instantânea.
+
+### Estado-base verificado
+- Base integrada: `main` em `5baff3c83a808dccfce57304a52b51d8495d5161`.
+- CI pós-merge da base: workflow Tests #489 / run `48906830156`, evento `push`, `completed/success` no SHA exato acima; a saída do pytest mostra a suíte offline completa aprovada (**201 testes**).
+- Os 201 testes descrevem somente o estado-base verificado por Tests #489. Esta PR é documental e não afirma que executou novamente a suíte de produto.
+- Grok permanece fora da operação; não contatar nem atribuir tarefas. Toda alteração segue branch + PR, sem push direto em `main`; integração exige revisão, CI verde no head exato, revalidação e `AUTHORIZE_MERGE` específico conforme D-019.
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Esta PR documental aguarda revisão de Thiago e autorização específica; não deve ser integrada sem ela.
+
+## Atualização operacional — 12/12/2026 (main a3245652f068; estado após Tests #501)
+
+### Command Center — foco de teclado e estado atual
+- Os links do HTML estático do painel recebem estilo explícito em `:focus-visible`: contorno de 3 px com afastamento, cantos arredondados e sublinhado reforçado. A cor do contorno tem ajuste para o tema escuro, para manter o foco perceptível nos dois temas.
+- A regra é CSS inline no HTML gerado. A implementação não adiciona JavaScript, chamadas de rede ou recursos externos; os testes estruturais são offline e cobrem os temas claro e escuro.
+- O painel permanece disponível nas saídas locais texto, JSON e HTML e conserva o escopo somente leitura já documentado. O foco de teclado complementa os recursos existentes de acessibilidade; não constitui declaração de conformidade integral com WCAG ou com todos os critérios de acessibilidade.
+- A implementação de foco foi integrada pela PR #107 (merge SHA `dc592480aa90062959f25e780c54422943995c3d`). O fechamento documental da TASK-20261212-005 foi integrado separadamente pela PR #108 (merge SHA `a3245652f0680d034c74ba9ffb197fa920e254bc`).
+
+### Estado-base verificado
+- Base: `main` em `a3245652f0680d034c74ba9ffb197fa920e254bc`.
+- CI pós-merge da base: Tests #501 / run `48908476273`, evento `push`, `completed/success` no SHA exato; 202 testes aprovados conforme o estado integrado reportado.
+- Os 202 testes descrevem a execução dessa base, não garantem resultados futuros. Esta PR é documental e não afirma ter executado novamente a suíte de produto.
+- Grok permanece fora da operação; não contatar nem atribuir tarefas. Toda alteração segue branch + PR, sem push direto em `main`; integração exige revisão, CI verde no head exato, revalidação e `AUTHORIZE_MERGE` específico conforme D-019.
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Esta PR aguarda revisão de Thiago e autorização específica; não integrar sem ela.
+- Esta atualização não promete execução contínua, comunicação instantânea, hospedagem, sincronização remota, despacho de agentes ou funcionalidades além das efetivamente implementadas.
+
+## Atualização operacional — 12/12/2026 (main 7e71dea3d1b9; estado após Tests #512)
+
+### Command Center — esquema de cores e estado integrado
+- O HTML autocontido do painel inclui `<meta name="color-scheme" content="light dark">`, permitindo ao navegador reconhecer suporte aos esquemas claro e escuro para a interface nativa. A preferência visual do painel continua sendo tratada pelo CSS `prefers-color-scheme` já implementado.
+- A meta tag é HTML estático; não adiciona JavaScript, chamadas de rede, recursos externos, alternância manual de tema ou serviço persistente.
+- A implementação foi integrada pela PR #111 (head `6cff970d5ac385d6ffe788afc7721066226afac1`; merge SHA `a354e801e14cbbb3fd401a6211dbcd5891b257cc`). O fechamento documental foi integrado separadamente pela PR #112 (head `ef8d551afec51ae767598f0f667323fc81117e2c`; merge SHA `7e71dea3d1b97f17f8acae847db2bbb17f472a49`).
+- A PR #112 está fechada e integrada; `main` foi confirmada no merge SHA `7e71dea3d1b97f17f8acae847db2bbb17f472a49`. A referência anterior em MEMORY/LOG que dizia que a PR #112 aguardava revisão/autorização foi superada pela integração e está sendo corrigida nesta atualização documental.
+- CI pós-merge da base: Tests #512 / run `48909957654`, evento `push`, `completed/success` no SHA exato `7e71dea3d1b97f17f8acae847db2bbb17f472a49`; job `tests` e etapa `Run tests` concluídos com sucesso (202 testes offline).
+- Este estado descreve somente o que está integrado e verificado. Não promete alternância manual de tema, sincronização remota, hospedagem, execução contínua, comunicação instantânea ou funcionalidades além das implementadas.
+
+### Governança e próxima atualização
+- A fila oficial continua em `CENTRAL/QUEUE.md`. A atualização documental deste estado está registrada como [~] enquanto sua própria PR aguarda CI e revisão.
+- Toda alteração permanece em branch + PR; sem push direto em `main`. A integração desta PR depende de revisão e `AUTHORIZE_MERGE` específico para PR/head/base/método, sob delegação limitada D-019.
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Grok permanece fora da operação atual.
+
 ## 14. Escopo atual das filas e do dispatcher
 
 - Linear é o registro canônico para tarefas globais/cross-agent, incluindo prioridade, responsável, dependências e estado.
 - `CENTRAL/QUEUE.md` é a fila operacional somente para tarefas exclusivamente locais do repositório Muso. Uma referência local a uma issue Linear não cria um estado global concorrente.
 - O CLI `muso central` apenas lê arquivos locais. Não existe intake automático, dispatcher, retry cross-agent ou execução persistente comprovada; manter despacho em HOLD até a ponte ser implementada e validada em Dev/Preview.
 - A sincronização desta regra com a main é documental e não habilita integração, credenciais, provedores, deploy ou execução de código gerado.
+

@@ -677,3 +677,100 @@
 - CI pós-merge: Tests #448/run `48900428210`, evento `push`, completed/success no merge SHA exato; job `tests` e etapa `Run tests` concluíram success.
 - TASK-20261211-039 marcada [x] nesta PR documental separada; registro M-20261211-040 incluído em `CENTRAL/MEMORY.md`. Esta PR altera somente `CENTRAL/QUEUE.md`, `CENTRAL/MEMORY.md` e `CENTRAL/LOG.md`; aguarda revisão e não deve ser integrada sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
 - Governança: nenhum push direto em `main`; sem Grok. Executor: ChatGPT; coordenação/revisão: Muse; autorização de merge sob delegação limitada D-019 de Thiago.
+
+
+## Fechamento TASK-20261211-040 / PR #95 — 2026-12-11
+
+- Implementados landmarks semânticos no painel HTML: header `banner`, main nomeado e sete seções com `aria-labelledby`/IDs únicos; HTML/CSS inline, sem JavaScript, rede ou recursos externos; teste offline e README.
+- PR #95: head `963839aa36f0dc188c2d6eb8371898251d4bb99e`, base `a518e690391aaa7095faac52861288e43d301f54`, 5 arquivos (+80/-14); Muse `NO_BLOCKERS`; Tests #455/run `48901458472` pull_request/completed/success no head exato (202 testes).
+- Squash com `expected_head_sha`; GitHub confirmou `merged=true`. Merge SHA `a986a59a268037541213df087455f7f40526b01c`; PR #95 fechada/integrada.
+- CI pós-merge Tests #456/run `48901681621`, evento push, completed/success no merge SHA exato; job `tests` e etapa `Run tests` success (202 testes).
+- TASK-20261211-040 marcada [x]; M-20261211-041 registrado em `CENTRAL/MEMORY.md`. PR documental #96 altera somente QUEUE/MEMORY/LOG e aguarda revisão; não integrar sem novo `AUTHORIZE_MERGE` específico.
+- Governança: sem push direto em main; sem Grok. Executor ChatGPT; coordenação/revisão Muse; autorização sob delegação limitada D-019 de Thiago.
+
+
+## Fechamento TASK-20261211-041 / PR #97 — 2026-12-12
+
+- Escopo: fechamento documental da atualização do Command Center sobre landmarks semânticos já implementados. O `CENTRAL/COMMAND_CENTER.md` registra header `banner`, área principal `main` nomeada por `aria-labelledby`, sete seções nomeadas, implementação inline sem JavaScript/rede e limites reais; a anotação do estado-base Tests #460 (202 testes) permanece histórica e não é apresentada como resultado da PR documental.
+- PR #97: head `3483f681e42c5fa76a031f67da86d7ba8f23d7f9`; base `e377b35789f1af6876d70f7f8909a6ba63dfac73`; diff 2 arquivos (+19/-0). Revalidação imediata confirmou PR aberta, head/base exatos, `mergeable=true`, estado `clean` e Tests #461/run `48902359242` pull_request/completed/success no head exato.
+- Squash executado com `expected_head_sha=3483f681e42c5fa76a031f67da86d7ba8f23d7f9`; GitHub confirmou `merged=true`. Merge SHA `6f6048b40bed7bf2c19980216f1f17e2c45957a0`; PR #97 fechada e integrada.
+- CI pós-merge: Tests #463/run `48902797669`, evento `push`, completed/success no merge SHA exato `6f6048b40bed7bf2c19980216f1f17e2c45957a0`.
+- TASK-20261211-041 marcada [x] e registro M-20261212-042 adicionado em `CENTRAL/MEMORY.md`. Esta PR documental separada altera somente `CENTRAL/QUEUE.md`, `CENTRAL/MEMORY.md` e `CENTRAL/LOG.md`; aguarda CI e revisão, e não deve ser integrada sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Governança: nenhum push direto em `main`; sem Grok. Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse.
+
+## Integração TASK-20261212-001 / PR #99 — 2026-12-12
+
+- Escopo: semântica estrutural do HTML do painel. Tabelas de contagens da fila oficial e orçamento com `caption`, cabeçalhos `scope="col"` e `scope="row"`; listas mantidas para tarefas, bloqueios e avisos; metadados de memória/colaboração em `dl`, `dt`, `dd`. CSS inline com responsividade e impressão; teste offline estrutural; README atualizado. Sem JavaScript, rede ou recursos externos.
+- PR #99: head `284d70fce72e027b52ea9c8af5897f0b5069be50`; base `5f9bb7d370c1f3601df63963cde0c55e3f49c081`; 4 arquivos (+164/-67). Revalidação imediata confirmou PR aberta, head/base exatos, `mergeable=true`, estado `clean`, main na base e Tests #468/run `48903656225` pull_request/completed/success no head exato; job `tests` e etapa `Run tests` success.
+- Squash executado com `expected_head_sha=284d70fce72e027b52ea9c8af5897f0b5069be50`; GitHub confirmou `merged=true`. Merge SHA `db84f9bdbcd923208dd0184607123d8e3755b9ca`; PR #99 fechada/integrada e main confirmada no mesmo SHA.
+- CI pós-merge: Tests #469/run `48903890611`, evento `push`, completed/success no merge SHA exato; job `tests` e etapa `Run tests` success (200 testes).
+- TASK-20261212-001 marcada [x] nesta PR documental separada; registro M-20261212-043 incluído em `CENTRAL/MEMORY.md`. Esta PR altera somente `CENTRAL/QUEUE.md`, `CENTRAL/MEMORY.md` e `CENTRAL/LOG.md`; aguarda CI e revisão, e não deve ser integrada sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Governança: nenhum push direto em `main`; sem Grok. Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse.
+
+
+## Integração TASK-20261212-002 / PR #101 — 2026-12-12
+
+- Escopo: atualização documental do Command Center sobre semântica de tabelas/listas já integrada no HTML do painel: tabelas com `caption`, cabeçalhos `scope="col"`/`scope="row"`, listas para tarefas/bloqueios/avisos, metadados `dl`/`dt`/`dd`, CSS inline responsivo/print, sem JavaScript, rede ou recursos externos. Estado-base histórico registrado separadamente: main `a74d79ee99dfacd810a7435de69a78bb82128f5c`, Tests #474/run `48904537338` success (200 testes offline).
+- PR #101: head `a4e08ca9566dc688fa41e3e4bec6b3475bf2158b`; base `a74d79ee99dfacd810a7435de69a78bb82128f5c`; diff 2 arquivos (+19/-0). Revalidação imediata confirmou PR aberta, head/base exatos, `mergeable=true`, Tests #478/run `48905082530` e #479/run `48905082671` pull_request/completed/success no head exato. Revisão Muse informada: `NO_BLOCKERS`.
+- Squash executado com `expected_head_sha=a4e08ca9566dc688fa41e3e4bec6b3475bf2158b`; GitHub confirmou `merged=true`. Merge SHA `c130339e894986b381ccedb9916d8f8a640eb1f2`; PR #101 fechada/integrada.
+- CI pós-merge: Tests #480/run `48905556471`, evento `push`, completed/success no merge SHA exato; job `tests` e etapa `Run tests` success.
+- TASK-20261212-002 marcada [x] e registro M-20261212-044 adicionado em `CENTRAL/MEMORY.md`. Esta PR documental separada altera somente `CENTRAL/QUEUE.md`, `CENTRAL/MEMORY.md` e `CENTRAL/LOG.md`; aguarda CI e revisão, e não deve ser integrada sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Governança: nenhum push direto em `main`; sem Grok. Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse.
+
+
+## Integração TASK-20261212-003 / PR #103 — 2026-12-12
+
+- Escopo: reforço de contraste do texto secundário e bordas no HTML do painel em temas claro/escuro; CSS inline, sem JavaScript, rede ou recursos externos. Valores de texto secundário verificam mínimo 4,5:1; bordas, mínimo 3:1. Teste offline calcula as razões e valida a saída HTML; README atualizado.
+- PR #103: head `2828c0962077f530a64825d3fe6b9f473d0068a7`; base `2d97100789a0c6dce500f7bbab08237137fd710e`; 4 arquivos (+63/-8). Revalidação imediata confirmou PR aberta, head/base exatos, `mergeable=true`, main na base e Tests #484/run `48906328501` pull_request/completed/success no head exato (201 testes); job `tests` e etapa `Run tests` success. Revisão Muse informada: `NO_BLOCKERS`.
+- Squash executado com `expected_head_sha=2828c0962077f530a64825d3fe6b9f473d0068a7`; GitHub confirmou `merged=true`. Merge SHA `b6314cea29633e05fd4dc74bc62962c938b9f3b2`; PR #103 fechada/integrada e main confirmada no mesmo SHA.
+- CI pós-merge: Tests #485/run `48906478309`, evento `push`, completed/success no merge SHA exato; job `tests` e etapa `Run tests` success.
+- TASK-20261212-003 marcada [x] e registro M-20261212-045 adicionado em `CENTRAL/MEMORY.md`. Esta PR documental separada altera somente `CENTRAL/QUEUE.md`, `CENTRAL/MEMORY.md` e `CENTRAL/LOG.md`; aguarda CI e revisão, e não deve ser integrada sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Governança: nenhum push direto em `main`; sem Grok. Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse.
+
+## Integração TASK-20261212-004 / PR #105 — 2026-12-12
+
+- Escopo: atualização do `CENTRAL/COMMAND_CENTER.md` com contraste implementado no HTML do painel: texto secundário ≥4,5:1 e bordas ≥3:1 nos temas claro/escuro; CSS inline, sem JavaScript, rede ou recursos externos. Limites documentados sem declarar conformidade WCAG integral ou capacidades não implementadas.
+- PR #105: head `134b7975d785df5bd8d38547882054e1aa0060bd`; base `5baff3c83a808dccfce57304a52b51d8495d5161`; diff 2 arquivos (+16/-0). Revalidação imediata confirmou PR aberta, head/base exatos, `mergeable=true`, main na base e Tests #490 run 48907002169 pull_request/completed/success no head exato (201 testes). Revisão Muse informada: `NO_BLOCKERS`.
+- Squash executado com `expected_head_sha=134b7975d785df5bd8d38547882054e1aa0060bd`; GitHub confirmou `merged=true`. Merge SHA `ee65e85253c317f2021519cf72a88d8a07d202f6`; PR #105 fechada/integrada e main confirmada no mesmo SHA.
+- CI pós-merge: Tests #491 run 48907136785, evento `push`, completed/success no merge SHA exato; job `tests` e etapa `Run tests` success (201 testes).
+- TASK-20261212-004 marcada [x] e registro M-20261212-046 adicionado em `CENTRAL/MEMORY.md`. Três registros históricos iniciais foram transferidos integralmente para `CENTRAL/MEMORY_ARCHIVE.md` para manter o índice ativo abaixo do limite de tamanho; conteúdo preservado.
+- Esta PR documental separada altera somente `CENTRAL/QUEUE.md`, `CENTRAL/MEMORY.md`, `CENTRAL/MEMORY_ARCHIVE.md` e `CENTRAL/LOG.md`; aguarda CI e revisão, e não deve ser integrada sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Governança: nenhum push direto em `main`; sem Grok. Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse.
+
+
+## Integração TASK-20261212-005 / PR #107 — 2026-12-12
+
+- Escopo: foco de teclado explícito para links do HTML do painel, com regra CSS inline `a:focus-visible`, contorno de 3 px, afastamento, sublinhado reforçado e cor ajustada no tema escuro. Sem JavaScript, rede ou recursos externos; teste offline para ambos os temas e README atualizado.
+- PR #107: head `f5c5170bc4251b843e03d93f09dcfda9ea119170`; base `b391cd42fea45d2f50543547882054a7`; 4 arquivos (+42/-1). Revalidação imediata confirmou PR aberta, head/base exatos, `mergeable=true`, main na base e Tests #498/run `48907789858` pull_request/completed/success no head exato (202 testes). Revisão Muse informada: `NO_BLOCKERS`.
+- Squash executado com `expected_head_sha=f5c5170bc4251b843e03d93f09dcfda9ea119170`; GitHub confirmou `merged=true`. Merge SHA `dc592480aa90062959f25e780c54422943995c3d`; PR #107 fechada/integrada e main confirmada no mesmo SHA.
+- CI pós-merge: Tests #499/run `48907949130`, evento `push`, completed/success no merge SHA exato; job `tests` e etapa `Run tests` success (202 testes).
+- TASK-20261212-005 marcada [x] e registro M-20261212-047 adicionado em `CENTRAL/MEMORY.md`. Esta PR documental separada altera somente `CENTRAL/QUEUE.md`, `CENTRAL/MEMORY.md` e `CENTRAL/LOG.md`; aguarda CI e revisão, e não deve ser integrada sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Governança: nenhum push direto em `main`; sem Grok. Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse.
+
+
+## Integração TASK-20261212-006 / PR #109 — 2026-12-12
+
+- Escopo: atualização documental do Command Center sobre foco de teclado `:focus-visible`, contorno de 3 px com afastamento, sublinhado reforçado e ajuste no tema escuro; estado operacional e limites do painel registrados sem promessas adicionais. Alteração técnica já integrada na PR #107; PR #109 atualizou somente `CENTRAL/COMMAND_CENTER.md` e `CENTRAL/QUEUE.md`.
+- PR #109: head `7b5b98814c9e09d9b979b11a1be23c9e49041fa6`; base `a3245652f0680d034c74ba9ffb197fa920e254bc`; diff 2 arquivos (+17/-0). Revalidação imediata confirmou PR aberta, `merged=false`, `mergeable=true`, head/base exatos e Tests #502/run `48908622011` pull_request/completed/success no head exato; job `tests` e etapa `Run tests` success (202 testes). Revisão Muse informada: `NO_BLOCKERS`.
+- Squash executado com `expected_head_sha=7b5b98814c9e09d9b979b11a1be23c9e49041fa6`; GitHub confirmou `merged=true`. Merge SHA `dd58e8d612bfa8a55ea8dffdd25eeefd7c06a163`; PR #109 fechada/integrada e `main` confirmada no mesmo SHA.
+- CI pós-merge: Tests #503/run `48908777743`, evento `push`, completed/success no merge SHA exato; job `tests` e etapa `Run tests` success (202 testes).
+- TASK-20261212-006 marcada [x] e registro M-20261212-048 adicionado em `CENTRAL/MEMORY.md`. Esta PR documental separada altera somente `CENTRAL/QUEUE.md`, `CENTRAL/MEMORY.md` e `CENTRAL/LOG.md`; aguarda CI e revisão, e não deve ser integrada sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Governança: nenhum push direto em `main`; sem Grok. Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse.
+
+## 2026-12-12 — TASK-20261212-007 integrada
+- PR #111: meta `<meta name="color-scheme" content="light dark">` no HTML do painel; teste offline para valor e unicidade; README atualizado. Sem JS, rede ou recursos externos.
+- Revalidação imediata: PR aberta, head `6cff970d5ac385d6ffe788afc7721066226afac1`, base `4df0b629f24802dd3f748c818e3c2b963516d1c7`, `mergeable=true`; Tests #508/run `48909434836` pull_request/completed/success no head exato (202 testes). Revisão Muse `NO_BLOCKERS` e autorização específica de Thiago sob D-019.
+- Squash executado com `expected_head_sha` exato. GitHub confirmou `merged=true`; merge SHA `a354e801e14cbbb3fd401a6211dbcd5891b257cc`; PR #111 fechada e main confirmada no mesmo SHA.
+- CI pós-merge Tests #509/run `48909600071`, evento push, completed/success no merge SHA exato; job `tests` e etapa `Run tests` success (202 testes).
+- TASK-20261212-007 marcada [x]; fechamento documental PR #112 integrado por squash após autorização específica de Thiago sob D-019. PR #112: head `ef8d551afec51ae767598f0f667323fc81117e2c`, base `a354e801e14cbbb3fd401a6211dbcd5891b257cc`, diff 4 arquivos (+26/-11); Tests #511/run `48909774273` pull_request/completed/success no head exato (202 testes). Merge SHA `7e71dea3d1b97f17f8acae847db2bbb17f472a49`; `main` confirmada no mesmo SHA. CI pós-merge Tests #512/run `48909957654`, evento push, completed/success no merge SHA exato; job `tests` e etapa `Run tests` success (202 testes).
+- Governança: sem Grok, sem push direto em main. Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse.
+
+## Integração TASK-20261212-008 / PR #113 — 2026-12-12
+
+- Escopo: atualização documental do Command Center sobre a meta HTML `<meta name="color-scheme" content="light dark">`, a preferência CSS `prefers-color-scheme` já implementada e o estado integrado após PR #112. Corrigidas referências documentais que ainda diziam que PR #112 aguardava autorização/não estava integrada. Sem promessas de alternância manual, persistência, sincronização ou serviço não implementados.
+- PR #113: head `7aa654941a32bed2c98094c433ca983f02263d3a`; base `7e71dea3d1b97f17f8acae847db2bbb17f472a49`; diff 4 arquivos (+22/-6). Revalidação imediata confirmou PR aberta, head/base exatos, `mergeable=true`, estado `clean`, main na base e Tests #514/run `48910244135` pull_request/completed/success no head exato (202 testes). Revisão Muse `NO_BLOCKERS` e autorização específica de Thiago sob D-019.
+- Squash executado com `expected_head_sha=7aa654941a32bed2c98094c433ca983f02263d3a`; GitHub confirmou `merged=true`. Merge SHA `3631485a72a9e018817c8fc21152744805c3a8d8`; PR #113 fechada/integrada e `main` confirmada no mesmo SHA.
+- CI pós-merge Tests #515/run `48910435367`, evento `push`, completed/success no merge SHA exato (202 testes).
+- TASK-20261212-008 marcada [x] e registro M-20261212-050 incluído em `CENTRAL/MEMORY.md`. Registros históricos M-20261211-002 a M-20261211-005 foram preservados integralmente em `CENTRAL/MEMORY_ARCHIVE.md` para manter o índice ativo abaixo do limite de 50 KiB.
+- Esta PR documental separada altera somente `CENTRAL/QUEUE.md`, `CENTRAL/MEMORY.md`, `CENTRAL/MEMORY_ARCHIVE.md` e `CENTRAL/LOG.md`; aguarda CI/revisão e não deve ser integrada sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Governança: nenhum push direto em `main`; sem Grok. Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse.
