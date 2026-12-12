@@ -50,9 +50,9 @@ Frequência pretendida para a Fase 1, quando sua ativação for autorizada:
 
 - Fuso de referência: `America/Sao_Paulo`.
 - Janela: das 08:00 às 20:00, inclusive.
-- Intervalo: a cada 2 horas.
-- Horários locais: 08:00, 10:00, 12:00, 14:00, 16:00, 18:00 e 20:00.
-- GitHub Actions interpreta cron em UTC. Expressão correspondente: `0 11,13,15,17,19,21,23 * * *`.
+- Intervalo: a cada 30 minutos.
+- Horários locais: 08:00, 08:30, 09:00, 09:30, 10:00, 10:30, 11:00, 11:30, 12:00, 12:30, 13:00, 13:30, 14:00, 14:30, 15:00, 15:30, 16:00, 16:30, 17:00, 17:30, 18:00, 18:30, 19:00, 19:30 e 20:00.
+- GitHub Actions interpreta cron em UTC. Expressão correspondente: `*/30 11-23 * * *`.
 - Despacho manual futuro: evento `workflow_dispatch`.
 
 A expressão é uma especificação, não um agendamento ativo neste PR. O cron usa UTC; mudanças futuras de regra de horário de Brasília devem ser revistas antes da ativação. O workflow de worker não será criado nesta Fase 0.
