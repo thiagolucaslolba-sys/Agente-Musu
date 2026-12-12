@@ -564,3 +564,23 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Evidências: PR #185; head 49c02b160b6430fa6dc5484b2e4b93bc5896ec9d; base 08fcdbf6566257120d81d538f272fd72992a4964; diff 2 arquivos (+16/-1); Tests #712 / run 48936336116 pull_request/completed/success no head exato (217 testes); merge SHA 536fc977c2b0137c645462a797d4adbb7b29a411; main confirmada no mesmo SHA; Tests #713 / run 48936532896 push/completed/success no merge SHA exato (217 testes)
 - Bloqueios: nenhum na atualização principal integrada; fechamento documental aguarda CI verde no HEAD exato e novo AUTHORIZE_MERGE específico
 - Próximo passo: revisar a PR documental de fechamento; não integrar sem AUTHORIZE_MERGE específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+
+## M-20261211-026 — Percentuais de orçamento
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-026 / percentuais de chamadas e tokens.
+- Objetivo: Exibir percentuais nas saídas texto, JSON e HTML, preservando schema.
+- Decisão: Somente leitura; limite zero null/n/d; sem divisão por zero; README atualizado.
+- Status: PR #65 squash após NO_BLOCKERS e autorização D-019 de Thiago.
+- Evidências: head 81f2007/base ecf549e; +103/-1; #347/run 48880107559 e pós #348/run 48880427861 success (187); merge 495c048. LOG.
+- Bloqueios: nenhum.
+- Próximo passo: novas ordens de Thiago.
+
+## M-20261211-027 — Barras acessíveis HTML
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-027 / barras de orçamento HTML.
+- Objetivo: Barras para chamadas/tokens via usage_percent, com largura 0–100 e ARIA.
+- Decisão: Percentual real em texto/aria-valuetext; largura/aria-valuenow limitados; limite zero indeterminado; CSS inline, sem JS/externos; testes 0/80/100/>100/zero.
+- Status: PR #67 squash após NO_BLOCKERS e autorização D-019.
+- Evidências: head 3c5287c/base 9e4a7a6; +98/-6; #352/run 48881574938 e pós #353/run 48881769197 success (188); merge 501ec73. LOG; fechamento documental #68 pendente naquele ciclo.
+- Bloqueios: nenhum na implementação.
+- Próximo passo: novas ordens de Thiago.
