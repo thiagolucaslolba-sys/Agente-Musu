@@ -127,7 +127,7 @@ A central deve pedir aprovação nos limites definidos na seção 4. Nenhum agen
 - **Gate SHA-bound e delegação D-019 ativos:** PR #20 integrou o gate de revisão independente e aprovação vinculada a PR, head SHA, base SHA e método. Tests #184 / run 48820738608 passou no head; merge `454f6c6af6aa177ffd799a7108e6f70e9cafc509`; Tests #185 / run 48821040571 passou pós-merge. A delegação é limitada, específica e revogável: Muse pode emitir `AUTHORIZE_MERGE` após cumprir o gate; ChatGPT só executa squash com `expected_head_sha` após revalidação imediata. A atribuição correta é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**.
 - **Colaboração Groq + Gemini validada com dado sintético:** PR #24 integrada; head `5a59bce239d5f68671c5ee96dacfb4577961b3de`; merge `3642090d88c41b98619c6d2f3504353125faf0ae`; Tests #197 / run 48836016784 no head e Tests #198 / run 48836214989 pós-merge passaram. O relatório sanitizado `collab-20261211T172133Z-3c6f45837c05` foi recebido do Muse/Windows: Groq e Gemini retornaram `COLAB_OK` em uma execução autorizada com dados sintéticos e sem persistir prompt/conteúdo. Evidência recebida, não reproduzida nesta sessão. Gemini observado no Free Tier e sem pré-pagamento configurado; **billing não foi auditado e custo zero não está comprovado**.
 - **Command Center local somente leitura:** PR #25 integrou `muso central` em texto (fila/memória; merge `49c73b8eab3484c83f09684dc40e0cb40a862457`, Tests #200/run 48836942411 no head e #201/run 48837218743 pós-merge); PR #27 adicionou resumo do orçamento diário e metadados do relatório de colaboração (merge `6439d5de2b2c9256780875c121d750b59b78b6f9`, Tests #206/run 48839342825 no head e #207/run 48839596744 pós-merge); PR #29 adicionou `muso central --json` com schema estável, preservando saída textual (merge `7efc319e3dba4e24fc897406a0913f6660ffa2cd`, Tests #213/run 48841124038 no head e #214/run 48841365427 pós-merge); PR #37 adicionou `muso central --html` estático e autocontido (merge `133a829e6d8e0f0c22b385b408ab5baf361b61f4`, Tests #252/run 48851573677 no head e #253/run 48851919618 pós-merge). O painel oferece formatos texto, JSON e HTML; os três são locais e somente leitura: sem rede/provedores, escrita em runtime, execução de código ou despacho de agentes.
-- **Fila oficial:** no snapshot da main em `f234a4cdf7a98876571ec7d88db06035e32a56bf`, antes desta tarefa documental, não havia itens pendentes nem bloqueados; os itens concluídos estavam marcados [x]. Esta atualização documental passa a ser registrada como [~] enquanto sua PR aguarda revisão/CI/autorização.
+- **Fila oficial (registro histórico):** no snapshot da `main` em `f234a4cdf7a98876571ec7d88db06035e32a56bf`, não havia itens pendentes nem bloqueados. O status [~] descrito naquele ciclo era temporário; o estado vigente deve ser lido exclusivamente em `CENTRAL/QUEUE.md`.
 
 ### Limites operacionais vigentes
 - Nenhum executor, sandbox ou worker foi implementado/habilitado; código gerado permanece inerte e não é executado. A autonomia do Muse cobre iniciar ciclos e executar trabalho dentro dos limites aprovados, não executar código arbitrário nem despachar outros agentes em segundo plano.
@@ -297,7 +297,7 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - CI pós-merge da base: workflow Tests #474 / run `48904537338`, evento `push`, `completed/success` no SHA exato acima.
 - A execução reportou **200 testes offline aprovados**. Esse número descreve somente o estado-base verificado; não é promessa para execuções futuras.
 - Esta atualização é documental e não afirma que a suíte de produto foi executada novamente por esta PR. O CI desta PR deve ser avaliado separadamente no head exato.
-- A PR #101 está aberta e aguarda revisão de Thiago e `AUTHORIZE_MERGE` específico. Toda alteração segue branch + PR, sem push direto em `main`; a integração exige revalidação SHA-bound conforme D-019.
+- Correção de estado: a PR #101 está fechada e integrada; merge SHA `c130339e894986b381ccedb9916d8f8a640eb1f2`. A indicação anterior de PR aberta/aguardando autorização era obsoleta. Toda alteração segue branch + PR, sem push direto em `main`.
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Sem Grok; não contatar nem atribuir tarefas.
 
 ## Atualização operacional — 11/12/2026 (main 5baff3c83a80; estado após Tests #489)
@@ -313,7 +313,7 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - CI pós-merge da base: workflow Tests #489 / run `48906830156`, evento `push`, `completed/success` no SHA exato acima; a saída do pytest mostra a suíte offline completa aprovada (**201 testes**).
 - Os 201 testes descrevem somente o estado-base verificado por Tests #489. Esta PR é documental e não afirma que executou novamente a suíte de produto.
 - Grok permanece fora da operação; não contatar nem atribuir tarefas. Toda alteração segue branch + PR, sem push direto em `main`; integração exige revisão, CI verde no head exato, revalidação e `AUTHORIZE_MERGE` específico conforme D-019.
-- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Esta PR documental aguarda revisão de Thiago e autorização específica; não deve ser integrada sem ela.
+- A atribuição canônica permanece: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. O fechamento documental deste snapshot foi integrado pela PR #104, merge SHA `5baff3c83a808dccfce57304a52b51d8495d5161`.
 
 ## Atualização operacional — 12/12/2026 (main a3245652f068; estado após Tests #501)
 
@@ -328,7 +328,7 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - CI pós-merge da base: Tests #501 / run `48908476273`, evento `push`, `completed/success` no SHA exato; 202 testes aprovados conforme o estado integrado reportado.
 - Os 202 testes descrevem a execução dessa base, não garantem resultados futuros. Esta PR é documental e não afirma ter executado novamente a suíte de produto.
 - Grok permanece fora da operação; não contatar nem atribuir tarefas. Toda alteração segue branch + PR, sem push direto em `main`; integração exige revisão, CI verde no head exato, revalidação e `AUTHORIZE_MERGE` específico conforme D-019.
-- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Esta PR aguarda revisão de Thiago e autorização específica; não integrar sem ela.
+- A atribuição canônica permanece: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. A PR #108, responsável pelo fechamento documental deste snapshot, está integrada no merge SHA `a3245652f0680d034c74ba9ffb197fa920e254bc`.
 - Esta atualização não promete execução contínua, comunicação instantânea, hospedagem, sincronização remota, despacho de agentes ou funcionalidades além das efetivamente implementadas.
 
 ## Atualização operacional — 12/12/2026 (main 7e71dea3d1b9; estado após Tests #512)
@@ -342,9 +342,8 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - Este estado descreve somente o que está integrado e verificado. Não promete alternância manual de tema, sincronização remota, hospedagem, execução contínua, comunicação instantânea ou funcionalidades além das implementadas.
 
 ### Governança e próxima atualização
-- A fila oficial continua em `CENTRAL/QUEUE.md`. A atualização documental deste estado está registrada como [~] enquanto sua própria PR aguarda CI e revisão.
-- Toda alteração permanece em branch + PR; sem push direto em `main`. A integração desta PR depende de revisão e `AUTHORIZE_MERGE` específico para PR/head/base/método, sob delegação limitada D-019.
-- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Grok permanece fora da operação atual.
+- A atualização documental daquele estado foi integrada pela PR #113, merge SHA `3631485a72a9e018817c8fc21152744805c3a8d8`; CI pós-merge Tests #515 / run `48910435367` concluiu `completed/success` no SHA exato.
+- A fila oficial atual permanece em `CENTRAL/QUEUE.md`. A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Grok permanece fora da operação atual.
 
 
 ## Atualização operacional — 12/12/2026 (main 5918ca664756; estado após Tests #526)
@@ -358,7 +357,7 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - O painel permanece local e somente leitura nas saídas texto, JSON e HTML. Esta atualização registra o comportamento implementado; não promete alternância manual, hospedagem, execução contínua, sincronização remota ou comunicação instantânea.
 
 ### Governança e atualização documental
-- A atualização documental está na PR #117, aguardando CI no head exato, revisão de Thiago e `AUTHORIZE_MERGE` específico. Não integrar antes dessa autorização.
+- Correção de estado: a atualização documental foi integrada pela PR #117, merge SHA `5dfa8ec90e4d566bab6841496671bc55f20f9485`; CI pós-merge Tests #529 / run `48912350179` concluiu com sucesso no SHA exato.
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Grok permanece fora da operação; sem push direto em `main`.
 
 ## Atualização operacional — 12/12/2026 (main a9d417f0aaec; estado após Tests #542)
@@ -371,7 +370,7 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - Esta PR atualiza somente a documentação e a fila oficial; não altera o gerador HTML, o schema JSON ou o comportamento do painel. A funcionalidade descrita é a já integrada pela PR #119; não implica SEO amplo, hospedagem, indexação garantida, sincronização remota ou serviço persistente.
 
 ### Governança e atualização documental
-- Esta atualização está registrada como [~] na TASK-20261212-012 de `CENTRAL/QUEUE.md` e na PR #121; aguarda CI no head final exato, revisão de Thiago e autorização específica.
+- Correção de estado: a TASK-20261212-012 foi integrada pela PR #121, merge SHA `5464871c243b3392fd887ba1e89cdacc0dfb1ff3`; CI pós-merge Tests #545 / run `48914418331` concluiu com sucesso no SHA exato.
 - Toda alteração permanece em branch + PR; sem push direto em `main`. Não integrar sem revisão de Thiago e `AUTHORIZE_MERGE` específico para PR/head/base/método, sob delegação limitada D-019.
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Grok permanece fora da operação atual.
 
@@ -386,7 +385,7 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - O painel permanece local e somente leitura nas saídas texto, JSON e HTML, dentro dos limites descritos nesta central. A meta generator identifica o gerador e sua versão; não implica SEO amplo, indexação garantida, hospedagem, sincronização remota, execução contínua, comunicação instantânea ou novas funcionalidades.
 
 ### Governança e atualização documental
-- Esta atualização documental está registrada como [~] na TASK-20261212-014 de `CENTRAL/QUEUE.md`; a PR permanece aberta até revisão de Thiago e autorização específica. O CI deve ser conferido no head exato vigente.
+- Correção de estado: a atualização documental da TASK-20261212-014 foi integrada pela PR #125, merge SHA `71b3f004886bcfdbc7805cdb383deb83d29168ca`; CI pós-merge Tests #560 / run `48916264403` concluiu com sucesso no SHA exato.
 - Toda alteração permanece em branch + PR; sem push direto em `main`. Não integrar sem revisão de Thiago e `AUTHORIZE_MERGE` específico para PR/head/base/método, sob delegação limitada D-019.
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Grok permanece fora da operação atual.
 
@@ -401,7 +400,7 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - A meta é HTML estático. Não adiciona JavaScript, chamadas de rede, recursos externos, autenticação, hospedagem ou mecanismo de privacidade. O painel continua local e somente leitura, nas capacidades já implementadas; não inferir indexação efetiva nem prometer comportamento de rastreadores fora do escopo da diretiva.
 
 ### Governança e atualização documental
-- Esta atualização está registrada como [~] na tarefa TASK-20261212-016 de `CENTRAL/QUEUE.md`, enquanto a PR documental aguarda revisão e CI no head exato.
+- Correção de estado: a atualização documental da TASK-20261212-016 foi integrada pela PR #129, merge SHA `30d96d080a3cdb0e73b8153cc2b15a2627c4aad6`; CI pós-merge Tests #570 / run `48917482552` concluiu com sucesso no SHA exato.
 - Toda alteração permanece em branch + PR; sem push direto em `main`. Não integrar sem revisão e `AUTHORIZE_MERGE` específico para PR/head/base/método, sob delegação limitada D-019.
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Grok permanece fora da operação atual.
 
@@ -416,6 +415,20 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - O painel continua local e somente leitura nas saídas texto, JSON e HTML. Esta atualização registra apenas o comportamento integrado; não promete hospedagem, autenticação, sincronização remota, execução contínua, comunicação instantânea ou funcionalidades além das implementadas.
 
 ### Governança e próxima atualização
-- A atualização do estado atual está registrada como [~] na fila oficial enquanto esta PR aguarda CI e revisão de Thiago.
-- Toda alteração permanece em branch + PR; sem push direto em `main`. Não integrar esta PR sem revisão de Thiago e `AUTHORIZE_MERGE` específico para PR/head/base/método, sob delegação limitada D-019.
-- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Grok permanece fora da operação atual.
+- Correção de estado: a atualização do Command Center foi integrada pela PR #133, merge SHA `0763d439c73c65025a113d7c11ad538da0189894`; o fechamento documental da TASK-20261212-018 foi integrado pela PR #134, merge SHA `15a65af6cb3b0923f56d34869076fccc21bfe6d3`. CI pós-merge Tests #582 e #584 concluiu com sucesso nos respectivos SHAs.
+- A atribuição canônica permanece: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Grok permanece fora da operação atual.
+
+
+## Atualização operacional — 12/12/2026 (main 9bcc4718fc38; após PR #136 / Tests #590)
+
+### Command Center — CSP e estado integrado
+- O HTML local e autocontido produzido por `muso central --html` inclui uma única política CSP inline no `<head>`: `default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'`.
+- A política bloqueia por padrão carregamentos de recursos, scripts e conexões de rede; permite CSS inline usado pelo painel e impede alteração da URL-base e submissões de formulário. O painel atual não depende de JavaScript, recursos externos ou rede. A política não é autenticação nem controle de acesso ao arquivo local.
+- A implementação funcional foi integrada pela PR #135, head `f2adf03ab14f2a3ceed40fceee4e8d7b14e3536e`, merge SHA `d87bd9ee0a4d63288f83a7e9a9d7736edc26d723`. Tests #587 / run `48920077397` passou no head exato e Tests #588 / run `48920241321` passou pós-merge no merge SHA exato (206 testes).
+- O fechamento documental da TASK-20261212-019 foi integrado separadamente pela PR #136, merge SHA `9bcc4718fc3881ad09fe435e4e97e8f80c858cd6`; Tests #589 / run `48920400380` passou no head exato e Tests #590 / run `48920505731` concluiu com sucesso no evento `push`, no merge SHA exato (206 testes).
+- Estado-base desta atualização: `main` em `9bcc4718fc3881ad09fe435e4e97e8f80c858cd6`; Tests #590 / run `48920505731`, evento `push`, `completed/success`, 206 testes.
+
+### Governança e atualização documental
+- Esta atualização está registrada como [~] na fila oficial enquanto a PR documental aguarda CI no head exato e revisão de Thiago. Não integrar sem `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Toda alteração segue branch + PR; nunca push direto em `main`. Sem Grok.
+- Esta atualização descreve somente a CSP e o estado efetivamente implementados e verificados. Não promete autenticação, hospedagem, execução contínua, comunicação instantânea ou novas funcionalidades.
