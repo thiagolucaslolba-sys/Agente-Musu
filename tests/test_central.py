@@ -1838,7 +1838,7 @@ def test_central_html_includes_single_restrictive_inline_content_security_policy
     expected = (
         '<meta http-equiv="Content-Security-Policy" '
         'content="default-src \'none\'; style-src \'unsafe-inline\'; '
-        'base-uri \'none\'; form-action \'none\">'
+        'base-uri \'none\'; form-action \'none\'">'
     )
     assert output.count('http-equiv="Content-Security-Policy"') == 1
     assert expected in output
