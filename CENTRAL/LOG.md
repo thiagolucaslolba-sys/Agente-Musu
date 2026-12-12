@@ -1489,5 +1489,6 @@
 - Revalidação imediata: PR #261 aberta, merged=false, mergeable=true; head/base exatos; Tests #913 / run 48965543521 pull_request/completed/success no head exato (240 testes).
 - Merge squash executado com expected_head_sha bb07061a7112cbfa93a35b9c57089b4fcfbbb106; GitHub confirmou merged=true; merge SHA 1905ceb94b61882d7c371908c592c177ceab8bfa.
 - Pós-merge: PR #261 fechada/merged=true; compare main...merge SHA retornou identical, ahead_by=0 e behind_by=0, confirmando main no SHA exato. Tests #914 / run 48965815296 push/completed/success no merge SHA exato; job tests e etapa Run tests success (240 testes).
+- Frequência registrada no fechamento: contínua a cada 5 minutos, 24 horas por dia, todos os dias; cron UTC */5 * * * *; workflow_dispatch futuro, ainda não ativo.
 - TASK-20261212-082 marcada [x] na QUEUE; MEMORY M-20261212-124 com oito campos, uma linha cada, evidência run 48965815296 sem crases; MEMORY ficou abaixo do limite de 51200 bytes.
 - PR documental separada aberta para QUEUE, MEMORY e LOG; não integrar sem CI verde no head exato, revisão independente Muse NO_BLOCKERS e novo AUTHORIZE_MERGE específico. Atribuição correta: AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago. Sem Grok; nunca push direto em main.
