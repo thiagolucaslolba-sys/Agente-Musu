@@ -180,3 +180,13 @@ Cada execução autorizada manualmente:
 - não aprova nem integra PRs. A revisão independente e autorização específica D-019 continuam obrigatórias.
 
 O workflow usa somente o token efêmero `GITHUB_TOKEN` fornecido pelo GitHub Actions, com permissões delimitadas a `actions: write`, `contents: write` e `pull-requests: write`, para consultar PRs, publicar a branch, disparar o CI exato e abrir a PR. Não há PAT, chave de provedor ou segredo de provedor configurado. Não existe execução agendada nesta etapa.
+
+## 11. Observação somente leitura — workflow separado da prova seca
+
+A prova seca da Fase 1 já integrada permanece em `.github/workflows/muso-worker.yml`: disparo exclusivamente manual por `workflow_dispatch`, sem `schedule`, com concorrência global e trava de idempotência para evitar PR sintética duplicada. Este contrato não é substituído nem alterado pelo observador.
+
+A observação da fila e do orçamento é executada por workflow independente, `.github/workflows/muso-worker-observe.yml`, com `workflow_dispatch` e cron UTC `*/5 * * * *`. O job só executa em `main`; o evento agendado exige `vars.MUSO_WORKER_SCHEDULE_ENABLED == 'true'`. A variável não é criada nem habilitada por esta PR e deve permanecer ausente/desativada até que o primeiro disparo manual termine com sucesso e Thiago conceda autorização específica para ativação. A existência da expressão cron no arquivo, por si só, não ativa a execução agendada.
+
+O observador implementado em `src/muso/worker_observe.py` lê e valida `CENTRAL/QUEUE.md` e `data/usage.json`, reporta no resumo do GitHub Actions e falha de forma fechada quando fila/orçamento não está disponível ou é inválido. A seleção observacional limita-se a uma tarefa pendente e não indica execução autorizada. Não altera fila, ledger, arquivos versionados ou estado de tarefas; não conclui tarefas, cria PR de execução, executa código gerado ou chama provedores externos.
+
+O workflow declara somente `contents: read`, usa checkout com `persist-credentials: false`, não declara secrets nem permissões de escrita, Actions ou PR, e serializa execuções com `cancel-in-progress: false` e timeout de quatro minutos. A prova seca e a observação são workflows independentes; nenhum deles realiza merge automático.
