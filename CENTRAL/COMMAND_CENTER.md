@@ -706,3 +706,17 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - Estado-base desta atualização: `main` em `6185d7c3c06af7d8a74086f80a1452fdca0b427d`; PRs #207/#208 fechadas e integradas; CI pós-merge da PR #208 Tests #773 / run `48943875446`, `push/completed/success`, 223 testes.
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Toda alteração segue branch + PR; nunca push direto em `main`. Sem Grok. Esta atualização é documental e não altera código funcional, configurações, credenciais, billing, provedores ou produção.
 
+
+
+## Atualização operacional — 12/12/2026 (TASK-20261212-058; PRs #211/#212)
+
+### Estado confirmado das PRs #211 e #212
+- **PR #211 — implementação da meta copyright:** fechada e integrada por squash. Head `3974dbb8564a375c25c3a5a7b461eb95ea6d7d3e`; base `01b1ccc60af0b7b0487dad887951d76d819ce5c8`; diff 4 arquivos (+32/-2). Tests #779 / run `48944719125`, evento `pull_request`, `completed/success` no head exato (224 testes). Merge SHA `08b3b6426bf0fcf2fc79bf89f2963dcccf44ffde`; CI pós-merge Tests #780 / run `48944908330`, evento `push`, `completed/success` no merge SHA (224 testes).
+- **PR #212 — fechamento documental da TASK-20261212-057:** fechada e integrada por squash. Head `bd10c09a0f4f5e733b53a5806947d44259e45f1c`; base `08b3b6426bf0fcf2fc79bf89f2963dcccf44ffde`; diff 3 arquivos (+53/-52). Tests #782 / run `48945161697`, evento `pull_request`, `completed/success` no head exato (224 testes). Merge SHA `c3ae419a09405e4500c9edf51e5580756d7b0186`; CI pós-merge Tests #783 / run `48945274371`, evento `push`, `completed/success` no merge SHA (224 testes).
+- Correção de estado: ambas as PRs estão fechadas e integradas; TASK-20261212-057 está [x]. A #211 implementou a meta declarativa `copyright=Agente Muso` no HTML local, com teste offline e README; a #212 fez o fechamento documental separado. Não atribuir às PRs abertas ou pendências que já foram superadas.
+- Após o merge da #212, a main recebeu o commit documental `8ba8aad1e8cdcf913273801478f6588488966e36` (`docs: record PR 212 merge and final CI`), que atualizou CENTRAL/LOG.md. Estado-base desta atualização: `main` em `8ba8aad1e8cdcf913273801478f6588488966e36`; Tests #786 / run `48945353068`, evento `push`, `completed/success` nesse SHA (224 testes).
+- Esta atualização registra apenas os estados e evidências confirmados. A meta `copyright` é metadado declarativo no HTML local; não implica direitos legais, proteção técnica, autenticação, publicação ou efeitos de indexação.
+
+### Governança e atribuição
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. As autorizações das PRs #211/#212 foram específicas àquelas PRs e não se estendem a esta tarefa documental.
+- Esta atualização segue branch + PR; não altera `main` diretamente. Sem Grok; nunca push direto em `main`. Não fazer merge sem revisão independente e autorização específica aplicável.
