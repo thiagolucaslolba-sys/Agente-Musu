@@ -614,10 +614,25 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - A descrição limita-se à presença da meta estática no HTML local. Não promete suporte universal, mudança visual em todos os navegadores/dispositivos, instalação, notificações, execução em segundo plano ou hospedagem.
 
 ### Governança e atribuição
-- A TASK-20261212-044 foi concluída [x] após integração da PR #185 por squash. O fechamento documental segue em PR separada e exige CI próprio e novo AUTHORIZE_MERGE específico; não há autorização de merge para essa PR.
+- Correção de estado da TASK-20261212-044: PR #185 (atualização documental) e PR #186 (fechamento documental) estão fechadas e integradas. A referência anterior a fechamento documental separado pendente está superada.
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Toda alteração segue branch + PR; nunca push direto em `main`. Sem Grok.
 
 ### Fechamento TASK-20261212-044 — estado confirmado
 - PR #185 fechada e integrada; merge SHA 536fc977c2b0137c645462a797d4adbb7b29a411 confirmado como HEAD atual de main.
 - CI pós-merge Tests #713 / run 48936532896: push/completed/success no merge SHA exato (217 testes).
 - TASK-20261212-044 concluída [x]. O fechamento documental está em PR separada e permanece sujeito a CI e autorização específica próprias.
+
+
+## Atualização operacional — 12/12/2026 (main 1ace9749e02b1bafd5c42bac8f06cb211c42937b; após PRs #187/#188)
+
+### Command Center — apple-touch-fullscreen e estado confirmado
+- O HTML local gerado por `muso central --html` contém uma única meta estática no `<head>`: `<meta name="apple-touch-fullscreen" content="yes">`. A implementação não adiciona JavaScript, dependências, chamadas de rede, instalação, manifest, service worker, hospedagem ou execução em segundo plano. A presença da meta não garante que navegadores ou versões atuais do iOS a reconheçam ou apresentem comportamento de tela cheia.
+- A implementação funcional foi integrada pela PR #187 por squash: head `a5736ae45e2c0046537fcc7251eafeaf04fb9ac4`, base `78a11d0e65def466447698053e0ed5c5574261e5`, diff 4 arquivos (+42/-1). Tests #716 / run `48937069697`, evento `pull_request`, `completed/success` no head exato (218 testes). Merge SHA `1bcfd0c1b2d3c9cd33c01027d83fe4999af47da1`; CI pós-merge Tests #717 / run `48937175970`, evento `push`, `completed/success` no merge SHA exato (218 testes).
+- O fechamento documental da TASK-20261212-045 foi integrado separadamente pela PR #188 por squash: head `3d7c9b6e7eae5e08683408d4fd44821baf14f314`, base `1bcfd0c1b2d3c9cd33c01027d83fe4999af47da1`, diff 4 arquivos (+29/-9). Tests #718 / run `48937325330`, evento `pull_request`, `completed/success` no head exato (218 testes). Merge SHA `1ace9749e02b1bafd5c42bac8f06cb211c42937b`; CI pós-merge Tests #719 / run `48937419816`, evento `push`, `completed/success` no merge SHA exato (218 testes).
+- Correção explícita de estado: PRs #187 e #188 estão fechadas e integradas; TASK-20261212-045 está concluída [x]. A PR #187 implementou a meta e os testes; a PR #188 concluiu o fechamento documental (QUEUE, MEMORY, MEMORY_ARCHIVE e LOG). Qualquer referência que apresente essas PRs como abertas, aguardando CI, revisão, autorização ou integração está superada.
+- Estado atual confirmado para esta atualização: `main` em `1ace9749e02b1bafd5c42bac8f06cb211c42937b`; Tests #719 / run `48937419816`, `push/completed/success`, 218 testes.
+- A descrição limita-se à meta estática no HTML local. Não promete suporte universal, efeito visual em todos os dispositivos, execução em segundo plano ou instalação.
+
+### Governança e atribuição
+- A TASK-20261212-045 está concluída [x], com PRs #187/#188 integradas. Não há autorização pendente para essas PRs.
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Toda alteração segue branch + PR; nunca push direto em `main`. Sem Grok.
