@@ -821,3 +821,12 @@
 - Arquivados integralmente os registros mais antigos M-20261211-006 e M-20261211-007 em `CENTRAL/MEMORY_ARCHIVE.md`; o índice ativo mantém referência explícita aos IDs e todo o histórico permanece versionado.
 - Tamanho de `CENTRAL/MEMORY.md` após a transferência: 50674 bytes, abaixo do limite estrito de 51.200 bytes.
 - A PR #122 permanece aberta e não integrada; correções seguem na branch `docs/close-task-20261212-012-postmerge`, sem push direto em `main`. Nenhum merge autorizado nesta etapa.
+
+## Integração TASK-20261212-013 / PR #123 — 2026-12-12
+
+- Escopo: meta generator única no `<head>` do HTML estático do painel, com a versão lida de `src/muso/_version.py`; renderização inline em Python, sem JavaScript, rede ou recursos externos. Teste offline e README atualizados.
+- PR #123: head `c808685c746d87e9c1fdd95c9a74939922660f25`; base `7bcfbf414be5d3f728c670257f89ca3d6232a542`; diff 4 arquivos (+14/-1). Revalidação imediata confirmou PR aberta, não integrada, `mergeable=true`, head/base exatos, branch sem divergência e Tests #551/run `48915140520` pull_request/completed/success no head exato (199 testes); job `tests` e etapa `Run tests` success. Revisão Muse informada: `NO_BLOCKERS`; autorização específica de Thiago sob D-019.
+- Squash executado com `expected_head_sha=c808685c746d87e9c1fdd95c9a74939922660f25`; GitHub confirmou `merged=true`. Merge SHA `dae04b1cc1ec035a2cd3d560d3ea524fdc2f3867`; PR #123 fechada/integrada e `main` confirmada idêntica ao merge SHA.
+- CI pós-merge: Tests #552/run `48915264133`, evento `push`, completed/success no merge SHA exato; job `tests` e etapa `Run tests` success (199 testes).
+- TASK-20261212-013 marcada [x]. Esta PR documental separada atualiza QUEUE, MEMORY e LOG; o registro M-20261212-051 foi integralmente transferido para MEMORY_ARCHIVE para manter MEMORY.md abaixo do limite de 51.200 bytes. A PR documental aguarda revisão e não deve ser integrada sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Governança: sem Grok, sem push direto em `main`. Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse.
