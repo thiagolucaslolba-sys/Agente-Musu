@@ -831,3 +831,13 @@
 - A contagem de 199 testes corresponde à saída final do `pytest -q` no job `tests` (blocos de progresso 35%, 70% e 100%); não houve falhas.
 - TASK-20261212-013 marcada [x]. Esta PR documental separada atualiza QUEUE, MEMORY e LOG; o registro M-20261212-051 foi integralmente transferido para MEMORY_ARCHIVE para manter MEMORY.md abaixo do limite de 51.200 bytes. A PR documental aguarda revisão e não deve ser integrada sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
 - Governança: sem Grok, sem push direto em `main`. Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse.
+
+## Integração TASK-20261212-014 / PR #125 — 2026-12-12
+
+- Escopo: atualização documental de `CENTRAL/COMMAND_CENTER.md` sobre a meta generator única no `<head>`, versão de `src/muso/_version.py`, teste offline e limites reais; QUEUE registrou a tarefa em validação. Sem ampliação funcional.
+- PR #125: head `66fedb2235a4bfe089a0cc73855adc292490cea1`; base `03584616616278245021d36374c202f3dae41d92`; diff 2 arquivos (+16/-0). Revalidação imediata confirmou PR aberta, não integrada, `mergeable=true`, head/base exatos e Tests #559/run `48916154680` pull_request/completed/success no head exato; job `tests` e etapa `Run tests` success (203 testes). Revisão Muse informada: `NO_BLOCKERS`; autorização específica de Thiago sob D-019.
+- Squash executado com `expected_head_sha=66fedb2235a4bfe089a0cc73855adc292490cea1`; GitHub confirmou `merged=true`. Merge SHA `71b3f004886bcfdbc7805cdb383deb83d29168ca`; PR #125 fechada/integrada e `main` confirmada idêntica ao merge SHA.
+- CI pós-merge: Tests #560/run `48916264403`, evento `push`, completed/success no merge SHA exato; job `tests` e etapa `Run tests` success (203 testes).
+- TASK-20261212-014 marcada [x] na QUEUE e registrada como M-20261212-056 em MEMORY. Para manter o índice ativo abaixo do limite estrito de 51.200 bytes, M-20261211-008 foi preservado integralmente em MEMORY_ARCHIVE.md e referenciado no cabeçalho de MEMORY.md.
+- Esta PR documental separada atualiza somente `CENTRAL/QUEUE.md`, `CENTRAL/MEMORY.md`, `CENTRAL/MEMORY_ARCHIVE.md` e `CENTRAL/LOG.md`; aguarda CI verde no head exato e revisão. Não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Governança: nenhum push direto em `main`; sem Grok. Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse.
