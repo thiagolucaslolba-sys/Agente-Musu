@@ -71,7 +71,7 @@ class WorkerDryRunTests(unittest.TestCase):
         self.assertIn("steps.idempotency.outputs.skip != 'true'", source)
         self.assertIn('BRANCH="worker/$TASK_ID"', source)
         self.assertIn("gh workflow run tests.yml --ref", source)
-        self.assertIn("gh pr create", source)
+        self.assertIn("gh pr create", source)\n        self.assertIn("GitHub Actions is not permitted to create or approve pull requests", source)\n        self.assertIn("manual action required", source)\n        self.assertIn("GITHUB_STEP_SUMMARY", source)
         self.assertNotIn("gh pr merge", source)
         self.assertNotIn("--auto", source)
         self.assertNotIn("GEMINI_API_KEY", source)
