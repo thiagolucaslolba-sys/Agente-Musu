@@ -494,3 +494,13 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Evidências: PR #51, head `3c4592133f0e5f232fc82bbbcbca1b4ea6a0a719`, base `b2b5ef5f8b1dfe53e35914576acad2cb93f09753`, 4 arquivos (+104/-2); Tests #303/run 48869791709 success no head (169); merge `5079f1e0d6e3265842ee78987773b4b43165e59a`; Tests #304/run 48870056311 push/success pós-merge (169).
 - Bloqueios: nenhum no escopo.
 - Próximo passo: preservar painel estático e lógica compartilhada; mudanças futuras exigem tarefa/PR separada e gate D-019.
+
+## M-20261211-020 — TASK-20261211-020: saúde na saída textual da central
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-020 / exibir estado de saúde no topo da saída textual de `muso central`
+- Objetivo: apresentar `healthy`, `warning` ou `unhealthy`, motivos e avisos reutilizando `central_health()`, sem alterar o JSON padrão ou o HTML existente
+- Decisão: resumo de saúde incluído antes do resumo da fila; operação somente leitura, sem rede, escrita no estado consultado, execução ou despacho. README atualizado. Testes offline cobrem saudável, aviso de orçamento em 80% e fila oficial bloqueada
+- Status: concluído; PR #53 integrada por squash após revisão Muse `NO_BLOCKERS` e autorização específica de Thiago. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
+- Evidências: PR #53; head `73ea2763c92b1d604e51921359108b18cfa759af`; base `57f4defae66e7a8a2759eb07e0887d40f4459b5c`; diff 4 arquivos, +73/-3; Tests #309 / run 48871259257 success no head exato (172 testes); merge SHA `6241691a40be0dc3c8a61e3a525e9ed353ef991e`; Tests #310 / run 48871547716 push/success pós-merge no merge SHA (172 testes)
+- Bloqueios: nenhum no escopo concluído
+- Próximo passo: preservar a separação entre apresentação textual, JSON e HTML; qualquer evolução futura exige tarefa/PR separada e segue o gate D-019
