@@ -1591,3 +1591,11 @@
 - Pós-merge: PR #280 closed/merged=true; main confirmada exatamente no merge SHA; compare main...merge SHA identical, ahead_by=0, behind_by=0. Tests #974 / run 48999953725 push/completed/success no merge SHA exato (261 testes).
 - QUEUE TASK-090 passa a [x]; TASK-091 permanece [ ] e sem execução. MEMORY M-132 atualizado em oito campos, cada um em uma linha; tamanho 50717 bytes (<51200).
 - Salvaguardas: nenhuma alteração direta em main; nenhum secret configurado; nenhuma chamada Groq/Gemini; nenhum workflow de worker disparado; nenhum schedule ativado; sem automerge.
+
+
+## TASK-20261212-092 — ledger inicial preexistente para Fase 2
+- Base: main 96f8a71f61fc3d363c670a9b4fc77877a2f4fc5e; branch fix/phase2-preexisting-usage-ledger-TASK-20261212-092; sem commits diretos em main.
+- UsageBudget._read aceita {"version":1,"days":{}}; reserve_phase2_provider_call exige arquivo regular preexistente antes de snapshot/reserve.
+- data/usage.json e teste offline adicionados; teste usa cópia temporária, comprova reserva persistida e preserva fixture versionado; nenhum provedor é invocado.
+- Escopo: somente ledger, teste e QUEUE/MEMORY/LOG; sem produção, workflow, adaptador, limite, secret, dispatch ou schedule.
+- TASK-091 continua pendente e não executada; PR #282 aguarda CI/revisão, sem merge.
