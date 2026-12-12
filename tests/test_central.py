@@ -1534,8 +1534,8 @@ def test_central_html_styles_link_focus_visibly_in_light_and_dark_themes(
 
     _write_central(
         tmp_path,
-        "- [ ] TASK-LINK-FOCUS — Foco visível em links\\n",
-        "## M-20261211-001 — Memória\\n- Status: ativo\\n",
+        "- [ ] TASK-LINK-FOCUS — Foco visível em links\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
     )
     monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
     monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
