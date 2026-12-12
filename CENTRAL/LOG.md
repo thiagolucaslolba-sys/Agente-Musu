@@ -1214,3 +1214,12 @@
 - CI pós-merge Tests #747 / run 48941190164, evento push/completed/success no merge SHA exato (224 testes).
 - TASK-20261212-051 marcada [x] na QUEUE; M-20261212-093 adicionado à MEMORY.md com oito campos, um por linha; evidência run 48941190164 sem crases. M-20261212-090 e M-20261212-092 foram movidos integralmente para MEMORY_ARCHIVE.md e indexados para manter MEMORY.md abaixo de 51200 bytes, preservando o histórico.
 - PR documental separada aberta para fechamento desta tarefa; não integrar sem novo AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+
+
+## Fechamento TASK-20261212-052 — integração e documentação
+- PR #201 revalidada imediatamente antes do merge: aberta, merged=false, mergeable=true; head 47a5785987c03a347a4a93e27196e074bc5cbe01; base d3188d25632506eb67c81ded36564f48b20bbe47; Tests #751 / run 48941694157 pull_request/completed/success no head exato (221 testes).
+- AUTHORIZE_MERGE específico recebido para PR #201, head/base acima, método squash, sob delegação limitada D-019 de Thiago.
+- Squash executado com expected_head_sha 47a5785987c03a347a4a93e27196e074bc5cbe01; GitHub confirmou merged=true, merge SHA ab1fcaec01ec6b1ebc7a92576b4d11bef9153546; main confirmada exatamente nesse SHA.
+- CI pós-merge Tests #752 / run 48941828591, evento push/completed/success no merge SHA exato (221 testes).
+- TASK-20261212-052 marcada [x] na QUEUE; M-20261212-094 adicionado à MEMORY.md com oito campos, um por linha; evidência run 48941828591 sem crases. MEMORY_ARCHIVE preserva integralmente os registros M-20261212-088, M-20261212-089 e M-20261212-093, agora indexados na MEMORY.md; MEMORY revalidada abaixo de 51200 bytes.
+- PR documental separada aberta para fechamento desta tarefa; não integrar sem novo AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
