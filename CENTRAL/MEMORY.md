@@ -463,10 +463,10 @@
 
 ## M-20261212-053 — Fechamento TASK-20261212-011
 - Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-011 / meta description inline no HTML do painel central
-- Objetivo: registrar implementação, integração e evidências verificadas
-- Decisão: meta description estática única no `<head>`; sem JS, rede ou alteração do schema JSON; teste offline e README atualizados
-- Status: PR #119 integrada por squash; TASK-20261212-011 [x]; fechamento documental PR #120 aberta, aguardando CI/revisão/autorização próprias
-- Evidências: PR #119 head `c638c8a546b5de0674225ee746cec33d232ff2d3`, base `f82727cf74370ea91fb4eff5d589b88e2029e718`; Tests #536 run 48913148195 success (203 testes); merge SHA `2067e8103d252b4a1cac61cbedb2f152fba20893`; Tests #537 run 48913364477 push/success no merge SHA (203 testes)
-- Bloqueios: nenhum na implementação; PR #120 aguarda revisão Muse e novo AUTHORIZE_MERGE específico de Thiago
-- Próximo passo: revisar PR #120; não integrar sem novo AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; executor ChatGPT, coordenação/revisão Muse, sem Grok e sem push direto em main.
+- Ciclo/Tarefa: TASK-20261212-011 / meta description no painel HTML
+- Objetivo: registrar implementação e integração
+- Decisão: meta description estática no `<head>`; sem JS, rede ou mudança de schema; teste offline e README
+- Status: PR #119 integrada; tarefa [x]; PR documental #120 aguarda CI/revisão/autorização
+- Evidências: PR #119 head `c638c8a546b5de0674225ee746cec33d232ff2d3`; Tests #536 run 48913148195 success (203); merge `2067e8103d252b4a1cac61cbedb2f152fba20893`; Tests #537 run 48913364477 push/success (203)
+- Bloqueios: nenhum na implementação; #120 não autorizada para merge
+- Próximo passo: revisar #120; sem Grok/push direto; atribuição D-019 conforme QUEUE/LOG.
