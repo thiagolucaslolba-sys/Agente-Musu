@@ -687,3 +687,13 @@
 - CI pós-merge Tests #456/run `48901681621`, evento push, completed/success no merge SHA exato; job `tests` e etapa `Run tests` success (202 testes).
 - TASK-20261211-040 marcada [x]; M-20261211-041 registrado em `CENTRAL/MEMORY.md`. PR documental #96 altera somente QUEUE/MEMORY/LOG e aguarda revisão; não integrar sem novo `AUTHORIZE_MERGE` específico.
 - Governança: sem push direto em main; sem Grok. Executor ChatGPT; coordenação/revisão Muse; autorização sob delegação limitada D-019 de Thiago.
+
+
+## Fechamento TASK-20261211-041 / PR #97 — 2026-12-12
+
+- Escopo: fechamento documental da atualização do Command Center sobre landmarks semânticos já implementados. O `CENTRAL/COMMAND_CENTER.md` registra header `banner`, área principal `main` nomeada por `aria-labelledby`, sete seções nomeadas, implementação inline sem JavaScript/rede e limites reais; a anotação do estado-base Tests #460 (202 testes) permanece histórica e não é apresentada como resultado da PR documental.
+- PR #97: head `3483f681e42c5fa76a031f67da86d7ba8f23d7f9`; base `e377b35789f1af6876d70f7f8909a6ba63dfac73`; diff 2 arquivos (+19/-0). Revalidação imediata confirmou PR aberta, head/base exatos, `mergeable=true`, estado `clean` e Tests #461/run `48902359242` pull_request/completed/success no head exato.
+- Squash executado com `expected_head_sha=3483f681e42c5fa76a031f67da86d7ba8f23d7f9`; GitHub confirmou `merged=true`. Merge SHA `6f6048b40bed7bf2c19980216f1f17e2c45957a0`; PR #97 fechada e integrada.
+- CI pós-merge: Tests #463/run `48902797669`, evento `push`, completed/success no merge SHA exato `6f6048b40bed7bf2c19980216f1f17e2c45957a0`.
+- TASK-20261211-041 marcada [x] e registro M-20261212-042 adicionado em `CENTRAL/MEMORY.md`. Esta PR documental separada altera somente `CENTRAL/QUEUE.md`, `CENTRAL/MEMORY.md` e `CENTRAL/LOG.md`; aguarda CI e revisão, e não deve ser integrada sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Governança: nenhum push direto em `main`; sem Grok. Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse.
