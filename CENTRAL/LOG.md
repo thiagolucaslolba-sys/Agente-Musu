@@ -1168,3 +1168,12 @@
 - Fechamento documental aberto em PR separada; aguarda CI verde no HEAD exato e novo AUTHORIZE_MERGE específico, sem integração nesta etapa.
 - Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
 
+## TASK-20261212-047 — integração e fechamento documental
+- PR #191 revalidada imediatamente antes do merge: aberta, merged=false, head fb40bc57ed4ac9b89e8670b15085f0b35dc2c43b, base 8d3b258b702f62a4eb3241549a9a636883e0bf07, mergeability true; Tests #724 / run 48938076373 pull_request/completed/success no head exato (219 testes).
+- AUTHORIZE_MERGE específico recebido para PR #191, head/base acima, método squash, sob delegação limitada D-019 de Thiago.
+- Merge squash executado com expected_head_sha fb40bc57ed4ac9b89e8670b15085f0b35dc2c43b; GitHub confirmou merged=true, merge SHA 021ab288b5521b2b4e5fde5833f9c1d79f8424ae; main confirmada exatamente no mesmo SHA.
+- CI pós-merge Tests #725 / run 48938177254, evento push/completed/success no merge SHA exato (219 testes).
+- TASK-20261212-047 marcada [x] na QUEUE; registro M-20261212-089 adicionado à MEMORY.md com oito campos, cada campo em uma linha; evidência run 48938177254 sem crases.
+- Para manter MEMORY.md abaixo de 51200 bytes e preservar integralmente o histórico, M-20261211-028 e M-20261211-029 foram movidos intactos para CENTRAL/MEMORY_ARCHIVE.md e adicionados ao índice da MEMORY.
+- Fechamento documental aberto em PR separada; aguarda CI verde no head exato e novo AUTHORIZE_MERGE específico, sem integração nesta etapa.
+- Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
