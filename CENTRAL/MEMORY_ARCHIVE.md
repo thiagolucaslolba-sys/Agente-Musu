@@ -1090,3 +1090,14 @@ Os registros históricos abaixo foram movidos integralmente para manter CENTRAL/
 - Evidências: head 253eec830efe3238e3a60e732d80c6d6c32c6fc2; base 3b969a7df33352363663e4694a16b31d5fd1db17; merge b428a5182e3ca3c436543e5fdcfbd7f784e7afcb; Tests #632/run 48926592868 e #633/run 48926717945 success (201 testes no head).
 - Bloqueios: nenhum na PR #153; fechamento documental aguarda revisão.
 - Próximo passo: não integrar PR #154 sem AUTHORIZE_MERGE específico. Atribuição: “AM-Muse/D-019/Thiago”; sem Grok/push direto.
+
+
+## M-20261212-072 — Fechamento TASK-20261212-030
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-030 / atualização do Command Center sobre mobile-web-app-capable e correção de estado.
+- Objetivo: registrar a atualização documental integrada e seu CI.
+- Decisão: PR #157 squash com expected_head_sha após revalidação imediata; fechamento desta tarefa em PR documental separada.
+- Status: PR #157 integrada; TASK-030 [x]; PR #158 de fechamento aguarda CI/revisão/autorização próprias.
+- Evidências: head 5c56a245919e2d6402ea58c114fa59eb4dd1971c; base a509a80a248f91a52565ae02fc3a81169a8bf621; merge 74ade6fcca93f73774f9912f7eb09246d6fed328; run 48928058739 (PR, 210 testes) e run 48928188893 (push, 210 testes).
+- Bloqueios: nenhum na atualização principal; fechamento documental #158 não integrado.
+- Próximo passo: revisar PR #158; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AM-Muse/D-019/Thiago”; sem Grok/push direto em main.
