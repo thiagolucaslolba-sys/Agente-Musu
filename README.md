@@ -320,3 +320,16 @@ comportamento em versões atuais ou cria um aplicativo nativo. Não adiciona
 JavaScript, dependências ou recursos de rede. Um teste offline verifica
 unicidade, valor exato, posição no `<head>` e ausência de scripts ou
 referências HTTP(S).
+
+
+
+### Meta rating do painel HTML
+
+O HTML autocontido gerado por `muso central --html` declara uma única meta inline
+`<meta name="rating" content="general">` no `<head>`. O valor `general`
+é uma classificação declarativa legada para agentes/navegadores que reconheçam
+essa convenção; não constitui verificação de idade, controle de acesso ou
+garantia de classificação por mecanismos de busca. A declaração não adiciona
+JavaScript, dependências ou recursos de rede. Um teste offline verifica
+presença única, valor exato, posição no `<head>` e ausência de scripts ou
+referências HTTP(S).
