@@ -1311,3 +1311,12 @@
 - Pós-merge: PR #219 closed/merged=true; main confirmada exatamente no merge SHA. CI Tests #803 / run 48947266683 push/completed/success no merge SHA exato; job tests e etapa Run tests concluídos com sucesso.
 - TASK-20261212-061 marcada [x] na QUEUE. MEMORY M-20261212-103 registrado com oito campos, cada um em uma linha; evidência run 48947266683 sem crases. M-20261212-101 preservado integralmente em MEMORY_ARCHIVE.md e indexado na MEMORY.md para manter o limite de 51200 bytes. MEMORY.md validada em 51195/51200 bytes.
 - PR documental separada aberta para registrar o fechamento desta tarefa; não integrar sem revisão independente NO_BLOCKERS e novo AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+
+## TASK-20261212-062 — integração e fechamento documental
+
+- Revisão independente do Muse: NO_BLOCKERS. AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago recebido para PR #221, head e7849bf00ace2d1b720fc548ce57554f5c79ec42, base 2b370c032d4b833439cda2157ad496240d5090a1, método squash.
+- Revalidação: PR #221 aberta, merged=false, mergeable=true, clean; head/base exatos; main na base. CI Tests #806 / run 48947732723 pull_request/completed/success no head exato.
+- Squash com expected_head_sha e7849bf00ace2d1b720fc548ce57554f5c79ec42; merged=true; merge SHA 21a438e60e794fbd34d28dd0d514599eceb47f1.
+- Pós-merge: PR #221 closed/merged=true; main no merge SHA. Tests #807 / run 48947836836 push/completed/success no merge SHA exato; job tests e Run tests success.
+- TASK-20261212-062 [x] na QUEUE. MEMORY M-20261212-104 em oito campos, um por linha; run 48947836836 sem crases. M-103 preservado integralmente em MEMORY_ARCHIVE.md e indexado em MEMORY.md. Limite MEMORY: 51200 bytes.
+- PR documental separada aberta; não integrar sem NO_BLOCKERS e novo AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
