@@ -189,3 +189,51 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #24, head `5a59bce239d5f68671c5ee96dacfb4577961b3de`, base `7601442f101593b92c93fd3d13043aafbcf971cb`; Tests #197/run 48836016784 success no head; merge `3642090d88c41b98619c6d2f3504353125faf0ae`; Tests #198/run 48836214989 push/success; relatório `collab-20261211T172133Z-3c6f45837c05` recebido do Muse/Windows, não reproduzido nesta sessão; Groq `openai/gpt-oss-20b` 148 entrada/213 saída e Gemini `gemini-3.1-flash-lite` 127 entrada/252 saída, ambos `COLAB_OK`.
 - Bloqueios: Gemini Project “Teste sem custo financeiro”, pré-pagamento não configurado, Free Tier; billing não auditado, logo custo zero não comprovado. HTTP 400 `API_KEY_INVALID` inicial por texto extra no clipboard; corrigido localmente com chave limpa, sem compartilhar segredo.
 - Próximo passo: provedores opt-in; novas chamadas reais exigem autorização. Custo da execução reportada não confirmado.
+
+
+# Arquivamento complementar — 2026-12-12
+
+Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para manter o índice ativo abaixo de 50 KiB. IDs, datas, campos e evidências preservados sem alteração.
+
+## M-20261211-006 — TASK-20261211-003: primeiro incremento do Command Center
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-003 / painel local somente leitura para fila e memória
+- Objetivo: consultar a fila oficial e o último registro de memória sem rede, provedores, escrita ou execução
+- Decisão: adicionar `muso central --root PATH`, parser determinístico de Markdown e testes offline com fixtures temporárias
+- Status: concluído; PR #25 integrada por squash
+- Evidências: head PR `0909b4a7c9963a1f159b8bfe6a6efaf08de95f1d`; base `3642090d88c41b98619c6d2f3504353125faf0ae`; revisão Muse `NO_BLOCKERS` e `AUTHORIZE_MERGE` específico do Muse sob delegação limitada D-019 de Thiago; Tests #200 run 48836942411 success (139 testes); merge `49c73b8eab3484c83f09684dc40e0cb40a862457`; Tests #201 run 48837218743 success pós-merge; 4 arquivos, +219/-0
+- Bloqueios: nenhum no escopo do primeiro incremento; não lê Issues/GitHub/Gmail, não despacha agentes e não altera fila; painel é estritamente local
+- Próximo passo: evoluções adicionais do Command Center devem ser propostas como tarefas separadas, sem ampliar este comando silenciosamente
+
+
+
+
+## M-20261211-007 — TASK-20261211-006: segundo incremento do Command Center
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-006 / orçamento diário e último relatório de colaboração no painel local
+- Objetivo: consultar limites/uso do orçamento e metadados da colaboração persistida sem conteúdo, rede ou mutações
+- Decisão: reutilizar `UsageBudget.snapshot()` e `load_collaboration_report()`; caminhos padrão sob `--root`, com overrides locais; ausência de registros não gera erro
+- Status: concluído; PR #27 integrada por squash
+- Evidências: head `95e7634ed74cb1749a8d33bd604004a123e9f116`; base `57da82076bc0a6a94b14e1a16993b92c8ab893bc`; Muse `NO_BLOCKERS`; `AUTHORIZE_MERGE` específico do Muse sob delegação limitada D-019 de Thiago; Tests #206 run 48839342825 success; merge `6439d5de2b2c9256780875c121d750b59b78b6f9`; Tests #207 run 48839596744 push/success pós-merge; diff 5 arquivos, +221/-6; 2 testes offline novos
+- Bloqueios: nenhum no escopo; painel não mostra prompts/saídas, não chama provedores, não grava, executa ou despacha; sem registros exibe “Nenhum registro.”
+- Próximo passo: manter futuras ampliações como tarefas separadas e exigir revisão/autorização SHA-bound conforme D-019
+
+## M-20261212-051 — Fechamento TASK-20261212-009
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-009 / metas `theme-color` claro/escuro no HTML autocontido do painel.
+- Objetivo: registrar o fechamento técnico e documental com evidências verificáveis, sem ampliar o escopo implementado.
+- Decisão: adicionar duas metas `theme-color` selecionadas por `media="(prefers-color-scheme: light/dark)"`, com `#f6f7f9` para claro e `#111827` para escuro; HTML/CSS inline, sem JavaScript, rede ou recursos externos. Testes offline verificam valores e cardinalidade exata; README atualizado.
+- Status: PR #115 integrada por squash após revisão Muse `NO_BLOCKERS` e `AUTHORIZE_MERGE` específico de Thiago sob D-019; TASK-20261212-009 marcada [x] na QUEUE. Fechamento documental nesta PR separada, aguardando CI e revisão/autorização próprias.
+- Evidências: PR #115 head `dee04f2dbda8c5d6f930cffc870b29dd76015edf`, base `818d6f5898c913d473ab92889706c831e02780c5`, diff 4 arquivos (+7/-2); Tests #521 run 48911174473 pull_request/completed/success no head exato (202 testes); merge SHA `4f452092dc4e825cd1621fb61321b4a656f8706c`, main confirmada no mesmo SHA; Tests #522 run 48911334057 push/completed/success no merge SHA exato (202 testes).
+- Bloqueios: nenhum para a TASK-20261212-009; PR documental separada aguarda CI e revisão/autorização próprias.
+- Próximo passo: revisar a PR documental; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em `main`.
+
+## M-20261211-008 — TASK-20261211-007: saída JSON do Command Center
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-007 / saída JSON estável do painel local
+- Objetivo: adicionar muso central --json com schema_version, queue counts/next/blocked, last_memory, budget e last_collaboration, preservando a saída textual padrão
+- Decisão: usar somente dados locais e leitura sem mutações; não expor prompts, conteúdo ou saídas de modelos; ausência de registros não cria arquivos; sem rede, provedores, escrita em runtime, execução ou despacho
+- Status: concluído; PR #29 integrada por squash; fechamento documental em PR separada
+- Evidências: PR #29; head 44652addd0379a45277836bed47e2cfecfc7c46b; base ccbb0776e73168e1e28c7c870efaf4a75a163dc9; diff 4 arquivos, +312/-2; revisão Muse NO_BLOCKERS; AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago; merge SHA 7efc319e3dba4e24fc897406a0913f6660ffa2cd; Tests #213/run 48841124038 success no head e Tests #214/run 48841365427 push/success pós-merge; testes offline cobrem JSON/schema, registros presentes/ausentes, ausência de conteúdo, preservação dos arquivos e saída textual
+- Bloqueios: nenhum no escopo implementado; o comando permanece local e somente leitura
+- Próximo passo: manter futuras evoluções em tarefas independentes; esta PR documental aguarda revisão e autorização específica antes do merge

@@ -213,3 +213,19 @@ O HTML estático do painel identifica o cabeçalho como landmark `banner` e a á
 
 No HTML de `muso central --html`, links recebem uma regra explícita `:focus-visible`: contorno de 3 px com afastamento, sublinhado reforçado e espessura de 2 px. A cor do contorno muda no tema escuro para manter a indicação visual perceptível. A regra é CSS inline, sem JavaScript ou recursos externos; um teste offline verifica os estilos dos dois temas e a ausência de dependências de rede.
 
+
+
+### Meta description do painel HTML
+
+O HTML autocontido gerado por `muso central --html` inclui no `<head>` uma única meta description estática que resume o painel local e seu modo somente leitura. A descrição é emitida inline pelo gerador, sem JavaScript, recursos de rede ou alteração do schema JSON; um teste offline verifica presença única, conteúdo e ausência de dependências externas.
+
+
+### Meta generator com versão do painel HTML
+
+O HTML autocontido de `muso central --html` inclui uma única tag `<meta name="generator">` no `<head>`, com o nome do Agente Muso e a versão atual obtida diretamente de `src/muso/_version.py` (`__version__`). O valor é interpolado pelo gerador Python no momento da renderização; não usa JavaScript, rede, recursos externos nem altera o schema JSON. Um teste offline verifica a presença única, o valor da versão e a posição dentro do `<head>`, junto da ausência de scripts e referências de rede.
+
+
+
+### Indexação do painel HTML
+
+O HTML local gerado por `muso central --html` declara no `<head>` a meta robots `noindex,nofollow`, orientando mecanismos de busca a não indexar a página nem seguir seus links. A declaração é inline e não depende de JavaScript, rede ou recursos externos; um teste offline verifica presença única, conteúdo e posição dentro do `<head>`.
