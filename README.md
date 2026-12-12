@@ -298,3 +298,13 @@ legada pode ser reconhecida por alguns navegadores móveis; não altera o layout
 por si só nem garante comportamento uniforme nos navegadores atuais. Não adiciona
 JavaScript, dependências ou recursos de rede. Um teste offline verifica presença
 única, valor exato, posição no `<head>` e ausência de scripts ou referências HTTP(S).
+
+### Cor da barra de navegação do Windows no painel HTML
+
+O HTML autocontido gerado por `muso central --html` declara uma única meta inline
+`<meta name="msapplication-navbutton-color" content="#111827">` no `<head>`.
+A declaração fornece a cor solicitada a ambientes Microsoft compatíveis; não
+garante que navegadores ou sistemas atuais a exibam nem altera o tema geral do
+painel. Não adiciona JavaScript, dependências ou recursos de rede. Um teste
+offline verifica presença única, valor exato, posição no `<head>` e ausência
+de scripts ou referências HTTP(S).
