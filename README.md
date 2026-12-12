@@ -333,3 +333,14 @@ garantia de classificação por mecanismos de busca. A declaração não adicion
 JavaScript, dependências ou recursos de rede. Um teste offline verifica
 presença única, valor exato, posição no `<head>` e ausência de scripts ou
 referências HTTP(S).
+
+
+### Meta distribution do painel HTML
+
+O HTML autocontido gerado por muso central --html declara uma única meta inline
+`<meta name="distribution" content="global">` no `<head>`. O valor `global`
+é um metadado declarativo legado para agentes que reconheçam essa convenção;
+não publica o arquivo, não altera permissões nem controla a distribuição real
+do conteúdo. A declaração não adiciona JavaScript, dependências ou recursos
+de rede. Um teste offline verifica presença única, valor exato, posição no
+`<head>` e ausência de scripts ou referências HTTP(S).
