@@ -394,3 +394,14 @@ humana, nem garante interpretação por navegadores ou mecanismos de busca.
 Não adiciona JavaScript, dependências ou recursos de rede. Um teste offline
 verifica unicidade, conteúdo exato, posição no `<head>` e ausência de scripts
 ou referências HTTP(S).
+
+
+### Meta publisher do painel HTML
+
+O HTML autocontido gerado por `muso central --html` declara uma única meta inline
+`<meta name="publisher" content="Agente Muso">` no `<head>`, como identificação
+declarativa do publicador informado pelo projeto. O metadado não comprova identidade,
+propriedade ou publicação efetiva, nem garante interpretação por navegadores ou
+mecanismos de busca. Não adiciona JavaScript, dependências ou recursos de rede.
+Um teste offline verifica unicidade, conteúdo exato, posição no `<head>` e ausência
+de scripts ou referências HTTP(S).
