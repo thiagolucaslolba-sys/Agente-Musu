@@ -66,7 +66,7 @@ class WorkerDryRunTests(unittest.TestCase):
         self.assertNotIn("schedule:", source)
         self.assertIn("group: muso-worker-dry-run", source)
         self.assertIn("Check for an existing open proof PR", source)
-        self.assertIn("gh pr list --state open --base main", source)
+        self.assertIn("gh pr list --repo thiagolucaslolba-sys/Agente-Musu --state open --base main", source)
         self.assertIn("startswith(\"worker/dry-run-\")", source)
         self.assertIn("steps.idempotency.outputs.skip != 'true'", source)
         self.assertIn('BRANCH="worker/$TASK_ID"', source)

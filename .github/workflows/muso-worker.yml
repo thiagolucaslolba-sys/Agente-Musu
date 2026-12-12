@@ -26,7 +26,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          OPEN_PROOF_PR="$(gh pr list --state open --base main --json number,headRefName,title \
+          OPEN_PROOF_PR="$(gh pr list --repo thiagolucaslolba-sys/Agente-Musu --state open --base main --json number,headRefName,title \
             | jq -c '[.[] | select((.headRefName | startswith("worker/dry-run-")) or (.title | startswith("chore: synthetic worker dry run ")))] | first // empty')"
           if [ -n "$OPEN_PROOF_PR" ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
