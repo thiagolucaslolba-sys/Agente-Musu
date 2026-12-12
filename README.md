@@ -255,3 +255,15 @@ O CSS inline do HTML gerado por `muso central --html` soma `env(safe-area-inset-
 ### Nome da aplicação no painel HTML
 
 O HTML autocontido gerado por muso central --html declara uma única meta inline `<meta name="application-name" content="Agente Muso">` no `<head>`, identificando o nome da aplicação para navegadores e plataformas compatíveis. A declaração é estática, sem JavaScript, rede ou recursos externos; um teste offline verifica presença única, conteúdo exato, posição no `<head>` e ausência de scripts ou referências de rede.
+
+
+### Compatibilidade web móvel da Apple
+
+O HTML autocontido de `muso central --html` declara uma única meta inline
+`<meta name="apple-mobile-web-app-capable" content="yes">` no `<head>`, além da
+meta genérica `mobile-web-app-capable` já existente. A declaração sinaliza a
+capacidade de apresentação web móvel em ambientes Apple compatíveis; não cria
+um aplicativo nativo, manifesto, service worker ou processo de instalação.
+Não adiciona JavaScript, dependências ou recursos de rede. Um teste offline
+verifica presença única, valor exato, posição no `<head>` e ausência de scripts
+ou referências HTTP(S).
