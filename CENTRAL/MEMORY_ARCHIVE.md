@@ -321,3 +321,16 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Evidências: PR #123 head `c808685c746d87e9c1fdd95c9a74939922660f25`, base `7bcfbf414be5d3f728c670257f89ca3d6232a542`, diff 4 arquivos (+14/-1); Tests #551, run 48915140520, pull_request/success (199 testes); merge `dae04b1cc1ec035a2cd3d560d3ea524fdc2f3867`; main idêntica ao merge SHA; Tests #552, run 48915264133, push/success no merge SHA (199 testes).
 - Bloqueios: nenhum na implementação; PR documental #124 não autorizada para merge.
 - Próximo passo: revisão da PR #124; exigir novo `AUTHORIZE_MERGE` específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em `main`.
+
+## Registro integral arquivado — M-20261211-009
+
+## M-20261211-009 — TASK-20261211-009: atualização do estado operacional
+
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-009 / atualizar CENTRAL/COMMAND_CENTER.md para o estado operacional de 11/12/2026
+- Objetivo: substituir o retrato defasado de 08/12 por entregas e limites sustentados por PRs, commits e runs já concluídos
+- Decisão: registrar fatos verificados e distinguir relatos recebidos de validações reproduzidas; manter a tarefa em validação até revisão, CI no head exato e eventual autorização específica
+- Status: concluído; PR #31 integrada por squash após revisão Muse NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago
+- Evidências: PR #31; head `2b00194cc53f239789dd5415c645a586613e79f7`; base `f234a4cdf7a98876571ec7d88db06035e32a56bf`; diff 4 arquivos, +41/-21; Tests #223 run 48842836993 success no head; squash merge `d217b2ae5319f7cc4bd5b8694c81f7f97fb1d6f9`; Tests #224 run 48843050917 push/success pós-merge; fechamento documental em PR separada
+- Bloqueios: nenhum no escopo concluído; billing/custo efetivo das chamadas de provedores citadas no estado operacional não foi auditado, portanto custo zero não está comprovado
+- Próximo passo: manter o estado operacional atualizado em futuras tarefas independentes; não ampliar escopo, permissões ou chamadas reais sem autorização específica
