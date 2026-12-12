@@ -780,3 +780,13 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Evidências: PR #219 head 2951713a9d7cd2f70f15c85e1abda2a4b2944a96; base 46466c3195053de7424726d38492ce9a5b7ca307; diff 4 arquivos (+45/-4); Tests #802 run 48947168272 pull_request/completed/success no head exato; merge SHA 43116484dd458f041c65eb15c7ca1a5600db37a0; main confirmada nesse SHA; Tests #803 run 48947266683 push/completed/success no merge SHA exato.
 - Bloqueios: Nenhum na implementação integrada; fechamento documental aguarda revisão independente NO_BLOCKERS e novo AUTHORIZE_MERGE específico.
 - Próximo passo: Revisar esta PR documental; não integrar sem autorização específica para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; PR-only.
+
+## M-20261212-102 — Fechamento TASK-20261212-060
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-060 — atualização documental de language pt-BR e estado das PRs #215/#216.
+- Objetivo: Registrar integração da atualização do Command Center, evidências de CI e encerramento da fila.
+- Decisão: PR #217 integrada por squash com expected_head_sha após revalidação imediata; revisão independente Muse NO_BLOCKERS e autorização específica D-019 de Thiago.
+- Status: PR #217 integrada; TASK-20261212-060 [x]; fechamento documental separado na PR #218, aguardando CI e nova autorização.
+- Evidências: PR #217 head 853a42cb02a4794e35d0c8a30ce5c343fef32de9; base d02b45ff03b526c570fc0b144eafa1245661d671; diff 2 arquivos (+17/-0); Tests #797 run 48946654979 pull_request/completed/success no head exato; merge SHA 5c225973b5401da51d37b9e9785f46f8990df9bf; main confirmada nesse SHA; Tests #798 run 48946721387 push/completed/success no merge SHA exato.
+- Bloqueios: Nenhum na implementação integrada; fechamento documental aguarda CI verde, revisão independente NO_BLOCKERS e novo AUTHORIZE_MERGE específico.
+- Próximo passo: Revisar PR #218; não integrar sem autorização específica para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; PR-only.
