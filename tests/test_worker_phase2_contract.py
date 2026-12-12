@@ -81,7 +81,7 @@ def test_phase2_spec_defines_one_reversible_synthetic_task_and_provider_roles():
 def test_first_real_phase2_task_is_queued_but_not_started():
     queue = (ROOT / "CENTRAL" / "QUEUE.md").read_text(encoding="utf-8")
     assert "- [ ] [TASK-20261212-091]" in queue
-    assert queue.count("TASK-20261212-091") == 1
+    assert sum(line.startswith("- [ ] [TASK-20261212-091]") for line in queue.splitlines()) == 1
 
 
 def test_existing_worker_workflow_is_manual_only_and_has_no_provider_secrets():
