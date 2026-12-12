@@ -1205,3 +1205,12 @@
 - PR documental separada aberta para fechamento da tarefa; não integrar sem novo AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
 - A primeira execução de CI da PR documental (Tests #741 / run 48940346113) falhou no limite de tamanho da MEMORY.md: 52.078 bytes. Correção documental: M-20261212-091, já concluído, foi movido integralmente para MEMORY_ARCHIVE.md e indexado no cabeçalho da MEMORY; M-20261212-092 permanece ativo. Histórico preservado; tamanho revalidado abaixo de 51.200 bytes. A PR foi atualizada para repetir CI no novo head.
 - PR documental #198: head inicial cc817d1042e47fe2cf36f7db83cac2075d6d5bcf falhou no Tests #741 / run 48940346113 por MEMORY.md acima do limite (52.078 bytes). M-20261212-091 foi preservado integralmente em MEMORY_ARCHIVE.md e indexado; M-20261212-092 permaneceu ativo. Head corrigido c92859adefcb46bc09ee649a2b7b4303ab84bc9b; MEMORY.md abaixo de 51.200 bytes; Tests #742 / run 48940437471 pull_request/completed/success no head exato (220 testes). PR #198 aberta, mergeable=true, aguardando autorização específica; não integrar.
+
+
+## Fechamento TASK-20261212-051 — integração e documentação
+- PR #199 revalidada imediatamente antes do merge: aberta, merged=false, mergeable=true; head d951cc39676ef0430d9ffa6aa0144107036f7f85; base 5a78fb6334a916da005560d9146765c72d0a2de8; Tests #746 / run 48941059366 pull_request/completed/success no head exato (224 testes).
+- AUTHORIZE_MERGE específico recebido para PR #199, head/base acima, método squash, sob delegação limitada D-019 de Thiago.
+- Squash executado com expected_head_sha d951cc39676ef0430d9ffa6aa0144107036f7f85; GitHub confirmou merged=true, merge SHA 5dcbb6e2a8a3b9466a2f8ed8c653a932af2c62b7; main confirmada exatamente nesse SHA.
+- CI pós-merge Tests #747 / run 48941190164, evento push/completed/success no merge SHA exato (224 testes).
+- TASK-20261212-051 marcada [x] na QUEUE; M-20261212-093 adicionado à MEMORY.md com oito campos, um por linha; evidência run 48941190164 sem crases. M-20261212-090 e M-20261212-092 foram movidos integralmente para MEMORY_ARCHIVE.md e indexados para manter MEMORY.md abaixo de 51200 bytes, preservando o histórico.
+- PR documental separada aberta para fechamento desta tarefa; não integrar sem novo AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
