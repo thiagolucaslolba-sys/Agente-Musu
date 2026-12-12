@@ -152,7 +152,7 @@ Critérios:
 - orçamento documentado corresponde aos limites padrão existentes;
 - reserva precede chamada, falhas não reembolsam reserva e corrupção bloqueia;
 - prompts/segredos não são persistidos no ledger;
-- cron e janela local correspondem exatamente à escolha de Thiago;
+- cron documentado corresponde exatamente à frequência escolhida por Thiago;
 - workflow de worker agendado permanece ausente.
 
 ## 9. Fora do escopo e gates seguintes
