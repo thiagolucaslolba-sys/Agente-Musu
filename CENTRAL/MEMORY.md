@@ -488,12 +488,12 @@
 - Bloqueios: nenhum conhecido na integração; PR documental aguarda CI/revisão e nova autorização.
 - Próximo passo: revisar PR documental; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok/push direto em main.
 
-## M-20261212-070 — Fechamento TASK-20261212-028
+## M-20261212-070 — TASK-20261212-028
 - Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-028 / atualização documental do Command Center.
-- Objetivo: registrar a integração autorizada da PR #153 e o CI pós-merge SHA-bound.
-- Decisão: PR #153 integrada por squash com expected_head_sha; documentação atualiza application-name e estados reais das PRs #151/#152; sem alteração funcional.
-- Status: PR #153 integrada; TASK-20261212-028 [x]. PR documental de fechamento separada aberta, aguardando revisão e CI; não integrar sem nova autorização específica.
-- Evidências: head 253eec830efe3238e3a60e732d80c6d6c32c6fc2; base 3b969a7df33352363663e4694a16b31d5fd1db17; diff 2 arquivos (+19/-1); Tests #632/run 48926592868 pull_request/success (201 testes); merge b428a5182e3ca3c436543e5fdcfbd7f784e7afcb; Tests #633/run 48926717945 push/success no merge SHA.
-- Bloqueios: nenhum na integração da PR #153; fechamento documental depende de revisão e autorização próprias.
-- Próximo passo: revisar a PR documental; não integrar sem AUTHORIZE_MERGE específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok; sem push direto em main.
+- Ciclo/Tarefa: TASK-028 / Command Center.
+- Objetivo: registrar PR #153 integrada e CI pós-merge.
+- Decisão: squash com expected_head_sha; somente documentação.
+- Status: PR #153 integrada; TASK-028 [x]; PR documental #154 aguarda CI/revisão/autorização própria.
+- Evidências: head 253eec830efe3238e3a60e732d80c6d6c32c6fc2; base 3b969a7df33352363663e4694a16b31d5fd1db17; merge b428a5182e3ca3c436543e5fdcfbd7f784e7afcb; Tests #632/run 48926592868 e #633/run 48926717945 success (201 testes no head).
+- Bloqueios: nenhum na PR #153; fechamento documental aguarda revisão.
+- Próximo passo: não integrar PR #154 sem AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok/push direto.
