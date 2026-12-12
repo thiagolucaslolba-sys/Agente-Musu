@@ -474,6 +474,22 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - O padding usa somente CSS inline já gerado pelo painel. Não adiciona JavaScript, rede, recursos externos, autenticação, hospedagem ou execução contínua. `viewport-fit=cover` expõe a viewport estendida em navegadores compatíveis; o padding aplica os insets disponíveis, sem prometer suporte universal ou comportamento idêntico em todos os navegadores/dispositivos.
 
 ### Governança e atribuição
-- A tarefa documental atual é `TASK-20261212-026`; seu estado permanece [~] até revisão, autorização específica e integração conforme o gate.
+- Correção de estado: `TASK-20261212-026` foi concluída pela PR #149, integrada por squash no merge SHA `3c9792ee7abe96a8c1e09f8529a93fa1592be8fe`; Tests #623 / run `48925102751` passou no evento `push` no SHA exato (208 testes). A indicação anterior de que a tarefa permanecia [~] está superada.
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Toda alteração segue branch + PR; nunca push direto em `main`. Não integrar esta PR sem revisão de Thiago e `AUTHORIZE_MERGE` específico para PR/head/base/método.
 - Sem Grok. Esta atualização registra somente funcionalidades e evidências já verificadas; não amplia a autonomia para ações reservadas nem promete capacidades não implementadas.
+
+
+## Atualização operacional — 12/12/2026 (main 3b969a7df333; após PR #152 / Tests #631)
+
+### Command Center — application-name e estado integrado
+- O HTML local e autocontido produzido por `muso central --html` inclui no `<head>` uma única meta tag estática `<meta name="application-name" content="Agente Muso">`. Ela fornece um nome descritivo da aplicação a consumidores compatíveis; não instala o painel, não cria aplicativo hospedado, não altera identidade visual nem adiciona autenticação.
+- A implementação funcional foi integrada pela PR #151 por squash: head `771d4734f34f0122408ba70b9e77f72683022269`, base `755b471ea86a7c599ae126da47328dc21fdc60bd`, diff 4 arquivos (+33/-1). Tests #627 / run `48925770791` passou no evento `pull_request`, no head exato (212 testes). Merge SHA `62d40a108c33ae85809358339b82195f848f6a1a`; Tests #628 / run `48925905911` passou no evento `push`, no merge SHA exato (212 testes).
+- O fechamento documental da TASK-20261212-027 foi integrado separadamente pela PR #152 por squash. Head `2b275ac40d7b101e54854b4486559771c885689c`, base `62d40a108c33ae85809358339b82195f848f6a1a`, diff 3 arquivos (+41/-28); Tests #630 / run `48926263511` passou no head exato (209 testes). Merge SHA `3b969a7df33352363663e4694a16b31d5fd1db17`; GitHub confirmou `merged=true` e `main` no mesmo SHA. CI pós-merge Tests #631 / run `48926398522`, evento `push`, `completed/success` no merge SHA exato.
+- Correção explícita de estado: PRs #151 e #152 estão fechadas e integradas; TASK-20261212-027 está concluída [x]. Qualquer indicação anterior de que o fechamento documental da TASK-20261212-027 aguardava revisão, CI ou autorização está superada. Não há PR #151 ou #152 pendente.
+- Estado-base desta atualização: `main` em `3b969a7df33352363663e4694a16b31d5fd1db17`; Tests #631 / run `48926398522`, evento `push`, `completed/success`. A tarefa documental desta atualização é `TASK-20261212-028` e permanece [~] até revisão de Thiago, CI verde no head exato e autorização específica de merge.
+- A meta é HTML estático. Não adiciona JavaScript, rede, recursos externos, hospedagem, autenticação, execução contínua ou sincronização remota. O painel continua local e somente leitura, nas capacidades já implementadas.
+
+### Governança e atribuição
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**.
+- Toda alteração segue branch + PR; nunca push direto em `main`. Esta PR documental não deve ser integrada sem revisão de Thiago e `AUTHORIZE_MERGE` específico para PR/head/base/método, seguido de revalidação imediata.
+- Sem Grok. Esta atualização corrige somente os estados verificados e descreve funcionalidades implementadas; não promete capacidades adicionais.
