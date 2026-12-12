@@ -1386,3 +1386,12 @@
 - Pós-merge: PR #237 closed/merged=true; main confirmada exatamente no merge SHA. CI Tests #846 / run 48952032813 push/completed/success no merge SHA exato; job tests e etapa Run tests concluídos com sucesso (230 testes).
 - TASK-20261212-070 marcada [x] na QUEUE; MEMORY M-20261212-112 registrado com oito campos, um por linha e evidência run 48952032813 sem crases. MEMORY validada abaixo do limite de 51200 bytes.
 - PR documental separada aberta para fechamento; não integrar sem CI verde no head exato, revisão independente NO_BLOCKERS e novo AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+
+
+## TASK-20261212-071 — integração e fechamento documental
+- Revisão independente do Muse: NO_BLOCKERS. AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago recebido para PR #239, head 52226f22c56514bdc5a80cd8eb69b79d2e9c63a2, base 8b56796ae45bc88ea466ecfb69b070badf229068, método squash.
+- Revalidação imediata: PR #239 aberta, merged=false, mergeable=true; head/base exatos. CI pré-merge Tests #850 / run 48952406992 pull_request/completed/success no head exato (231 testes).
+- Squash executado com expected_head_sha 52226f22c56514bd8c8eb69b79d2e9c63a2; GitHub confirmou merged=true; merge SHA f7568707a9ec7f81efedec8c200f1a94274eaa78.
+- Pós-merge: PR #239 closed/merged=true; main confirmada exatamente no merge SHA. CI Tests #851 / run 48952510162 push/completed/success no merge SHA exato (231 testes).
+- TASK-20261212-071 marcada [x] na QUEUE; MEMORY M-20261212-113 registrado com oito campos, um por linha e evidência run 48952510162 sem crases. MEMORY medida em 49618 bytes antes deste registro; validar limite final de 51200 bytes.
+- PR documental separada aberta para fechamento; não integrar sem CI verde no head exato, revisão independente NO_BLOCKERS e novo AUTHORIZE_MERGE específico. Atribuição: "AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago". Sem Grok; nunca push direto em main.
