@@ -390,3 +390,17 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - Toda alteração permanece em branch + PR; sem push direto em `main`. Não integrar sem revisão de Thiago e `AUTHORIZE_MERGE` específico para PR/head/base/método, sob delegação limitada D-019.
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Grok permanece fora da operação atual.
 
+
+
+## Atualização operacional — main e5e4b6f57131 (estado após Tests #568)
+
+### Command Center — meta robots e estado integrado
+- O HTML local e autocontido produzido por `muso central --html` inclui no `<head>` a meta tag estática `<meta name="robots" content="noindex,nofollow">`. Ela declara a diretiva para mecanismos de busca que respeitam a meta robots quando esse HTML é servido; não é controle de acesso, autenticação ou garantia de remoção de conteúdo de índices.
+- A meta foi integrada pela PR #127, no merge SHA `191a60e22558478a54d4117f0e80852f00869014`; Tests #566 / run `48916961931` passou no evento `push`, no SHA exato, com 204 testes offline.
+- O fechamento documental da TASK-20261212-015 foi integrado pela PR #128, no merge SHA `e5e4b6f571310411e82eebcd730e91b50186ccc8`. A branch `main` foi confirmada nesse mesmo SHA; Tests #568 / run `48917208280` concluiu `completed/success` no evento `push`, no SHA exato. O job `tests` e a etapa `Run tests` passaram; os logs mostram a suíte completa chegando a 100%.
+- A meta é HTML estático. Não adiciona JavaScript, chamadas de rede, recursos externos, autenticação, hospedagem ou mecanismo de privacidade. O painel continua local e somente leitura, nas capacidades já implementadas; não inferir indexação efetiva nem prometer comportamento de rastreadores fora do escopo da diretiva.
+
+### Governança e atualização documental
+- Esta atualização está registrada como [~] na tarefa TASK-20261212-016 de `CENTRAL/QUEUE.md`, enquanto a PR documental aguarda revisão e CI no head exato.
+- Toda alteração permanece em branch + PR; sem push direto em `main`. Não integrar sem revisão e `AUTHORIZE_MERGE` específico para PR/head/base/método, sob delegação limitada D-019.
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Grok permanece fora da operação atual.
