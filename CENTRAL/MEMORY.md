@@ -1,18 +1,8 @@
-<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013. -->
+<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013. -->
 
 
 
 <!-- D-019 attribution guard: entries appended after this marker must use canonical merge attribution -->
-## M-20261211-014 — TASK-20261211-014: atualização operacional sem Grok
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-014 / atualizar Command Center e refletir papéis, painel e D-019
-- Objetivo: documentar Grok apenas como histórico; registrar painel `muso central` texto/JSON/HTML e trava de atribuição D-019
-- Decisão: atualização exclusivamente documental em `CENTRAL/COMMAND_CENTER.md`; tarefa oficial fechada após integração e CI pós-merge
-- Status: concluído; PR #41 integrada por squash após revisão Muse `NO_BLOCKERS` e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago
-- Evidências: PR #41; head `96d7e83f168977c4f09b3db0e0351c5caa926db5`; base `1feb48755caefca80f71b16473c00c38b21e0145`; diff 2 arquivos, +18/-5; Tests #263 / run 48855545238 success no head exato, 155 testes; merge SHA `2fb9eb0c85eb87ddc31baf3f0cd20deb92d3a5e2`; Tests #264 / run 48855738729 push/success pós-merge, 155 testes
-- Bloqueios: nenhum no escopo concluído
-- Próximo passo: manter Grok apenas como histórico e preservar o gate D-019; qualquer alteração futura segue PR e autorização específica. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
-
 ## M-20261211-015 — saída HTML do Command Center para arquivo
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-20261211-015 / gravar HTML opcionalmente em arquivo
@@ -490,3 +480,13 @@
 - Evidências: head e3a016a44cea2d7d8693f30f6cabddc2c7e14f34; base 29d99be66a69252936c33d85f522ddbcb756c9b5; diff 4 arquivos (+39/-1); Tests #660/run 48930442581 pull_request/success (212 testes); merge b39c3525dc1f4a7e03f69f03a1d8b55272b83db8; Tests #661/run 48930546197 push/success no merge SHA (212 testes).
 - Bloqueios: nenhum na implementação; fechamento documental aguarda CI, revisão e autorização específica.
 - Próximo passo: revisar PR #164; não integrar sem novo AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok; nunca push direto em main.
+
+## M-20261212-076 — Fechamento TASK-20261212-034
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-034 / atualização documental do Command Center sobre apple-mobile-web-app-status-bar-style e estado das PRs #162–#165.
+- Objetivo: registrar a meta Apple, corrigir referências obsoletas e fechar o ciclo com evidências de merge e CI.
+- Decisão: PR #165 integrada por squash após revalidação imediata de head/base/CI/mergeability com expected_head_sha; registro documental separado aberto para fechamento.
+- Status: PR #165 integrada; TASK-20261212-034 [x]; PR documental de fechamento aberta e aguardando CI/revisão/autorização próprias.
+- Evidências: PR #165 head 20ba9aa9647cdacec0ecef2be9c5619a284025e1, base b4ea88c2451a489295bf97adf10b50a31d27d4c0, diff 2 arquivos (+20/-2), Tests #664 run 48931016386 pull_request/success (212 testes); merge SHA acb0368bb1bacab14f3ad165abd84d18856e5c80, main confirmada no mesmo SHA, Tests #665 run 48931116037 push/success (212 testes).
+- Bloqueios: nenhum na atualização integrada; fechamento documental exige novo AUTHORIZE_MERGE específico.
+- Próximo passo: revisar a PR documental de fechamento; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
