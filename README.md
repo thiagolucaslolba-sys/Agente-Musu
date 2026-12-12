@@ -464,7 +464,7 @@ ausência de scripts ou referências HTTP(S).
 O desenho do worker autônomo está em [CENTRAL/WORKER_DESIGN.md](CENTRAL/WORKER_DESIGN.md).
 A Fase 0 entrega somente arquitetura, contrato e testes offline: não cria workflow
 de worker ativo, não usa secrets, não chama provedores e não executa código gerado.
-A frequência escolhida para uma futura Fase 1 é a cada duas horas entre 08:00 e
+A frequência escolhida para uma futura Fase 1 é a cada 30 minutos entre 08:00 e
 20:00 em `America/Sao_Paulo`, com cron UTC
-`0 11,13,15,17,19,21,23 * * *` e despacho manual `workflow_dispatch`.
+`*/30 11-23 * * *` e despacho manual `workflow_dispatch`.
 Essa expressão está documentada, mas ainda não está configurada em workflow.
