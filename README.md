@@ -182,7 +182,7 @@ Repositório: https://github.com/thiagolucaslolba-sys/Agente-Musu
 
 ### Painel HTML responsivo
 
-A saída `muso central --html` inclui `meta viewport` e CSS inline responsivo para telas estreitas (até 600 px), com dimensionamento previsível, conteúdo quebrável, grade sem largura mínima implícita, prevenção de rolagem horizontal e espaçamento/tipografia legíveis em dispositivos móveis. O tema claro/escuro e as cores semânticas de saúde e orçamento permanecem preservados. Não há JavaScript nem recursos externos; a verificação correspondente roda offline.
+A saída `muso central --html` inclui `meta viewport` e CSS inline responsivo para telas estreitas (até 600 px), com dimensionamento previsível, conteúdo quebrável, grade sem largura mínima implícita, prevenção de rolagem horizontal e espaçamento/tipografia legíveis em dispositivos móveis. O tema claro/escuro é declarado também por `<meta name="color-scheme" content="light dark">`, permitindo ao navegador e aos controles nativos reconhecerem os dois esquemas; as cores semânticas de saúde e orçamento permanecem preservadas. A declaração fica no HTML gerado, sem JavaScript ou recursos externos; a verificação correspondente roda offline.
 
 
 
