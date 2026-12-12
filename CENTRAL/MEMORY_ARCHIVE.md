@@ -334,3 +334,15 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Evidências: PR #31; head `2b00194cc53f239789dd5415c645a586613e79f7`; base `f234a4cdf7a98876571ec7d88db06035e32a56bf`; diff 4 arquivos, +41/-21; Tests #223 run 48842836993 success no head; squash merge `d217b2ae5319f7cc4bd5b8694c81f7f97fb1d6f9`; Tests #224 run 48843050917 push/success pós-merge; fechamento documental em PR separada
 - Bloqueios: nenhum no escopo concluído; billing/custo efetivo das chamadas de provedores citadas no estado operacional não foi auditado, portanto custo zero não está comprovado
 - Próximo passo: manter o estado operacional atualizado em futuras tarefas independentes; não ampliar escopo, permissões ou chamadas reais sem autorização específica
+
+## Registro integral arquivado — M-20261212-061
+
+## M-20261212-061 — TASK-20261212-019
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-019 / CSP restritiva no HTML local do painel.
+- Objetivo: registrar implementação, integração autorizada e CI SHA-bound, mantendo o painel estático e sem rede.
+- Decisão: meta CSP única: default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; teste offline e README; PR #135 squash com expected_head_sha após NO_BLOCKERS e autorização explícita.
+- Status: PR #135 integrada; TASK-019 [x]; fechamento documental separado em PR #136, sem autorização de merge.
+- Evidências: head f2adf03ab14f2a3ceed40fceee4e8d7b14e3536e; base 15a65af6cb3b0923f56d34869076fccc21bfe6d3; diff 4 arquivos (+36/-2); Tests #587/run 48920077397 pull_request/success (206); merge/main d87bd9ee0a4d63288f83a7e9a9d7736edc26d723; Tests #588/run 48920241321 push/success no merge SHA (206).
+- Bloqueios: nenhum conhecido na implementação; fechamento documental não pode ser integrado sem nova autorização específica.
+- Próximo passo: revisar PR #136; não integrar sem AUTHORIZE_MERGE para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok; sem push direto em main.
