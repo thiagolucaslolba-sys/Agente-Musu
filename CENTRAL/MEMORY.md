@@ -1,28 +1,10 @@
 > Legenda de atribuição histórica: “AM-Muse/D-019/Thiago” significa “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
 
-<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021 e M-20261211-022 e M-20261211-023, M-20261211-024 e M-20261211-025 e M-20261212-086, M-20261211-026, M-20261211-027, M-20261211-028 e M-20261211-029., M-20261211-030, M-20261211-031, M-20261211-032 e M-20261211-033, M-20261212-091, M-20261212-088, M-20261212-089 e M-20261212-093, M-20261212-098 e M-20261212-099, M-20261212-100, M-20261212-101, M-20261212-103, M-20261212-097, M-20261212-102, M-20261211-037 a M-20261211-040, M-20261212-108, M-20261211-041, M-20261212-042 e M-20261212-044 e M-20261212-072 -->
+<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021 e M-20261211-022 e M-20261211-023, M-20261211-024 e M-20261211-025 e M-20261212-086, M-20261211-026, M-20261211-027, M-20261211-028 e M-20261211-029., M-20261211-030, M-20261211-031, M-20261211-032 e M-20261211-033, M-20261212-091, M-20261212-088, M-20261212-089 e M-20261212-093, M-20261212-098 e M-20261212-099, M-20261212-100, M-20261212-101, M-20261212-103, M-20261212-097, M-20261212-102, M-20261211-037 a M-20261211-040, M-20261212-108, M-20261211-041, M-20261212-042 e M-20261212-044 e M-20261212-072 ; M-20261212-073 e M-20261212-074 movidos para CENTRAL/MEMORY_ARCHIVE.md -->
 
 <!-- D-019 attribution guard: entries appended after this marker must use canonical merge attribution -->
 
-## M-20261212-073 — Fechamento TASK-20261212-031
-- Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-031 / meta apple-mobile-web-app-capable no HTML local.
-- Objetivo: registrar integração da PR #159 e CI pós-merge.
-- Decisão: squash com expected_head_sha após revalidação imediata; meta única, teste offline e README; sem JS/rede.
-- Status: PR #159 integrada; TASK-031 [x]; fechamento documental em PR #160, aguardando revisão e autorização próprias.
-- Evidências: head e51ed9a3cdda40b6eb35f389bcfa9f55c41d832e; base 24f6ac9ba1cfcdb03987b8436d5b36d88a057f9f; merge d296d8313e0aa76b8cc3a3db350081096e690540; run 48928795470 (PR, 211 testes) e run 48928917799 (push, 211 testes).
-- Bloqueios: nenhum na implementação; fechamento documental #160 não integrado.
-- Próximo passo: revisar PR #160; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AM-Muse/D-019/Thiago”; sem Grok/push direto em main.
 
-## M-20261212-074 — TASK-032
-- Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-032 / fechamento da atualização do Command Center.
-- Objetivo: registrar a integração da PR #161 e suas evidências.
-- Decisão: PR #161 squash; M-065 preservada integralmente em MEMORY_ARCHIVE.md.
-- Status: PR #161 integrada; TASK-032 [x]; PR #162 documental pendente. Atribuição: Muse/D-019/Thiago.
-- Evidências: head 0a99d1115900760f67587ca76cf02eaf278518b3; base d2628e9fe9ca3025c5f691a904ad81ae3689aa13; diff 2 arquivos (+19/-2); Tests #654/run 48929365089 pull_request/success no head (211); merge c433f485398d423dd86e885ac74c7a2db62e281d; Tests #655/run 48929526961 push/success no merge SHA (211).
-- Bloqueios: PR #162 aguarda CI, revisão e autorização próprias.
-- Próximo passo: revisar #162; sem novo AUTHORIZE_MERGE específico, sem Grok e sem push direto em main.
 
 ## M-20261212-075 — Fechamento TASK-20261212-033
 - Data (UTC): 2026-12-12
@@ -374,3 +356,13 @@
 - Evidências: base b64d197b4d8ef9d2775b008e3fa31084105af577; diff 3 arquivos (+30/-2); Tests #950 run 48973580991 pull_request/success no head (252 testes); Tests #951 run 48973896950 push/success no merge SHA (252 testes).
 - Bloqueios: nenhum na correção integrada; não alteradas permissões de Actions, segredos, PAT, provedores ou execução do worker.
 - Próximo passo: revisão independente da PR documental e novo AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago antes de qualquer merge. Executor ChatGPT; sem Grok; PR-only.
+
+## M-20261212-129 — Primeiro disparo manual bem-sucedido do worker
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-088 / primeiro workflow_dispatch manual do worker; encerramento da PR sintética #274 sem merge.
+- Objetivo: registrar o primeiro disparo bem-sucedido e a prova sintética encerrada sem integração.
+- Decisão: manter worker em modo manual; fechar #274 com merged=false e abrir PR documental separada.
+- Status: run 48975938322 success; PR #274 closed/unmerged; fechamento documental pendente em PR própria.
+- Evidências: workflow run 48975938322 workflow_dispatch/success na main 6f9cf97524d16f12667ed75747394014eb139d1d; PR #274 head fa59ebebd8ca2cecc43bf1d6b67467a5dafd8f08/base 6f9cf97524d16f12667ed75747394014eb139d1d; Tests #954 run 48975952016 success no head exato, 252 testes.
+- Bloqueios: nenhum para o disparo manual sintético; sem tarefa real reivindicada, segredos, chamadas a provedores, execução de código gerado, merge automático ou schedule.
+- Próximo passo: revisão independente Muse da PR documental; qualquer integração exige NO_BLOCKERS e AUTHORIZE_MERGE específico sob D-019 de Thiago. Sem ativar schedule.
