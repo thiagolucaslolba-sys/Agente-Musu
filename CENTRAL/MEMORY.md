@@ -452,8 +452,15 @@
 - Bloqueios: nenhum conhecido na integração da PR #121; CI pós-merge #545 concluído com sucesso no merge SHA exato (203 testes).
 - Próximo passo: revisar a PR documental; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em `main`.
 
-## M-20261212-051 — Registro arquivado
-- Registro completo preservado em `CENTRAL/MEMORY_ARCHIVE.md`; ID histórico mantido para consulta.
+## M-20261212-051 — Fechamento TASK-20261212-009 (resumo ativo)
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-009 / metas `theme-color` claro/escuro no HTML autocontido do painel.
+- Objetivo: preservar o índice cronológico ativo e apontar para o registro histórico integral arquivado.
+- Decisão: manter este resumo de oito campos no índice ativo; o registro completo permanece em `CENTRAL/MEMORY_ARCHIVE.md`.
+- Status: PR #115 integrada; tarefa [x]. Registro integral arquivado para respeitar o limite de tamanho da memória ativa.
+- Evidências: PR #115 head `dee04f2dbda8c5d6f930cffc870b29dd76015edf`; Tests #521 run `48911174473` success; merge `4f452092dc4e825cd1621fb61321b4a656f8706c`; Tests #522 run `48911334057` success.
+- Bloqueios: nenhum conhecido.
+- Próximo passo: consultar o registro integral em `CENTRAL/MEMORY_ARCHIVE.md`; atribuição conforme D-019.
 
 ## M-20261212-055 — Fechamento TASK-20261212-013
 - Data (UTC): 2026-12-12
