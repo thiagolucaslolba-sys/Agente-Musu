@@ -2507,14 +2507,14 @@ def test_central_html_includes_single_pt_br_language_meta_inline_without_scripts
 
 
 
-def test_central_html_includes_single_contributor_meta_inline_without_scripts_or_network(
+def test_central_html_includes_single_sponsor_meta_inline_without_scripts_or_network(
     tmp_path, monkeypatch
 ):
     from muso.central import render_central_html
 
     _write_central(
         tmp_path,
-        "- [ ] [TASK-20261212-071] — Meta contributor do painel local\n",
+        "- [ ] [TASK-20261212-073] — Meta sponsor do painel local\n",
         "## M-20261212-001 — Memória\n- Status: ativo\n",
     )
     monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
@@ -2523,8 +2523,8 @@ def test_central_html_includes_single_contributor_meta_inline_without_scripts_or
 
     output = render_central_html(tmp_path)
 
-    expected = '<meta name="contributor" content="Agente Muso">'
-    assert output.count('<meta name="contributor"') == 1
+    expected = '<meta name="sponsor" content="Agente Muso">'
+    assert output.count('<meta name="sponsor"') == 1
     assert output.count(expected) == 1
     head_start = output.index("<head>")
     head_end = output.index("</head>")
