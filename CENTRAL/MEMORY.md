@@ -490,10 +490,10 @@
 
 ## M-20261212-071 — Fechamento TASK-20261212-029
 - Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-029 / meta mobile-web-app-capable no HTML local.
-- Objetivo: registrar integração autorizada da PR #155 e CI pós-merge vinculado ao SHA.
-- Decisão: squash com `expected_head_sha`; meta única `mobile-web-app-capable=yes`, teste offline e README; HTML permanece sem JavaScript/rede.
-- Status: PR #155 integrada; TASK-029 [x]. Esta PR separada fecha documentalmente QUEUE, MEMORY e LOG; aguarda CI e nova autorização específica antes de merge.
-- Evidências: PR #155 head `126383465a0a658e69945e645c8fd01a1ceffb68`; base `a74775a430686b88514b4997dd08a3013b2f2bec`; diff 4 arquivos (+29/-1); Tests #638/run `48927354055` pull_request/success (210 testes); merge SHA `fdd2bcd125f77ae7eb0b660e2ab9e5670fed26eb`; Tests #639/run `48927543663` push/success no merge SHA exato (210 testes).
-- Bloqueios: nenhum na implementação; PR documental depende de CI e autorização própria de Thiago.
-- Próximo passo: revisar a PR documental; não integrar sem `AUTHORIZE_MERGE` específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok; nunca push direto em `main`.
+- Ciclo/Tarefa: TASK-029 / meta mobile-web-app-capable no HTML local.
+- Objetivo: registrar PR #155 integrada e CI pós-merge.
+- Decisão: squash com expected_head_sha; meta única, teste offline, README; sem JS/rede.
+- Status: PR #155 integrada; TASK-029 [x]; PR documental separada aguarda CI e autorização própria.
+- Evidências: head 126383465a0a658e69945e645c8fd01a1ceffb68; base a74775a430686b88514b4997dd08a3013b2f2bec; merge fdd2bcd125f77ae7eb0b660e2ab9e5670fed26eb; run 48927354055 (PR, 210 testes) e run 48927543663 (push, 210 testes).
+- Bloqueios: nenhum na implementação; fechamento documental aguarda CI/autorização.
+- Próximo passo: revisar PR documental; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok/push direto em main.
