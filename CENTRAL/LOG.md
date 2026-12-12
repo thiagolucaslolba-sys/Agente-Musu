@@ -1107,3 +1107,13 @@
 - Correção de estado: PRs #175/#176 e #177 estão fechadas e integradas; TASK-20261212-039 e TASK-20261212-040 estão concluídas. As referências anteriores que indicavam #175/#176 pendentes são snapshots históricos superados.
 - PR documental separada #178 aberta para fechamento do ciclo; não integrar sem novo AUTHORIZE_MERGE específico para PR/head/base/método.
 - Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+
+## TASK-20261212-041 — integração MobileOptimized e fechamento documental
+- PR #179 revalidada imediatamente antes do merge: aberta, merged=false, head 65c6bb877865f35011ed627797d3dba1b81e456c, base 2033ded9ebbf844dfa4f137c05b4d2adb4eaaa4d, mergeability true; Tests #700 / run 48934626264 pull_request/completed/success no head exato (216 testes).
+- AUTHORIZE_MERGE específico recebido para PR #179, head/base acima, método squash, sob delegação limitada D-019 de Thiago.
+- Merge squash executado com expected_head_sha 65c6bb877865f35011ed627797d3dba1b81e456c; GitHub confirmou merged=true, merge SHA 327616452adc593162345e31cc165194b52baaad; main confirmada exatamente no mesmo SHA.
+- CI pós-merge Tests #701 / run 48934756852, evento push/completed/success no merge SHA exato (216 testes).
+- TASK-20261212-041 marcada [x] na QUEUE. Registro M-20261212-083 adicionado à MEMORY.md com oito campos, cada campo em uma linha.
+- Para manter MEMORY.md abaixo de 51200 bytes e preservar histórico, o registro M-20261211-021 foi movido integralmente para CENTRAL/MEMORY_ARCHIVE.md; referência histórica atualizada no início de MEMORY.
+- PR documental separada aberta para fechamento do ciclo; não integrar sem novo AUTHORIZE_MERGE específico para PR/head/base/método.
+- Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
