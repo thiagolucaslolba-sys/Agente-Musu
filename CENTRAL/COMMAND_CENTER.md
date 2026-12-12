@@ -404,3 +404,18 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - Esta atualização está registrada como [~] na tarefa TASK-20261212-016 de `CENTRAL/QUEUE.md`, enquanto a PR documental aguarda revisão e CI no head exato.
 - Toda alteração permanece em branch + PR; sem push direto em `main`. Não integrar sem revisão e `AUTHORIZE_MERGE` específico para PR/head/base/método, sob delegação limitada D-019.
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Grok permanece fora da operação atual.
+
+## Atualização operacional — 12/12/2026 (main 9e57c5177ede; estado após Tests #579)
+
+### Command Center — meta referrer e estado integrado
+- O HTML local e autocontido produzido por `muso central --html` inclui no `<head>` a meta tag estática `<meta name="referrer" content="no-referrer">`. Ela instrui navegadores compatíveis a não enviar o cabeçalho Referer nas requisições originadas pelo documento. É uma política de referência; não é autenticação, controle de acesso, ocultação do conteúdo local ou garantia geral de privacidade.
+- A meta é emitida inline no HTML. A implementação não adiciona JavaScript, chamadas de rede ou recursos externos; o teste correspondente é offline e verifica presença, unicidade, valor/posição e ausência dessas dependências.
+- A implementação funcional foi integrada pela PR #131, com merge SHA `1d37e4ae60b5d14207a03b1d0982adee87f84166`; Tests #575 / run `48918173552` passou no evento `push`, no merge SHA exato (205 testes).
+- O fechamento documental da TASK-20261212-017 foi integrado pela PR #132 por squash. PR #132: head `31e3059a015d48943a09ea1ede9553b090d63cc5`, base `1d37e4ae60b5d14207a03b1d0982adee87f84166`; merge SHA `9e57c5177ede532db6a8b731cfa7ecfefe61bc25`. GitHub confirmou `merged=true`; `main` foi verificada no mesmo merge SHA. Tests #578 / run `48918368823` passou no head exato e Tests #579 / run `48918755110` passou no evento `push`, no merge SHA exato (205 testes).
+- Correção de estado: qualquer indicação anterior de que a PR #132 ainda estava aberta, aguardava autorização ou constituía um fechamento documental separado pendente está superada. A PR #132 está integrada e concluiu o fechamento documental da TASK-20261212-017; não há PR #132 pendente.
+- O painel continua local e somente leitura nas saídas texto, JSON e HTML. Esta atualização registra apenas o comportamento integrado; não promete hospedagem, autenticação, sincronização remota, execução contínua, comunicação instantânea ou funcionalidades além das implementadas.
+
+### Governança e próxima atualização
+- A atualização do estado atual está registrada como [~] na fila oficial enquanto esta PR aguarda CI e revisão de Thiago.
+- Toda alteração permanece em branch + PR; sem push direto em `main`. Não integrar esta PR sem revisão de Thiago e `AUTHORIZE_MERGE` específico para PR/head/base/método, sob delegação limitada D-019.
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Grok permanece fora da operação atual.
