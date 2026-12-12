@@ -484,3 +484,13 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Evidências: PR #49, head `0197c268fa4da9e7117531df4b340a8f636c7107`, base `4afee95a07c60cba7f8f726661c25763888059dd`, 5 arquivos (+92/-6); Tests #294/run 48868165046 success no head (165); merge `f12d072c9b5cbf34ad52209b6405b4b5e62f886e`; Tests #295/run 48868438630 push/success pós-merge (165).
 - Bloqueios: nenhum no escopo.
 - Próximo passo: preservar limiar e códigos; mudanças futuras exigem tarefa/PR separada e gate D-019.
+
+## M-20261211-019 — TASK-20261211-019: saúde no painel HTML
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-019 / exibir saúde no topo de `muso central --html`.
+- Objetivo: mostrar `healthy`, `warning` ou `unhealthy`, motivos e avisos, reutilizando `central_health()` de `--check`.
+- Decisão: seção antes da fila; motivos/avisos escapados; painel estático, autocontido, somente leitura, sem JS/rede/externos; texto/JSON preservados. Testes offline cobrem saudável, warning 80%, fila bloqueada/unhealthy e escape HTML.
+- Status: concluído; PR #51 squash após Muse `NO_BLOCKERS` e autorização de Thiago; atribuição D-019 canônica.
+- Evidências: PR #51, head `3c4592133f0e5f232fc82bbbcbca1b4ea6a0a719`, base `b2b5ef5f8b1dfe53e35914576acad2cb93f09753`, 4 arquivos (+104/-2); Tests #303/run 48869791709 success no head (169); merge `5079f1e0d6e3265842ee78987773b4b43165e59a`; Tests #304/run 48870056311 push/success pós-merge (169).
+- Bloqueios: nenhum no escopo.
+- Próximo passo: preservar painel estático e lógica compartilhada; mudanças futuras exigem tarefa/PR separada e gate D-019.
