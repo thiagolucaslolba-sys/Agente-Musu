@@ -607,3 +607,12 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Bloqueios: nenhum.
 - Próximo passo: novas ordens de Thiago.
 
+## M-20261211-030 — Painel HTML responsivo
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-030 / responsividade móvel do painel HTML.
+- Objetivo: Melhorar telas estreitas sem alterar texto/JSON, temas ou cores.
+- Decisão: viewport; CSS inline/media até 600 px; box sizing, minmax(0,1fr), min-width:0, overflow-x:clip, quebra de conteúdo; tipografia/espaçamento/barras ajustados; temas, saúde, orçamento e ARIA preservados; sem JS/externos; README.
+- Status: PR #73 squash após NO_BLOCKERS e autorização D-019 de Thiago.
+- Evidências: head e595b337bebcd0be90e17e37f9b46d77ae2ce5c0/base 72a93e08855c21ac3067842e7788992c019d0852; 4 arquivos (+49/-5); #379/run 48886225195 success (194); merge 0d3cc5b050e3f040f3bd6f424c4a4be61a5daca0; pós #380/run 48886489572 push/success (194); PR #74 documental squash, merge b1633e8c29c8207050be63178674106dc754906f, pós #382/run 48887117487 push/success (194).
+- Bloqueios: nenhum no escopo.
+- Próximo passo: novas ordens; PR #74 integrada, sem pendência de autorização.

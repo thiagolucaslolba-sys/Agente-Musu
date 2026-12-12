@@ -1177,3 +1177,10 @@
 - Para manter MEMORY.md abaixo de 51200 bytes e preservar integralmente o histórico, M-20261211-028 e M-20261211-029 foram movidos intactos para CENTRAL/MEMORY_ARCHIVE.md e adicionados ao índice da MEMORY.
 - Fechamento documental aberto em PR separada; aguarda CI verde no head exato e novo AUTHORIZE_MERGE específico, sem integração nesta etapa.
 - Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+
+## Fechamento TASK-20261212-048
+- PR #193 revalidada: aberta, mergeable=true, head 3954374890920e785c1cbf365b087767de0f3b4b, base 0260d214c0d657d28d920ee166c2322b7d03282f; autorização específica D-019 recebida.
+- Squash com expected_head_sha 3954374890920e785c1cbf365b087767de0f3b4b; merged=true; merge SHA 5e8cd8727bdd9e2415f8601a9b1200169c230677; main confirmada no mesmo SHA.
+- Tests #729 / run 48938701276 push/completed/success no merge SHA exato (219 testes).
+- TASK-20261212-048 [x]; M-20261212-090 com oito campos/linhas. M-20261211-030 arquivado integralmente e indexado; MEMORY abaixo de 51200 bytes.
+- PR documental separada aberta; não integrar sem novo AUTHORIZE_MERGE específico. Atribuição D-019: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto.
