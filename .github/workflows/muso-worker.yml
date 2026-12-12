@@ -114,8 +114,30 @@ jobs:
             echo "Synthetic proof only: no provider keys, provider calls, generated-code execution, direct main push, or automatic merge."
             echo "Observation mode: manual dispatch only. Scheduling requires a successful first manual run and Thiago's separate, specific authorization."
           } >> "$BODY_FILE"
-          gh pr create \
+          if ! PR_OUTPUT="$(gh pr create \
             --base main \
             --head "$BRANCH" \
             --title "chore: synthetic worker dry run $TASK_ID" \
-            --body-file "$BODY_FILE"
+            --body-file "$BODY_FILE" 2>&1)"; then
+            if grep -Fq "GitHub Actions is not permitted to create or approve pull requests" <<< "$PR_OUTPUT"; then
+              PR_URL="https://github.com/$GITHUB_REPOSITORY/compare/main...$BRANCH?expand=1"
+              echo "::warning::GitHub Actions is not permitted to create pull requests in this repository."
+              echo "The synthetic branch was published and exact-head CI passed, but no PR was created."
+              echo "Open the PR manually: $PR_URL"
+              {
+                echo "### Pull request creation"
+                echo "- Status: manual action required (repository setting blocks GITHUB_TOKEN PR creation)"
+                echo "- Compare URL: $PR_URL"
+              } >> "$GITHUB_STEP_SUMMARY"
+            else
+              printf '%s\\n' "$PR_OUTPUT" >&2
+              exit 1
+            fi
+          else
+            echo "$PR_OUTPUT"
+            {
+              echo "### Pull request creation"
+              echo "- Status: created"
+              echo "- URL: $PR_OUTPUT"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
