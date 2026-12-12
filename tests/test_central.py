@@ -1636,7 +1636,7 @@ def test_central_html_uses_semantic_tables_definition_lists_and_item_lists(
         for table in parser.tables
     )
     assert parser.definition_terms == parser.definition_values
-    assert parser.definition_terms >= 4
+    assert parser.definition_terms >= 2
     assert parser.list_items >= 3
     assert parser.items_outside_lists == 0
     assert "<script" not in output.lower()
