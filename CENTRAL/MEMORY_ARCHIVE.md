@@ -97,3 +97,32 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #99 head `284d70fce72e027b52ea9c8af5897f0b5069be50`, base `5f9bb7d370c1f3601df63963cde0c55e3f49c081`, 4 arquivos (+164/-67); Tests #468 run 48903656225, pull_request/completed/success no head exato; squash com `expected_head_sha` exato e GitHub `merged=true`; merge SHA `db84f9bdbcd923208dd0184607123d8e3755b9ca`; Tests #469 run 48903890611, push/completed/success no merge SHA exato (200 testes).
 - Bloqueios: Nenhum na integração técnica. A PR documental aguarda revisão e autorização própria.
 - Próximo passo: Revisar a PR documental de fechamento; não integrar sem novo AUTHORIZE_MERGE específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em main.
+
+## M-20261210-003 — TASK-20261210-002: desenho documental de isolamento de sandbox
+- Data (UTC): 2026-12-10
+- Ciclo/Tarefa: TASK-20261210-002 / projetar isolamento para testes de código gerado
+- Objetivo: especificar controles mínimos para avaliação futura de código gerado sem habilitar execução nesta etapa
+- Decisão: integrar somente a proposta documental em CENTRAL/SANDBOX_DESIGN.md; exigir worker descartável, sem segredos, sem rede por padrão, privilégios mínimos, limites de recursos, descarte e revisão independente antes de qualquer implementação
+- Status: concluído como desenho documental; nenhum executor, worker, contêiner ou sandbox foi implementado e código gerado continua inerte
+- Evidências: PR #12; head 6bdfc38a4f72bc72b90bdbecb74b7f6bf9845603; Tests #129 run 48658405197 success no head; merge commit 39c9ab5528804e8dbc0008db1f83a6c3cd8684f2; Tests #130 run 48668805739 success pós-merge; revisão independente do Muse PONTE-MUSE-20261210-002 sem bloqueadores; CENTRAL/SANDBOX_DESIGN.md
+- Bloqueios: não há prova de conceito nem ambiente de execução; host, mecanismo de isolamento, runtime, limites e evidências exigem decisão e validação separadas
+- Próximo passo: manter execução desabilitada; qualquer implementação requer proposta, revisão de ameaças, ambiente compatível e autorização específica de Thiago
+
+## M-20261210-004 — TASK-20261210-003: avaliação Grok Build / Cursor
+- Data (UTC): 2026-12-10
+- Ciclo/Tarefa: TASK-20261210-003 / avaliação de integração GitHub e Cloud Agents.
+- Objetivo: Verificar custo, permissões, dados e aderência ao padrão R$ 0,00.
+- Decisão: Não conectar contas nem instalar o app; Cloud Agents são usage-billed e exigem limite de gasto/admin; app GitHub pede permissões amplas.
+- Status: Avaliação documental concluída; integração não habilitada.
+- Evidências: Gmail 1a260412b694f86e; Issue #7 comment 7603569855; Tests #135 run 48669540250 (registro corrigido depois); fontes e detalhes em LOG.
+- Bloqueios: Sem modo read-only isolado documentado; sem decisão administrativa para conceder acesso.
+- Próximo passo: Manter desconectado; reavaliar somente com decisão específica.
+## M-20261210-005 — TASK-20261210-005: evidência Groq do site Eloísa
+- Data (UTC): 2026-12-10
+- Ciclo/Tarefa: TASK-20261210-005 / verificar configuração e resposta da integração Groq do site Eloísa
+- Objetivo: comparar o modelo do site com o Muso e obter evidência real sem expor segredos ou histórico de visitante
+- Decisão: modelo confirmado como `openai/gpt-oss-20b`, igual ao padrão do Muso; não alterar `GROQ_MODEL`
+- Status: documentação em validação na PR #15, reconstruída sobre a main ea2c2c1; revisão independente e CI do novo head serão confirmados antes de qualquer merge
+- Evidências: `app/src/routes/api/chat.ts` define o modelo; `app/src/lib/bindings.server.ts` declara `GROQ_API_KEY`; secret name configurado; produção `deployed`; GET /api/chat HTTP 200 (`configured=true`); POST sintético com `consent=false` HTTP 200, resposta `CONEXAO_GROQ_OK`; PR #15; head inicial `72a1054de67e0dcdfe5515600e0631ed919d8d87`; head sincronizado anterior `b594345755b4df3bde083f41f5429b1fea615257`; Tests #162 / run 48682351251 passou somente nesse head anterior
+- Bloqueios: não há acesso ao ambiente Termux nem à chave local do Muso; a chave/projeto do site não foi comparada por valor e não se presume que sejam iguais; billing/cota não foi consultado
+- Próximo passo: revisar o diff do novo head e seu CI; depois, teste local sintético do CLI do Muso com a chave já configurada, sem compartilhá-la

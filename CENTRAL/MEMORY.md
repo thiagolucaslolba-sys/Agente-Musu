@@ -1,32 +1,3 @@
-## M-20261210-003 — TASK-20261210-002: desenho documental de isolamento de sandbox
-- Data (UTC): 2026-12-10
-- Ciclo/Tarefa: TASK-20261210-002 / projetar isolamento para testes de código gerado
-- Objetivo: especificar controles mínimos para avaliação futura de código gerado sem habilitar execução nesta etapa
-- Decisão: integrar somente a proposta documental em CENTRAL/SANDBOX_DESIGN.md; exigir worker descartável, sem segredos, sem rede por padrão, privilégios mínimos, limites de recursos, descarte e revisão independente antes de qualquer implementação
-- Status: concluído como desenho documental; nenhum executor, worker, contêiner ou sandbox foi implementado e código gerado continua inerte
-- Evidências: PR #12; head 6bdfc38a4f72bc72b90bdbecb74b7f6bf9845603; Tests #129 run 48658405197 success no head; merge commit 39c9ab5528804e8dbc0008db1f83a6c3cd8684f2; Tests #130 run 48668805739 success pós-merge; revisão independente do Muse PONTE-MUSE-20261210-002 sem bloqueadores; CENTRAL/SANDBOX_DESIGN.md
-- Bloqueios: não há prova de conceito nem ambiente de execução; host, mecanismo de isolamento, runtime, limites e evidências exigem decisão e validação separadas
-- Próximo passo: manter execução desabilitada; qualquer implementação requer proposta, revisão de ameaças, ambiente compatível e autorização específica de Thiago
-
-## M-20261210-004 — TASK-20261210-003: avaliação Grok Build / Cursor
-- Data (UTC): 2026-12-10
-- Ciclo/Tarefa: TASK-20261210-003 / avaliação de integração GitHub e Cloud Agents.
-- Objetivo: Verificar custo, permissões, dados e aderência ao padrão R$ 0,00.
-- Decisão: Não conectar contas nem instalar o app; Cloud Agents são usage-billed e exigem limite de gasto/admin; app GitHub pede permissões amplas.
-- Status: Avaliação documental concluída; integração não habilitada.
-- Evidências: Gmail 1a260412b694f86e; Issue #7 comment 7603569855; Tests #135 run 48669540250 (registro corrigido depois); fontes e detalhes em LOG.
-- Bloqueios: Sem modo read-only isolado documentado; sem decisão administrativa para conceder acesso.
-- Próximo passo: Manter desconectado; reavaliar somente com decisão específica.
-## M-20261210-005 — TASK-20261210-005: evidência Groq do site Eloísa
-- Data (UTC): 2026-12-10
-- Ciclo/Tarefa: TASK-20261210-005 / verificar configuração e resposta da integração Groq do site Eloísa
-- Objetivo: comparar o modelo do site com o Muso e obter evidência real sem expor segredos ou histórico de visitante
-- Decisão: modelo confirmado como `openai/gpt-oss-20b`, igual ao padrão do Muso; não alterar `GROQ_MODEL`
-- Status: documentação em validação na PR #15, reconstruída sobre a main ea2c2c1; revisão independente e CI do novo head serão confirmados antes de qualquer merge
-- Evidências: `app/src/routes/api/chat.ts` define o modelo; `app/src/lib/bindings.server.ts` declara `GROQ_API_KEY`; secret name configurado; produção `deployed`; GET /api/chat HTTP 200 (`configured=true`); POST sintético com `consent=false` HTTP 200, resposta `CONEXAO_GROQ_OK`; PR #15; head inicial `72a1054de67e0dcdfe5515600e0631ed919d8d87`; head sincronizado anterior `b594345755b4df3bde083f41f5429b1fea615257`; Tests #162 / run 48682351251 passou somente nesse head anterior
-- Bloqueios: não há acesso ao ambiente Termux nem à chave local do Muso; a chave/projeto do site não foi comparada por valor e não se presume que sejam iguais; billing/cota não foi consultado
-- Próximo passo: revisar o diff do novo head e seu CI; depois, teste local sintético do CLI do Muso com a chave já configurada, sem compartilhá-la
-
 ## M-20261211-001 — TASK-20261210-006: relatórios persistidos de colaboração
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-20261210-006 / persistir relatórios locais de análise e revisão multiagente
@@ -476,3 +447,14 @@
 - Evidências: PR #103 head `2828c0962077f530a64825d3fe6b9f473d0068a7`, base `2d97100789a0c6dce500f7bbab08237137fd710e`, 4 arquivos (+63/-8); Tests #484 run 48906328501, pull_request/completed/success no head exato (201 testes); squash com `expected_head_sha` exato e GitHub `merged=true`; merge SHA `b6314cea29633e05fd4dc74bc62962c938b9f3b2`; Tests #485 run 48906478309, evento push, completed/success no merge SHA exato; job `tests` e etapa `Run tests` success.
 - Bloqueios: Nenhum na integração técnica. A PR documental aguarda revisão e autorização própria.
 - Próximo passo: Revisar a PR documental; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em main.
+
+
+## M-20261212-046 — Fechamento TASK-20261212-004
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-004 / atualização documental do Command Center sobre contraste e estado atual.
+- Objetivo: Registrar os critérios de contraste já integrados e o estado-base verificado, sem promessas além do implementado.
+- Decisão: Documentar texto secundário com razão mínima de 4,5:1 e bordas com mínimo de 3:1 nos temas claro/escuro; CSS inline, sem JavaScript, rede ou recursos externos. Declarar explicitamente que isso não representa conformidade WCAG integral nem cria serviço hospedado/persistente ou sincronização.
+- Status: PR #105 integrada por squash após revisão Muse `NO_BLOCKERS` e `AUTHORIZE_MERGE` específico sob delegação limitada D-019 de Thiago. TASK-20261212-004 marcada [x] na QUEUE. Fechamento documental nesta PR separada, aguardando CI e revisão/autorização próprias.
+- Evidências: PR #105 head `134b7975d785df5bd8d38547882054e1aa0060bd`, base `5baff3c83a808dccfce57304a52b51d8495d5161`, 2 arquivos (+16/-0); Tests #490 run 48907002169, pull_request/completed/success no head exato (201 testes); squash com `expected_head_sha` exato e GitHub `merged=true`; merge SHA `ee65e85253c317f2021519cf72a88d8a07d202f6`; Tests #491 run 48907136785, evento push, completed/success no merge SHA exato (201 testes).
+- Bloqueios: Nenhum na integração da PR #105. Esta PR documental aguarda CI e revisão/autorização próprias.
+- Próximo passo: Revisar esta PR documental; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em main.
