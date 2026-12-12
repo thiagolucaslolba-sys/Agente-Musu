@@ -372,6 +372,6 @@
 - Objetivo: permitir reserva em data/usage.json preexistente sem alterar produção.
 - Decisão: fixture version 1/days vazio; teste usa cópia temporária, sem rede.
 - Status: PR aberta sem merge; TASK-091 segue pendente e não executada.
-- Evidências: base 96f8a71f61fc3d363c670a9b4fc77877a2f4fc5e; ledger e teste offline adicionados; CI a registrar no head final.
+- Evidências: base 96f8a71f61fc3d363c670a9b4fc77877a2f4fc5e; ledger e teste offline adicionados; Tests #979 run 49002505674 falhou apenas por evidência run ausente no registro M-133, corrigida nesta revisão.
 - Bloqueios: sem secrets, provedores, dispatch, schedule ou código gerado.
 - Próximo passo: validar CI/PR; merge somente com autorização D-019; TASK-091 exige autorização própria.

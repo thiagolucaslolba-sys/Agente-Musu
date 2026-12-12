@@ -1598,4 +1598,4 @@
 - UsageBudget._read aceita {"version":1,"days":{}}; reserve_phase2_provider_call exige arquivo regular preexistente antes de snapshot/reserve.
 - data/usage.json e teste offline adicionados; teste usa cópia temporária, comprova reserva persistida e preserva fixture versionado; nenhum provedor é invocado.
 - Escopo: somente ledger, teste e QUEUE/MEMORY/LOG; sem produção, workflow, adaptador, limite, secret, dispatch ou schedule.
-- TASK-091 continua pendente e não executada; PR #282 aguarda CI/revisão, sem merge.
+- Tests #979 / run 49002505674 pull_request/failure: teste de memória apontou ausência de referência run no campo Evidências de M-133; corrigido nesta atualização documental. TASK-091 continua pendente e não executada; PR #282 aguarda novo CI, sem merge.
