@@ -146,3 +146,46 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #109 head 7b5b98814c9e09d9b979b11a1be23c9e49041fa6, base a3245652f0680d034c74ba9ffb197fa920e254bc, diff 2 arquivos (+17/-0); Tests #502/run 48908622011 pull_request/completed/success no head exato (202 testes); squash com expected_head_sha exato e GitHub merged=true; merge SHA dd58e8d612bfa8a55ea8dffdd25eeefd7c06a163; main confirmada no mesmo SHA; Tests #503/run 48908777743 evento push/completed/success no merge SHA exato; job tests e etapa Run tests success (202 testes).
 - Bloqueios: Nenhum na integração técnica. O fechamento documental aguarda revisão e autorização próprias.
 - Próximo passo: Revisar esta PR documental; não integrar sem novo AUTHORIZE_MERGE específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em main.
+
+# Registros históricos transferidos de MEMORY.md em 2026-12-12
+
+## M-20261211-002 — TASK-20261210-005: fechamento documental da evidência Groq
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261210-005 / registrar evidência Eloísa e delimitar o HTTP 403 local do Muso
+- Objetivo: preservar evidência documental do smoke test sintético e separar a integração do site do diagnóstico da chave local
+- Decisão: integrar somente a PR #15 por squash após autorização específica do Muse baseada na confirmação direta de Thiago; não realizar chamadas adicionais a provedores
+- Status: concluído; PR #15 integrada e CI pós-merge aprovado
+- Evidências: head PR `5d1a26806656008fd32b752320fb86bd153cd3b7`; Tests #165 run 48684244069 success; Muse PONTE-MUSE-20261210-025 NO_BLOCKERS; autorização PONTE-MUSE-20261211-028 Gmail `1a2647aa3f185803`; merge `7507d8a5b9c83fa5f3c9884e8f5676f1a7e99f6c`; Tests #166 run 48758628354 push/success
+- Bloqueios: HTTP 403 da geração Groq no CLI local permanece sem causa confirmada; teste local sanitizado no Termux pelo fundador continua pendente; billing/cota do smoke test da Eloísa não foi consultado
+- Próximo passo: selecionar a próxima tarefa desbloqueada da QUEUE.md em ciclo separado; manter chamadas reais, credenciais e billing fora do escopo autorizado
+
+## M-20261211-003 — TASK-20261211-004: corrigir User-Agent do adaptador Groq
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-004 / corrigir HTTP 403 por ausência de User-Agent próprio no adaptador
+- Objetivo: enviar User-Agent estável e validar o cabeçalho offline, mantendo chamadas reais opt-in e desativadas por padrão
+- Decisão: integrar o patch mínimo em `src/muso/providers/groq.py` e o teste simulado em `tests/test_groq_provider.py`; registrar o reteste Windows como relato de Thiago/Muse, não como execução desta sessão
+- Status: concluído; PR #21 integrada por squash
+- Evidências: head PR `5b0323da92c5824a022c280e158916bf7981bee3`; Tests #176 run 48809176170 success; merge `bff5f41d6d762418541482d844cc034c520fe041`; Tests #177 run 48818416945 success pós-merge; reteste Windows relatado: HTTP 200, `CONEXAO_GROQ_OK`, 106 tokens de entrada/58 de saída
+- Bloqueios: nenhum no escopo do adaptador; billing/cota não foi consultado, portanto custo financeiro não confirmado; o reteste local é relato externo e não foi reproduzido nesta sessão
+- Próximo passo: manter chamadas reais desativadas por padrão; colaboração multi-API continua bloqueada até confirmação do segundo provedor e autorização específica para dados sintéticos/públicos
+
+## M-20261211-004 — TASK-20261211-002: gate de revisão de diff e aprovação SHA-bound
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-002 / estabelecer revisão independente e aprovação explícita para alterações no próprio agente
+- Objetivo: exigir revisão do diff e autorização vinculada a PR, head, base e método antes de merge
+- Decisão: integrar o gate documental e alinhar COMMAND_CENTER, COMMUNICATION_PROTOCOL, DECISIONS e QUEUE à delegação limitada, específica e revogável de D-019; sem push direto em main
+- Status: concluído; PR #20 integrada por squash
+- Evidências: head PR `f804df75fabd02fc5294b66959a76d9c7bb70371`; base `bff5f41d6d762418541482d844cc034c520fe041`; Tests #184 run 48820738608 success; revisão independente Muse `NO_BLOCKERS` + `AUTHORIZE_MERGE` específico, sob delegação registrada por Thiago em 2026-12-11 13:01 -03; merge `454f6c6af6aa177ffd799a7108e6f70e9cafc509`; Tests #185 run 48821040571 success pós-merge
+- Bloqueios: nenhum no escopo da entrega documental; autorização valeu somente para PR #20/head/base/método especificados e não constitui autorização genérica para futuras integrações
+- Próximo passo: aplicar o gate em mudanças futuras; revalidar head/base/diff/CI e obter autorização SHA-bound antes de qualquer merge
+
+
+## M-20261211-005 — TASK-20261211-005: validação sintética Groq + Gemini
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-005 / validar resposta Groq e revisão Gemini no Windows do fundador, com dados sintéticos; autorização direta de Thiago em 2026-12-11 13:19 -03.
+- Objetivo: confirmar colaboração sequencial sem dados reais.
+- Decisão: só evidência sanitizada; sem repetir chamadas, persistir prompts/conteúdo ou compartilhar credenciais; limite de 4096 tokens restrito àquela execução.
+- Status: concluído documentalmente; PR #24 squash.
+- Evidências: PR #24, head `5a59bce239d5f68671c5ee96dacfb4577961b3de`, base `7601442f101593b92c93fd3d13043aafbcf971cb`; Tests #197/run 48836016784 success no head; merge `3642090d88c41b98619c6d2f3504353125faf0ae`; Tests #198/run 48836214989 push/success; relatório `collab-20261211T172133Z-3c6f45837c05` recebido do Muse/Windows, não reproduzido nesta sessão; Groq `openai/gpt-oss-20b` 148 entrada/213 saída e Gemini `gemini-3.1-flash-lite` 127 entrada/252 saída, ambos `COLAB_OK`.
+- Bloqueios: Gemini Project “Teste sem custo financeiro”, pré-pagamento não configurado, Free Tier; billing não auditado, logo custo zero não comprovado. HTTP 400 `API_KEY_INVALID` inicial por texto extra no clipboard; corrigido localmente com chave limpa, sem compartilhar segredo.
+- Próximo passo: provedores opt-in; novas chamadas reais exigem autorização. Custo da execução reportada não confirmado.
