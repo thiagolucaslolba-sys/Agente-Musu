@@ -1,6 +1,6 @@
 > Legenda de atribuição histórica: “AM-Muse/D-019/Thiago” significa “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
 
-<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021 e M-20261211-022 e M-20261211-023, M-20261211-024 e M-20261211-025 e M-20261212-086, M-20261211-026, M-20261211-027, M-20261211-028 e M-20261211-029., M-20261211-030, M-20261211-031, M-20261211-032 e M-20261211-033, M-20261212-091, M-20261212-088, M-20261212-089 e M-20261212-093, M-20261212-098 e M-20261212-099, M-20261212-100, M-20261212-101, M-20261212-103, M-20261212-097, M-20261212-102, M-20261211-037 a M-20261211-040, M-20261212-108 -->
+<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021 e M-20261211-022 e M-20261211-023, M-20261211-024 e M-20261211-025 e M-20261212-086, M-20261211-026, M-20261211-027, M-20261211-028 e M-20261211-029., M-20261211-030, M-20261211-031, M-20261211-032 e M-20261211-033, M-20261212-091, M-20261212-088, M-20261212-089 e M-20261212-093, M-20261212-098 e M-20261212-099, M-20261212-100, M-20261212-101, M-20261212-103, M-20261212-097, M-20261212-102, M-20261211-037 a M-20261211-040, M-20261212-108, M-20261211-041 e M-20261212-042 -->
 
 <!-- D-019 attribution guard: entries appended after this marker must use canonical merge attribution -->
 
@@ -404,3 +404,12 @@
 - Bloqueios: Nenhum na atualização integrada; fechamento documental aguarda revisão independente NO_BLOCKERS e novo AUTHORIZE_MERGE específico.
 - Próximo passo: Revisar a PR documental separada; não integrar sem autorização específica para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
 
+## M-20261212-111 — Fechamento TASK-20261212-069
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-069 — meta publisher Agente Muso no painel HTML local.
+- Objetivo: Registrar a meta publisher única no head, teste offline, README, integração da PR #235 e CI pós-merge.
+- Decisão: PR #235 integrada por squash com expected_head_sha após revalidação imediata; revisão independente Muse NO_BLOCKERS e AUTHORIZE_MERGE específico sob delegação limitada D-019 de Thiago.
+- Status: PR #235 integrada; TASK-20261212-069 [x]; fechamento documental aberto em PR separada, sem autorização de merge.
+- Evidências: PR #235 head dcfb44e16c97c8a238912bd3c70c4131ad4485f0; base 6b4802bb825917268929b5ff1324abe2163b0fdb; diff 4 arquivos (+42/-1); Tests #841 run 48951453787 pull_request/completed/success no head exato (230 testes); merge SHA 10d30fb1b4f1db0b0a0e7edb781d31bd17226a71; main confirmada nesse SHA; Tests #842 run 48951558897 push/completed/success no merge SHA exato (230 testes).
+- Bloqueios: Nenhum na implementação integrada; fechamento documental aguarda revisão independente NO_BLOCKERS e novo AUTHORIZE_MERGE específico.
+- Próximo passo: Revisar a PR documental separada; não integrar sem autorização específica para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
