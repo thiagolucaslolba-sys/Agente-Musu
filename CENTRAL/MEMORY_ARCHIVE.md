@@ -554,3 +554,13 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Evidências: head 85a6c1cb1c94ce39263f9480d580a80e6e5f3e45/base 09949be99b69e429c0244735468b3c7c2c016846; 5 arquivos (+153/-11); #341/run 48878978051 success (185); merge 95c27957e82de586ae4bf948e01e8f5afc83fb6e; pós #342/run 48879184760 push/success (185). LOG.
 - Bloqueios: nenhum.
 - Próximo passo: PR documental de fechamento exige autorização própria.
+
+## M-20261212-086 — TASK-20261212-044: fechamento documental
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-044 / atualização documental do Command Center sobre msapplication-navbutton-color e estados das PRs #183/#184
+- Objetivo: registrar a atualização integrada, confirmar estados reais das PRs #183/#184, corrigir referências obsoletas e fechar a tarefa com evidências verificáveis
+- Decisão: PR #185 integrada por squash após revalidação imediata e CI verde no HEAD exato, usando expected_head_sha; fechamento documental separado por PR própria. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+- Status: PR #185 integrada; TASK-20261212-044 [x]; PR documental de fechamento aberta, aguardando CI próprio e novo AUTHORIZE_MERGE específico
+- Evidências: PR #185; head 49c02b160b6430fa6dc5484b2e4b93bc5896ec9d; base 08fcdbf6566257120d81d538f272fd72992a4964; diff 2 arquivos (+16/-1); Tests #712 / run 48936336116 pull_request/completed/success no head exato (217 testes); merge SHA 536fc977c2b0137c645462a797d4adbb7b29a411; main confirmada no mesmo SHA; Tests #713 / run 48936532896 push/completed/success no merge SHA exato (217 testes)
+- Bloqueios: nenhum na atualização principal integrada; fechamento documental aguarda CI verde no HEAD exato e novo AUTHORIZE_MERGE específico
+- Próximo passo: revisar a PR documental de fechamento; não integrar sem AUTHORIZE_MERGE específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
