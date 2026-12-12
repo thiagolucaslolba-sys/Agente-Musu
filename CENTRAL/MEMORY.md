@@ -346,17 +346,6 @@
 - Bloqueios: nenhum na integração autorizada; workflow continua apenas workflow_dispatch, sem schedule, segredo, mudança de permissões, provedor ou alteração da fila real. Nenhum worker dispatch executado; cron não ativado.
 - Próximo passo: Muse revisar esta PR documental; integrar somente após NO_BLOCKERS e novo AUTHORIZE_MERGE específico sob delegação limitada D-019 de Thiago para esta PR/head/base/método. Primeiro disparo manual do worker segue gate separado, com autorização específica de Thiago. Executor ChatGPT; revisão Muse; sem Grok; PR-only.
 
-## M-20261212-130 — Fechamento documental TASK-20261212-086
-- Data (UTC): 2026-12-12.
-- Ciclo/Tarefa: TASK-20261212-086; PR #268 integrada e fechamento documental na PR #271.
-- Objetivo: consolidar a correção de idempotência, a integração autorizada e a cronologia correta dos disparos manuais posteriores.
-- Decisão: registrar PR #268 squash no merge SHA b64d197b4d8ef9d2775b008e3fa31084105af577; rebase documental sobre main 4976376 sem alterar main.
-- Status: TASK-086 concluída; PR #271 permanece aberta e sem merge; worker não havia sido disparado até o fechamento da TASK-086, mas houve execuções manuais posteriores.
-- Evidências: PR #268 head db2c5ea7bd3f3b423befda317196b3eacf31d9e4/base d290a52637eb43e3fbe17bffaebea25d291c4fce; diff 4 arquivos (+5/-3); Tests #945 run 48972222431 pull_request/success e Tests #946 run 48972590039 push/success no merge SHA (252 testes); posteriormente run 48972816794 workflow_dispatch chegou à publicação da branch e CI, mas a criação de PR foi bloqueada pela política do GITHUB_TOKEN; primeiro disparo manual completo bem-sucedido run 48975938322; Tests #954 run 48975952016 success no head fa59ebebd8ca2cecc43bf1d6b67467a5dafd8f08 (252 testes).
-- Bloqueios: nenhum na correção integrada; o bloqueio posterior de criação de PR foi tratado na TASK-087/PR #272; PR sintética #274 encerrada sem merge; sem tarefa real reivindicada, provedor, execução de código gerado ou schedule.
-- Próximo passo: manter workflow manual-only; PR #271 requer CI verde no novo head exato, revisão independente Muse NO_BLOCKERS e autorização específica D-019 antes de merge. Sem Grok; PR-only; nunca push direto em main.
-
-
 ## M-20261212-131 — Fechamento TASK-20261212-089
 - Data (UTC): 2026-12-12
 - Ciclo/Tarefa: TASK-20261212-089 / encerrar PR sintética #275 sem merge.
@@ -366,3 +355,13 @@
 - Evidências: #275 head 160dabf12b1cac75371c9f91d361bf789e4cc759/base 6f9cf97524d16f12667ed75747394014eb139d1d; run 48972816794 e Tests run 48979700208 success (252); #278 head 9b37735cb1831173389ceaac4ab7de81da9e3908/base f6b3f38d5711c7280e0a16e3ca45d07c46e56dbb; Tests #965 run 48981262755; merge 2821455a5a597247f0d3e0236770752228e53e06; Tests #966 run 48981486616 push/success (252).
 - Bloqueios: nenhum; sem tarefa real, segredo, provedor, execução de código gerado, schedule ou push direto em main.
 - Próximo passo: worker manual-only; schedule exige autorização específica futura de Thiago.
+
+## M-20261212-132 — Especificação da primeira prova controlada da Fase 2
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-090 / especificar Fase 2 e preparar preflight de orçamento offline; TASK-091 fica pendente como primeira prova real.
+- Objetivo: definir uma tarefa pequena e reversível com dados sintéticos, Groq executor, Gemini revisor, orçamento preexistente obrigatório, secrets por nome, egress restrito, CI pytest, workflow manual e entrega somente por PR.
+- Decisão: TASK-091 propõe apenas fixture JSON sintética de três registros e teste pytest em dois caminhos; nenhuma chamada, segredo, workflow ou execução da tarefa nesta rodada.
+- Status: especificação e helper offline em PR documental; TASK-090 em revisão; TASK-091 permanece [ ]; main preservada em 505fafc8417427990897d5dfe59741edc11aa050.
+- Evidências: base 505fafc8417427990897d5dfe59741edc11aa050; helper exige ledger existente, snapshot válido e reserve antes de chamada; testes offline cobrem ausência/corrupção/limite/allowlist; CI run a confirmar no head final da PR.
+- Bloqueios: ledger ausente/inválido bloqueia chamadas; sem secrets GROQ_API_KEY/GEMINI_API_KEY, chamadas Groq/Gemini, disparo de workflow, schedule, execução de código gerado, merge ou push em main.
+- Próximo passo: revisar PR e CI do head exato; somente então avaliar autorização separada para TASK-091. Sem integração; parar após abertura da PR.
