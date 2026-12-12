@@ -902,3 +902,13 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Bloqueios: Nenhum na integração técnica/documental da PR #97; esta PR de fechamento aguarda CI e revisão/autorização própria.
 - Próximo passo: Revisar a PR documental de fechamento; não integrar sem autorização específica PR/head/base/método. Atribuição: Muse/D-019/Thiago. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto.
 
+## M-20261212-044 — Fechamento TASK-20261212-002
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-002 / atualização documental do Command Center sobre semântica de tabelas e listas do HTML do painel.
+- Objetivo: Registrar a semântica já integrada e o estado-base verificado, sem promessas além do implementado.
+- Decisão: PR #101 integrada por squash após revisão Muse `NO_BLOCKERS` e `AUTHORIZE_MERGE` específico do Muse sob delegação limitada D-019 de Thiago. O fechamento documental permanece em PR separada.
+- Status: Atualização do Command Center integrada; TASK-20261212-002 marcada [x] na QUEUE; fechamento documental nesta PR, aguardando revisão e autorização própria. Não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Evidências: PR #101 head `a4e08ca9566dc688fa41e3e4bec6b3475bf2158b`, base `a74d79ee99dfacd810a7435de69a78bb82128f5c`, 2 arquivos (+19/-0); Tests #478/run `48905082530` e #479/run `48905082671`, pull_request/completed/success no head exato; squash com `expected_head_sha` exato e GitHub `merged=true`; merge SHA `c130339e894986b381ccedb9916d8f8a640eb1f2`; Tests #480 run 48905556471, evento push, completed/success no merge SHA exato; job `tests` e etapa `Run tests` success.
+- Bloqueios: Nenhum na integração da PR #101. Esta PR documental aguarda CI e revisão/autorização própria.
+- Próximo passo: Revisar esta PR documental; não integrar sem novo `AUTHORIZE_MERGE` específico. Atribuição: Muse/D-019/Thiago. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em `main`.
+
