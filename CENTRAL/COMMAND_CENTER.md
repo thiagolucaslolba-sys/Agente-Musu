@@ -1,7 +1,7 @@
 # Central de Comando — Agente Muso
 
 **Dono da direção e autoridade final:** Thiago  
-**Metadados declarativos do painel:** `owner=Agente Muso`, `creator=Agente Muso`, `publisher=Agente Muso`, `contributor=Agente Muso`, `sponsor=Agente Muso`, `funding=Agente Muso` e `coverage=Brasil` no HTML local; são declarações estáticas e não representam autenticação, comprovação de autoria ou propriedade legal, nem comprovam alcance ou atendimento nacional  
+**Metadados declarativos do painel:** `owner=Agente Muso`, `creator=Agente Muso`, `publisher=Agente Muso`, `contributor=Agente Muso`, `sponsor=Agente Muso`, `funding=Agente Muso`, `coverage=Brasil` e `audience=Brasil` no HTML local; são declarações estáticas e não representam autenticação, comprovação de autoria ou propriedade legal, segmentação efetiva, alcance, tráfego ou atendimento nacional  
 **Gerente de trabalho:** Muse (orquestração)  
 **Projeto:** Agente Muso  
 **Repositório oficial:** https://github.com/thiagolucaslolba-sys/Agente-Musu  
@@ -138,6 +138,17 @@ A central deve pedir aprovação nos limites definidos na seção 4. Nenhum agen
 - O CLI `muso central` é um leitor local de arquivos/ledger; não lê Issues, GitHub ou Gmail, não altera a fila oficial e não inicia trabalho. A fila oficial continua sendo `CENTRAL/QUEUE.md`.
 - Muse tem autonomia para iniciar ciclos quando a sessão/ambiente estiver disponível; isso não equivale a serviço persistente 24/7. ChatGPT/Claude/Gemini continuam sob demanda. Grok está fora da operação atual e permanece apenas no histórico. Não há comunicação universal em tempo real.
 
+
+### Atualização operacional verificada em 12/12/2026 — TASK-20261212-079
+
+- **Meta declarativa `audience=Brasil`:** integrada no HTML local do painel pela PR #255, após `coverage` e antes de `creator`. A meta é apenas declarativa; não implementa segmentação, distribuição, aquisição de audiência, alcance nacional ou atendimento no Brasil.
+- **PR #255 — implementação:** integrada por squash; head `b27c4390e16914c0c06da4067dcb90b12e21e77b`; base `4be8901a2e24e5037abb6b515d8a29f907b26b0b`; diff 4 arquivos (+32/-2); Tests #891 / run `48960807812` passou em `pull_request` no head exato (234 testes); merge SHA `6071290fde713913465319a205f1f76deba7546c`; Tests #892 / run `48961136217` passou em `push` no merge SHA exato (234 testes).
+- **PR #256 — fechamento documental:** integrada separadamente por squash; head `6c3e5d9ce35afce2917df3f2ab199dd025ee1813`; base `6071290fde713913465319a205f1f76deba7546c`; diff 4 arquivos (+50/-31); Tests #893 / run `48961267462` passou em `pull_request` no head exato (234 testes); merge SHA `ecdb9c624a654301b1bb609146884267928335af`; main confirmada nesse SHA; Tests #894 / run `48961410662` passou em `push` no merge SHA exato (234 testes).
+- **Estado atual:** TASK-20261212-079 concluída e registrada como `[x]` em `CENTRAL/QUEUE.md`; as PRs #255 e #256 estão integradas. Esta atualização não altera a main diretamente: alterações documentais seguem PR-only. Atribuição da autorização de merge: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok.
+
+### Correção de escopo e de texto
+
+As metas `coverage=Brasil` e `audience=Brasil` são valores declarativos no HTML estático. Não devem ser descritas como prova de cobertura geográfica, segmentação de público, presença comercial, tráfego, distribuição ou operação nacional. O painel continua sendo uma saída local e somente leitura nos formatos documentados; não presumir automação, publicação ou integração que não esteja implementada.
 
 ## 10. Groq: ativação controlada
 - Adaptador opt-in em `src/muso/providers/groq.py`.
