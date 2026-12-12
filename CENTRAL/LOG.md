@@ -1096,3 +1096,14 @@
 - Para manter MEMORY.md abaixo de 51200 bytes e preservar o histórico, o registro M-20261211-019 foi movido integralmente para CENTRAL/MEMORY_ARCHIVE.md; referência histórica atualizada.
 - PR documental separada #176 aberta para fechamento do ciclo; não integrar sem novo AUTHORIZE_MERGE específico para PR/head/base/método.
 - Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+
+## TASK-20261212-040 — fechamento da atualização HandheldFriendly
+- PR #177 revalidada imediatamente antes do merge: aberta, head 655b92c423d2c558bda2443dd8c1464a2f75c3cb, base 2a2f07b38de165be62c9be960d709530eb168deb, mergeability true; Tests #695/run 48934047841 pull_request/completed/success no head exato (215 testes).
+- Autorização específica recebida para PR #177, head/base acima, método squash, sob delegação limitada D-019.
+- Merge squash executado com expected_head_sha 655b92c423d2c558bda2443dd8c1464a2f75c3cb; GitHub confirmou merged=true, merge SHA b299227fee142cc78338d346b17208e7a82505e4; main confirmada exatamente no mesmo SHA.
+- CI pós-merge Tests #696 run 48934142896, evento push/completed/success no merge SHA exato (215 testes).
+- TASK-20261212-040 marcada [x] na QUEUE. Registro M-20261212-082 adicionado à MEMORY.md com oito campos, cada campo em uma linha.
+- Para manter MEMORY.md abaixo de 51200 bytes e preservar o histórico, o registro M-20261211-020 foi movido integralmente para CENTRAL/MEMORY_ARCHIVE.md; referência histórica atualizada.
+- Correção de estado: PRs #175/#176 e #177 estão fechadas e integradas; TASK-20261212-039 e TASK-20261212-040 estão concluídas. As referências anteriores que indicavam #175/#176 pendentes são snapshots históricos superados.
+- PR documental separada #178 aberta para fechamento do ciclo; não integrar sem novo AUTHORIZE_MERGE específico para PR/head/base/método.
+- Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
