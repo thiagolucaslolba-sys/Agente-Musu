@@ -361,7 +361,7 @@
 - Ciclo/Tarefa: TASK-20261212-090 / especificar Fase 2 e preparar preflight de orçamento offline; TASK-091 fica pendente como primeira prova real.
 - Objetivo: definir uma tarefa pequena e reversível com dados sintéticos, Groq executor, Gemini revisor, orçamento preexistente obrigatório, secrets por nome, egress restrito, CI pytest, workflow manual e entrega somente por PR.
 - Decisão: TASK-091 propõe apenas fixture JSON sintética de três registros e teste pytest em dois caminhos; nenhuma chamada, segredo, workflow ou execução da tarefa nesta rodada.
-- Status: especificação e helper offline em PR documental; TASK-090 em revisão; TASK-091 permanece [ ]; main preservada em 505fafc8417427990897d5dfe59741edc11aa050.
-- Evidências: PR #280 head 2c48a3d429de7ff788c858e6503f9e742f4d44c0/base 505fafc8417427990897d5dfe59741edc11aa050; diff 7 arquivos (+388/-12); Tests #972 run 48999473710 pull_request/completed/success no head exato (261 testes).
-- Bloqueios: ledger ausente/inválido bloqueia chamadas; sem secrets GROQ_API_KEY/GEMINI_API_KEY, chamadas Groq/Gemini, disparo de workflow, schedule, execução de código gerado, merge ou push em main.
-- Próximo passo: revisar PR e CI do head exato; somente então avaliar autorização separada para TASK-091. Sem integração; parar após abertura da PR.
+- Status: TASK-090 concluída [x]; PR #280 merged=true por squash; TASK-091 permanece [ ]; main confirmada em 619e562ff69997e21a0000b4bd0f291ff7643095.
+- Evidências: PR #280 head ee3005e71a7210a16221a1f781afdebae2fb2a1f/base 505fafc8417427990897d5dfe59741edc11aa050; diff 7 arquivos (+389/-12); Tests #973 run 48999614419 pull_request/success (261); merge SHA 619e562ff69997e21a0000b4bd0f291ff7643095; Tests #974 run 48999953725 push/success no merge SHA (261).
+- Bloqueios: sem secrets, chamadas Groq/Gemini, execução da TASK-091, workflow dispatch de worker, schedule ou automerge; PR parada após squash autorizado D-019.
+- Próximo passo: TASK-091 permanece bloqueada até autorização específica de execução, ledger preexistente verificável e demais gates da Fase 2. Qualquer código futuro deve ir para branch e PR, sem merge automático.
