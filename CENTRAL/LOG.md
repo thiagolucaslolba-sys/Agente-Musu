@@ -813,3 +813,11 @@
 - CI pós-merge: Tests #545/run `48914418331`, evento `push`, completed/success no merge SHA exato (203 testes); job `tests` e etapa `Run tests` success.
 - TASK-20261212-012 marcada [x]. Esta PR documental separada altera somente `CENTRAL/QUEUE.md`, `CENTRAL/MEMORY.md` e `CENTRAL/LOG.md`; aguarda CI/revisão e não deve ser integrada sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
 - Governança: sem Grok, sem push direto em `main`. Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse.
+
+
+## Correção da PR #122 — CI e arquivamento de memória — 2026-12-12
+
+- Corrigido o formato de evidência do registro M-20261212-054 para identificar explicitamente “Tests #545, run 48914418331”, atendendo ao padrão verificável `run N`.
+- Arquivados integralmente os registros mais antigos M-20261211-006 e M-20261211-007 em `CENTRAL/MEMORY_ARCHIVE.md`; o índice ativo mantém referência explícita aos IDs e todo o histórico permanece versionado.
+- Tamanho de `CENTRAL/MEMORY.md` após a transferência: 50674 bytes, abaixo do limite estrito de 51.200 bytes.
+- A PR #122 permanece aberta e não integrada; correções seguem na branch `docs/close-task-20261212-012-postmerge`, sem push direto em `main`. Nenhum merge autorizado nesta etapa.
