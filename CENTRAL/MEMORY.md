@@ -464,3 +464,13 @@
 - Evidências: PR #127 head dbe2332f1f80dedccf65d044ee6ac08c6bbc64d4, base 9ef14c6b2881cbc33ec41d8080a563441ea0fdbd, diff 4 arquivos (+36/-1); Tests #565/run 48916834837 pull_request/success (204); merge 191a60e22558478a54d4117f0e80852f00869014; Tests #566/run 48916961931 push/success no merge SHA (204).
 - Bloqueios: nenhum conhecido na implementação; PR documental aguarda CI/revisão e novo AUTHORIZE_MERGE.
 - Próximo passo: revisar PR documental #128; não integrar sem autorização específica para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em main.
+
+## M-20261212-058 — TASK-20261212-016
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-016 / fechamento documental do Command Center.
+- Objetivo: registrar integração autorizada e CI SHA-bound.
+- Decisão: PR #129 squash; atualização documental, sem ampliar produto.
+- Status: PR #129 integrada; tarefa [x]; fechamento desta PR aguarda CI/revisão/autorização própria.
+- Evidências: head d8a0d3dc3a303d6c266e3d9b1424d92444698db1; base e5e4b6f571310411e82eebcd730e91b50186ccc8; Tests #569/run 48917356386 pull_request/success (204); merge 30d96d080a3cdb0e73b8153cc2b15a2627c4aad6; main idêntica; Tests #570/run 48917482552 push/success no merge SHA (204).
+- Bloqueios: nenhum na PR #129; fechamento documental depende de CI, revisão e novo AUTHORIZE_MERGE.
+- Próximo passo: revisar PR documental; não integrar sem autorização específica PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; executor ChatGPT, revisão Muse; sem Grok/sem push direto.
