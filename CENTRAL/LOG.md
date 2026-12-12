@@ -854,3 +854,12 @@
 - TASK-20261212-015 marcada [x] e registrada como M-20261212-057. Para manter MEMORY.md abaixo do limite estrito de 51.200 bytes, os resumos ativos M-20261212-051 e M-20261212-052 foram preservados em MEMORY_ARCHIVE.md e listados no cabeçalho de MEMORY.md.
 - Esta PR documental separada atualiza QUEUE, MEMORY, MEMORY_ARCHIVE e LOG; aguarda CI verde no head exato e revisão. Não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
 - Governança: nenhum push direto em `main`; sem Grok. Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse.
+
+## Fechamento TASK-20261212-016 / PR #129 — 2026-12-12
+
+- Escopo: atualização documental do Command Center e marcação da TASK-20261212-016 [x] na QUEUE.
+- PR #129: head d8a0d3dc3a303d6c266e3d9b1424d92444698db1; base e5e4b6f571310411e82eebcd730e91b50186ccc8; diff 2 arquivos (+17/-1); Tests #569/run 48917356386 pull_request/completed/success no head exato (204 testes); revisão Muse NO_BLOCKERS e autorização específica de Thiago sob D-019.
+- Squash com expected_head_sha exato; GitHub confirmou merged=true. Merge SHA 30d96d080a3cdb0e73b8153cc2b15a2627c4aad6; main confirmada idêntica.
+- CI pós-merge: Tests #570/run 48917482552, evento push, completed/success no merge SHA exato; job tests e etapa Run tests success (204 testes).
+- Registro M-20261212-058 adicionado a MEMORY.md; tamanho após inclusão: 50863 bytes (< 51.200). Esta PR documental separada altera QUEUE, MEMORY e LOG; aguarda CI/revisão e novo AUTHORIZE_MERGE específico. Nenhum merge autorizado nesta etapa.
+- Governança: sem Grok, sem push direto em main. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; executor ChatGPT, coordenação/revisão Muse.
