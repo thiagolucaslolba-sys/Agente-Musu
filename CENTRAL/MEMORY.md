@@ -357,12 +357,12 @@
 - Próximo passo: manter workflow manual-only; PR #271 requer CI verde no novo head exato, revisão independente Muse NO_BLOCKERS e autorização específica D-019 antes de merge. Sem Grok; PR-only; nunca push direto em main.
 
 
-## M-20261212-131 — Encerramento sem integração da prova sintética #275
+## M-20261212-131 — Fechamento TASK-20261212-089
 - Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-089 / validação e encerramento da PR sintética #275.
-- Objetivo: registrar a prova seca do worker, a CI da branch e o encerramento sem incorporar qualquer artefato à main.
-- Decisão: comentário de validação publicado e PR #275 fechada com merged=false; documentação separada em PR própria baseada na main f6b3f38d5711c7280e0a16e3ca45d07c46e56dbb.
-- Status: PR #275 closed/merged=false; tarefa documental em validação; nenhuma integração nesta rodada.
-- Evidências: PR #275 head 160dabf12b1cac75371c9f91d361bf789e4cc759/base 6f9cf97524d16f12667ed75747394014eb139d1d; diff 4 arquivos (+31/-0); workflow run 48972816794 success; CI branch run 48979700208 success (252 testes).
-- Bloqueios: nenhum na prova sintética; sem tarefa real, segredo, chamada a provedor, execução de código gerado, merge automático, push direto em main ou schedule.
-- Próximo passo: aguardar CI verde no head exato, revisão independente Muse NO_BLOCKERS e autorização específica D-019 antes de integrar a PR documental; worker manual-only.
+- Ciclo/Tarefa: TASK-20261212-089 / encerrar PR sintética #275 sem merge.
+- Objetivo: documentar a prova seca e seu fechamento separado.
+- Decisão: PR #275 closed/merged=false; PR documental #278 squash integrada após Muse NO_BLOCKERS e AUTHORIZE_MERGE D-019 específico.
+- Status: TASK-089 concluída [x]; merge SHA 2821455a5a597247f0d3e0236770752228e53e06.
+- Evidências: #275 head 160dabf12b1cac75371c9f91d361bf789e4cc759/base 6f9cf97524d16f12667ed75747394014eb139d1d; run 48972816794 e Tests run 48979700208 success (252); #278 head 9b37735cb1831173389ceaac4ab7de81da9e3908/base f6b3f38d5711c7280e0a16e3ca45d07c46e56dbb; Tests #965 run 48981262755; merge 2821455a5a597247f0d3e0236770752228e53e06; Tests #966 run 48981486616 push/success (252).
+- Bloqueios: nenhum; sem tarefa real, segredo, provedor, execução de código gerado, schedule ou push direto em main.
+- Próximo passo: worker manual-only; schedule exige autorização específica futura de Thiago.
