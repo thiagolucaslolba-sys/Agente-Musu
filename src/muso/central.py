@@ -803,9 +803,9 @@ def render_central_html(
         '<h2 id="main-content-title" class="visually-hidden">Resumo operacional</h2>'
         f"<section class=\"health health-{esc(health['status'])}\" aria-labelledby=\"health-heading\"><h2 id=\"health-heading\">Saúde da central</h2>"
         f"<p><strong>Estado:</strong> {esc(health['status'])}</p>"
-        f"<h3>Motivos</h3><ul>{''.join(item('Motivo', reason) for reason in health['reasons']) or '<li>Nenhum.</li>'}</ul>"
-        f"<h3>Avisos</h3><ul>{''.join(item('Aviso', warning) for warning in health['warnings']) or '<li>Nenhum.</li>'}</ul></section>"
-        f"<section aria-labelledby=\"official-queue-heading\"><h2 id=\"official-queue-heading\">Fila oficial</h2><ul>{queue_rows}</ul>"
+        f"<h3>Motivos</h3><ul>{''.join(item(reason) for reason in health['reasons']) or '<li>Nenhum.</li>'}</ul>"
+        f"<h3>Avisos</h3><ul>{''.join(item(warning) for warning in health['warnings']) or '<li>Nenhum.</li>'}</ul></section>"
+        f"<section aria-labelledby=\"official-queue-heading\"><h2 id=\"official-queue-heading\">Fila oficial</h2>{queue_rows}"
         f"<p><strong>Próxima tarefa:</strong> {esc(next_task)}</p>"
         f"<h3>Tarefas bloqueadas</h3><ul>{blocked_rows}</ul></section>"
         f"<section aria-labelledby=\"recent-completed-heading\"><h2 id=\"recent-completed-heading\">Últimas tarefas concluídas (fila oficial)</h2><ul>{recent_rows}</ul></section>"
