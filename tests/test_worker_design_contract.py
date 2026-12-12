@@ -63,13 +63,18 @@ def test_budget_contract_matches_existing_limits_and_fail_closed_behavior():
     assert "nunca prompts" in design
 
 
-def test_phase_zero_does_not_add_an_active_scheduled_worker_workflow():
+def test_phase_one_worker_workflow_is_scheduled_manual_and_provider_free():
     workflow_dir = ROOT / ".github" / "workflows"
-    worker_workflows = [
-        path for path in workflow_dir.glob("*")
-        if path.is_file() and path.name.lower() not in {"tests.yml"}
-        and path.suffix.lower() in {".yml", ".yaml"}
-    ]
-    assert worker_workflows == []
+    worker_workflow = workflow_dir / "muso-worker.yml"
+    source = worker_workflow.read_text(encoding="utf-8")
+    assert 'cron: "*/5 * * * *"' in source
+    assert "workflow_dispatch:" in source
+    assert 'BRANCH="worker/$TASK_ID"' in source
+    assert "gh workflow run tests.yml --ref" in source
+    assert "gh pr create" in source
+    assert "gh pr merge" not in source
+    assert "--auto" not in source
+    assert "GEMINI_API_KEY" not in source
+    assert "GROQ_API_KEY" not in source
     tests_workflow = (workflow_dir / "tests.yml").read_text(encoding="utf-8")
     assert "schedule:" not in tests_workflow
