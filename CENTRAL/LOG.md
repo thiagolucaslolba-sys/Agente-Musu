@@ -898,3 +898,14 @@
 - TASK-20261212-019 marcada [x] na QUEUE. Registro ativo M-20261212-061 em MEMORY.md; M-20261212-060 preservado integralmente em MEMORY_ARCHIVE.md para manter MEMORY.md abaixo do limite estrito de 51.200 bytes (novo tamanho: 51131 bytes).
 - Fechamento documental separado aberto em PR #136: QUEUE, MEMORY, MEMORY_ARCHIVE e LOG. Não integrar PR #136 sem novo AUTHORIZE_MERGE específico para PR/head/base/método.
 - Governança: sem Grok, sem push direto em main. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; executor ChatGPT, coordenação/revisão Muse.
+
+## Fechamento TASK-20261212-020 / PR #137 — 2026-12-12
+
+- Escopo: atualizar `CENTRAL/COMMAND_CENTER.md` com CSP inline já integrada ao painel e estado após PRs #135/#136; corrigir referências históricas que descreviam PRs já integradas como abertas/aguardando autorização; registrar tarefa na QUEUE. PR #137 alterou apenas documentação, sem mudança de produto.
+- Revalidação imediatamente antes do merge: PR #137 aberta, não integrada, mergeable=true; head `a1dc3929691bb1a405cdef2676fdb08a3309d8b6`, base `9bcc4718fc3881ad09fe435e4e97e8f80c858cd6`; main confirmada na base. Tests #591/run `48920797286`, evento pull_request, completed/success no head exato; job tests e etapa Run tests success (206 testes).
+- Autorização: `AUTHORIZE_MERGE` específico de Thiago, revisão Muse `NO_BLOCKERS`, método squash, PR/head/base exatos. Merge executado com `expected_head_sha` exato; GitHub confirmou `merged=true`.
+- Merge SHA: `1b2d1139c7544f30acf886de2d9f80f0c8b7bbc9`; PR #137 fechada/integrada; branch main verificada idêntica ao merge SHA.
+- CI pós-merge: Tests #592/run `48920955687`, evento push, completed/success no merge SHA exato; job tests e etapa Run tests success (206 testes).
+- TASK-20261212-020 marcada [x] na QUEUE. Registro ativo M-20261212-062 em MEMORY.md; M-20261212-056 preservado integralmente em MEMORY_ARCHIVE.md para manter MEMORY.md abaixo do limite estrito de 51.200 bytes.
+- Fechamento documental separado aberto em PR: QUEUE, MEMORY, MEMORY_ARCHIVE e LOG. Não integrar esta PR sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Governança: sem Grok, sem push direto em main. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; executor ChatGPT, coordenação/revisão Muse.
