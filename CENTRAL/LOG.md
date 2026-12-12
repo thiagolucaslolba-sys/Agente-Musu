@@ -1483,3 +1483,12 @@
 - Pós-merge: PR #259 fechada/merged=true; compare main...merge SHA retornou identical, ahead_by=0 e behind_by=0, confirmando main no SHA exato. Tests #903 / run 48963700912 push/completed/success no merge SHA exato; job tests e etapa Run tests success (235 testes).
 - TASK-20261212-081 marcada [x] na QUEUE; MEMORY M-20261212-123 com oito campos, uma linha cada e evidência run 48963700912 sem crases; três registros históricos M-054, M-057 e M-062 transferidos integralmente para MEMORY_ARCHIVE.md para preservar o limite de 51200 bytes.
 - PR documental separada aberta para QUEUE, MEMORY, MEMORY_ARCHIVE e LOG; não integrar sem CI verde no head exato, revisão independente Muse NO_BLOCKERS e novo AUTHORIZE_MERGE específico. Atribuição correta: AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago. Sem Grok; nunca push direto em main.
+
+## TASK-20261212-082 — integração e fechamento documental
+- Revisão independente Muse: NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago para PR #261, head bb07061a7112cbfa93a35b9c57089b4fcfbbb106, base 110908bae8649bc35db7ee500d6b4cef81d2633a, método squash.
+- Revalidação imediata: PR #261 aberta, merged=false, mergeable=true; head/base exatos; Tests #913 / run 48965543521 pull_request/completed/success no head exato (240 testes).
+- Merge squash executado com expected_head_sha bb07061a7112cbfa93a35b9c57089b4fcfbbb106; GitHub confirmou merged=true; merge SHA 1905ceb94b61882d7c371908c592c177ceab8bfa.
+- Pós-merge: PR #261 fechada/merged=true; compare main...merge SHA retornou identical, ahead_by=0 e behind_by=0, confirmando main no SHA exato. Tests #914 / run 48965815296 push/completed/success no merge SHA exato; job tests e etapa Run tests success (240 testes).
+- Frequência registrada no fechamento: contínua a cada 5 minutos, 24 horas por dia, todos os dias; cron UTC */5 * * * *; workflow_dispatch futuro, ainda não ativo.
+- TASK-20261212-082 marcada [x] na QUEUE; MEMORY M-20261212-124 com oito campos, uma linha cada, evidência run 48965815296 sem crases; MEMORY ficou abaixo do limite de 51200 bytes.
+- PR documental separada aberta para QUEUE, MEMORY e LOG; não integrar sem CI verde no head exato, revisão independente Muse NO_BLOCKERS e novo AUTHORIZE_MERGE específico. Atribuição correta: AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago. Sem Grok; nunca push direto em main.
