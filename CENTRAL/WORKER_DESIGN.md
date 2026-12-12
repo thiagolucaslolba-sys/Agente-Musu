@@ -161,12 +161,17 @@ Não fazem parte deste ciclo: workflow agendado, workflow manual, tokens de escr
 
 A Fase 1 requer PR própria, revisão independente, CI verde no head exato e autorização específica antes de ativar qualquer cron. A Fase 2 requer avaliação de segurança, limites de custo, permissões e autorização de Thiago. A conclusão desta Fase 0 não concede autorização implícita para qualquer etapa seguinte.
 
-## 10. Fase 1 — prova seca agendada
+## 10. Fase 1 — prova seca em modo observação
 
-A prova seca é implementada em PR separada e permanece inativa até essa PR ser integrada. Quando ativa, o workflow `.github/workflows/muso-worker.yml` é disparado por `schedule` a cada cinco minutos (`*/5 * * * *`) ou manualmente por `workflow_dispatch`.
+A Fase 1 começa exclusivamente em modo manual: `.github/workflows/muso-worker.yml` contém somente `workflow_dispatch`, sem `schedule`. O primeiro disparo manual deve terminar com sucesso e produzir a evidência de uma única PR sintética antes de qualquer proposta de agendamento. O schedule `*/5 * * * *` só poderá ser adicionado depois desse primeiro disparo manual bem-sucedido e de autorização específica de Thiago; integrar esta PR não concede essa autorização nem ativa cron.
 
-Cada execução:
-- cria exatamente uma tarefa sintética identificada pelo run e tentativa do GitHub Actions;
+Trava de idempotência:
+- uma chave de concorrência global impede duas execuções simultâneas do worker;
+- antes de criar artefatos, o workflow consulta as PRs abertas com base `main`;
+- se já existir uma PR aberta com branch `worker/dry-run-*` ou título de prova seca, a execução termina sem criar tarefa, branch ou PR;
+- cada execução que prossegue cria exatamente uma tarefa sintética identificada pelo run e tentativa do GitHub Actions.
+
+Cada execução autorizada manualmente:
 - gera somente quatro artefatos: plano, diff descritivo, registro de testes e relatório;
 - cria branch `worker/<task-id>`, nunca faz push em `main`;
 - executa os testes locais do contrato, publica a branch e dispara o workflow Tests existente contra o head exato;
@@ -174,4 +179,4 @@ Cada execução:
 - não lê nem reivindica tarefas reais da fila, não altera orçamento, não chama provedores, não usa chaves de provedor e não executa código gerado;
 - não aprova nem integra PRs. A revisão independente e autorização específica D-019 continuam obrigatórias.
 
-O workflow usa somente o token efêmero `GITHUB_TOKEN` fornecido pelo GitHub Actions, com permissões delimitadas a `actions: write`, `contents: write` e `pull-requests: write`, para publicar a branch, disparar o CI exato e abrir a PR. Não há PAT, chave de provedor ou segredo de provedor configurado. A execução agendada gera uma PR sintética por ciclo; não há deduplicação entre ciclos porque cada run/tentativa recebe ID único.
+O workflow usa somente o token efêmero `GITHUB_TOKEN` fornecido pelo GitHub Actions, com permissões delimitadas a `actions: write`, `contents: write` e `pull-requests: write`, para consultar PRs, publicar a branch, disparar o CI exato e abrir a PR. Não há PAT, chave de provedor ou segredo de provedor configurado. Não existe execução agendada nesta etapa.
