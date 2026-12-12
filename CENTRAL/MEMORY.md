@@ -490,8 +490,11 @@
 - Próximo passo: revisar PR #160; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok/push direto em main.
 
 ## M-20261212-074 — TASK-032
-- Data UTC: 2026-12-12. Registro do fechamento documental da atualização Command Center apple-mobile-web-app-capable.
-- Status: PR #161 integrada por squash; TASK-032 [x]; fechamento documental separado na PR #162, sem autorização de merge.
-- Evidências: head 0a99d1115900760f67587ca76cf02eaf278518b3; base d2628e9fe9ca3025c5f691a904ad81ae3689aa13; merge c433f485398d423dd86e885ac74c7a2db62e281d. Tests #654/run 48929365089 pull_request/success no head (211); Tests #655/run 48929526961 push/success no merge SHA (211).
-- Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
-- M-065 preservada integralmente em MEMORY_ARCHIVE.md para respeitar o limite de 51.200 bytes.
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-032 / fechamento da atualização do Command Center.
+- Objetivo: registrar a integração da PR #161 e suas evidências.
+- Decisão: PR #161 squash; M-065 preservada integralmente em MEMORY_ARCHIVE.md.
+- Status: PR #161 integrada; TASK-032 [x]; PR #162 documental pendente. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+- Evidências: head 0a99d1115900760f67587ca76cf02eaf278518b3; base d2628e9fe9ca3025c5f691a904ad81ae3689aa13; diff 2 arquivos (+19/-2); Tests #654/run 48929365089 pull_request/success no head (211); merge c433f485398d423dd86e885ac74c7a2db62e281d; Tests #655/run 48929526961 push/success no merge SHA (211).
+- Bloqueios: PR #162 aguarda CI, revisão e autorização próprias.
+- Próximo passo: revisar #162; sem novo AUTHORIZE_MERGE específico, sem Grok e sem push direto em main.
