@@ -17,7 +17,7 @@ Construir um agente pequeno que evolui por etapas verificáveis: recebe uma tare
 - [Configuração segura do Groq](CENTRAL/GROQ_SETUP.md)
 - [Configuração segura do Gemini](CENTRAL/GEMINI_SETUP.md)
 
-O painel HTML local é gerado pelo comando `muso central --html caminho/arquivo.html`. Seus metadados incluem `apple-mobile-web-app-title` com o título `Agente Muso`, `msapplication-TileColor` com `#111827` e `HandheldFriendly` com `true`; a saída permanece local, somente leitura, sem scripts ou recursos de rede.
+O painel HTML local é gerado pelo comando `muso central --html caminho/arquivo.html`. Seus metadados incluem `apple-mobile-web-app-title` com o título `Agente Muso`, `msapplication-TileColor` com `#111827`, `HandheldFriendly` com `true` e `MobileOptimized` com `true`; a saída permanece local, somente leitura, sem scripts ou recursos de rede.
 
 ## Como o trabalho avança
 
@@ -289,3 +289,12 @@ essa convenção; não altera o layout por si só nem garante comportamento unif
 em navegadores atuais. Não adiciona JavaScript, dependências ou recursos de rede.
 Um teste offline verifica presença única, valor exato, posição no `<head>` e
 ausência de scripts ou referências HTTP(S).
+
+### Meta MobileOptimized do painel HTML
+
+O HTML autocontido gerado por `muso central --html` declara uma única meta inline
+`<meta name="MobileOptimized" content="true">` no `<head>`. Essa convenção
+legada pode ser reconhecida por alguns navegadores móveis; não altera o layout
+por si só nem garante comportamento uniforme nos navegadores atuais. Não adiciona
+JavaScript, dependências ou recursos de rede. Um teste offline verifica presença
+única, valor exato, posição no `<head>` e ausência de scripts ou referências HTTP(S).
