@@ -534,3 +534,23 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Evidências: head 1804cd72e96e3d46b0cde5c5f2127978c6512efc/base 56548f7b1051bf813086eae5ad4cadae3d4ebc63; #326/run 48875652878 success (179); merge fbaa30bd49fc52c1dffdfb0a2664dd6381c9214f; #327/run 48875996467 push/success pós-merge. LOG.
 - Bloqueios: nenhum.
 - Próximo passo: novas tarefas autorizadas; ações reservadas com Thiago.
+
+## M-20261211-024 — TASK-024: timestamp UTC
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-024 / timestamp de geração no painel central.
+- Objetivo: generated_at em texto/JSON/HTML; relógio injetável; schema_version 1 e campos existentes preservados.
+- Decisão: Normalizar para UTC/Z; HTML igual ao JSON; texto no topo; testes offline de formatos/fuso/relógio sem timezone; README.
+- Status: PR #61 squash após NO_BLOCKERS e autorização D-019 de Thiago.
+- Evidências: head fd4a2a0dff9df6000be491fd65896af7380de265/base ece1173660cf92a8b4bc16b198ee669d8d541712; 4 arquivos (+87/-10); #335/run 48877360311 success (181); merge f1f8f16a42dc40f37c8ed74405f600bf59f1b8e5; pós #336/run 48877895447 push/success (181). LOG.
+- Bloqueios: nenhum.
+- Próximo passo: PR documental #62 exigia autorização própria; não integrar sem ela.
+
+## M-20261211-025 — TASK-025: limite de recentes
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-025 / opção muso central --recent N.
+- Objetivo: Padrão 5, faixa 0–20, nas saídas texto/JSON/HTML.
+- Decisão: Somente leitura; 0 oculta, 20 permite até 20; inválidos geram mensagem/código 2; schema/campos preservados; testes offline de formatos, padrão, limites, erro e ausência de mutação; README.
+- Status: PR #63 squash após NO_BLOCKERS e autorização D-019 de Thiago.
+- Evidências: head 85a6c1cb1c94ce39263f9480d580a80e6e5f3e45/base 09949be99b69e429c0244735468b3c7c2c016846; 5 arquivos (+153/-11); #341/run 48878978051 success (185); merge 95c27957e82de586ae4bf948e01e8f5afc83fb6e; pós #342/run 48879184760 push/success (185). LOG.
+- Bloqueios: nenhum.
+- Próximo passo: PR documental de fechamento exige autorização própria.
