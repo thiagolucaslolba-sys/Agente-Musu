@@ -285,3 +285,15 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Evidências: head 8bcc41075edcfd05463d66fa44a16291f3669071; base 9a36abb2225250d4205bac949b115036976dd161; Tests #574/run 48917996741 success (205); merge/main 1d37e4ae60b5d14207a03b1d0982adee87f84166; Tests #575/run 48918173552 push/success (205).
 - Bloqueios: CI #576 da PR #132 falhou por formato de memória; corrigido nesta branch; nova execução pendente.
 - Próximo passo: validar CI #132; não integrar sem novo AUTHORIZE_MERGE específico. Atribuição D-019; sem Grok/sem push direto.
+
+## Registro integral arquivado — M-20261212-060
+
+## M-20261212-060 — TASK-20261212-018
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-018 / atualização documental do Command Center sobre meta referrer e estado atual.
+- Objetivo: registrar correção documental e integração SHA-bound, sem ampliar funcionalidades.
+- Decisão: PR #133 squash após revisão Muse NO_BLOCKERS e autorização específica D-019; detalhes completos do ciclo preservados no LOG.
+- Status: PR #133 integrada; TASK-018 [x]; PR documental #134 aberta, sem autorização de merge.
+- Evidências: PR #133 head 5696e4736d8eec4e23d7fb2696cd9aacf7ea8782, base 9e57c5177ede532db6a8b731cfa7ecfefe61bc25, diff 2 arquivos (+17/-0); Tests #581/run 48918929504 pull_request/success (205); merge/main 0763d439c73c65025a113d7c11ad538da0189894; Tests #582/run 48919254137 push/success no merge SHA (205).
+- Bloqueios: nenhum na PR #133; fechamento documental #134 depende de CI verde no head exato, revisão e novo AUTHORIZE_MERGE.
+- Próximo passo: revisar PR #134; não integrar sem autorização específica para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; sem push direto em main.
