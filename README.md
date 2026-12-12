@@ -308,3 +308,15 @@ garante que navegadores ou sistemas atuais a exibam nem altera o tema geral do
 painel. Não adiciona JavaScript, dependências ou recursos de rede. Um teste
 offline verifica presença única, valor exato, posição no `<head>` e ausência
 de scripts ou referências HTTP(S).
+
+
+### Meta Apple Touch Fullscreen do painel HTML
+
+O HTML autocontido de `muso central --html` declara uma única meta inline
+`<meta name="apple-touch-fullscreen" content="yes">` no `<head>`.
+A declaração solicita modo de tela cheia em ambientes Apple legados que
+reconheçam essa convenção; o suporte depende do navegador e não garante
+comportamento em versões atuais ou cria um aplicativo nativo. Não adiciona
+JavaScript, dependências ou recursos de rede. Um teste offline verifica
+unicidade, valor exato, posição no `<head>` e ausência de scripts ou
+referências HTTP(S).
