@@ -1563,3 +1563,11 @@
 - Salvaguardas: nenhum push direto em main; nenhuma integração nesta rodada; worker permanece manual-only; schedule não ativado.
 - Atualização documental em PR separada baseada na main f6b3f38d5711c7280e0a16e3ca45d07c46e56dbb: QUEUE registra TASK-20261212-089 em [~]; MEMORY recebe M-20261212-131 com oito campos de uma linha cada; MEMORY medido em 51001 bytes (<51200); LOG registra evidências e limites.
 - PR documental aguarda CI verde no head exato, revisão independente Muse NO_BLOCKERS e autorização específica D-019 antes de qualquer integração. Nenhum merge nesta rodada.
+
+
+## TASK-20261212-089 — fechamento pós-merge
+- PR #278 revalidada aberta/mergeable=true, head 9b37735cb1831173389ceaac4ab7de81da9e3908 e base f6b3f38d5711c7280e0a16e3ca45d07c46e56dbb; Tests #965 run 48981262755 pull_request/completed/success (252 testes).
+- Revisão independente Muse NO_BLOCKERS e AUTHORIZE_MERGE específico D-019; squash com expected_head_sha exato. GitHub confirmou merged=true, merge SHA 2821455a5a597247f0d3e0236770752228e53e06.
+- Pós-merge: PR #278 closed/merged=true; main comparada ao merge SHA, status identical. Tests #966 run 48981486616 push/completed/success no merge SHA; job tests e Run tests success (252 testes).
+- QUEUE TASK-20261212-089 passa a [x]; MEMORY M-20261212-131 atualizado com os oito campos; tamanho 50875 bytes (<51200).
+- PR #275 permanece closed/merged=false; nenhum artefato sintético integrado. Worker manual-only; schedule não ativado; sem push direto em main.
