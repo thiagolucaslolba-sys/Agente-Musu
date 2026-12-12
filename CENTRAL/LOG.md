@@ -932,3 +932,15 @@
 - TASK-20261212-022 marcada [x] na QUEUE. Registro ativo M-20261212-064 em MEMORY.md.
 - Fechamento documental separado aberto em PR: QUEUE, MEMORY e LOG. Não integrar esta PR sem novo AUTHORIZE_MERGE específico para PR/head/base/método.
 - Governança: atribuição “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok; sem push direto em main; executor ChatGPT, coordenação/revisão Muse.
+
+
+## Fechamento TASK-20261212-023 / PR #143 — 2026-12-12
+
+- Escopo: adicionar `viewport-fit=cover` à meta viewport existente do HTML local, sem duplicar; teste offline verifica conteúdo exato e presença única; README atualizado.
+- Revalidação imediatamente antes do merge: PR #143 aberta, não integrada, mergeable=true; head `95ab6403cb3052992a700bff1cde925b0d048485`, base `81e4acb556cd23023fd944ba54224a2f70b301d9`. Tests #608/run `48923219141`, evento pull_request, completed/success no head exato; job tests e etapa Run tests success (207 testes).
+- Autorização: `AUTHORIZE_MERGE` específico de Thiago, revisão Muse `NO_BLOCKERS`, método squash, PR/head/base exatos. Merge executado com `expected_head_sha`; GitHub confirmou `merged=true`.
+- Merge SHA: `58afa098e63d83be1131f4a34faa17e23f74f833`; PR #143 fechada/integrada; branch main confirmada no mesmo SHA.
+- CI pós-merge: Tests #609/run `48923323445`, evento push, completed/success no merge SHA exato; job tests e etapa Run tests success.
+- TASK-20261212-023 marcada [x] na QUEUE. Registro ativo M-20261212-065 em MEMORY.md; M-20261212-061 preservado integralmente em MEMORY_ARCHIVE.md para manter MEMORY.md abaixo do limite de 51.200 bytes.
+- Fechamento documental separado aberto em PR #144: QUEUE, MEMORY, MEMORY_ARCHIVE e LOG. Não integrar PR #144 sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Governança: atribuição “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok; sem push direto em main; executor ChatGPT, coordenação/revisão Muse.
