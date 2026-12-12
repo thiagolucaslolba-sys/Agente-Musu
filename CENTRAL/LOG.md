@@ -1593,7 +1593,7 @@
 - Salvaguardas: nenhuma alteração direta em main; nenhum secret configurado; nenhuma chamada Groq/Gemini; nenhum workflow de worker disparado; nenhum schedule ativado; sem automerge.
 
 
-## TASK-20261212-092 — ledger inicial preexistente para Fase 2
+## TASK-20261212-092 — ledger inicial preexistente para Fase 2 (PR #282)
 - Base: main 96f8a71f61fc3d363c670a9b4fc77877a2f4fc5e; branch fix/phase2-preexisting-usage-ledger-TASK-20261212-092; sem commits diretos em main.
 - UsageBudget._read aceita {"version":1,"days":{}}; reserve_phase2_provider_call exige arquivo regular preexistente antes de snapshot/reserve.
 - data/usage.json e teste offline adicionados; teste usa cópia temporária, comprova reserva persistida e preserva fixture versionado; nenhum provedor é invocado.

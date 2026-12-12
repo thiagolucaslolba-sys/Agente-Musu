@@ -364,7 +364,9 @@
 - Status: TASK-090 concluída pela PR #280; merge 619e562ff69997e21a0000b4bd0f291ff7643095; TASK-091 pendente.
 - Evidências: PR #280 head ee3005e71a7210a16221a1f781afdebae2fb2a1f/base 505fafc8417427990897d5dfe59741edc11aa050; Tests #973 run 48999614419 e #974 run 48999953725 success (261 testes).
 - Bloqueios: sem secrets, chamadas reais, dispatch, schedule ou execução da TASK-091.
-- Próximo passo: validar ledger e obter autorização específica antes da TASK-091; PR-only.## M-20261212-133 — Ledger inicial para preflight Fase 2
+- Próximo passo: validar ledger e obter autorização específica antes da TASK-091; PR-only.
+
+## M-20261212-133 — Ledger inicial para preflight Fase 2
 - Data (UTC): 2026-12-12
 - Ciclo/Tarefa: TASK-092 / ledger inicial e teste offline do preflight.
 - Objetivo: permitir reserva em data/usage.json preexistente sem alterar produção.
