@@ -1329,6 +1329,9 @@ def test_central_html_includes_dark_theme_rules_and_preserves_health_colors(tmp_
     assert "@media (prefers-color-scheme: dark)" in output
     assert '<meta name="color-scheme" content="light dark">' in output
     assert output.count('<meta name="color-scheme"') == 1
+    assert '<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9">' in output
+    assert '<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111827">' in output
+    assert output.count('<meta name="theme-color"') == 2
     assert "--page-bg:#111827" in output
     assert "--text:#f3f4f6" in output
     assert "--muted:#d1d5db" in output
