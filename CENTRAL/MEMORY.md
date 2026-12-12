@@ -465,12 +465,14 @@
 - Bloqueios: nenhum conhecido na implementação; PR documental aguarda CI/revisão e novo AUTHORIZE_MERGE.
 - Próximo passo: revisar PR documental #128; não integrar sem autorização específica para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em main.
 
-## M-20261212-058 — TASK-20261212-016
-- Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-016 / fechamento documental do Command Center.
-- Objetivo: registrar integração autorizada e CI SHA-bound.
-- Decisão: PR #129 squash; atualização documental, sem ampliar produto.
-- Status: PR #129 integrada; tarefa [x]; fechamento desta PR aguarda CI/revisão/autorização própria.
-- Evidências: head d8a0d3dc3a303d6c266e3d9b1424d92444698db1; base e5e4b6f571310411e82eebcd730e91b50186ccc8; Tests #569/run 48917356386 pull_request/success (204); merge 30d96d080a3cdb0e73b8153cc2b15a2627c4aad6; main idêntica; Tests #570/run 48917482552 push/success no merge SHA (204).
-- Bloqueios: nenhum na PR #129; fechamento documental depende de CI, revisão e novo AUTHORIZE_MERGE.
-- Próximo passo: revisar PR documental; não integrar sem autorização específica PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; executor ChatGPT, revisão Muse; sem Grok/sem push direto.
+## M-20261212-058 — TASK-20261212-016 (resumo ativo)
+- Status: PR #129 integrada; TASK-016 [x]. Registro integral e evidências detalhadas preservados em `CENTRAL/MEMORY_ARCHIVE.md`.
+- Merge: `30d96d080a3cdb0e73b8153cc2b15a2627c4aad6`; Tests #570/run `48917482552` push/success.
+- Atribuição: D-019; sem Grok/sem push direto.
+ 
+## M-20261212-059 — TASK-20261212-017
+- Data: 2026-12-12. Meta `referrer=no-referrer` inline no painel HTML; teste offline e README.
+- Status: PR #131 integrada; TASK-017 [x]. Head `8bcc41075edcfd05463d66fa44a16291f3669071`; merge/main `1d37e4ae60b5d14207a03b1d0982adee87f84166`.
+- CI: Tests #574/run `48917996741` pull_request/success e #575/run `48918173552` push/success, ambos no SHA correspondente (205 testes).
+- Bloqueios: nenhum. Fechamento documental em PR separada, aguardando revisão e autorização específica.
+- Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok/sem push direto.
