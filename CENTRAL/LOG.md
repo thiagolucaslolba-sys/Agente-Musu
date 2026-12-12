@@ -1003,3 +1003,12 @@
 - TASK-20261212-029 marcada [x] na QUEUE; registro ativo M-20261212-071 em MEMORY.md.
 - Fechamento documental separado aberto nesta PR: QUEUE, MEMORY e LOG. Não integrar esta PR sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
 - Governança: atribuição “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok; sem push direto em `main`; executor ChatGPT, coordenação/revisão Muse.
+
+## 2026-12-12 — Fechamento TASK-20261212-030
+- Atualizado CENTRAL/COMMAND_CENTER.md com a meta mobile-web-app-capable=yes, estado atual e correção das referências obsoletas; PR #157 integrada por squash.
+- Revalidação pré-merge confirmou PR aberta, não integrada, mergeable=true, head 5c56a245919e2d6402ea58c114fa59eb4dd1971c, base a509a80a248f91a52565ae02fc3a81169a8bf621 e Tests #644/run 48928058739 pull_request/completed/success no head exato (210 testes).
+- Merge com expected_head_sha; GitHub confirmou merged=true. Merge SHA 74ade6fcca93f73774f9912f7eb09246d6fed328; main confirmada no mesmo SHA.
+- CI pós-merge Tests #645/run 48928188893, push/completed/success no merge SHA exato; job tests e etapa Run tests success (210 testes).
+- TASK-20261212-030 marcada [x] na QUEUE; registro M-20261212-072 em MEMORY.md.
+- PR documental separada #158 aberta para registrar o fechamento; não integrar sem novo AUTHORIZE_MERGE específico para PR/head/base/método.
+- Governança: atribuição “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok; sem push direto em main; executor ChatGPT, coordenação/revisão Muse.
