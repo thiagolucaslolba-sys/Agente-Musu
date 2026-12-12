@@ -1802,8 +1802,8 @@ def test_central_html_includes_single_inline_referrer_no_referrer_meta(
 
     _write_central(
         tmp_path,
-        "- [ ] TASK-20261212-017 — Meta referrer no-referrer\\n",
-        "## M-20261212-001 — Memória\\n- Status: ativo\\n",
+        "- [ ] TASK-20261212-017 — Meta referrer no-referrer\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
     )
     monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
     monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
