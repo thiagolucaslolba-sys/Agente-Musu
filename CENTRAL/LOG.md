@@ -1066,3 +1066,13 @@
 - TASK-20261212-036 marcada [x] na QUEUE. Registro M-20261212-078 adicionado à MEMORY.md com oito campos, cada campo em uma linha. Para manter MEMORY.md abaixo de 51200 bytes, os registros históricos M-20261211-015 e M-20261211-016 foram movidos integralmente para MEMORY_ARCHIVE.md e a referência de arquivo ativo foi atualizada.
 - PR documental separada #170 aberta para fechamento do ciclo; não integrar sem novo AUTHORIZE_MERGE específico para PR/head/base/método.
 - Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+
+
+## TASK-20261212-037 — fechamento da meta msapplication-TileColor
+- PR #171 revalidada imediatamente antes do merge: aberta, head 86a36263f999dfbfde83abd699c5b9bcbcd30c40, base f02bba8f8bdc878f3694a028b263690298430408, mergeability true; Tests #679 run 48932451186 pull_request/completed/success no head exato (214 testes).
+- Autorização específica recebida de Thiago para PR #171, head/base acima, método squash, sob delegação limitada D-019.
+- Merge squash executado com expected_head_sha 86a36263f999dfbfde83abd699c5b9bcbcd30c40; GitHub confirmou merged=true, merge SHA fb8b609d4c230de10f3981c63014edfc103f43bd; main confirmada exatamente no mesmo SHA.
+- CI pós-merge Tests #680 run 48932544033, evento push/completed/success no merge SHA exato (214 testes).
+- TASK-20261212-037 marcada [x] na QUEUE. Registro M-20261212-079 adicionado à MEMORY.md com oito campos, cada campo em uma linha; tamanho UTF-8 51072 bytes, abaixo de 51200.
+- PR documental separada #172 aberta para fechamento do ciclo; não integrar sem novo AUTHORIZE_MERGE específico para PR/head/base/método.
+- Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
