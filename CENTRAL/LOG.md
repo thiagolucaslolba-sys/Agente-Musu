@@ -944,3 +944,14 @@
 - TASK-20261212-023 marcada [x] na QUEUE. Registro ativo M-20261212-065 em MEMORY.md; M-20261212-061 preservado integralmente em MEMORY_ARCHIVE.md para manter MEMORY.md abaixo do limite de 51.200 bytes.
 - Fechamento documental separado aberto em PR #144: QUEUE, MEMORY, MEMORY_ARCHIVE e LOG. Não integrar PR #144 sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
 - Governança: atribuição “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok; sem push direto em main; executor ChatGPT, coordenação/revisão Muse.
+
+## Fechamento TASK-20261212-024 / PR #145 — 2026-12-12
+
+- Escopo: atualizar `CENTRAL/COMMAND_CENTER.md` com `viewport-fit=cover` e estado atual; remover afirmações obsoletas de que PRs #143/#144 integradas ainda aguardavam revisão/CI. Registrar TASK-024 na QUEUE e corrigir histórico da TASK-023.
+- Revalidação imediatamente antes do merge: PR #145 aberta, não integrada, mergeable=true; head `977469aa69f77614e21bfc0e779701916b36de74`, base `3f777e1407e87b21d246b4e73ff4667b6adb8126`. Tests #612/run `48923745377`, evento pull_request, completed/success no head exato; job tests concluído com sucesso (207 testes).
+- Autorização: `AUTHORIZE_MERGE` específico de Thiago, revisão Muse `NO_BLOCKERS`, método squash, PR/head/base exatos. Merge executado com `expected_head_sha`; GitHub confirmou `merged=true`.
+- Merge SHA: `7629b97b1e92c58cb2c9245904fc61ce026500b1`; PR #145 fechada/integrada; branch main confirmada no mesmo SHA.
+- CI pós-merge: Tests #613/run `48923842981`, evento push, completed/success no merge SHA exato; job tests e etapa Run tests concluídos com sucesso (207 testes).
+- TASK-20261212-024 marcada [x] na QUEUE. Registro ativo M-20261212-066 em MEMORY.md.
+- Fechamento documental separado aberto nesta PR: QUEUE, MEMORY e LOG. Não integrar esta PR sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Governança: atribuição “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok; sem push direto em main; executor ChatGPT, coordenação/revisão Muse.
