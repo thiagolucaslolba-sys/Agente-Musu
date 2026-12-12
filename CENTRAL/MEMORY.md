@@ -390,3 +390,13 @@
 - Evidências: PR #261 head bb07061a7112cbfa93a35b9c57089b4fcfbbb106; base 110908bae8649bc35db7ee500d6b4cef81d2633a; diff 4 arquivos (+250/-0); Tests #913 run 48965543521 pull_request/completed/success no head exato (240 testes); merge SHA 1905ceb94b61882d7c371908c592c177ceab8bfa; Tests #914 run 48965815296 push/completed/success no merge SHA exato (240 testes).
 - Bloqueios: nenhum na implementação integrada; o fechamento documental aguarda CI verde no head exato, revisão independente Muse NO_BLOCKERS e novo AUTHORIZE_MERGE específico sob D-019.
 - Próximo passo: Muse revisar a PR documental; integrar somente após NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago para esta PR/head/base/método. Executor ChatGPT; coordenação/revisão Muse; sem Grok; PR-only.
+
+## M-20261212-125 — Fechamento TASK-20261212-083
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-083 / Fase 1, prova seca do worker.
+- Objetivo: registrar integração, CI pós-merge e conclusão documental.
+- Decisão: PR #263 squash com expected_head_sha; workflow manual-only (workflow_dispatch), sem schedule, com concorrência global e idempotência para PR sintética aberta.
+- Status: PR #263 merged=true; main no merge SHA 9e027fc0a137cbdb9ee4b83cf817f9cc08c2fc68; QUEUE [x]; nenhum cron ativo.
+- Evidências: PR #263 head d30f33879a048398d021686613294b5978999584; base 00fb884a8a9eaa60ccbcf19fe63227c62ed1c976; 7 arquivos (+329/-9); Tests #927 run 48967369686 pull_request/success no head (244 testes); merge SHA 9e027fc0a137cbdb9ee4b83cf817f9cc08c2fc68; Tests #930 run 48967680235 push/success no merge SHA (244 testes).
+- Bloqueios: nenhum para a Fase 1 manual; sem autorização para cron, tarefas reais, chamadas a provedores ou execução de código gerado.
+- Próximo passo: observar execuções manuais; cron exige primeiro disparo manual bem-sucedido e autorização específica de Thiago. Executor ChatGPT; revisão Muse; D-019 limitado; sem Grok; PR-only.
