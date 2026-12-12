@@ -346,23 +346,12 @@
 - Bloqueios: nenhum na integração autorizada; workflow continua apenas workflow_dispatch, sem schedule, segredo, mudança de permissões, provedor ou alteração da fila real. Nenhum worker dispatch executado; cron não ativado.
 - Próximo passo: Muse revisar esta PR documental; integrar somente após NO_BLOCKERS e novo AUTHORIZE_MERGE específico sob delegação limitada D-019 de Thiago para esta PR/head/base/método. Primeiro disparo manual do worker segue gate separado, com autorização específica de Thiago. Executor ChatGPT; revisão Muse; sem Grok; PR-only.
 
-
-## M-20261212-128 — Fechamento TASK-20261212-087
-- Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-087 / tratamento do bloqueio de criação de PR pelo GitHub Actions.
-- Objetivo: registrar integração autorizada da PR #272, confirmação da main, CI pós-merge e fechamento documental separado.
-- Decisão: squash com expected_head_sha b7929ee18585acef732df25b30d963c60a9661dc após revalidação de head/base, mergeable=true, CI verde e autorização específica Muse D-019.
-- Status: PR #272 merged=true; TASK-087 [x]; main confirmada no merge SHA 82925618983cdc3bc7772a8058f8ae2cd243c4e6; PR documental separada aberta, sem autorização de merge.
-- Evidências: base b64d197b4d8ef9d2775b008e3fa31084105af577; diff 3 arquivos (+30/-2); Tests #950 run 48973580991 pull_request/success no head (252 testes); Tests #951 run 48973896950 push/success no merge SHA (252 testes).
-- Bloqueios: nenhum na correção integrada; não alteradas permissões de Actions, segredos, PAT, provedores ou execução do worker.
-- Próximo passo: revisão independente da PR documental e novo AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago antes de qualquer merge. Executor ChatGPT; sem Grok; PR-only.
-
-## M-20261212-129 — Primeiro disparo manual bem-sucedido do worker
-- Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-088 / primeiro workflow_dispatch manual do worker; encerramento da PR sintética #274 sem merge.
-- Objetivo: registrar o primeiro disparo bem-sucedido, a prova sintética #274 encerrada sem integração e o fechamento documental autorizado.
-- Decisão: manter worker em modo manual; PR #274 fechada sem merge; PR documental #276 integrada por squash com expected_head_sha após NO_BLOCKERS e AUTHORIZE_MERGE específico D-019.
-- Status: TASK-20261212-088 [x]; PR #274 closed/merged=false; PR #276 merged=true; main confirmada no merge SHA 2045251327b9a821a69db87ef0e1faa98077e75c.
-- Evidências: workflow run 48975938322 workflow_dispatch/success na main 6f9cf97524d16f12667ed75747394014eb139d1d; PR #274 head fa59ebebd8ca2cecc43bf1d6b67467a5dafd8f08/base 6f9cf97524d16f12667ed75747394014eb139d1d; Tests #954 run 48975952016 success (252 testes); PR #276 head 2baf37d8dd805d4f3f007b19d4472f5d9ced8a6e/base 6f9cf97524d16f12667ed75747394014eb139d1d; merge SHA 2045251327b9a821a69db87ef0e1faa98077e75c; Tests #959 run 48979806135 pull_request/success e Tests #960 run 48979948838 push/success no merge SHA (252 testes).
-- Bloqueios: nenhum no escopo documental; sem tarefa real reivindicada, segredos, chamadas a provedores, execução de código gerado, merge automático ou schedule. Nenhuma alteração direta na main.
-- Próximo passo: worker permanece manual-only; qualquer ativação de schedule depende de autorização específica futura de Thiago. Sem Grok; PR-only.
+## M-20261212-130 — Fechamento documental TASK-20261212-086
+- Data (UTC): 2026-12-12.
+- Ciclo/Tarefa: TASK-20261212-086; PR #268 integrada e fechamento documental na PR #271.
+- Objetivo: consolidar a correção de idempotência, a integração autorizada e a cronologia correta dos disparos manuais posteriores.
+- Decisão: registrar PR #268 squash no merge SHA b64d197b4d8ef9d2775b008e3fa31084105af577; rebase documental sobre main 4976376 sem alterar main.
+- Status: TASK-086 concluída; PR #271 permanece aberta e sem merge; worker não havia sido disparado até o fechamento da TASK-086, mas houve execuções manuais posteriores.
+- Evidências: PR #268 head db2c5ea7bd3f3b423befda317196b3eacf31d9e4/base d290a52637eb43e3fbe17bffaebea25d291c4fce; diff 4 arquivos (+5/-3); Tests #945 run 48972222431 pull_request/success e Tests #946 run 48972590039 push/success no merge SHA (252 testes); posteriormente run 48972816794 workflow_dispatch chegou à publicação da branch e CI, mas a criação de PR foi bloqueada pela política do GITHUB_TOKEN; primeiro disparo manual completo bem-sucedido run 48975938322; Tests #954 run 48975952016 success no head fa59ebebd8ca2cecc43bf1d6b67467a5dafd8f08 (252 testes).
+- Bloqueios: nenhum na correção integrada; o bloqueio posterior de criação de PR foi tratado na TASK-087/PR #272; PR sintética #274 encerrada sem merge; sem tarefa real reivindicada, provedor, execução de código gerado ou schedule.
+- Próximo passo: manter workflow manual-only; PR #271 requer CI verde no novo head exato, revisão independente Muse NO_BLOCKERS e autorização específica D-019 antes de merge. Sem Grok; PR-only; nunca push direto em main.
