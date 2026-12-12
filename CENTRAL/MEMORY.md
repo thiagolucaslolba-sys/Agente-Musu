@@ -442,10 +442,10 @@
 
 ## M-20261212-099 — Fechamento TASK-20261212-057
 - Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-057 — meta copyright do painel HTML local.
-- Objetivo: Registrar integração e CI.
-- Decisão: PR #211 squash via expected_head_sha após revalidação, NO_BLOCKERS e D-019.
-- Status: #211 integrada; TASK-20261212-057 [x]; #212 documental aberta, sem autorização.
-- Evidências: #211 head 3974dbb8564a375c25c3a5a7b461eb95ea6d7d3e/base 01b1ccc60af0b7b0487dad887951d76d819ce5c8; diff 4 (+32/-2); #779 run 48944719125 PR success, 224 testes; merge/main 08b3b6426bf0fcf2fc79bf89f2963dcccf44ffde; #780 run 48944908330 push success, 224 testes.
-- Bloqueios: #212 aguarda CI, NO_BLOCKERS e autorização.
-- Próximo passo: Revisar #212; sem merge até NO_BLOCKERS e autorização. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. PR-only.
+- Ciclo/Tarefa: TASK-20261212-057 — meta copyright.
+- Objetivo: Registrar implementação e fechamento.
+- Decisão: #211/#212 squash após NO_BLOCKERS e D-019 específico.
+- Status: #211/#212 integradas; tarefa [x].
+- Evidências: #211 head 3974dbb8564a375c25c3a5a7b461eb95ea6d7d3e/base 01b1ccc60af0b7b0487dad887951d76d819ce5c8; merge 08b3b6426bf0fcf2fc79bf89f2963dcccf44ffde; #780 run 48944908330 push success, 224 testes. #212 head bd10c09a0f4f5e733b53a5806947d44259e45f1c/base 08b3b6426bf0fcf2fc79bf89f2963dcccf44ffde; merge c3ae419a09405e4500c9edf51e5580756d7b0186; #783 run 48945274371 push success, 224 testes.
+- Bloqueios: Nenhum.
+- Próximo passo: Tarefa concluída. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. PR-only.
