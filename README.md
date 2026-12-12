@@ -427,3 +427,14 @@ patrocínio financeiro, relação comercial ou endosso por terceiros, nem garant
 interpretação por navegadores ou mecanismos de busca. Não adiciona JavaScript,
 dependências ou recursos de rede. Um teste offline verifica unicidade, conteúdo
 exato, posição no `<head>` e ausência de scripts ou referências HTTP(S).
+
+
+### Meta funding do painel HTML
+
+O HTML autocontido gerado por `muso central --html` declara uma única meta inline
+`<meta name="funding" content="Agente Muso">` no `<head>`, como metadado
+declarativo de informação de financiamento atribuída pelo projeto. A declaração
+não comprova financiamento, doação, patrocínio financeiro ou relação comercial.
+Não adiciona JavaScript, dependências ou recursos de rede. Um teste offline
+verifica unicidade, conteúdo exato, posição no `<head>` e ausência de scripts
+ou referências HTTP(S).
