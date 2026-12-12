@@ -1,6 +1,6 @@
 > Legenda de atribuição histórica: “AM-Muse/D-019/Thiago” significa “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
 
-<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021 e M-20261211-022 e M-20261211-023, M-20261211-024 e M-20261211-025 e M-20261212-086, M-20261211-026, M-20261211-027, M-20261211-028 e M-20261211-029., M-20261211-030, M-20261211-031, M-20261211-032 e M-20261211-033, M-20261212-091, M-20261212-088, M-20261212-089 e M-20261212-093, M-20261212-098 e M-20261212-099, M-20261212-100, M-20261212-101, M-20261212-103, M-20261212-097, M-20261212-102, M-20261211-037 a M-20261211-040 -->
+<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021 e M-20261211-022 e M-20261211-023, M-20261211-024 e M-20261211-025 e M-20261212-086, M-20261211-026, M-20261211-027, M-20261211-028 e M-20261211-029., M-20261211-030, M-20261211-031, M-20261211-032 e M-20261211-033, M-20261212-091, M-20261212-088, M-20261212-089 e M-20261212-093, M-20261212-098 e M-20261212-099, M-20261212-100, M-20261212-101, M-20261212-103, M-20261212-097, M-20261212-102, M-20261211-037 a M-20261211-040, M-20261212-108 -->
 
 <!-- D-019 attribution guard: entries appended after this marker must use canonical merge attribution -->
 
@@ -383,15 +383,6 @@
 - Bloqueios: Nenhum na implementação integrada; fechamento documental aguarda CI verde no head exato, revisão independente NO_BLOCKERS e novo AUTHORIZE_MERGE específico.
 - Próximo passo: Revisar a PR documental separada; não integrar sem autorização específica para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
 
-## M-20261212-108 — Fechamento TASK-20261212-066
-- Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-066 — atualizar owner e estado confirmado das PRs #227/#228 no Command Center.
-- Objetivo: Registrar a atualização documental integrada, corrigir referências obsoletas e fechar a tarefa com evidência de CI no commit de merge.
-- Decisão: PR #229 integrada por squash com expected_head_sha após revalidação imediata; revisão independente Muse NO_BLOCKERS e AUTHORIZE_MERGE específico sob delegação limitada D-019 de Thiago.
-- Status: PR #229 integrada; TASK-20261212-066 [x]; fechamento documental aberto em PR separada, sem autorização de merge.
-- Evidências: PR #229 head 611143b8995052bf4364d4df56f1b075be3c18c0; base 134dca1dca8cf253af02f7850e91967ba7433f51; diff 2 arquivos (+19/-1); Tests #824 run 48949695202 pull_request/completed/success no head exato (228 testes); merge SHA 94fa5c8e15d9c1262249c0c2650c8f7d72cebd20; main confirmada nesse SHA; Tests #825 run 48949838347 push/completed/success no merge SHA exato (228 testes).
-- Bloqueios: Nenhum na implementação integrada; fechamento documental aguarda revisão independente NO_BLOCKERS e novo AUTHORIZE_MERGE específico.
-- Próximo passo: Revisar a PR documental separada; não integrar sem autorização específica para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
 
 ## M-20261212-109 — Fechamento TASK-20261212-067
 - Data (UTC): 2026-12-12
@@ -401,5 +392,15 @@
 - Status: PR #231 integrada; TASK-20261212-067 [x]; fechamento documental aberto em PR separada, sem autorização de merge.
 - Evidências: PR #231 head eaceb235fb1fa00c8bb477f6ad261324bc357352; base 39d4504563119cd2702d17c7e6cb383ef2cf91d2; diff 4 arquivos (+32/-2); Tests #830 run 48950254747 pull_request/completed/success no head exato (229 testes); merge SHA 03fb44448d73e05f51e7b3240826d16f842e1fb8; main confirmada nesse SHA; Tests #831 run 48950340343 push/completed/success no merge SHA exato (229 testes).
 - Bloqueios: Nenhum na implementação integrada; fechamento documental aguarda CI verde no head exato, revisão independente NO_BLOCKERS e novo AUTHORIZE_MERGE específico.
+- Próximo passo: Revisar a PR documental separada; não integrar sem autorização específica para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+
+## M-20261212-110 — Fechamento TASK-20261212-068
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-068 — atualizar o Command Center sobre creator e estado confirmado das PRs #231/#232.
+- Objetivo: Registrar a atualização documental integrada pela PR #233 e as evidências do CI pós-merge.
+- Decisão: PR #233 integrada por squash com expected_head_sha após revalidação imediata; revisão independente Muse NO_BLOCKERS e AUTHORIZE_MERGE específico sob delegação limitada D-019 de Thiago.
+- Status: PR #233 integrada; TASK-20261212-068 [x]; fechamento documental separado aberto nesta PR, sem autorização de merge.
+- Evidências: PR #233 head 81373e90f75a235ea7244ee336eb960c3c1e1453; base 31bf47b4d983c2f05c79d771de5332d5d1f2b0c3; diff 2 arquivos (+18/-1); Tests #835 run 48950951899 push/completed/success no merge SHA f81e6d14a242f476978d6ceed06246a566e6eaf2.
+- Bloqueios: Nenhum na atualização integrada; fechamento documental aguarda revisão independente NO_BLOCKERS e novo AUTHORIZE_MERGE específico.
 - Próximo passo: Revisar a PR documental separada; não integrar sem autorização específica para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
 
