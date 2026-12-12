@@ -1,8 +1,6 @@
 name: Muso Worker — dry run
 
 on:
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -10,8 +8,10 @@ permissions:
   contents: write
   pull-requests: write
 
+# One worker run at a time. A single pending dispatch may wait; it cannot race
+# another run into creating a duplicate open proof PR.
 concurrency:
-  group: muso-worker-${{ github.ref }}
+  group: muso-worker-dry-run
   cancel-in-progress: false
 
 jobs:
@@ -20,17 +20,34 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Check for an existing open proof PR
+        id: idempotency
+        env:
+          GH_TOKEN: \${{ github.token }}
+        run: |
+          set -euo pipefail
+          OPEN_PROOF_PR="$(gh pr list --state open --base main --json number,headRefName,title \
+            | jq -c '[.[] | select((.headRefName | startswith("worker/dry-run-")) or (.title | startswith("chore: synthetic worker dry run ")))] | first // empty')"
+          if [ -n "$OPEN_PROOF_PR" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "An open synthetic proof PR already exists: $(jq -r '.number' <<< "$OPEN_PROOF_PR")"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Checkout main
+        if: steps.idempotency.outputs.skip != 'true'
         uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
 
       - name: Build exactly one synthetic task
+        if: steps.idempotency.outputs.skip != 'true'
         env:
-          TASK_ID: ${{ github.run_id }}-${{ github.run_attempt }}
-          RUN_ID: ${{ github.run_id }}
-          BASE_SHA: ${{ github.sha }}
+          TASK_ID: \${{ github.run_id }}-\${{ github.run_attempt }}
+          RUN_ID: \${{ github.run_id }}
+          BASE_SHA: \${{ github.sha }}
         run: |
           set -euo pipefail
           TASK_ID="dry-run-$TASK_ID"
@@ -43,9 +60,10 @@ jobs:
           python -m unittest discover -s tests -p 'test_worker_dry_run.py'
 
       - name: Publish branch, verify exact-head CI, and open PR
+        if: steps.idempotency.outputs.skip != 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
-          TASK_ID: dry-run-${{ github.run_id }}-${{ github.run_attempt }}
+          GH_TOKEN: \${{ github.token }}
+          TASK_ID: dry-run-\${{ github.run_id }}-\${{ github.run_attempt }}
         run: |
           set -euo pipefail
           BRANCH="worker/$TASK_ID"
@@ -94,6 +112,7 @@ jobs:
             echo "- Result: success"
             echo
             echo "Synthetic proof only: no provider keys, provider calls, generated-code execution, direct main push, or automatic merge."
+            echo "Observation mode: manual dispatch only. Scheduling requires a successful first manual run and Thiago's separate, specific authorization."
           } >> "$BODY_FILE"
           gh pr create \
             --base main \
