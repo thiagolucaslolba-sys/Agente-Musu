@@ -1,4 +1,4 @@
-<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021 e M-20261211-022 e M-20261211-023, M-20261211-024 e M-20261211-025 e M-20261212-086, M-20261211-026, M-20261211-027, M-20261211-028 e M-20261211-029., M-20261211-030, M-20261211-031, M-20261211-032 e M-20261211-033 -->
+<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021 e M-20261211-022 e M-20261211-023, M-20261211-024 e M-20261211-025 e M-20261212-086, M-20261211-026, M-20261211-027, M-20261211-028 e M-20261211-029., M-20261211-030, M-20261211-031, M-20261211-032 e M-20261211-033, M-20261212-091 -->
 
 
 
@@ -439,12 +439,12 @@
 - Bloqueios: Fechamento aguarda CI e novo AUTHORIZE_MERGE específico.
 - Próximo passo: Revisar PR documental; não integrar sem autorização específica.
 
-## M-20261212-091 — Fechamento TASK-20261212-049
+## M-20261212-092 — Fechamento TASK-20261212-050
 - Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-049 / meta distribution global no painel HTML local.
-- Objetivo: Registrar implementação, teste offline, README, integração autorizada e CI pós-merge.
-- Decisão: PR #195 integrada por squash com expected_head_sha após revalidação imediata. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
-- Status: PR #195 integrada; TASK-20261212-049 [x]; fechamento documental separado nesta PR, aguardando CI e autorização específica.
-- Evidências: PR #195; head 7b688316491196d928e5f17fd0c71aa6a5041eca; base 4d2dd7310cb322c88045a85270f18ffcad7ae213; merge SHA 8d84a823ea6909fadb06a886f7017d6c28f9e962; Tests #735 run 48939365179 success no head exato (220 testes); Tests #736 run 48939491164 push/success no merge SHA exato (220 testes).
-- Bloqueios: nenhum na implementação integrada; fechamento documental aguarda CI verde no head exato e novo AUTHORIZE_MERGE específico.
-- Próximo passo: revisar PR documental separada; não integrar sem autorização específica para PR/head/base/método. Sem Grok; nunca push direto em main.
+- Ciclo/Tarefa: TASK-20261212-050 / atualização documental distribution global.
+- Objetivo: Registrar estado das PRs #195/#196 e corrigir referências obsoletas no Command Center.
+- Decisão: PR #197 integrada por squash com expected_head_sha após revalidação imediata; atribuição “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+- Status: PR #197 integrada; TASK-20261212-050 [x]; PR #198 documental aberta, Tests #742 verde no head; sem autorização de merge.
+- Evidências: PR #197 head deb6f74d528ba51c46f4989c51eefdb5f7c3ba2d; base 8800ef0a816c2660d78d7f636a7a3db94c2176d4; merge bb9f81a8892c4a4251cd6fc477235bbf253e90a9; Tests #739 run 48940119320 e #740 run 48940250355 success (220); PR #198 head c92859adefcb46bc09ee649a2b7b4303ab84bc9b, base bb9f81a8892c4a4251cd6fc477235bbf253e90a9; Tests #742 run 48940437471 success (220).
+- Bloqueios: Nenhum na implementação; PR #198 aguarda novo AUTHORIZE_MERGE específico.
+- Próximo passo: Revisar PR documental separada; não integrar sem autorização específica para PR/head/base/método. Sem Grok; nunca push direto em main.

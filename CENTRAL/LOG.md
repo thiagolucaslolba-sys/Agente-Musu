@@ -1195,3 +1195,13 @@
 - Para manter MEMORY.md abaixo de 51200 bytes e preservar integralmente o histórico, M-20261211-031, M-20261211-032 e M-20261211-033 foram movidos intactos para CENTRAL/MEMORY_ARCHIVE.md e adicionados ao índice da MEMORY.
 - Fechamento documental aberto em PR separada; aguarda CI verde no head exato e novo AUTHORIZE_MERGE específico, sem integração nesta etapa.
 - Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+
+## Fechamento TASK-20261212-050 — integração e documentação
+- PR #197 revalidada imediatamente antes do merge: aberta, merged=false, mergeable=true; head deb6f74d528ba51c46f4989c51eefdb5f7c3ba2d; base 8800ef0a816c2660d78d7f636a7a3db94c2176d4; Tests #739 / run 48940119320 pull_request/completed/success no head exato (220 testes).
+- AUTHORIZE_MERGE específico recebido para PR #197, head/base acima, método squash, sob delegação limitada D-019 de Thiago.
+- Squash executado com expected_head_sha deb6f74d528ba51c46f4989c51eefdb5f7c3ba2d; GitHub confirmou merged=true, merge SHA bb9f81a8892c4a4251cd6fc477235bbf253e90a9; main confirmada exatamente nesse SHA.
+- CI pós-merge Tests #740 / run 48940250355, evento push/completed/success no merge SHA exato (220 testes).
+- TASK-20261212-050 marcada [x] na QUEUE; M-20261212-092 adicionado à MEMORY.md com oito campos, um por linha; evidência run 48940250355 sem crases. MEMORY abaixo de 51200 bytes.
+- PR documental separada aberta para fechamento da tarefa; não integrar sem novo AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+- A primeira execução de CI da PR documental (Tests #741 / run 48940346113) falhou no limite de tamanho da MEMORY.md: 52.078 bytes. Correção documental: M-20261212-091, já concluído, foi movido integralmente para MEMORY_ARCHIVE.md e indexado no cabeçalho da MEMORY; M-20261212-092 permanece ativo. Histórico preservado; tamanho revalidado abaixo de 51.200 bytes. A PR foi atualizada para repetir CI no novo head.
+- PR documental #198: head inicial cc817d1042e47fe2cf36f7db83cac2075d6d5bcf falhou no Tests #741 / run 48940346113 por MEMORY.md acima do limite (52.078 bytes). M-20261212-091 foi preservado integralmente em MEMORY_ARCHIVE.md e indexado; M-20261212-092 permaneceu ativo. Head corrigido c92859adefcb46bc09ee649a2b7b4303ab84bc9b; MEMORY.md abaixo de 51.200 bytes; Tests #742 / run 48940437471 pull_request/completed/success no head exato (220 testes). PR #198 aberta, mergeable=true, aguardando autorização específica; não integrar.

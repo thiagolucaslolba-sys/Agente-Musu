@@ -649,3 +649,15 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Evidências: +57/-1; #394/run 48890596283 success (197); merge `8fa05b5`; #395/run 48890892152 push/success (197). LOG.
 - Bloqueios: Nenhum.
 - Próximo passo: PR-only.
+
+## Registro integral arquivado — M-20261212-091
+
+## M-20261212-091 — Fechamento TASK-20261212-049
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-049 / meta distribution global no painel HTML local.
+- Objetivo: Registrar implementação, teste offline, README, integração autorizada e CI pós-merge.
+- Decisão: PR #195 integrada por squash com expected_head_sha após revalidação imediata. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+- Status: PR #195 integrada; TASK-20261212-049 [x]; fechamento documental separado nesta PR, aguardando CI e autorização específica.
+- Evidências: PR #195; head 7b688316491196d928e5f17fd0c71aa6a5041eca; base 4d2dd7310cb322c88045a85270f18ffcad7ae213; merge SHA 8d84a823ea6909fadb06a886f7017d6c28f9e962; Tests #735 run 48939365179 success no head exato (220 testes); Tests #736 run 48939491164 push/success no merge SHA exato (220 testes).
+- Bloqueios: nenhum na implementação integrada; fechamento documental aguarda CI verde no head exato e novo AUTHORIZE_MERGE específico.
+- Próximo passo: revisar PR documental separada; não integrar sem autorização específica para PR/head/base/método. Sem Grok; nunca push direto em main.
