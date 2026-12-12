@@ -841,3 +841,5 @@
 - TASK-20261212-014 marcada [x] na QUEUE e registrada como M-20261212-056 em MEMORY. Para manter o índice ativo abaixo do limite estrito de 51.200 bytes, M-20261211-008 foi preservado integralmente em MEMORY_ARCHIVE.md e referenciado no cabeçalho de MEMORY.md.
 - Esta PR documental separada atualiza somente `CENTRAL/QUEUE.md`, `CENTRAL/MEMORY.md`, `CENTRAL/MEMORY_ARCHIVE.md` e `CENTRAL/LOG.md`; aguarda CI verde no head exato e revisão. Não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
 - Governança: nenhum push direto em `main`; sem Grok. Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse.
+
+- CI inicial da PR documental #126 (Tests #561/run 48916346206) falhou em três verificações de formato da memória: registro M-20261212-056 incompleto e sem “run” explícito. O registro foi corrigido para os oito campos obrigatórios, cada campo em linha única, com evidências identificadas por número de run. A falha não altera a integração da PR #125 nem o CI pós-merge #560.
