@@ -1415,3 +1415,11 @@
 - Pós-merge: PR #243 closed/merged=true; main confirmada exatamente no merge SHA. CI Tests #860 / run 48953579776 push/completed/success no merge SHA exato; job tests e etapa Run tests concluídos com sucesso (231 testes).
 - TASK-20261212-073 marcada [x] na QUEUE; MEMORY M-20261212-115 registrado com oito campos, um por linha e evidência run 48953579776 sem crases. MEMORY validada abaixo do limite de 51200 bytes.
 - PR documental separada aberta para fechamento; não integrar sem CI verde no head exato, revisão independente NO_BLOCKERS e novo AUTHORIZE_MERGE específico. Atribuição: "AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago". Sem Grok; nunca push direto em main.
+
+## TASK-20261212-074 — integração e fechamento documental
+- Revisão independente do Muse: NO_BLOCKERS. AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago recebido para PR #245, head 9a9cf21698c7977b471cf971b16201e5c9cafd0f, base 9ab537d5a994c15a04f36474805ffe6214944f37, método squash.
+- Revalidação imediata: PR #245 aberta, merged=false, mergeable=true, mergeable_state=clean; head/base exatos; main na base autorizada. CI pré-merge Tests #867 / run 48954153336 pull_request/completed/success no head exato.
+- Squash executado com expected_head_sha 9a9cf21698c7977b471cf971b16201e5c9cafd0f; GitHub confirmou merged=true; merge SHA 07a731ca3eb26565d850cb586df1d375aadbb592.
+- Pós-merge: PR #245 closed/merged=true; main confirmada exatamente no merge SHA. CI Tests #868 / run 48954351974 push/completed/success no merge SHA exato; job tests e etapa Run tests concluídos com sucesso.
+- TASK-20261212-074 marcada [x] na QUEUE; MEMORY M-20261212-116 registrado com oito campos, um por linha e evidência run 48954351974 sem crases. MEMORY mantida abaixo do limite de 51200 bytes.
+- PR documental separada aberta para registrar o fechamento; não integrar sem CI verde no head exato, revisão independente NO_BLOCKERS e novo AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
