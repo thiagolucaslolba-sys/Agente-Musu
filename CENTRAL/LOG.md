@@ -1521,3 +1521,14 @@
 - TASK-20261212-085 marcada [x] na QUEUE; MEMORY M-20261212-127 registra head/base, diff, pré/pós-CI e salvaguardas.
 - Salvaguardas verificadas: workflow permanece manual-only (workflow_dispatch); nenhuma execução schedule ou workflow_dispatch do worker; cron não ativado; nenhuma mudança em permissões, segredos, provedor ou fila real.
 - PR documental separada aberta para QUEUE, MEMORY e LOG; não integrar sem CI verde no head exato, revisão independente Muse NO_BLOCKERS e novo AUTHORIZE_MERGE específico sob D-019. Sem Grok; nunca push direto em main.
+
+
+## TASK-20261212-087 — integração da PR #272 e fechamento documental
+- Revisão independente do Muse: NO_BLOCKERS. AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago para PR #272, head b7929ee18585acef732df25b30d963c60a9661dc, base b64d197b4d8ef9d2775b008e3fa31084105af577, método squash.
+- Revalidação imediatamente antes do merge: PR #272 aberta, merged=false, mergeable=true; head/base exatos; Tests #950 / run 48973580991 pull_request/completed/success no head exato (252 testes); diff 3 arquivos (+30/-2).
+- Merge squash executado com expected_head_sha b7929ee18585acef732df25b30d963c60a9661dc; GitHub confirmou merged=true; merge SHA 82925618983cdc3bc7772a8058f8ae2cd243c4e6.
+- Pós-merge: PR #272 fechada/merged=true; main confirmada exatamente no merge SHA. Tests #951 / run 48973896950 push/completed/success no merge SHA exato; job tests e etapa Run tests success (252 testes).
+- Correção: captura especificamente a negativa de política do repositório ao criar PR com GITHUB_TOKEN; mantém falha para outros erros; informa ação manual e Compare URL no Job Summary; não afirma que PR foi criada quando bloqueada.
+- Salvaguardas: sem alteração das permissões do GitHub Actions, PAT, segredo novo, provedor, chamada real, execução de código gerado, push direto em main ou merge automático.
+- TASK-20261212-087 marcada [x] na QUEUE; MEMORY M-20261212-128 criado com oito campos, uma linha cada e run 48973896950 sem crases. Registro M-20261212-072 movido integralmente para MEMORY_ARCHIVE.md; MEMORY medida em 51100 bytes (<51200).
+- PR documental separada aberta para QUEUE, MEMORY, MEMORY_ARCHIVE e LOG; não integrar sem CI verde no head exato, revisão independente Muse NO_BLOCKERS e novo AUTHORIZE_MERGE específico. Atribuição correta: AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago. Sem Grok; nunca push direto em main.
