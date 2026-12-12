@@ -1492,3 +1492,12 @@
 - Frequência registrada no fechamento: contínua a cada 5 minutos, 24 horas por dia, todos os dias; cron UTC */5 * * * *; workflow_dispatch futuro, ainda não ativo.
 - TASK-20261212-082 marcada [x] na QUEUE; MEMORY M-20261212-124 com oito campos, uma linha cada, evidência run 48965815296 sem crases; MEMORY ficou abaixo do limite de 51200 bytes.
 - PR documental separada aberta para QUEUE, MEMORY e LOG; não integrar sem CI verde no head exato, revisão independente Muse NO_BLOCKERS e novo AUTHORIZE_MERGE específico. Atribuição correta: AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago. Sem Grok; nunca push direto em main.
+
+## TASK-20261212-083 — integração e fechamento documental
+- Muse: NO_BLOCKERS; AUTHORIZE_MERGE específico sob delegação limitada D-019 de Thiago para PR #263, head d30f33879a048398d021686613294b5978999584, base 00fb884a8a9eaa60ccbcf19fe63227c62ed1c976, squash.
+- Revalidação: PR #263 aberta, merged=false, mergeable=true; head/base exatos. Tests #927 / run 48967369686 pull_request/completed/success no head exato (244 testes).
+- Squash com expected_head_sha d30f33879a048398d021686613294b5978999584; GitHub confirmou merged=true; merge SHA 9e027fc0a137cbdb9ee4b83cf817f9cc08c2fc68.
+- Pós-merge: PR fechada/merged=true; compare confirmou main idêntica ao merge SHA. Tests #930 / run 48967680235 push/completed/success no merge SHA; job tests e Run tests success (244 testes).
+- TASK marcada [x] na QUEUE; MEMORY M-20261212-125 com oito campos, uma linha cada e run 48967680235 sem crases; MEMORY 50844 bytes (<51200).
+- Observação manual preservada: somente workflow_dispatch, sem schedule; concorrência global e trava de idempotência para PR sintética aberta. Cron futuro depende de primeiro disparo manual bem-sucedido e autorização específica de Thiago.
+- Esta PR documental separada altera QUEUE, MEMORY e LOG; não integrar sem CI verde no head exato, NO_BLOCKERS e novo AUTHORIZE_MERGE específico do Muse sob D-019 de Thiago. Sem Grok; nunca push direto em main.
