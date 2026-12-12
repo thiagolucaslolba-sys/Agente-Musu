@@ -237,3 +237,26 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Evidências: PR #29; head 44652addd0379a45277836bed47e2cfecfc7c46b; base ccbb0776e73168e1e28c7c870efaf4a75a163dc9; diff 4 arquivos, +312/-2; revisão Muse NO_BLOCKERS; AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago; merge SHA 7efc319e3dba4e24fc897406a0913f6660ffa2cd; Tests #213/run 48841124038 success no head e Tests #214/run 48841365427 push/success pós-merge; testes offline cobrem JSON/schema, registros presentes/ausentes, ausência de conteúdo, preservação dos arquivos e saída textual
 - Bloqueios: nenhum no escopo implementado; o comando permanece local e somente leitura
 - Próximo passo: manter futuras evoluções em tarefas independentes; esta PR documental aguarda revisão e autorização específica antes do merge
+
+
+## Resumos ativos arquivados — 2026-12-12
+
+## M-20261212-051 — Fechamento TASK-20261212-009 (resumo ativo)
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-009 / metas `theme-color` no painel HTML.
+- Objetivo: preservar o índice cronológico e apontar para o registro integral arquivado.
+- Decisão: resumo ativo; histórico completo em `CENTRAL/MEMORY_ARCHIVE.md`.
+- Status: PR #115 integrada; tarefa [x].
+- Evidências: PR #115 `dee04f2dbda8c5d6f930cffc870b29dd76015edf`; Tests #521, run 48911174473; merge `4f452092dc4e825cd1621fb61321b4a656f8706c`; Tests #522, run 48911334057.
+- Bloqueios: nenhum conhecido.
+- Próximo passo: consultar o arquivo de histórico; atribuição D-019.
+
+## M-20261212-052 — Fechamento TASK-20261212-010
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-010 / atualização documental do Command Center sobre metas `theme-color` e estado integrado.
+- Objetivo: registrar o fechamento da atualização documental com evidências verificadas de PR, CI e main, sem ampliar o escopo implementado.
+- Decisão: PR #117 atualizou `CENTRAL/COMMAND_CENTER.md` e `CENTRAL/QUEUE.md`; foi integrada por squash após revisão Muse `NO_BLOCKERS` e `AUTHORIZE_MERGE` específico de Thiago sob delegação limitada D-019.
+- Status: PR #117 integrada; TASK-20261212-010 marcada [x] na QUEUE. Esta PR separada registra o fechamento em QUEUE, MEMORY e LOG e aguarda revisão/CI/autorização própria. Não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Evidências: PR #117 head `a8130d7c7321156cbd15a47c95966f9a5480352a`, base `5918ca6647568b1415e192903dffa9588934133f`, diff 2 arquivos (+18/-0); Tests #528, run 48912126101 pull_request/completed/success no head exato (202 testes); squash com `expected_head_sha` exato e GitHub `merged=true`; merge SHA `5dfa8ec90e4d566bab6841496671bc55f20f9485`; `main` confirmada no mesmo SHA; CI pós-merge Tests #529, run 48912350179, evento push, completed/success no merge SHA exato; job `tests` e etapa `Run tests` success.
+- Bloqueios: nenhum para a TASK-20261212-010; esta PR documental aguarda CI e revisão/autorização próprias.
+- Próximo passo: revisar a PR documental de fechamento; não integrar sem novo `AUTHORIZE_MERGE` específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em `main`.
