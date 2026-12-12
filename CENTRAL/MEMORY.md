@@ -1,6 +1,6 @@
 > Legenda de atribuição histórica: “AM-Muse/D-019/Thiago” significa “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
 
-<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021 e M-20261211-022 e M-20261211-023, M-20261211-024 e M-20261211-025 e M-20261212-086, M-20261211-026, M-20261211-027, M-20261211-028 e M-20261211-029., M-20261211-030, M-20261211-031, M-20261211-032 e M-20261211-033, M-20261212-091, M-20261212-088, M-20261212-089 e M-20261212-093 -->
+<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021 e M-20261211-022 e M-20261211-023, M-20261211-024 e M-20261211-025 e M-20261212-086, M-20261211-026, M-20261211-027, M-20261211-028 e M-20261211-029., M-20261211-030, M-20261211-031, M-20261211-032 e M-20261211-033, M-20261212-091, M-20261212-088, M-20261212-089 e M-20261212-093, M-20261212-098 e M-20261212-099 -->
 
 <!-- D-019 attribution guard: entries appended after this marker must use canonical merge attribution -->
 
@@ -430,22 +430,18 @@
 - Evidências: PR #207; head 2695a82a7ae9ab2636fc4ad36f69891c9116b057; base 59d3a690a7481a41077d75c9f2d1a0786a84db71; diff 4 arquivos (+30/-2); Tests #767 run 48943433739 pull_request/completed/success no head exato (223 testes); merge SHA 7a9c77ec84ab8beb49234e2da92f26d215f30b88; main confirmada nesse SHA; Tests #768 run 48943547466 push/completed/success no merge SHA exato (223 testes).
 - Bloqueios: Nenhum na implementação integrada; fechamento documental depende de CI verde e nova autorização específica.
 - Próximo passo: Revisar a PR #208; não integrar sem NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago. Sem Grok; PR-only.
-## M-20261212-098 — TASK-20261212-056
-- Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-056 — Command Center.
-- Objetivo: Registrar integração e fechamento documental.
-- Decisão: #209 squash após NO_BLOCKERS e autorização D-019 específica.
-- Status: Implementação integrada; PR #210 de fechamento aguarda CI/autorização.
-- Evidências: #209 head 57b7cdb21429a4e528d36754116b53babfee1f14; merge f5ea9232df8646196bd04df65975d6bde630d7ea; Tests #775 run 48944153052 push/success, 223 testes.
-- Bloqueios: #210 requer CI verde e nova autorização.
-- Próximo passo: NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob D-019 de Thiago para #210. Sem Grok; sem push direto.
+## M-20261212-098 — registro histórico arquivado
+- Referência: CENTRAL/MEMORY_ARCHIVE.md, registro integral M-20261212-098; conteúdo preservado sem alterações.
 
-## M-20261212-099 — Fechamento TASK-20261212-057
+## M-20261212-099 — registro histórico arquivado
+- Referência: CENTRAL/MEMORY_ARCHIVE.md, registro integral M-20261212-099; conteúdo preservado sem alterações.
+
+## M-20261212-100 — Fechamento TASK-20261212-058
 - Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-057 — meta copyright.
-- Objetivo: Registrar implementação e fechamento.
-- Decisão: #211/#212 squash após NO_BLOCKERS e D-019 específico.
-- Status: #211/#212 integradas; tarefa [x].
-- Evidências: #211 head 3974dbb8564a375c25c3a5a7b461eb95ea6d7d3e/base 01b1ccc60af0b7b0487dad887951d76d819ce5c8; merge 08b3b6426bf0fcf2fc79bf89f2963dcccf44ffde; #780 run 48944908330 push success, 224 testes. #212 head bd10c09a0f4f5e733b53a5806947d44259e45f1c/base 08b3b6426bf0fcf2fc79bf89f2963dcccf44ffde; merge c3ae419a09405e4500c9edf51e5580756d7b0186; #783 run 48945274371 push success, 224 testes.
-- Bloqueios: Nenhum.
-- Próximo passo: Tarefa concluída. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. PR-only.
+- Ciclo/Tarefa: TASK-20261212-058 / fechamento documental das PRs #211/#212.
+- Objetivo: Confirmar estado, concluir fila e registrar evidências de integração e CI.
+- Decisão: PR #213 integrada por squash com expected_head_sha após revalidação; Muse NO_BLOCKERS e autorização D-019 específica fornecida.
+- Status: PR #213 integrada; TASK-20261212-058 [x]; PR de fechamento aberta, sem autorização de merge.
+- Evidências: PR #213 head ea8cc2ac3c5a0a63781502146439df4e5cf54144; base 8ba8aad1e8cdcf913273801478f6588488966e36; diff 2 arquivos (+16/-0); Tests #787 run 48945631666 pull_request/success no head; merge SHA 5495cf9cdf6fc3dda4d85e8340ccdc3996e76658; Tests #788 run 48945785727 push/success no merge SHA (224 testes).
+- Bloqueios: Nenhum na TASK-058; fechamento documental aguarda revisão independente NO_BLOCKERS e novo AUTHORIZE_MERGE específico.
+- Próximo passo: Revisar a PR documental de fechamento; não integrar sem autorização específica PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
