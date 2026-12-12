@@ -1377,3 +1377,12 @@
 - Pós-merge: PR #235 closed/merged=true; main confirmada exatamente no merge SHA. CI Tests #842 / run 48951558897 push/completed/success no merge SHA exato; job tests e etapa Run tests concluídos com sucesso (230 testes).
 - TASK-20261212-069 marcada [x] na QUEUE; MEMORY M-20261212-111 com oito campos, um por linha e evidência run 48951558897 sem crases. M-20261211-041 e M-20261212-042 arquivados integralmente em MEMORY_ARCHIVE.md e indexados em MEMORY.md para manter o limite de 51200 bytes.
 - PR documental separada aberta para fechamento; não integrar sem CI verde no head exato, revisão independente NO_BLOCKERS e novo AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+
+
+## TASK-20261212-070 — integração e fechamento documental
+- Revisão independente do Muse: NO_BLOCKERS. AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago recebido para PR #237, head 8b8d682bc6a343dce03841925af661e14c0189b9, base ccb82b0b21f993b767aa63cc25262d290b0f6d40, método squash.
+- Revalidação imediata: PR #237 aberta, merged=false, mergeable=true; head/base exatos. CI pré-merge Tests #845 / run 48951951270 pull_request/completed/success no head exato (230 testes).
+- Squash executado com expected_head_sha 8b8d682bc6a343dce03841925af661e14c0189b9; GitHub confirmou merged=true; merge SHA 462fbd2de48789d3c0451d127a9ae887dcb1a275.
+- Pós-merge: PR #237 closed/merged=true; main confirmada exatamente no merge SHA. CI Tests #846 / run 48952032813 push/completed/success no merge SHA exato; job tests e etapa Run tests concluídos com sucesso (230 testes).
+- TASK-20261212-070 marcada [x] na QUEUE; MEMORY M-20261212-112 registrado com oito campos, um por linha e evidência run 48952032813 sem crases. MEMORY validada abaixo do limite de 51200 bytes.
+- PR documental separada aberta para fechamento; não integrar sem CI verde no head exato, revisão independente NO_BLOCKERS e novo AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
