@@ -17,7 +17,7 @@ Construir um agente pequeno que evolui por etapas verificáveis: recebe uma tare
 - [Configuração segura do Groq](CENTRAL/GROQ_SETUP.md)
 - [Configuração segura do Gemini](CENTRAL/GEMINI_SETUP.md)
 
-O painel HTML local é gerado pelo comando `muso central --html caminho/arquivo.html`. Seus metadados Apple incluem `apple-mobile-web-app-title` com o título `Agente Muso`; a saída permanece local, somente leitura, sem scripts ou recursos de rede.
+O painel HTML local é gerado pelo comando `muso central --html caminho/arquivo.html`. Seus metadados incluem `apple-mobile-web-app-title` com o título `Agente Muso` e `msapplication-TileColor` com `#111827`; a saída permanece local, somente leitura, sem scripts ou recursos de rede.
 
 ## Como o trabalho avança
 
