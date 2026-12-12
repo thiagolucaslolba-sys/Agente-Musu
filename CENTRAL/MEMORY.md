@@ -360,9 +360,9 @@
 ## M-20261212-129 — Primeiro disparo manual bem-sucedido do worker
 - Data (UTC): 2026-12-12
 - Ciclo/Tarefa: TASK-20261212-088 / primeiro workflow_dispatch manual do worker; encerramento da PR sintética #274 sem merge.
-- Objetivo: registrar o primeiro disparo bem-sucedido e a prova sintética encerrada sem integração.
-- Decisão: manter worker em modo manual; fechar #274 com merged=false e abrir PR documental separada.
-- Status: run 48975938322 success; PR #274 closed/unmerged; fechamento documental pendente em PR própria.
-- Evidências: workflow run 48975938322 workflow_dispatch/success na main 6f9cf97524d16f12667ed75747394014eb139d1d; PR #274 head fa59ebebd8ca2cecc43bf1d6b67467a5dafd8f08/base 6f9cf97524d16f12667ed75747394014eb139d1d; Tests #954 run 48975952016 success no head exato, 252 testes.
-- Bloqueios: nenhum para o disparo manual sintético; sem tarefa real reivindicada, segredos, chamadas a provedores, execução de código gerado, merge automático ou schedule.
-- Próximo passo: revisão independente Muse da PR documental; qualquer integração exige NO_BLOCKERS e AUTHORIZE_MERGE específico sob D-019 de Thiago. Sem ativar schedule.
+- Objetivo: registrar o primeiro disparo bem-sucedido, a prova sintética #274 encerrada sem integração e o fechamento documental autorizado.
+- Decisão: manter worker em modo manual; PR #274 fechada sem merge; PR documental #276 integrada por squash com expected_head_sha após NO_BLOCKERS e AUTHORIZE_MERGE específico D-019.
+- Status: TASK-20261212-088 [x]; PR #274 closed/merged=false; PR #276 merged=true; main confirmada no merge SHA 2045251327b9a821a69db87ef0e1faa98077e75c.
+- Evidências: workflow run 48975938322 workflow_dispatch/success na main 6f9cf97524d16f12667ed75747394014eb139d1d; PR #274 head fa59ebebd8ca2cecc43bf1d6b67467a5dafd8f08/base 6f9cf97524d16f12667ed75747394014eb139d1d; Tests #954 run 48975952016 success (252 testes); PR #276 head 2baf37d8dd805d4f3f007b19d4472f5d9ced8a6e/base 6f9cf97524d16f12667ed75747394014eb139d1d; merge SHA 2045251327b9a821a69db87ef0e1faa98077e75c; Tests #959 run 48979806135 pull_request/success e Tests #960 run 48979948838 push/success no merge SHA (252 testes).
+- Bloqueios: nenhum no escopo documental; sem tarefa real reivindicada, segredos, chamadas a provedores, execução de código gerado, merge automático ou schedule. Nenhuma alteração direta na main.
+- Próximo passo: worker permanece manual-only; qualquer ativação de schedule depende de autorização específica futura de Thiago. Sem Grok; PR-only.

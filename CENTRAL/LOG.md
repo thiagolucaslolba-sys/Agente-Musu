@@ -1540,3 +1540,11 @@
 - Escopo comprovado: somente prova sintética, sem tarefa real da fila reivindicada, sem segredo, chamada a provedor, execução de código gerado, integração automática, push direto em main ou schedule ativado.
 - Atualização documental nesta branch: QUEUE registra TASK-20261212-088 em [~] aguardando PR documental; MEMORY M-20261212-129 com oito campos, uma linha cada; registros M-20261212-073 e M-20261212-074 transferidos integralmente para MEMORY_ARCHIVE.md para manter MEMORY abaixo de 51200 bytes.
 - Fechamento documental separado em PR própria; CI verde exigido no head exato, revisão independente Muse NO_BLOCKERS e novo AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago antes de qualquer merge. Nenhuma integração nesta rodada; schedule permanece desativado; nunca push direto em main.
+
+## TASK-20261212-088 — integração documental e fechamento pós-merge
+- Revisão independente Muse: NO_BLOCKERS; AUTHORIZE_MERGE específico sob delegação limitada D-019 de Thiago para PR #276, head 2baf37d8dd805d4f3f007b19d4472f5d9ced8a6e, base 6f9cf97524d16f12667ed75747394014eb139d1d, método squash.
+- Revalidação imediatamente antes do merge: PR aberta, merged=false, mergeable=true; head/base exatos; Tests #959 / run 48979806135 pull_request/completed/success no head exato (252 testes).
+- Squash executado com expected_head_sha 2baf37d8dd805d4f3f007b19d4472f5d9ced8a6e; GitHub confirmou merged=true; merge SHA 2045251327b9a821a69db87ef0e1faa98077e75c.
+- Pós-merge: PR #276 fechada/merged=true; main confirmada exatamente no merge SHA; compare main...merge SHA identical, ahead_by=0 e behind_by=0. Tests #960 / run 48979948838 push/completed/success no merge SHA; job tests e Run tests success (252 testes).
+- Fila corrigida: TASK-20261212-088 marcada [x], PR documental #276 registrada como integrada; M-20261212-129 atualizado com o resultado final e os oito campos de uma linha cada.
+- Salvaguardas: PR #274 continua closed/merged=false; nenhum push direto em main; nenhum schedule ativado; worker segue manual-only; sem segredo, provedor, tarefa real ou execução de código gerado.
