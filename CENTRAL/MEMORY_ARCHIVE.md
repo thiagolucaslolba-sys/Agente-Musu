@@ -370,3 +370,14 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Evidências: PR #139 head `970e80270785f44f07e50d26ff006e9679eac0de`, base `bdef9111e097a67640922f5d624a050c6e1b233b`, diff 4 arquivos (+29/-1); Tests #596, run 48921634637, pull_request/completed/success no head exato (207 testes). Squash autorizado e executado com `expected_head_sha`; GitHub confirmou `merged=true`, merge SHA `e310351f1aef38e020dd6733f924685934cf9685`, main confirmada no mesmo SHA. CI pós-merge Tests #597, run 48921758546, evento push, completed/success no merge SHA exato (207 testes).
 - Bloqueios: nenhum conhecido na integração da PR #139; esta PR documental aguarda CI verde no head exato e revisão de Thiago.
 - Próximo passo: revisar esta PR documental; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em `main`.
+
+
+## M-20261211-010 — TASK-20261211-010: fluxo ponta a ponta offline
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-010 / integração sintética plan, fila, central JSON e colaboração
+- Objetivo: provar o fluxo ponta a ponta com provedores falsos, orçamento local e relatório persistido sem prompts ou saídas
+- Decisão: preservar QUEUE.md como fila oficial e expor a fila JSON auxiliar separadamente em local_queue; nenhuma chamada real, executor, sandbox ou despacho
+- Status: concluído; PR #33 integrada por squash após AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago
+- Evidências: PR #33; base 494cb360dc5a41ca5bae2770b510bbd00a890b83; head 670e44468996783826eca261119445f787431cae; diff 5 arquivos, +208/-1; `src/muso/central.py`; `tests/test_workflow_e2e_offline.py`; revisão Muse NO_BLOCKERS; AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago para PR #33/head/base/método squash; Tests #234 / run 48844500558 success no head exato; squash merge 69cba8c29b79035801f9e6d4d292a5e3706d4a1f; Tests #235 / run 48844847740 push/success pós-merge
+- Bloqueios: nenhum no escopo concluído
+- Próximo passo: manter a fila e os testes ponta a ponta atualizados; não ampliar chamadas reais, executor, sandbox ou despacho sem autorização específica
