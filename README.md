@@ -409,10 +409,10 @@ de scripts ou referências HTTP(S).
 
 ### Meta contributor do painel HTML
 
-O HTML autocontido gerado por \`muso central --html\` declara uma única meta inline
-\`<meta name="contributor" content="Agente Muso">\` no \`<head>\`, como metadado
+O HTML autocontido gerado por `muso central --html` declara uma única meta inline
+`<meta name="contributor" content="Agente Muso">` no `<head>`, como metadado
 declarativo de contribuição informado pelo projeto. A declaração não comprova
 identidade, autoria humana ou participação verificável, nem garante interpretação
 por navegadores ou mecanismos de busca. Não adiciona JavaScript, dependências ou
 recursos de rede. Um teste offline verifica unicidade, conteúdo exato, posição no
-\`<head>\` e ausência de scripts ou referências HTTP(S).
+`<head>` e ausência de scripts ou referências HTTP(S).
