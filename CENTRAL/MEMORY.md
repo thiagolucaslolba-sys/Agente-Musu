@@ -1,30 +1,8 @@
-<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013. -->
+<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015 e M-20261211-016. -->
 
 
 
 <!-- D-019 attribution guard: entries appended after this marker must use canonical merge attribution -->
-## M-20261211-015 — saída HTML do Command Center para arquivo
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-015 / gravar HTML opcionalmente em arquivo
-- Objetivo: Adicionar `muso central --html --output CAMINHO` sem alterar a saída padrão quando `--output` não é usado
-- Decisão: Gerar HTML existente, criar diretórios pais e retornar erro claro com código diferente de zero em falha de escrita; testes offline confirmaram conteúdo do arquivo, criação dos diretórios pais e stderr claro com exit 2
-- Status: concluído; PR #43 integrada por squash após revisão Muse `NO_BLOCKERS` e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago
-- Evidências: PR #43; head `d251f1114faa9ca052801806e08530caf65f3b0e`; base `cf9c048287f6830c8a20dbde0ff7fef8d4ea33c2`; diff 5 arquivos, +90/-1; Tests #273 / run 48856825715 success no head exato (157 testes); merge SHA `3edbdea12bc74a0b18b3e5bbf5da732d68a596f6`; Tests #274 / run 48856991209 push/success pós-merge no merge SHA (157 testes)
-- Bloqueios: nenhum no escopo concluído
-- Próximo passo: manter comportamento offline e preservar o gate D-019; qualquer evolução futura segue tarefa/PR separada. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
-
-
-## M-20261211-016 — TASK-20261211-016: documentação do painel central no README
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-016 / documentar o painel local `muso central`
-- Objetivo: explicar formatos texto, JSON e HTML, gravação HTML em arquivo, `--root`, dados exibidos e limites reais do painel
-- Decisão: documentar somente comportamento verificado no CLI; distinguir fila oficial Markdown da fila local JSON e explicitar somente leitura/sem rede, sem provedores, prompts ou conteúdo de colaboração
-- Status: concluído; PR #45 integrada por squash após revisão Muse `NO_BLOCKERS` e autorização específica. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
-- Evidências: PR #45; head `1db8342ad9d712de73379f0fa085eda278d2ecc4`; base `8af5895d4ce61c5fbaf92f7dbd0bddf77d5dfea8`; diff 2 arquivos, +43/-0; Tests #278 / run 48860264478 success no head exato (160 testes); merge SHA `48abf71f32e02344486f88b84d25c7a5ae6c1458`; Tests #279 / run 48860461118 push/success pós-merge no merge SHA (160 testes)
-- Bloqueios: nenhum no escopo concluído
-- Próximo passo: manter o README alinhado ao comportamento implementado; qualquer alteração futura exige tarefa/PR própria e segue o gate D-019
-
-
 ## M-20261211-017 — TASK-20261211-017: verificação de saúde do Command Center
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-20261211-017 / adicionar `muso central --check`
@@ -500,3 +478,13 @@
 - Evidências: PR #167; head 76868f02a8da3066eafc81c222db541a6b3295e6; base 58c999a8f36edcc06a0f6d8b4e0c7f3f447796aa; diff 4 arquivos (+31/-1); Tests #668 run 48931489898 pull_request/success (213 testes); merge SHA 86831420f8e8db16d2d8b9e866d8904045435f87; Tests #669 run 48931581730 push/success (213 testes)
 - Bloqueios: nenhum na implementação; fechamento aguarda autorização específica
 - Próximo passo: revisar PR documental; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+
+## M-20261212-078 — TASK-20261212-036: fechamento documental
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-036 / Command Center, apple-mobile-web-app-title e estado das PRs #167/#168
+- Objetivo: registrar a meta Apple title, corrigir estados obsoletos e fechar a atualização documental com evidências
+- Decisão: atualizar COMMAND_CENTER, marcar QUEUE [x], preservar histórico na MEMORY_ARCHIVE e registrar o merge autorizado e seu CI pós-merge
+- Status: PR #169 integrada por squash; fechamento documental em PR separada #170, sem autorização de merge
+- Evidências: PR #169; head ab7ab8bbb1b336bdaf40b9c29c66eb78a696e69a; base cf3ed9ef5ba9c45469cfd869e32bb0ea97acd975; diff 2 arquivos (+18/-1); Tests #672 run 48931928798 pull_request/success (213 testes); merge SHA a046fa4b335b7503eb405ea58904685c8ce34ea7; main confirmada; Tests #673 run 48932019151 push/success no merge SHA (213 testes)
+- Bloqueios: nenhum na implementação/documentação principal; fechamento documental aguarda CI próprio e novo AUTHORIZE_MERGE específico
+- Próximo passo: revisar PR documental #170; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
