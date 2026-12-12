@@ -1,35 +1,11 @@
-<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021 e M-20261211-022 e M-20261211-023, M-20261211-024 e M-20261211-025 e M-20261212-086, M-20261211-026, M-20261211-027, M-20261211-028 e M-20261211-029., M-20261211-030 -->
+<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021 e M-20261211-022 e M-20261211-023, M-20261211-024 e M-20261211-025 e M-20261212-086, M-20261211-026, M-20261211-027, M-20261211-028 e M-20261211-029., M-20261211-030, M-20261211-031, M-20261211-032 e M-20261211-033 -->
 
 
 
 <!-- D-019 attribution guard: entries appended after this marker must use canonical merge attribution -->
-## M-20261211-031 — Incidente PR-only
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: Incidente pós-PR #74.
-- Objetivo: Commits fora do fluxo PR.
-- Decisão: Preservar histórico; reforçar CHANGE_REVIEW_GATE.
-- Status: PR #75 regularizou; merge `d066533`.
-- Evidências: #383/run 48887223460; #384/run 48887230878.
-- Bloqueios: Nenhum.
-- Próximo passo: PR-only.
-## M-20261211-032 — Fechamento TASK-031
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-031 / Command Center.
-- Objetivo: Fechamento documental.
-- Decisão: PR #76 squash autorizada; QUEUE [x].
-- Status: Concluída.
-- Evidências: +21/-0; #388/run 48888890182 success (194); merge `260229f`; #389/run 48889144761 push/success (194). LOG.
-- Bloqueios: Nenhum.
-- Próximo passo: PR-only.
-## M-20261211-033 — Fechamento TASK-032
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-032 / versão CLI.
-- Objetivo: `muso --version` e `-V`.
-- Decisão: `src/muso/_version.py` fonte única; metadados dinâmicos, testes offline, README.
-- Status: PR #78 integrada; QUEUE [x].
-- Evidências: +57/-1; #394/run 48890596283 success (197); merge `8fa05b5`; #395/run 48890892152 push/success (197). LOG.
-- Bloqueios: Nenhum.
-- Próximo passo: PR-only.
+
+
+
 ## M-20261211-034 — Fechamento TASK-033
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-20261211-033 / versão painel.
@@ -463,3 +439,12 @@
 - Bloqueios: Fechamento aguarda CI e novo AUTHORIZE_MERGE específico.
 - Próximo passo: Revisar PR documental; não integrar sem autorização específica.
 
+## M-20261212-091 — Fechamento TASK-20261212-049
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-049 / meta distribution global no painel HTML local.
+- Objetivo: Registrar implementação, teste offline, README, integração autorizada e CI pós-merge.
+- Decisão: PR #195 integrada por squash com expected_head_sha após revalidação imediata. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+- Status: PR #195 integrada; TASK-20261212-049 [x]; fechamento documental separado nesta PR, aguardando CI e autorização específica.
+- Evidências: PR #195; head 7b688316491196d928e5f17fd0c71aa6a5041eca; base 4d2dd7310cb322c88045a85270f18ffcad7ae213; merge SHA 8d84a823ea6909fadb06a886f7017d6c28f9e962; Tests #735 run 48939365179 success no head exato (220 testes); Tests #736 run 48939491164 push/success no merge SHA exato (220 testes).
+- Bloqueios: nenhum na implementação integrada; fechamento documental aguarda CI verde no head exato e novo AUTHORIZE_MERGE específico.
+- Próximo passo: revisar PR documental separada; não integrar sem autorização específica para PR/head/base/método. Sem Grok; nunca push direto em main.
