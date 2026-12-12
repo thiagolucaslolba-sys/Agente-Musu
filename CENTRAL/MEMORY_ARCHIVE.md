@@ -218,4 +218,12 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Bloqueios: nenhum no escopo; painel não mostra prompts/saídas, não chama provedores, não grava, executa ou despacha; sem registros exibe “Nenhum registro.”
 - Próximo passo: manter futuras ampliações como tarefas separadas e exigir revisão/autorização SHA-bound conforme D-019
 
-
+## M-20261212-051 — Fechamento TASK-20261212-009
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-009 / metas `theme-color` claro/escuro no HTML autocontido do painel.
+- Objetivo: registrar o fechamento técnico e documental com evidências verificáveis, sem ampliar o escopo implementado.
+- Decisão: adicionar duas metas `theme-color` selecionadas por `media="(prefers-color-scheme: light/dark)"`, com `#f6f7f9` para claro e `#111827` para escuro; HTML/CSS inline, sem JavaScript, rede ou recursos externos. Testes offline verificam valores e cardinalidade exata; README atualizado.
+- Status: PR #115 integrada por squash após revisão Muse `NO_BLOCKERS` e `AUTHORIZE_MERGE` específico de Thiago sob D-019; TASK-20261212-009 marcada [x] na QUEUE. Fechamento documental nesta PR separada, aguardando CI e revisão/autorização próprias.
+- Evidências: PR #115 head `dee04f2dbda8c5d6f930cffc870b29dd76015edf`, base `818d6f5898c913d473ab92889706c831e02780c5`, diff 4 arquivos (+7/-2); Tests #521 run 48911174473 pull_request/completed/success no head exato (202 testes); merge SHA `4f452092dc4e825cd1621fb61321b4a656f8706c`, main confirmada no mesmo SHA; Tests #522 run 48911334057 push/completed/success no merge SHA exato (202 testes).
+- Bloqueios: nenhum para a TASK-20261212-009; PR documental separada aguarda CI e revisão/autorização próprias.
+- Próximo passo: revisar a PR documental; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em `main`.
