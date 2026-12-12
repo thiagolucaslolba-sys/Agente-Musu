@@ -509,3 +509,20 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - Estado-base desta atualização: `main` em `a509a80a248f91a52565ae02fc3a81169a8bf621`; Tests #642 / run `48927833333`, evento `push`, `completed/success`, 210 testes.
 - Esta atualização documental é a TASK-20261212-030 e permanece [~] enquanto sua própria PR aguarda CI verde no head exato e revisão de Thiago. Não integrar sem `AUTHORIZE_MERGE` específico para PR/head/base/método e revalidação imediata.
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Toda alteração segue branch + PR; nunca push direto em `main`. Sem Grok.
+
+
+## Atualização operacional — 12/12/2026 (main d2628e9fe9ca; após PRs #159/#160 e Tests #653)
+
+### Command Center — apple-mobile-web-app-capable e estado atual
+- O HTML local e autocontido gerado por `muso central --html` contém a meta estática `<meta name="apple-mobile-web-app-capable" content="yes">` uma única vez no `<head>`. Ela sinaliza o modo de web app para ambientes Apple compatíveis; não instala aplicativo, não cria uma PWA completa, não adiciona manifest, service worker, JavaScript, hospedagem ou execução em segundo plano.
+- A meta foi implementada pela PR #159, integrada por squash. Head `e51ed9a3cdda40b6eb35f389bcfa9f55c41d832e`, base `24f6ac9ba1cfcdb03987b8436d5b36d88a057f9f`, diff 4 arquivos (+40/-1). Tests #650 / run `48928795470`, evento `pull_request`, `completed/success` no head exato (211 testes). Merge SHA `d296d8313e0aa76b8cc3a3db350081096e690540`; CI pós-merge Tests #651 / run `48928917799`, evento `push`, `completed/success` no merge SHA exato (211 testes).
+- O fechamento documental da TASK-20261212-031 foi integrado separadamente pela PR #160: head `a10bfdd0a2c055830cc46e7cccd5f439648b0bbc`, base `d296d8313e0aa76b8cc3a3db350081096e690540`, diff 4 arquivos (+32/-11), Tests #652 / run `48929047919` pull_request/completed/success no head exato (211 testes). Squash merge SHA `d2628e9fe9ca3025c5f691a904ad81ae3689aa13`; CI pós-merge Tests #653 / run `48929162594`, evento `push`, `completed/success` no merge SHA exato (211 testes). A TASK-20261212-031 está concluída [x].
+- Correção de referências históricas: a PR #158 (fechamento documental da TASK-030) foi integrada por squash no merge SHA `24f6ac9ba1cfcdb03987b8436d5b36d88a057f9f`; Tests #648 / run `48928516711` passou no evento `push` nesse SHA. A PR #160 também está fechada e integrada, conforme acima. Qualquer trecho anterior que apresente #158 ou #160 como abertas, aguardando revisão, CI ou autorização está superado.
+- As PRs #23 e #85 continuam abertas, não integradas e com `mergeable=false` no estado consultado. Seus heads são, respectivamente, `351d9d6b86d383764f93c3a2dd0cc805065d61b4` e `b9fcdc0804d49e7a3192bea3e0ae8b80141be862`; suas bases são antigas (`7601442f101593b92c93fd3d13043aafbcf971cb` e `191a60e22558478a54d4117f0e80852f00869014`). Permanecem fora do escopo desta tarefa; não foram atualizadas, rebaseadas, integradas nem declaradas concluídas. Exigem triagem própria antes de qualquer ação.
+- Estado-base desta atualização: `main` em `d2628e9fe9ca3025c5f691a904ad81ae3689aa13`; Tests #653 / run `48929162594`, evento `push`, `completed/success`, 211 testes.
+- O painel continua local, autocontido e somente leitura. A meta Apple não garante comportamento idêntico em todos os navegadores/dispositivos e não implica instalação, publicação, notificações, execução contínua ou capacidades nativas.
+
+### Governança e atribuição
+- Esta atualização é a TASK-20261212-032 e permanece [~] enquanto sua própria PR aguarda CI verde no head exato e revisão de Thiago. Não integrar sem revisão e `AUTHORIZE_MERGE` específico para PR/head/base/método, seguido de revalidação imediata.
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Toda alteração segue branch + PR; nunca push direto em `main`. Sem Grok.
+- Esta atualização registra somente o estado e as funcionalidades verificadas; não promete capacidades não implementadas.
