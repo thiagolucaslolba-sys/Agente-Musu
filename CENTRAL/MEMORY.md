@@ -390,3 +390,13 @@
 - Bloqueios: nenhum na implementação integrada; esta PR documental aguarda CI verde no head exato, revisão independente Muse NO_BLOCKERS e novo AUTHORIZE_MERGE específico sob D-019.
 - Próximo passo: Muse revisar esta PR documental; integrar somente após NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago para PR/head/base/método. Executor ChatGPT; coordenação/revisão Muse; sem Grok; nunca push direto em main.
 
+## M-20261212-122 — Fechamento TASK-20261212-080
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-080 / atualização documental do Command Center sobre audience=Brasil, PRs #255/#256 e correção de escopo.
+- Objetivo: registrar integração autorizada da PR #257, CI pré e pós-merge, confirmação de main e abertura do fechamento documental separado.
+- Decisão: PR #257 atualizou somente CENTRAL/COMMAND_CENTER.md e CENTRAL/QUEUE.md; squash executado com expected_head_sha após revalidação imediata. Metadados audience e coverage permanecem declarativos, sem promessa de segmentação, alcance, tráfego ou operação nacional.
+- Status: PR #257 merged=true; main confirmada no merge SHA 7f4cf520adbf1a3966464184db0172d7b9f29e5d; TASK-20261212-080 marcada [x] na QUEUE. PR documental de fechamento aberta separadamente e sem autorização para merge.
+- Evidências: PR #257 head b5950fabd0b6aeb1f047261bba524ff97756a21b; base ecdb9c624a654301b1bb609146884267928335af; diff 2 arquivos (+14/-1); Tests #896 run 48961831213 pull_request/completed/success no head exato (234 testes); merge SHA 7f4cf520adbf1a3966464184db0172d7b9f29e5d; Tests #897 run 48962050176 push/completed/success no merge SHA exato (234 testes).
+- Bloqueios: nenhum na atualização integrada; o fechamento documental aguarda CI verde no head exato, revisão independente Muse NO_BLOCKERS e novo AUTHORIZE_MERGE específico sob D-019.
+- Próximo passo: Muse revisar a PR documental; integrar somente após NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago para esta PR/head/base/método. Executor ChatGPT; coordenação/revisão Muse; sem Grok; nunca push direto em main.
+
