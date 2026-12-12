@@ -462,12 +462,22 @@
 - Bloqueios: nenhum na PR #145; PR documental exige CI verde e nova autorização específica.
 - Próximo passo: revisar a PR documental de fechamento; não integrar sem AUTHORIZE_MERGE específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok; sem push direto em main.
 
-## M-20261212-067 — Fechamento TASK-20261212-025
+## M-20261212-067 — TASK-025
 - Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-025 / padding CSS safe-area no HTML local.
-- Objetivo: registrar integração autorizada e CI pós-merge com evidências SHA-bound.
-- Decisão: PR #147 squash com expected_head_sha; CSS inline usa env(safe-area-inset-*) nos layouts geral e móvel, sem JavaScript/rede; teste offline e README atualizados.
-- Status: PR #147 integrada; TASK-20261212-025 concluída [x]. Fechamento documental separado nesta PR, sem autorização de merge.
-- Evidências: head 28c33d6785ecb33bda4d25c973060da68945e79c; base 99b682723182d7dc165419b86c4ff37899b45b17; diff 4 arquivos (+34/-2); Tests #618/run 48924400697 pull_request/success no head (208 testes); merge SHA 6edbcb68943680982931714fc655960cf67a339d; Tests #619/run 48924535205 push/success no merge SHA (208 testes).
-- Bloqueios: nenhum conhecido na integração da PR #147; PR documental aguarda CI verde e nova autorização.
-- Próximo passo: revisar PR documental de fechamento; não integrar sem AUTHORIZE_MERGE específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok; sem push direto em main.
+- Ciclo/Tarefa: TASK-20261212-025 / safe-area CSS.
+- Objetivo: registrar PR #147 integrada.
+- Decisão: padding env(safe-area-inset-*) geral/móvel; fallback e teste offline.
+- Status: concluída [x]; fechamento documental separado.
+- Evidências: head 28c33d6785ecb33bda4d25c973060da68945e79c; merge 6edbcb68943680982931714fc655960cf67a339d; run 48924400697 e run 48924535205 (208 testes).
+- Bloqueios: nenhum.
+- Próximo passo: revisar PR documental; D-019; sem Grok/push direto.
+
+## M-20261212-068 — TASK-026
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-026 / Command Center safe-area e estado PRs.
+- Objetivo: corrigir status obsoleto #145–#148.
+- Decisão: PR #149 squash após NO_BLOCKERS e revalidação SHA-bound.
+- Status: concluída [x]; fechamento documental separado.
+- Evidências: head d51ba247ee54517ad40784fc23c78f78de6efd83; merge 3c9792ee7abe96a8c1e09f8529a93fa1592be8fe; run 48924980422 e run 48925102751 (208 testes).
+- Bloqueios: nenhum.
+- Próximo passo: revisar esta PR documental; atribuição D-019 de Thiago; sem Grok/push direto.
