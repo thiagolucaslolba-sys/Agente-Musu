@@ -1101,3 +1101,23 @@ Os registros históricos abaixo foram movidos integralmente para manter CENTRAL/
 - Evidências: head 5c56a245919e2d6402ea58c114fa59eb4dd1971c; base a509a80a248f91a52565ae02fc3a81169a8bf621; merge 74ade6fcca93f73774f9912f7eb09246d6fed328; run 48928058739 (PR, 210 testes) e run 48928188893 (push, 210 testes).
 - Bloqueios: nenhum na atualização principal; fechamento documental #158 não integrado.
 - Próximo passo: revisar PR #158; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AM-Muse/D-019/Thiago”; sem Grok/push direto em main.
+
+## M-20261212-073 — Fechamento TASK-20261212-031
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-031 / meta apple-mobile-web-app-capable no HTML local.
+- Objetivo: registrar integração da PR #159 e CI pós-merge.
+- Decisão: squash com expected_head_sha após revalidação imediata; meta única, teste offline e README; sem JS/rede.
+- Status: PR #159 integrada; TASK-031 [x]; fechamento documental em PR #160, aguardando revisão e autorização próprias.
+- Evidências: head e51ed9a3cdda40b6eb35f389bcfa9f55c41d832e; base 24f6ac9ba1cfcdb03987b8436d5b36d88a057f9f; merge d296d8313e0aa76b8cc3a3db350081096e690540; run 48928795470 (PR, 211 testes) e run 48928917799 (push, 211 testes).
+- Bloqueios: nenhum na implementação; fechamento documental #160 não integrado.
+- Próximo passo: revisar PR #160; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AM-Muse/D-019/Thiago”; sem Grok/push direto em main.
+
+## M-20261212-074 — TASK-032
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-032 / fechamento da atualização do Command Center.
+- Objetivo: registrar a integração da PR #161 e suas evidências.
+- Decisão: PR #161 squash; M-065 preservada integralmente em MEMORY_ARCHIVE.md.
+- Status: PR #161 integrada; TASK-032 [x]; PR #162 documental pendente. Atribuição: Muse/D-019/Thiago.
+- Evidências: head 0a99d1115900760f67587ca76cf02eaf278518b3; base d2628e9fe9ca3025c5f691a904ad81ae3689aa13; diff 2 arquivos (+19/-2); Tests #654/run 48929365089 pull_request/success no head (211); merge c433f485398d423dd86e885ac74c7a2db62e281d; Tests #655/run 48929526961 push/success no merge SHA (211).
+- Bloqueios: PR #162 aguarda CI, revisão e autorização próprias.
+- Próximo passo: revisar #162; sem novo AUTHORIZE_MERGE específico, sem Grok e sem push direto em main.
