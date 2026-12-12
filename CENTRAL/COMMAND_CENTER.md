@@ -1,7 +1,7 @@
 # Central de Comando — Agente Muso
 
 **Dono da direção e autoridade final:** Thiago  
-**Metadados declarativos do painel:** `owner=Agente Muso`, `creator=Agente Muso`, `publisher=Agente Muso`, `contributor=Agente Muso` e `sponsor=Agente Muso` no HTML local; não representam autenticação, comprovação de autoria ou propriedade legal  
+**Metadados declarativos do painel:** `owner=Agente Muso`, `creator=Agente Muso`, `publisher=Agente Muso`, `contributor=Agente Muso`, `sponsor=Agente Muso` e `funding=Agente Muso` no HTML local; não representam autenticação, comprovação de autoria ou propriedade legal  
 **Gerente de trabalho:** Muse (orquestração)  
 **Projeto:** Agente Muso  
 **Repositório oficial:** https://github.com/thiagolucaslolba-sys/Agente-Musu  
@@ -121,7 +121,7 @@ Não existe consulta automática ou rotina horária no repositório. Issues com 
 
 A central deve pedir aprovação nos limites definidos na seção 4. Nenhum agente fecha uma tarefa oficial ou uma Issue como concluída; a conclusão é registrada após integração autorizada conforme D-019 e CI verde no commit de merge.
 
-## 9. Estado operacional — 11/12/2026
+## 9. Estado operacional — snapshot histórico de 11/12/2026
 
 ### Entregas verificadas e integradas
 - **Groq corrigido:** PR #21 integrou o User-Agent explícito `Agente-Muso/1.0` no adaptador e o teste de regressão offline. Tests #176 / run 48809176170 passou no head; merge `bff5f41d6d762418541482d844cc034c520fe041`; Tests #177 / run 48818416945 passou pós-merge. O reteste no Windows foi relatado por Thiago/Muse como HTTP 200 e `CONEXAO_GROQ_OK` (106 tokens de entrada/58 de saída); é evidência reportada, não reproduzida por esta sessão. Billing/cota não foi auditado; custo financeiro não confirmado.
@@ -843,3 +843,18 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 ### Governança e atribuição
 - A atribuição canônica permanece: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. As autorizações das PRs #243/#244 eram específicas àquelas PRs e não se estendem a esta nova atualização.
 - Esta tarefa segue branch + PR; nenhuma alteração direta em `main`. Sem Grok; nunca push direto em `main`. Não fazer merge desta PR sem revisão independente Muse `NO_BLOCKERS` e novo `AUTHORIZE_MERGE` específico para esta PR, head, base e método sob D-019.
+
+## Atualização operacional — 12/12/2026 (main ae170e500a53; após PRs #247/#248 e Tests #875)
+
+### Metadado funding e estado confirmado
+- O HTML local do painel contém uma única meta estática `<meta name="funding" content="Agente Muso">` no `<head>`, após `sponsor` e antes de `creator`. Ela é metadado declarativo; não representa patrocínio financeiro, mecanismo de doação, monetização, autenticação, comprovação de autoria ou propriedade legal.
+- A implementação funcional foi integrada pela PR #247 por squash: head `36194621e93e6e182ca75df90d2ce1aca6ac519d`, base `d20b6fa087c657b5ed2463ca1ca27a9fec05f151`, diff 4 arquivos (+44/-1). Tests #872 / run `48955681110`, evento `pull_request`, `completed/success` no head exato (232 testes); merge SHA `38294004ce9cbcb144425913a2ebe5e3d6c5c743`; Tests #873 / run `48955961357`, evento `push`, `completed/success` no merge SHA exato (232 testes).
+- O fechamento documental foi integrado separadamente pela PR #248 por squash: head `8da716f565c778243d3b51346334e7c8d7793108`, base `38294004ce9cbcb144425913a2ebe5e3d6c5c743`, diff 3 arquivos (+21/-1). Tests #874 / run `48956159090`, evento `pull_request`, `completed/success` no head exato (232 testes). Merge SHA `ae170e500a53fb0c776bb344ba2cc5bc1680bb39`; GitHub confirmou `merged=true` e `main` nesse SHA. Tests #875 / run `48956563870`, evento `push`, `completed/success` no merge SHA exato; job `tests` e etapa `Run tests` concluídos com sucesso.
+- Correção explícita de estado: PRs #247 e #248 estão fechadas e integradas; TASK-20261212-075 está concluída [x]. Qualquer indicação anterior de que #247 ou #248 aguardava CI, revisão, autorização ou integração está superada. Não há merge pendente dessas PRs.
+- O painel continua local, autocontido e somente leitura nas saídas implementadas. A meta funding não cria mecanismo de financiamento, cobrança, pagamento, captação, hospedagem ou serviço persistente.
+
+### Governança e limites
+- Estado-base confirmado: `main` em `ae170e500a53fb0c776bb344ba2cc5bc1680bb39`; Tests #875 / run `48956563870`, evento `push`, `completed/success`.
+- Esta atualização documental é a TASK-20261212-076 e permanece [~] enquanto sua própria PR aguarda CI verde no head exato e revisão independente. Não integrar sem `NO_BLOCKERS` e `AUTHORIZE_MERGE` específico do Muse sob delegação limitada D-019 de Thiago para PR/head/base/método, seguido de revalidação imediata.
+- Toda alteração segue branch + PR; nunca push direto em `main`. Sem Grok. Esta atualização não altera código funcional, configurações, credenciais, billing, provedores ou produção e não promete capacidades além das implementadas.
+
