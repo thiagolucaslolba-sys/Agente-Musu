@@ -1048,3 +1048,12 @@
 - TASK-20261212-034 marcada [x] na QUEUE. Registro M-20261212-076 adicionado à MEMORY.md com oito campos em linhas separadas; M-20261211-014 movido integralmente para MEMORY_ARCHIVE.md para manter o índice abaixo de 51.200 bytes.
 - PR documental separada de fechamento aberta; não integrar sem novo AUTHORIZE_MERGE específico para PR/head/base/método.
 - Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+
+## TASK-20261212-035 — fechamento técnico
+- Meta `apple-mobile-web-app-title` com `content="Agente Muso"` adicionada uma única vez ao `<head>` em `src/muso/central.py`; teste offline verifica unicidade, valor, posição, ausência de scripts e URLs HTTP/HTTPS; README atualizado.
+- PR #167 revalidada imediatamente antes do merge: aberta, head `76868f02a8da3066eafc81c222db541a6b3295e6`, base `58c999a8f36edcc06a0f6d8b4e0c7f3f447796aa`, mergeability true; Tests #668/run 48931489898 pull_request/completed/success no head exato (213 testes).
+- Merge squash executado com `expected_head_sha` exato; GitHub confirmou `merged=true`, merge SHA `86831420f8e8db16d2d8b9e866d8904045435f87`; `main` confirmada no mesmo SHA.
+- CI pós-merge Tests #669/run 48931581730, evento push, completed/success no merge SHA exato (213 testes).
+- TASK-20261212-035 marcada [x] na QUEUE. Registro M-20261212-077 adicionado à MEMORY.md com oito campos em linhas separadas; tamanho UTF-8 51030 bytes, abaixo de 51200.
+- PR documental separada de fechamento aberta; não integrar sem novo AUTHORIZE_MERGE específico para PR/head/base/método.
+- Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
