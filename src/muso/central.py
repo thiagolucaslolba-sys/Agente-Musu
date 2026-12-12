@@ -607,27 +607,50 @@ def render_central_html(
     def esc(value: object) -> str:
         return html.escape(str(value), quote=True)
 
-    def item(label: str, value: object) -> str:
-        return f"<li><strong>{esc(label)}:</strong> {esc(value)}</li>"
+    def item(value: object) -> str:
+        return f"<li>{esc(value)}</li>"
+
+    def task_item(label: str, value: object) -> str:
+        return f"<li><strong>{esc(label)}</strong> — {esc(value)}</li>"
+
+    def data_table(
+        caption: str, first_heading: str, second_heading: str,
+        rows: tuple[tuple[str, object], ...] | list[tuple[str, object]],
+    ) -> str:
+        body = "".join(
+            f'<tr><th scope="row">{esc(label)}</th><td>{esc(value)}</td></tr>'
+            for label, value in rows
+        )
+        return (
+            f"<table><caption>{esc(caption)}</caption>"
+            f"<thead><tr><th scope=\"col\">{esc(first_heading)}</th>"
+            f"<th scope=\"col\">{esc(second_heading)}</th></tr></thead>"
+            f"<tbody>{body}</tbody></table>"
+        )
+
+    def definition_list(rows: list[tuple[str, object]]) -> str:
+        return "<dl>" + "".join(
+            f"<div><dt>{esc(label)}</dt><dd>{esc(value)}</dd></div>"
+            for label, value in rows
+        ) + "</dl>"
 
     queue = payload["queue"]
     counts = queue["counts"]
-    queue_rows = "".join(
-        item(label, counts[key])
-        for key, label in (
-            ("pending", "Pendentes"),
-            ("in_progress", "Em andamento"),
-            ("completed", "Concluídas"),
-            ("blocked", "Bloqueadas"),
-        )
+    queue_rows = data_table(
+        "Contagem da fila oficial", "Situação", "Quantidade",
+        [(label, counts[key]) for key, label in (
+            ("pending", "Pendentes"), ("in_progress", "Em andamento"),
+            ("completed", "Concluídas"), ("blocked", "Bloqueadas"),
+        )],
     )
     next_task = queue["next"] if queue["next"] is not None else "Nenhuma identificada."
     blocked_rows = "".join(
-        item(entry["task"], entry["reason"]) for entry in queue["blocked"]
+        task_item(entry["task"], f"Motivo: {entry['reason']}")
+        for entry in queue["blocked"]
     ) or "<li>Nenhuma.</li>"
 
     recent_rows = "".join(
-        item(entry["id"] or "Tarefa", entry["title"])
+        task_item(entry["id"] or "Tarefa", entry["title"])
         for entry in payload["recent_completed"]
     ) or "<li>Nenhuma tarefa concluída.</li>"
 
@@ -636,14 +659,12 @@ def render_central_html(
         local_content = "<p>Arquivo ausente; nenhuma fila local configurada.</p>"
     else:
         local_counts = local["counts"]
-        local_rows = "".join(
-            item(label, local_counts[key])
-            for key, label in (
-                ("pending", "Pendentes"),
-                ("in_progress", "Em andamento"),
-                ("completed", "Concluídas"),
-                ("blocked", "Bloqueadas"),
-            )
+        local_rows = data_table(
+            "Contagem da fila local do CLI", "Situação", "Quantidade",
+            [(label, local_counts[key]) for key, label in (
+                ("pending", "Pendentes"), ("in_progress", "Em andamento"),
+                ("completed", "Concluídas"), ("blocked", "Bloqueadas"),
+            )],
         )
         local_next = local["next"]
         local_next_text = (
@@ -652,11 +673,11 @@ def render_central_html(
             else f"{local_next['id']} — {local_next['title']}"
         )
         local_blocked = "".join(
-            item(f"{entry['id']} — {entry['title']}", entry["reason"])
+            task_item(f"{entry['id']} — {entry['title']}", f"Motivo: {entry['reason']}")
             for entry in local["blocked"]
         ) or "<li>Nenhuma.</li>"
         local_content = (
-            f"<ul>{local_rows}</ul><p><strong>Próxima tarefa:</strong> "
+            f"{local_rows}<p><strong>Próxima tarefa:</strong> "
             f"{esc(local_next_text)}</p><h3>Tarefas bloqueadas</h3><ul>{local_blocked}</ul>"
         )
 
@@ -664,43 +685,29 @@ def render_central_html(
     if memory["heading"] is None:
         memory_content = "<p>Nenhum registro M-AAAAMMDD-NNN encontrado.</p>"
     else:
-        memory_content = "<ul>" + "".join(
-            item(label, memory[key])
+        memory_content = definition_list([
+            (label, memory[key])
             for key, label in (
-                ("heading", "Registro"),
-                ("status", "Status"),
-                ("blocked", "Bloqueios"),
-                ("next_step", "Próximo passo"),
-            )
-            if memory[key] is not None
-        ) + "</ul>"
+                ("heading", "Registro"), ("status", "Status"),
+                ("blocked", "Bloqueios"), ("next_step", "Próximo passo"),
+            ) if memory[key] is not None
+        ])
 
     budget = payload["budget"]
     totals = budget["totals"]
     limits = budget["limits"]
     usage = budget.get("usage_percent") or _budget_usage_percentages(totals, limits)
-    budget_rows = "".join(
-        item(label, value)
-        for label, value in (
+    budget_rows = data_table(
+        "Limites e consumo do orçamento local", "Métrica", "Valor",
+        [
             ("Limite diário de chamadas", limits["calls_per_day"]),
             ("Limite diário de tokens de entrada", limits["input_tokens_per_day"]),
             ("Limite diário de tokens de saída", limits["output_tokens_per_day"]),
             ("Limite de saída por chamada", limits["output_tokens_per_call"]),
-            (
-                "Chamadas (falhas)",
-                f"{totals['calls']}/{limits['calls_per_day']} (falhas: {totals['failed_calls']})",
-            ),
-            (
-                "Entrada estimada/reservada (reportada)",
-                f"{totals['estimated_input_tokens']}/{limits['input_tokens_per_day']} "
-                f"(reportada: {totals['reported_input_tokens']})",
-            ),
-            (
-                "Saída reservada (reportada)",
-                f"{totals['reserved_output_tokens']}/{limits['output_tokens_per_day']} "
-                f"(reportada: {totals['reported_output_tokens']})",
-            ),
-        )
+            ("Chamadas (falhas)", f"{totals['calls']}/{limits['calls_per_day']} (falhas: {totals['failed_calls']})"),
+            ("Entrada estimada/reservada (reportada)", f"{totals['estimated_input_tokens']}/{limits['input_tokens_per_day']} (reportada: {totals['reported_input_tokens']})"),
+            ("Saída reservada (reportada)", f"{totals['reserved_output_tokens']}/{limits['output_tokens_per_day']} (reportada: {totals['reported_output_tokens']})"),
+        ],
     )
     budget_progress = "".join(
         _budget_progress(label, usage[key])
@@ -711,7 +718,7 @@ def render_central_html(
         )
     )
     budget_content = (
-        f"<p>Data UTC: {esc(budget['date_utc'])}</p>{budget_progress}<ul>{budget_rows}</ul>"
+        f"<p>Data UTC: {esc(budget['date_utc'])}</p>{budget_progress}{budget_rows}"
         + ("<p>Nenhum registro.</p>" if not budget["has_records"] else "")
     )
 
@@ -723,21 +730,21 @@ def render_central_html(
         providers = collaboration["providers"]
         steps = collaboration["steps"]
         collaboration_content = (
-            "<ul>"
-            + item("ID", collaboration["id"])
-            + item("Data UTC", collaboration["created_at"])
-            + item("Provedores", f"{providers['primary']} → {providers['reviewer']}")
-            + item("Etapa primária", providers["primary"])
-            + item("Entrada estimada (primária)", steps["primary"]["estimated_input_tokens"])
-            + item("Entrada reportada (primária)", steps["primary"]["reported_input_tokens"])
-            + item("Saída reservada (primária)", steps["primary"]["reserved_output_tokens"])
-            + item("Saída reportada (primária)", steps["primary"]["reported_output_tokens"])
-            + item("Etapa revisora", providers["reviewer"])
-            + item("Entrada estimada (revisora)", steps["reviewer"]["estimated_input_tokens"])
-            + item("Entrada reportada (revisora)", steps["reviewer"]["reported_input_tokens"])
-            + item("Saída reservada (revisora)", steps["reviewer"]["reserved_output_tokens"])
-            + item("Saída reportada (revisora)", steps["reviewer"]["reported_output_tokens"])
-            + "</ul>"
+            definition_list([
+                ("ID", collaboration["id"]),
+                ("Data UTC", collaboration["created_at"]),
+                ("Provedores", f"{providers['primary']} → {providers['reviewer']}"),
+                ("Etapa primária", providers["primary"]),
+                ("Entrada estimada (primária)", steps["primary"]["estimated_input_tokens"]),
+                ("Entrada reportada (primária)", steps["primary"]["reported_input_tokens"]),
+                ("Saída reservada (primária)", steps["primary"]["reserved_output_tokens"]),
+                ("Saída reportada (primária)", steps["primary"]["reported_output_tokens"]),
+                ("Etapa revisora", providers["reviewer"]),
+                ("Entrada estimada (revisora)", steps["reviewer"]["estimated_input_tokens"]),
+                ("Entrada reportada (revisora)", steps["reviewer"]["reported_input_tokens"]),
+                ("Saída reservada (revisora)", steps["reviewer"]["reserved_output_tokens"]),
+                ("Saída reportada (revisora)", steps["reviewer"]["reported_output_tokens"]),
+            ])
         )
 
     return (
@@ -755,6 +762,10 @@ def render_central_html(
         "section{min-width:0;background:var(--surface);color:var(--text);border:1px solid var(--surface-border);border-radius:10px;padding:1rem}"
         ".visually-hidden{position:absolute;inline-size:1px;block-size:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}"
         "h1,h2,h3{line-height:1.2}ul{min-width:0;padding-left:1.4rem}li{margin:.3rem 0;overflow-wrap:anywhere}"
+        "table{border-collapse:collapse;inline-size:100%;margin:.75rem 0}caption{text-align:start;font-weight:700;padding:.4rem 0}"
+        "th,td{text-align:start;vertical-align:top;border:1px solid var(--surface-border);padding:.5rem}thead th{background:var(--track)}"
+        "tbody th{font-weight:600}dl{margin:.5rem 0}dl>div{display:grid;grid-template-columns:minmax(9rem,.4fr) minmax(0,1fr);gap:.5rem;padding:.35rem 0;border-bottom:1px solid var(--surface-border)}"
+        "dt{font-weight:600}dd{margin:0;min-width:0;overflow-wrap:anywhere}"
         ":focus-visible{outline:3px solid #1d4ed8;outline-offset:3px;border-radius:2px}"
         ".skip-link{position:absolute;inset-inline-start:-10000px;inset-block-start:auto;width:1px;height:1px;overflow:hidden}"
         ".skip-link:focus-visible{position:static;display:inline-block;width:auto;height:auto;overflow:visible;margin:0 0 1rem;padding:.6rem .9rem;background:var(--surface);color:var(--text);border:2px solid currentColor;border-radius:4px}"
@@ -772,7 +783,7 @@ def render_central_html(
         "--healthy-fill:#4ade80;--warning-fill:#facc15;--unhealthy-fill:#f87171;--unavailable-fill:#9ca3af}:focus-visible{outline-color:#93c5fd}}"
         "@media (max-width: 600px){body{margin:0 auto;padding:.75rem;font-size:1rem}main{gap:.75rem}"
         "section{padding:1rem;border-radius:10px}h1{font-size:1.5rem}h2{font-size:1.2rem}h3{font-size:1.05rem}"
-        "li{margin:.55rem 0;line-height:1.55}.progress-track{height:1rem}}"
+        "li{margin:.55rem 0;line-height:1.55}th,td{padding:.4rem}dl>div{grid-template-columns:minmax(0,1fr);gap:.15rem}.progress-track{height:1rem}}"
         "@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}"
         "@media print{@page{margin:16mm}:root{color-scheme:light;--page-bg:#fff;--text:#111;--muted:#444;"
         "--surface:#fff;--surface-border:#bbb;--track:#ddd;--healthy-bg:#fff;--warning-bg:#fff;--unhealthy-bg:#fff;}"
@@ -780,7 +791,7 @@ def render_central_html(
         "main{display:block}header{break-after:avoid-page}section{background:#fff!important;color:#111!important;"
         "box-shadow:none!important;border:1px solid #bbb;border-radius:0;margin:0 0 10mm;padding:5mm;"
         "break-inside:avoid;page-break-inside:avoid}h1,h2,h3{break-after:avoid-page;page-break-after:avoid}"
-        "ul,li,.budget-progress,.progress-track{break-inside:avoid;page-break-inside:avoid}"
+        "ul,li,table,tr,dl>div,.budget-progress,.progress-track{break-inside:avoid;page-break-inside:avoid}"
         ".health-healthy,.health-warning,.health-unhealthy{background:#fff!important}"
         ".progress-track{border:1px solid #888}.progress-fill{-webkit-print-color-adjust:exact;print-color-adjust:exact}"
         "a{color:#111;text-decoration:none}}}</style>\n</head>\n<body>\n"
