@@ -30,7 +30,7 @@ def test_worker_schedule_is_gated_after_manual_observation():
     design = DESIGN.read_text(encoding="utf-8")
     assert "`*/5 * * * *`" in design
     assert "`workflow_dispatch`" in design
-    assert "primeira execução manual bem-sucedida" in design
+    assert "primeiro disparo manual deve terminar com sucesso" in design
     assert "autorização específica de Thiago" in design
 
 
