@@ -374,3 +374,13 @@ principal do idioma do documento. A meta não adiciona JavaScript, dependências
 ou recursos de rede. Um teste offline verifica unicidade, valor exato, posição
 no `<head>`, consistência com `html lang` e ausência de scripts ou referências
 HTTP(S).
+
+### Meta web_author do painel HTML
+
+O HTML autocontido gerado por muso central --html declara uma única meta inline
+<meta name="web_author" content="Agente Muso"> no <head>, como metadado
+declarativo de autoria web. A declaração não comprova identidade, propriedade ou
+autoria humana, nem garante interpretação por navegadores ou mecanismos de busca.
+Não adiciona JavaScript, dependências ou recursos de rede. Um teste offline
+verifica unicidade, conteúdo exato, posição no <head> e ausência de scripts
+ou referências HTTP(S).
