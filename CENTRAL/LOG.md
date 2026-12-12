@@ -1501,3 +1501,14 @@
 - TASK marcada [x] na QUEUE; MEMORY M-20261212-125 com oito campos, uma linha cada e run 48967680235 sem crases; MEMORY 50844 bytes (<51200).
 - Observação manual preservada: somente workflow_dispatch, sem schedule; concorrência global e trava de idempotência para PR sintética aberta. Cron futuro depende de primeiro disparo manual bem-sucedido e autorização específica de Thiago.
 - Esta PR documental separada altera QUEUE, MEMORY e LOG; não integrar sem CI verde no head exato, NO_BLOCKERS e novo AUTHORIZE_MERGE específico do Muse sob D-019 de Thiago. Sem Grok; nunca push direto em main.
+
+## TASK-20261212-084 — integração e fechamento documental
+
+- Revisão independente Muse: NO_BLOCKERS e AUTHORIZE_MERGE específico sob delegação limitada D-019 de Thiago para PR #264, head 0c921ad5d9f7384a58d24c68d9b22aacbaa01094, base 62a908b5d08137ba5da82d67c1599e9829a1cf8f, método squash.
+- Revalidação imediata: PR #264 aberta, merged=false, mergeable=true; head/base exatos; main na base autorizada; Tests #933 / run 48968859821 pull_request/completed/success no head exato (252 testes).
+- Merge squash executado com expected_head_sha 0c921ad5d9f7384a58d24c68d9b22aacbaa01094; GitHub confirmou merged=true; merge SHA d074c130726c8b474d355820ea72034e28febadd.
+- Pós-merge: PR #264 fechada/merged=true; compare confirmou main idêntica ao merge SHA. Tests #934 / run 48969207006 push/completed/success no merge SHA exato; job tests e etapa Run tests success (252 testes).
+- Preservação: .github/workflows/muso-worker.yml permaneceu idêntico ao conteúdo da main/#263; observador em workflow independente .github/workflows/muso-worker-observe.yml, somente contents: read, cron protegido por MUSO_WORKER_SCHEDULE_ENABLED, workflow_dispatch e sem escrita, secrets, provedores ou mutação de estado.
+- TASK-20261212-084 marcada [x] na QUEUE; MEMORY M-20261212-126 com oito campos e 252 testes pós-merge. Registros M-066 a M-070 transferidos integralmente para MEMORY_ARCHIVE.md; MEMORY ficou em 49150 bytes (<51200).
+- Nenhuma variável de ativação foi criada/habilitada e nenhuma execução schedule ocorreu. A ativação permanece condicionada a primeiro disparo manual bem-sucedido e autorização específica futura de Thiago.
+- PR documental separada aberta para QUEUE, MEMORY, MEMORY_ARCHIVE e LOG; não integrar sem CI verde no head exato, revisão independente Muse NO_BLOCKERS e novo AUTHORIZE_MERGE específico sob D-019. Sem Grok; nunca push direto em main.
