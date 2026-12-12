@@ -1,0 +1,102 @@
+name: Muso Worker — dry run
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: muso-worker-\${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  synthetic-task:
+    if: github.repository == 'thiagolucaslolba-sys/Agente-Musu' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Build exactly one synthetic task
+        env:
+          TASK_ID: \${{ github.run_id }}-\${{ github.run_attempt }}
+          RUN_ID: \${{ github.run_id }}
+          BASE_SHA: \${{ github.sha }}
+        run: |
+          set -euo pipefail
+          TASK_ID="dry-run-$TASK_ID"
+          export PYTHONPATH=src
+          python -m muso.worker_dry_run \
+            --task-id "$TASK_ID" \
+            --run-id "$RUN_ID" \
+            --base-sha "$BASE_SHA" \
+            --output-dir "worker-runs/$TASK_ID"
+          python -m unittest discover -s tests -p 'test_worker_dry_run.py'
+
+      - name: Publish branch, verify exact-head CI, and open PR
+        env:
+          GH_TOKEN: \${{ github.token }}
+          TASK_ID: dry-run-\${{ github.run_id }}-\${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          BRANCH="worker/$TASK_ID"
+          ARTIFACT_DIR="worker-runs/$TASK_ID"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add "$ARTIFACT_DIR"
+          git commit -m "chore: synthetic worker dry run $TASK_ID"
+          HEAD_SHA="$(git rev-parse HEAD)"
+          git push origin "$BRANCH"
+
+          gh workflow run tests.yml --ref "$BRANCH"
+          CI_RUN_ID=""
+          CI_STATUS=""
+          CI_CONCLUSION=""
+          for attempt in $(seq 1 60); do
+            RUN_JSON="$(gh run list --workflow tests.yml --branch "$BRANCH" --event workflow_dispatch --limit 20 --json databaseId,headSha,status,conclusion | jq -c --arg sha "$HEAD_SHA" '[.[] | select(.headSha == $sha)] | first // empty')"
+            if [ -n "$RUN_JSON" ]; then
+              CI_RUN_ID="$(jq -r '.databaseId' <<< "$RUN_JSON")"
+              CI_STATUS="$(jq -r '.status' <<< "$RUN_JSON")"
+              CI_CONCLUSION="$(jq -r '.conclusion // empty' <<< "$RUN_JSON")"
+              if [ "$CI_STATUS" = "completed" ]; then
+                if [ "$CI_CONCLUSION" != "success" ]; then
+                  echo "Exact-head CI failed: $CI_RUN_ID ($CI_CONCLUSION)" >&2
+                  exit 1
+                fi
+                break
+              fi
+            fi
+            sleep 5
+          done
+          if [ -z "$CI_RUN_ID" ] || [ "$CI_STATUS" != "completed" ] || [ "$CI_CONCLUSION" != "success" ]; then
+            echo "Timed out waiting for successful CI on $HEAD_SHA" >&2
+            exit 1
+          fi
+
+          BODY_FILE="$RUNNER_TEMP/muso-worker-pr-body.md"
+          cat "$ARTIFACT_DIR/REPORT.md" > "$BODY_FILE"
+          {
+            echo
+            echo "## Exact-head CI"
+            echo "- Branch: $BRANCH"
+            echo "- Head SHA: $HEAD_SHA"
+            echo "- Tests workflow run: $CI_RUN_ID"
+            echo "- Result: success"
+            echo
+            echo "Synthetic proof only: no provider keys, provider calls, generated-code execution, direct main push, or automatic merge."
+          } >> "$BODY_FILE"
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "chore: synthetic worker dry run $TASK_ID" \
+            --body-file "$BODY_FILE"
