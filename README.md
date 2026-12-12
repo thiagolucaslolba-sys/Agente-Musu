@@ -447,3 +447,13 @@ que a cobertura geográfica indicada pelo projeto é Brasil. O metadado não com
 alcance, disponibilidade ou atendimento em todas as regiões. Não adiciona JavaScript,
 dependências ou recursos de rede. Um teste offline verifica unicidade, conteúdo exato,
 posição no `<head>` e ausência de scripts ou referências HTTP(S).
+
+### Meta target do painel HTML
+
+O HTML autocontido gerado por `muso central --html` declara uma única meta inline
+`<meta name="target" content="Brasil">` no `<head>`, após a meta `audience` e
+antes da meta `creator`. O valor identifica declarativamente o país-alvo informado
+pelo projeto; não comprova disponibilidade, alcance ou atendimento em território
+nacional. A declaração não adiciona JavaScript, dependências ou recursos de rede.
+Um teste offline verifica unicidade, conteúdo exato, posição no `<head>` e
+ausência de scripts ou referências HTTP(S).
