@@ -1,28 +1,8 @@
-<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021 e M-20261211-022 e M-20261211-023, M-20261211-024 e M-20261211-025 e M-20261212-086, M-20261211-026 e M-20261211-027. -->
+<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021 e M-20261211-022 e M-20261211-023, M-20261211-024 e M-20261211-025 e M-20261212-086, M-20261211-026, M-20261211-027, M-20261211-028 e M-20261211-029. -->
 
 
 
 <!-- D-019 attribution guard: entries appended after this marker must use canonical merge attribution -->
-## M-20261211-028 — Cores semânticas
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-028 / cores de saúde e orçamento.
-- Objetivo: Distinguir healthy/warning/unhealthy e faixas de orçamento.
-- Decisão: <80% verde, 80–<100% amarelo, >=100% vermelho; zero neutro; texto/ARIA preservados; CSS inline, sem JS/externos; testes dos estados.
-- Status: PR #69 squash após NO_BLOCKERS e autorização D-019.
-- Evidências: head 2d51908/base 973a886; +41/-5; #359/run 48882902063 e pós #360/run 48883180790 success (189); merge 632199c. LOG.
-- Bloqueios: nenhum.
-- Próximo passo: novas ordens de Thiago.
-
-## M-20261211-029 — Tema escuro
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-029 / tema escuro automático do painel HTML.
-- Objetivo: Seguir prefers-color-scheme sem perder contraste ou cores semânticas.
-- Decisão: Adaptar textos, superfícies, bordas e barras; preservar cores semânticas; CSS inline, sem JS/externos; teste e README.
-- Status: PR #71 squash após NO_BLOCKERS e autorização D-019.
-- Evidências: head ac5a93a/base df5ab2d; +59/-11; #372/run 48884602594 success (190); merge 75205ec; pós #373/run 48884864797 success (193). LOG.
-- Bloqueios: nenhum.
-- Próximo passo: novas ordens de Thiago.
-
 ## M-20261211-030 — Painel HTML responsivo
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-030 / responsividade móvel do painel HTML.
@@ -472,3 +452,14 @@
 - Evidências: PR #189; head a22a617253caea49fe1f83ba154c1ce280abe697; base 1ace9749e02b1bafd5c42bac8f06cb211c42937b; merge SHA 22218136b697dc96dbedcf90f9e0d6bc13ce492c; Tests #720 run 48937568277 success no head (218 testes); Tests #721 run 48937661777 push/success no merge SHA (218 testes).
 - Bloqueios: nenhum na tarefa integrada; fechamento documental aguarda CI verde no head exato e novo AUTHORIZE_MERGE específico.
 - Próximo passo: revisar PR documental separada; não integrar sem autorização específica para PR/head/base/método.
+
+## M-20261212-089 — Fechamento TASK-20261212-047
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-047 / meta rating general no painel HTML local.
+- Objetivo: registrar a meta declarativa, teste offline, README, integração autorizada e CI pós-merge.
+- Decisão: PR #191 integrada por squash com expected_head_sha após revalidação e autorização específica sob delegação limitada D-019. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+- Status: PR #191 integrada; TASK-20261212-047 [x]; fechamento documental separado nesta PR, aguardando CI/revisão e nova autorização específica.
+- Evidências: PR #191 head fb40bc57ed4ac9b89e8670b15085f0b35dc2c43b; base 8d3b258b702f62a4eb3241549a9a636883e0bf07; diff 4 arquivos (+44/-1); Tests #724 run 48938076373 pull_request/completed/success no head exato (219 testes); merge SHA 021ab288b5521b2b4e5fde5833f9c1d79f8424ae; main confirmada no mesmo SHA; Tests #725 run 48938177254 push/completed/success no merge SHA exato (219 testes).
+- Bloqueios: nenhum na implementação integrada; fechamento documental aguarda CI verde no head exato e novo AUTHORIZE_MERGE específico.
+- Próximo passo: revisar a PR documental de fechamento; não integrar sem novo AUTHORIZE_MERGE específico para PR/head/base/método. Sem Grok; nunca push direto em main.
+
