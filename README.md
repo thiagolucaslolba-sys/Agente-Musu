@@ -344,3 +344,11 @@ não publica o arquivo, não altera permissões nem controla a distribuição re
 do conteúdo. A declaração não adiciona JavaScript, dependências ou recursos
 de rede. Um teste offline verifica presença única, valor exato, posição no
 `<head>` e ausência de scripts ou referências HTTP(S).
+
+### Meta author do painel HTML
+
+O HTML autocontido gerado por `muso central --html` declara uma única meta inline
+`<meta name="author" content="Agente Muso">` no `<head>`, identificando
+o autor declarado do painel. A declaração é estática e não adiciona JavaScript,
+dependências ou recursos de rede. Um teste offline verifica presença única,
+conteúdo exato, posição no `<head>` e ausência de scripts ou referências HTTP(S).
