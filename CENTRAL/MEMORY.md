@@ -406,6 +406,6 @@
 - Objetivo: Registrar integração da PR #253 e fechar a tarefa em PR separada.
 - Decisão: PR #253 squash com expected_head_sha após Muse NO_BLOCKERS e AUTHORIZE_MERGE D-019 específico.
 - Status: #253 merged=true; main 0bdce34a2248d3aa9c57bb97cf87203e1ee0d62b; QUEUE [x]; esta PR aguarda autorização própria.
-- Evidências: #253 head 3ac1a3c53c1007ed6d2e19a33d24c3069aebea0d; base d014052da18ee97dc96cb7dfed16e8b153f90047; diff 2 (+18/-1); Tests #884 run 48959076755 pull_request/success (233); merge 0bdce34a2248d3aa9c57bb97cf87203e1ee0d62b; Tests #885 run 48959359287 push/success (237).
+- Evidências: #253 head 3ac1a3c53c1007ed6d2e19a33d24c3069aebea0d; base d014052da18ee97dc96cb7dfed16e8b153f90047; diff 2 (+18/-1); Tests #884 run 48959076755 pull_request/success (233); merge 0bdce34a2248d3aa9c57bb97cf87203e1ee0d62b; Tests #885 run 48959359287 push/success (233).
 - Bloqueios: Fechamento documental aguarda CI verde no head exato, NO_BLOCKERS e novo AUTHORIZE_MERGE específico D-019.
 - Próximo passo: Muse revisar esta PR; ChatGPT integra somente após autorização específica PR/head/base/método. Sem Grok; PR-only.
