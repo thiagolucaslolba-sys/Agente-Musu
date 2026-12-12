@@ -600,5 +600,19 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 
 ### Governança e atribuição
 - Estado-base desta atualização documental: `main` em `5f7da51c4ec1ca98accc4af8e588e996fa766269`; TASK-20261212-041 [x], PRs #179/#180 integradas; Tests #703 / run `48935019388`, evento `push`, `completed/success`, 216 testes.
-- Esta atualização documental é a TASK-20261212-042 e permanece [~] enquanto sua própria PR aguarda CI verde no HEAD exato; não integrar sem `AUTHORIZE_MERGE` específico para PR/HEAD/base/método e revalidação imediata.
+- Correção de estado: a atualização documental TASK-20261212-042 foi concluída [x]. PR #181 (atualização principal) e PR #182 (fechamento documental separado) estão fechadas e integradas; qualquer referência neste documento que ainda apresente a TASK-042 ou a PR #182 como [~], aberta ou aguardando CI/autorização está obsoleta.
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Toda alteração segue branch + PR; nunca push direto em `main`. Sem Grok.
+
+## Atualização operacional — 12/12/2026 (main 08fcdbf65662; após PRs #183/#184)
+
+### Command Center — msapplication-navbutton-color e estado confirmado
+- O HTML local, estático, autocontido e somente leitura gerado por `muso central --html` contém uma única meta estática no `<head>`: `<meta name="msapplication-navbutton-color" content="#111827">`. Ela declara a cor da barra de navegação para ambientes Microsoft compatíveis que a reconheçam. Não garante que navegadores ou sistemas atuais exibam essa cor, não altera o tema geral do painel e não adiciona JavaScript, rede, dependências, instalação, manifest, service worker, hospedagem ou execução em segundo plano.
+- A implementação funcional foi integrada pela PR #183 por squash: head `8def986b4724590458bdc01f3558aac3e6f0842b`, base `dfffcd20da3344b98eaf4c8c05c5fc22a72a62a6`, diff 4 arquivos (+38/-1). Tests #708 / run `48935790128`, evento `pull_request`, `completed/success` no head exato (217 testes). Merge SHA `6bd817fdcb9a682250ab3ea407ab667206e4721d`; CI pós-merge Tests #709 / run `48935899176`, evento `push`, `completed/success` no merge SHA exato (217 testes).
+- O fechamento documental da TASK-20261212-043 foi integrado separadamente pela PR #184 por squash: head `ae73736c6ec42f167c1e5b95446725f9b97aa448`, base `6bd817fdcb9a682250ab3ea407ab667206e4721d`, diff 4 arquivos (+32/-12). Tests #710 / run `48936020836`, evento `pull_request`, `completed/success` no head exato (217 testes). Merge SHA `08fcdbf6566257120d81d538f272fd72992a4964`; CI pós-merge Tests #711 / run `48936151576`, evento `push`, `completed/success` no merge SHA exato (217 testes). GitHub confirmou `merged=true`, PR #184 fechada e `main` no mesmo SHA.
+- Correção de estado: PRs #183 e #184 estão fechadas e integradas; TASK-20261212-043 está concluída [x]. A PR #183 implementou a meta e seus testes; a PR #184 encerrou separadamente a documentação (QUEUE, MEMORY, MEMORY_ARCHIVE e LOG). Qualquer referência que apresente a PR #183 ou #184 como aberta, aguardando CI, revisão, autorização ou integração está superada.
+- Estado atual verificado para esta atualização: `main` em `08fcdbf6566257120d81d538f272fd72992a4964`; Tests #711 / run `48936151576`, evento `push`, `completed/success`, 217 testes.
+- A descrição limita-se à presença da meta estática no HTML local. Não promete suporte universal, mudança visual em todos os navegadores/dispositivos, instalação, notificações, execução em segundo plano ou hospedagem.
+
+### Governança e atribuição
+- A TASK-20261212-044 é esta atualização documental e permanece [~] enquanto sua PR aguarda CI verde no HEAD exato; não integrar sem `AUTHORIZE_MERGE` específico para PR/HEAD/base/método e revalidação imediata.
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Toda alteração segue branch + PR; nunca push direto em `main`. Sem Grok.
