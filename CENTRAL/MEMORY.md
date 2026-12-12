@@ -1,18 +1,8 @@
-<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019. -->
+<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020. -->
 
 
 
 <!-- D-019 attribution guard: entries appended after this marker must use canonical merge attribution -->
-## M-20261211-020 — TASK-20261211-020: saúde na saída textual da central
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-020 / exibir estado de saúde no topo da saída textual de `muso central`
-- Objetivo: apresentar `healthy`, `warning` ou `unhealthy`, motivos e avisos reutilizando `central_health()`, sem alterar o JSON padrão ou o HTML existente
-- Decisão: resumo de saúde incluído antes do resumo da fila; operação somente leitura, sem rede, escrita no estado consultado, execução ou despacho. README atualizado. Testes offline cobrem saudável, aviso de orçamento em 80% e fila oficial bloqueada
-- Status: concluído; PR #53 integrada por squash após revisão Muse `NO_BLOCKERS` e autorização específica de Thiago. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
-- Evidências: PR #53; head `73ea2763c92b1d604e51921359108b18cfa759af`; base `57f4defae66e7a8a2759eb07e0887d40f4459b5c`; diff 4 arquivos, +73/-3; Tests #309 / run 48871259257 success no head exato (172 testes); merge SHA `6241691a40be0dc3c8a61e3a525e9ed353ef991e`; Tests #310 / run 48871547716 push/success pós-merge no merge SHA (172 testes)
-- Bloqueios: nenhum no escopo concluído
-- Próximo passo: preservar a separação entre apresentação textual, JSON e HTML; qualquer evolução futura exige tarefa/PR separada e segue o gate D-019
-
 ## M-20261211-021 — TASK-20261211-021: health sempre no JSON da central
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-20261211-021 / incluir sempre o campo `health` em `muso central --json`
@@ -491,3 +481,13 @@
 - Evidências: PR #175; head 96fab1fb769b9696ef8f1ad52c4ced1e28f72f94; base 51c7f005b2f8874842829457e9e6196cb968edf7; diff 4 arquivos (+40/-1); Tests #691 run 48933579325 pull_request/completed/success no head exato (215 testes); merge SHA 44b53b47dbd674e1bb61ab1973d4b28c7d3de592; main confirmada no mesmo SHA; Tests #692 run 48933678534 push/completed/success no merge SHA exato (215 testes)
 - Bloqueios: nenhum na implementação integrada; fechamento documental aguarda CI próprio e novo AUTHORIZE_MERGE específico
 - Próximo passo: revisar PR documental de fechamento; não integrar sem AUTHORIZE_MERGE específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+
+## M-20261212-082 — TASK-20261212-040: Command Center HandheldFriendly e estado das PRs
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-040 / atualizar COMMAND_CENTER.md sobre HandheldFriendly e estados das PRs #175/#176
+- Objetivo: documentar a meta implementada, confirmar PRs #175/#176 integradas e corrigir estados históricos obsoletos
+- Decisão: atualização documental integrada pela PR #177 por squash após revalidação imediata e autorização específica; fechamento documental em PR separada
+- Status: PR #177 integrada; TASK-20261212-040 [x]; PR documental #178 aberta, aguardando CI e autorização específica própria
+- Evidências: PR #177; head 655b92c423d2c558bda2443dd8c1464a2f75c3cb; base 2a2f07b38de165be62c9be960d709530eb168deb; diff 2 arquivos (+16/-0); Tests #695 run 48934047841 pull_request/completed/success no head exato (215 testes); merge SHA b299227fee142cc78338d346b17208e7a82505e4; main confirmada no mesmo SHA; Tests #696 run 48934142896 push/completed/success no merge SHA exato (215 testes)
+- Bloqueios: nenhum na atualização principal integrada; fechamento documental aguarda CI próprio e novo AUTHORIZE_MERGE específico
+- Próximo passo: revisar PR documental #178; não integrar sem AUTHORIZE_MERGE específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
