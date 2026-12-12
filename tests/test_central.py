@@ -1329,9 +1329,9 @@ def test_central_html_includes_dark_theme_rules_and_preserves_health_colors(tmp_
     assert "@media (prefers-color-scheme: dark)" in output
     assert "--page-bg:#111827" in output
     assert "--text:#f3f4f6" in output
-    assert "--muted:#cbd5e1" in output
+    assert "--muted:#d1d5db" in output
     assert "--surface:#1f2937" in output
-    assert "--surface-border:#4b5563" in output
+    assert "--surface-border:#9ca3af" in output
     assert "--track:#374151" in output
     assert "--healthy-bg:#123326" in output
     assert "--warning-bg:#3b2f12" in output
@@ -1345,6 +1345,60 @@ def test_central_html_includes_dark_theme_rules_and_preserves_health_colors(tmp_
     assert ".progress-healthy" in output
     assert ".progress-warning" in output
     assert ".progress-unhealthy" in output
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+def test_central_html_secondary_text_and_borders_meet_contrast_in_both_themes(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [x] TASK-1 — Concluída\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    def contrast_ratio(foreground, background):
+        def luminance(color):
+            channels = [int(color[index:index + 2], 16) / 255 for index in (1, 3, 5)]
+            linear = [
+                channel / 12.92
+                if channel <= 0.04045
+                else ((channel + 0.055) / 1.055) ** 2.4
+                for channel in channels
+            ]
+            return sum(
+                channel * weight
+                for channel, weight in zip(linear, (0.2126, 0.7152, 0.0722))
+            )
+
+        lighter, darker = sorted(
+            (luminance(foreground), luminance(background)), reverse=True
+        )
+        return (lighter + 0.05) / (darker + 0.05)
+
+    theme_colors = (
+        ("#4b5563", "#778391", "#ffffff"),
+        ("#d1d5db", "#9ca3af", "#1f2937"),
+    )
+    for muted, border, surface in theme_colors:
+        assert contrast_ratio(muted, surface) >= 4.5
+        assert contrast_ratio(border, surface) >= 3.0
+        assert f"--muted:{muted}" in output
+        assert f"--surface-border:{border}" in output
+
+    assert ".muted{color:var(--muted)" in output
+    assert "border:1px solid var(--surface-border)" in output
+    assert "border-bottom:1px solid var(--surface-border)" in output
+    assert "@media (prefers-color-scheme: dark)" in output
     assert "<script" not in output.lower()
     assert "http://" not in output.lower()
     assert "https://" not in output.lower()
