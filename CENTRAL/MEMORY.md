@@ -1,28 +1,8 @@
-<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021 e M-20261211-022 e M-20261211-023. -->
+<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021 e M-20261211-022 e M-20261211-023, M-20261211-024 e M-20261211-025. -->
 
 
 
 <!-- D-019 attribution guard: entries appended after this marker must use canonical merge attribution -->
-## M-20261211-024 — TASK-024: timestamp UTC
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-024 / timestamp de geração no painel central.
-- Objetivo: generated_at em texto/JSON/HTML; relógio injetável; schema_version 1 e campos existentes preservados.
-- Decisão: Normalizar para UTC/Z; HTML igual ao JSON; texto no topo; testes offline de formatos/fuso/relógio sem timezone; README.
-- Status: PR #61 squash após NO_BLOCKERS e autorização D-019 de Thiago.
-- Evidências: head fd4a2a0dff9df6000be491fd65896af7380de265/base ece1173660cf92a8b4bc16b198ee669d8d541712; 4 arquivos (+87/-10); #335/run 48877360311 success (181); merge f1f8f16a42dc40f37c8ed74405f600bf59f1b8e5; pós #336/run 48877895447 push/success (181). LOG.
-- Bloqueios: nenhum.
-- Próximo passo: PR documental #62 exigia autorização própria; não integrar sem ela.
-
-## M-20261211-025 — TASK-025: limite de recentes
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-025 / opção muso central --recent N.
-- Objetivo: Padrão 5, faixa 0–20, nas saídas texto/JSON/HTML.
-- Decisão: Somente leitura; 0 oculta, 20 permite até 20; inválidos geram mensagem/código 2; schema/campos preservados; testes offline de formatos, padrão, limites, erro e ausência de mutação; README.
-- Status: PR #63 squash após NO_BLOCKERS e autorização D-019 de Thiago.
-- Evidências: head 85a6c1cb1c94ce39263f9480d580a80e6e5f3e45/base 09949be99b69e429c0244735468b3c7c2c016846; 5 arquivos (+153/-11); #341/run 48878978051 success (185); merge 95c27957e82de586ae4bf948e01e8f5afc83fb6e; pós #342/run 48879184760 push/success (185). LOG.
-- Bloqueios: nenhum.
-- Próximo passo: PR documental de fechamento exige autorização própria.
-
 ## M-20261211-026 — Percentuais de orçamento
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-026 / percentuais de chamadas e tokens.
@@ -492,3 +472,13 @@
 - Evidências: PR #183; head 8def986b4724590458bdc01f3558aac3e6f0842b; base dfffcd20da3344b98eaf4c8c05c5fc22a72a62a6; diff 4 arquivos (+38/-1); Tests #708 run 48935790128 pull_request/completed/success no head exato (217 testes); merge SHA 6bd817fdcb9a682250ab3ea407ab667206e4721d; main confirmada no mesmo SHA; Tests #709 run 48935899176 push/completed/success no merge SHA exato (217 testes)
 - Bloqueios: fechamento documental aguarda CI verde no HEAD exato e autorização específica; sem outros bloqueios
 - Próximo passo: revisar PR documental de fechamento e não integrar sem AUTHORIZE_MERGE específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+
+## M-20261212-086 — TASK-20261212-044: fechamento documental
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-044 / atualização documental do Command Center sobre msapplication-navbutton-color e estados das PRs #183/#184
+- Objetivo: registrar a atualização integrada, confirmar estados reais das PRs #183/#184, corrigir referências obsoletas e fechar a tarefa com evidências verificáveis
+- Decisão: PR #185 integrada por squash após revalidação imediata e CI verde no HEAD exato, usando expected_head_sha; fechamento documental separado por PR própria. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+- Status: PR #185 integrada; TASK-20261212-044 [x]; PR documental de fechamento aberta, aguardando CI próprio e novo AUTHORIZE_MERGE específico
+- Evidências: PR #185; head 49c02b160b6430fa6dc5484b2e4b93bc5896ec9d; base 08fcdbf6566257120d81d538f272fd72992a4964; diff 2 arquivos (+16/-1); Tests #712 / run 48936336116 pull_request/completed/success no head exato (217 testes); merge SHA 536fc977c2b0137c645462a797d4adbb7b29a411; main confirmada no mesmo SHA; Tests #713 / run 48936532896 push/completed/success no merge SHA exato (217 testes)
+- Bloqueios: nenhum na atualização principal integrada; fechamento documental aguarda CI verde no HEAD exato e novo AUTHORIZE_MERGE específico
+- Próximo passo: revisar a PR documental de fechamento; não integrar sem AUTHORIZE_MERGE específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
