@@ -1,18 +1,8 @@
-<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021 e M-20261211-022. -->
+<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021 e M-20261211-022 e M-20261211-023. -->
 
 
 
 <!-- D-019 attribution guard: entries appended after this marker must use canonical merge attribution -->
-## M-20261211-023 — Painel: concluídas recentes
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-023 / recentes concluídas no painel.
-- Objetivo: Até 5 concluídas da fila em texto, JSON (recent_completed) e HTML; sem dados privados, somente leitura.
-- Decisão: Preservar ordem da fila; retornar menos de 5 ou lista vazia; limitar a ID/título curto; escape HTML.
-- Status: PR #59 squash após NO_BLOCKERS e autorização de Thiago.
-- Evidências: head 1804cd72e96e3d46b0cde5c5f2127978c6512efc/base 56548f7b1051bf813086eae5ad4cadae3d4ebc63; #326/run 48875652878 success (179); merge fbaa30bd49fc52c1dffdfb0a2664dd6381c9214f; #327/run 48875996467 push/success pós-merge. LOG.
-- Bloqueios: nenhum.
-- Próximo passo: novas tarefas autorizadas; ações reservadas com Thiago.
-
 ## M-20261211-024 — TASK-024: timestamp UTC
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-024 / timestamp de geração no painel central.
@@ -490,5 +480,15 @@
 - Decisão: PR #181 integrada por squash após autorização específica D-019, revalidação imediata e CI verde no HEAD exato; fechamento documental separado por PR própria, sem integração sem nova autorização
 - Status: implementação documental integrada; TASK-20261212-042 [x]; PR de fechamento documental aberta, aguardando CI e AUTHORIZE_MERGE específico próprio
 - Evidências: PR #181; head 5251a10e9edbaa2123ce272d48ec61de537cc59a; base 5f7da51c4ec1ca98accc4af8e588e996fa766269; diff 2 arquivos (+17/-2); Tests #704 run 48935195821 pull_request/completed/success no head exato (216 testes); merge SHA 64254731f0878e546376717e81221f0ae5299654; main confirmada no mesmo SHA; Tests #705 run 48935310492 push/completed/success no merge SHA exato (216 testes)
+- Bloqueios: fechamento documental aguarda CI verde no HEAD exato e autorização específica; sem outros bloqueios
+- Próximo passo: revisar PR documental de fechamento e não integrar sem AUTHORIZE_MERGE específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+
+## M-20261212-085 — Fechamento TASK-20261212-043
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-043 / meta msapplication-navbutton-color no painel HTML local
+- Objetivo: adicionar a meta com content #111827, teste offline de unicidade/posição/sem script/sem rede e documentação README
+- Decisão: PR #183 integrada por squash após autorização específica D-019, revalidação imediata e CI verde no HEAD exato; fechamento documental separado em PR própria, sem integrar sem nova autorização
+- Status: implementação integrada; TASK-20261212-043 [x]; PR de fechamento documental aberta, aguardando CI e AUTHORIZE_MERGE específico próprio
+- Evidências: PR #183; head 8def986b4724590458bdc01f3558aac3e6f0842b; base dfffcd20da3344b98eaf4c8c05c5fc22a72a62a6; diff 4 arquivos (+38/-1); Tests #708 run 48935790128 pull_request/completed/success no head exato (217 testes); merge SHA 6bd817fdcb9a682250ab3ea407ab667206e4721d; main confirmada no mesmo SHA; Tests #709 run 48935899176 push/completed/success no merge SHA exato (217 testes)
 - Bloqueios: fechamento documental aguarda CI verde no HEAD exato e autorização específica; sem outros bloqueios
 - Próximo passo: revisar PR documental de fechamento e não integrar sem AUTHORIZE_MERGE específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
