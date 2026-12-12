@@ -19,6 +19,8 @@ Construir um agente pequeno que evolui por etapas verificáveis: recebe uma tare
 - [Configuração segura do Groq](CENTRAL/GROQ_SETUP.md)
 - [Configuração segura do Gemini](CENTRAL/GEMINI_SETUP.md)
 
+O painel HTML local é gerado pelo comando `muso central --html caminho/arquivo.html`. Os metadados declarativos `coverage=Brasil` e `audience=Brasil` aparecem no `<head>` do painel; não representam segmentação, geolocalização nem controle de acesso. Seus metadados incluem `keywords` com `agente, muso, painel local` (metadado declarativo), `designer` com `Agente Muso` (metadado declarativo), `creator` com `Agente Muso` (metadado declarativo), `copyright` com `Agente Muso` (metadado declarativo), `revisit-after` com o valor `7 days` (metadado declarativo, sem agendamento ou atualização automática), `apple-mobile-web-app-title` com o título `Agente Muso`, `msapplication-TileColor` com `#111827`, `HandheldFriendly` com `true` e `MobileOptimized` com `true`; a saída permanece local, somente leitura, sem scripts ou recursos de rede.
+
 ## Como o trabalho avança
 
 1. Linear é a fonte canônica de tarefas globais/cross-agent; `CENTRAL/QUEUE.md` contém apenas tarefas exclusivas do repositório Muso.
@@ -124,10 +126,11 @@ O comando `muso central` apresenta um resumo local do estado operacional do proj
 O painel mostra:
 
 - **Versão do Muso:** versão do pacote lida diretamente da fonte única `src/muso/_version.py`; exibida em texto, JSON (`version`) e HTML, sem alterar `schema_version`.
-- **Fila local oficial do Muso:** contagens por estado, próxima tarefa local pendente desbloqueada e bloqueios, lidos de `CENTRAL/QUEUE.md`.
-- **Últimas tarefas concluídas:** até N identificadores e títulos curtos das tarefas locais concluídas, preservando a ordem em que aparecem em `CENTRAL/QUEUE.md`. `--recent N` controla a quantidade em texto, JSON (`recent_completed`) e HTML; o padrão é 5 e a faixa válida é de 0 a 20. O valor 0 oculta a lista e 20 permite exibir até vinte tarefas. O painel não reproduz anotações/evidências completas e mantém escape HTML.
+- **Compatibilidade mobile web:** o HTML local inclui a meta `mobile-web-app-capable` com valor `yes`, declarada inline no `<head>`; não adiciona JavaScript, dependências nem acesso à rede. A presença única é verificada por teste offline.
+- **Fila local do Muso:** contagens por estado, próxima tarefa pendente desbloqueada e tarefas bloqueadas, lidas de `CENTRAL/QUEUE.md`.
+- **Últimas tarefas locais concluídas:** até N identificadores e títulos curtos das tarefas locais da fila do Muso, preservando a ordem em que aparecem em `CENTRAL/QUEUE.md`. `--recent N` controla a quantidade em texto, JSON (`recent_completed`) e HTML; o padrão é 5 e a faixa válida é de 0 a 20. O valor 0 oculta a lista e 20 permite exibir até vinte tarefas. O painel não reproduz anotações/evidências completas e mantém escape HTML.
 - **Geração:** as saídas texto, JSON (`generated_at`) e HTML exibem o instante de geração em UTC no formato ISO 8601; o JSON mantém `schema_version` e os campos existentes. O relógio é injetável nos renderizadores para testes offline determinísticos.
-- **Fila local do CLI:** contagens, próxima tarefa e bloqueios de `data/queue.json` (ou do caminho definido por `MUSO_QUEUE_FILE`). É um estado auxiliar e permanece separado da fila oficial; não substitui nem altera `CENTRAL/QUEUE.md`.
+- **Fila local do CLI:** contagens, próxima tarefa e bloqueios de `data/queue.json` (ou do caminho definido por `MUSO_QUEUE_FILE`). É um estado auxiliar e permanece separado da fila local oficial do Muso; não substitui nem altera `CENTRAL/QUEUE.md`.
 - **Memória:** título do registro mais recente de `CENTRAL/MEMORY.md` e os campos seguros de status, bloqueios e próximo passo.
 - **Orçamento:** data UTC, limites e contadores locais de chamadas/tokens, além do percentual de uso diário de chamadas, tokens de entrada e tokens de saída em texto, JSON (`budget.usage_percent`) e HTML. O HTML apresenta barras de progresso acessíveis (`role=progressbar`, limites ARIA de 0 a 100), com largura visual limitada a 0–100% mesmo quando o uso ultrapassa o limite. Limite zero é exibido como não disponível (n/d), sem divisão por zero. As barras usam CSS inline, sem JavaScript ou recursos externos; a saída mantém escape HTML. É uma leitura do ledger local, não um extrato oficial de faturamento. As cores reforçam o estado sem substituí-lo: verde abaixo de 80%, amarelo de 80% a menos de 100% e vermelho a partir de 100%; o percentual permanece em texto visível e em `aria-valuetext`. Limite zero usa preenchimento neutro. O HTML também acompanha a preferência do sistema por tema escuro via `prefers-color-scheme: dark`, com variáveis de cor para fundo, superfícies, texto, bordas e barras; o tema claro permanece como padrão e as cores semânticas de saúde/orçamento são preservadas nos dois temas. O texto secundário e as bordas recebem contraste reforçado nos dois temas: texto secundário com razão mínima de 4,5:1 e bordas de componentes com pelo menos 3:1 em relação à superfície. O CSS inline usa `#4b5563`/`#778391` no tema claro e `#d1d5db`/`#9ca3af` no escuro; as variáveis são verificadas por teste offline. A seção de saúde também usa verde (`healthy`), amarelo (`warning`) ou vermelho (`unhealthy`), mantendo o nome do estado e motivos/avisos em texto.
 - **Última colaboração:** ID, data, provedores/etapas e contagens de tokens do relatório persistido mais recente. O painel mostra apenas metadados; não exibe prompts, respostas ou conteúdo da colaboração.
@@ -229,3 +232,231 @@ O HTML autocontido de `muso central --html` inclui uma única tag `<meta name="g
 ### Indexação do painel HTML
 
 O HTML local gerado por `muso central --html` declara no `<head>` a meta robots `noindex,nofollow`, orientando mecanismos de busca a não indexar a página nem seguir seus links. A declaração é inline e não depende de JavaScript, rede ou recursos externos; um teste offline verifica presença única, conteúdo e posição dentro do `<head>`.
+
+
+
+### Política de referrer do painel HTML
+
+O HTML autocontido de `muso central --html` declara uma única meta `referrer` com o valor `no-referrer` no `<head>`, evitando o envio de informações de referência em navegações iniciadas pelo painel. A política é emitida inline pelo gerador, sem JavaScript, rede ou recursos externos; um teste offline verifica presença única, valor exato, posição no `<head>` e ausência de dependências externas.
+
+### Política CSP do painel HTML
+
+O HTML autocontido de `muso central --html` inclui uma única meta Content Security Policy inline: `default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'`. A política bloqueia por padrão carregamentos de recursos, permite somente os estilos inline necessários ao layout e impede alteração da URL-base e envio por formulários. É compatível com o painel estático, que não usa JavaScript nem recursos de rede. A política é declarada por `meta http-equiv` no documento gerado; testes offline verificam presença única, conteúdo exato, posição no `<head>` e ausência de scripts ou referências externas.
+
+### Desativar detecção automática de telefone no painel HTML
+
+O HTML autocontido de `muso central --html` declara uma única meta inline `<meta name="format-detection" content="telephone=no">` no `<head>`. Isso orienta navegadores compatíveis a não converter automaticamente sequências numéricas em links telefônicos. A configuração não usa JavaScript, rede ou recursos externos; um teste offline verifica presença única, valor exato, posição no `<head>` e ausência de scripts ou referências externas.
+
+### Área segura do viewport no painel HTML
+
+A meta viewport única do HTML gerado por `muso central --html` inclui `viewport-fit=cover`, permitindo que o layout ocupe a área total da tela em dispositivos compatíveis com recortes e áreas seguras. O valor é acrescentado à declaração existente, sem criar uma segunda meta viewport; um teste offline verifica o conteúdo exato e a presença única.
+
+ 
+### Padding CSS para áreas seguras no painel HTML
+
+O CSS inline do HTML gerado por `muso central --html` soma `env(safe-area-inset-top/right/bottom/left)` ao padding do corpo, tanto nas regras gerais quanto no layout móvel (600 px ou menos). Assim, o conteúdo mantém espaçamento mínimo e evita recortes por notch, cantos arredondados e áreas reservadas do dispositivo quando `viewport-fit=cover` está ativo. Declarações de padding anteriores permanecem como fallback para navegadores sem suporte a `env()`. A implementação não usa JavaScript nem recursos externos; o teste correspondente valida os quatro insets nos dois contextos e a ausência de scripts/rede.
+
+
+### Nome da aplicação no painel HTML
+
+O HTML autocontido gerado por muso central --html declara uma única meta inline `<meta name="application-name" content="Agente Muso">` no `<head>`, identificando o nome da aplicação para navegadores e plataformas compatíveis. A declaração é estática, sem JavaScript, rede ou recursos externos; um teste offline verifica presença única, conteúdo exato, posição no `<head>` e ausência de scripts ou referências de rede.
+
+
+### Compatibilidade web móvel da Apple
+
+O HTML autocontido de `muso central --html` declara uma única meta inline
+`<meta name="apple-mobile-web-app-capable" content="yes">` no `<head>`, além da
+meta genérica `mobile-web-app-capable` já existente. A declaração sinaliza a
+capacidade de apresentação web móvel em ambientes Apple compatíveis; não cria
+um aplicativo nativo, manifesto, service worker ou processo de instalação.
+Não adiciona JavaScript, dependências ou recursos de rede. Um teste offline
+verifica presença única, valor exato, posição no `<head>` e ausência de scripts
+ou referências HTTP(S).
+
+### Estilo da barra de status Apple no painel HTML
+
+O HTML autocontido de `muso central --html` declara uma única meta inline
+`<meta name="apple-mobile-web-app-status-bar-style" content="default">`
+no `<head>`. O valor `default` solicita o estilo padrão da barra de status
+em contextos Apple compatíveis; não altera a aparência fora desses contextos
+nem substitui configurações nativas. A declaração não adiciona JavaScript,
+dependências ou recursos de rede. Um teste offline verifica presença única,
+valor exato, posição no `<head>` e ausência de scripts ou referências HTTP(S).
+
+### Meta HandheldFriendly do painel HTML
+
+O HTML autocontido gerado por `muso central --html` declara uma única meta inline
+`<meta name="HandheldFriendly" content="true">` no `<head>`. A declaração
+estática sinaliza compatibilidade com navegadores móveis legados que reconhecem
+essa convenção; não altera o layout por si só nem garante comportamento uniforme
+em navegadores atuais. Não adiciona JavaScript, dependências ou recursos de rede.
+Um teste offline verifica presença única, valor exato, posição no `<head>` e
+ausência de scripts ou referências HTTP(S).
+
+### Meta MobileOptimized do painel HTML
+
+O HTML autocontido gerado por `muso central --html` declara uma única meta inline
+`<meta name="MobileOptimized" content="true">` no `<head>`. Essa convenção
+legada pode ser reconhecida por alguns navegadores móveis; não altera o layout
+por si só nem garante comportamento uniforme nos navegadores atuais. Não adiciona
+JavaScript, dependências ou recursos de rede. Um teste offline verifica presença
+única, valor exato, posição no `<head>` e ausência de scripts ou referências HTTP(S).
+
+### Cor da barra de navegação do Windows no painel HTML
+
+O HTML autocontido gerado por `muso central --html` declara uma única meta inline
+`<meta name="msapplication-navbutton-color" content="#111827">` no `<head>`.
+A declaração fornece a cor solicitada a ambientes Microsoft compatíveis; não
+garante que navegadores ou sistemas atuais a exibam nem altera o tema geral do
+painel. Não adiciona JavaScript, dependências ou recursos de rede. Um teste
+offline verifica presença única, valor exato, posição no `<head>` e ausência
+de scripts ou referências HTTP(S).
+
+
+### Meta Apple Touch Fullscreen do painel HTML
+
+O HTML autocontido de `muso central --html` declara uma única meta inline
+`<meta name="apple-touch-fullscreen" content="yes">` no `<head>`.
+A declaração solicita modo de tela cheia em ambientes Apple legados que
+reconheçam essa convenção; o suporte depende do navegador e não garante
+comportamento em versões atuais ou cria um aplicativo nativo. Não adiciona
+JavaScript, dependências ou recursos de rede. Um teste offline verifica
+unicidade, valor exato, posição no `<head>` e ausência de scripts ou
+referências HTTP(S).
+
+
+
+### Meta rating do painel HTML
+
+O HTML autocontido gerado por `muso central --html` declara uma única meta inline
+`<meta name="rating" content="general">` no `<head>`. O valor `general`
+é uma classificação declarativa legada para agentes/navegadores que reconheçam
+essa convenção; não constitui verificação de idade, controle de acesso ou
+garantia de classificação por mecanismos de busca. A declaração não adiciona
+JavaScript, dependências ou recursos de rede. Um teste offline verifica
+presença única, valor exato, posição no `<head>` e ausência de scripts ou
+referências HTTP(S).
+
+
+### Meta distribution do painel HTML
+
+O HTML autocontido gerado por muso central --html declara uma única meta inline
+`<meta name="distribution" content="global">` no `<head>`. O valor `global`
+é um metadado declarativo legado para agentes que reconheçam essa convenção;
+não publica o arquivo, não altera permissões nem controla a distribuição real
+do conteúdo. A declaração não adiciona JavaScript, dependências ou recursos
+de rede. Um teste offline verifica presença única, valor exato, posição no
+`<head>` e ausência de scripts ou referências HTTP(S).
+
+### Meta author do painel HTML
+
+O HTML autocontido gerado por `muso central --html` declara uma única meta inline
+`<meta name="author" content="Agente Muso">` no `<head>`, identificando
+o autor declarado do painel. A declaração é estática e não adiciona JavaScript,
+dependências ou recursos de rede. Um teste offline verifica presença única,
+conteúdo exato, posição no `<head>` e ausência de scripts ou referências HTTP(S).
+
+
+### Meta designer do painel HTML
+
+O HTML autocontido gerado por `muso central --html` declara uma única meta inline
+`<meta name="designer" content="Agente Muso">` no `<head>`, identificando
+o designer declarado do painel. É um metadado estático; não identifica uma pessoa
+física, não verifica autoria e não altera a apresentação. Não adiciona JavaScript,
+dependências ou recursos de rede. Um teste offline verifica unicidade, conteúdo
+exato, posição no `<head>` e ausência de scripts ou referências HTTP(S).
+
+
+### Idioma declarado no painel HTML
+
+O HTML autocontido de `muso central --html` inclui uma única meta inline
+`<meta name="language" content="pt-BR">` no `<head>`, declarando o idioma
+português do Brasil para agentes que reconheçam esse metadado. O atributo
+`lang="pt-BR"` no elemento raiz continua sendo a declaração semântica
+principal do idioma do documento. A meta não adiciona JavaScript, dependências
+ou recursos de rede. Um teste offline verifica unicidade, valor exato, posição
+no `<head>`, consistência com `html lang` e ausência de scripts ou referências
+HTTP(S).
+
+### Meta web_author do painel HTML
+
+O HTML autocontido gerado por muso central --html declara uma única meta inline
+<meta name="web_author" content="Agente Muso"> no <head>, como metadado
+declarativo de autoria web. A declaração não comprova identidade, propriedade ou
+autoria humana, nem garante interpretação por navegadores ou mecanismos de busca.
+Não adiciona JavaScript, dependências ou recursos de rede. Um teste offline
+verifica unicidade, conteúdo exato, posição no <head> e ausência de scripts
+ou referências HTTP(S).
+
+### Meta owner do painel HTML
+
+O HTML autocontido gerado por `muso central --html` declara uma única meta inline
+`<meta name="owner" content="Agente Muso">` no `<head>`, como metadado
+declarativo. A declaração não comprova propriedade legal, identidade ou autoria
+humana, nem garante interpretação por navegadores ou mecanismos de busca.
+Não adiciona JavaScript, dependências ou recursos de rede. Um teste offline
+verifica unicidade, conteúdo exato, posição no `<head>` e ausência de scripts
+ou referências HTTP(S).
+
+
+### Meta publisher do painel HTML
+
+O HTML autocontido gerado por `muso central --html` declara uma única meta inline
+`<meta name="publisher" content="Agente Muso">` no `<head>`, como identificação
+declarativa do publicador informado pelo projeto. O metadado não comprova identidade,
+propriedade ou publicação efetiva, nem garante interpretação por navegadores ou
+mecanismos de busca. Não adiciona JavaScript, dependências ou recursos de rede.
+Um teste offline verifica unicidade, conteúdo exato, posição no `<head>` e ausência
+de scripts ou referências HTTP(S).
+
+
+### Meta contributor do painel HTML
+
+O HTML autocontido gerado por `muso central --html` declara uma única meta inline
+`<meta name="contributor" content="Agente Muso">` no `<head>`, como metadado
+declarativo de contribuição informado pelo projeto. A declaração não comprova
+identidade, autoria humana ou participação verificável, nem garante interpretação
+por navegadores ou mecanismos de busca. Não adiciona JavaScript, dependências ou
+recursos de rede. Um teste offline verifica unicidade, conteúdo exato, posição no
+`<head>` e ausência de scripts ou referências HTTP(S).
+
+
+### Meta sponsor do painel HTML
+
+O HTML autocontido gerado por `muso central --html` declara uma única meta inline
+`<meta name="sponsor" content="Agente Muso">` no `<head>`, como metadado
+declarativo de patrocinador informado pelo projeto. A declaração não comprova
+patrocínio financeiro, relação comercial ou endosso por terceiros, nem garante
+interpretação por navegadores ou mecanismos de busca. Não adiciona JavaScript,
+dependências ou recursos de rede. Um teste offline verifica unicidade, conteúdo
+exato, posição no `<head>` e ausência de scripts ou referências HTTP(S).
+
+
+### Meta funding do painel HTML
+
+O HTML autocontido gerado por `muso central --html` declara uma única meta inline
+`<meta name="funding" content="Agente Muso">` no `<head>`, como metadado
+declarativo de informação de financiamento atribuída pelo projeto. A declaração
+não comprova financiamento, doação, patrocínio financeiro ou relação comercial.
+Não adiciona JavaScript, dependências ou recursos de rede. Um teste offline
+verifica unicidade, conteúdo exato, posição no `<head>` e ausência de scripts
+ou referências HTTP(S).
+
+### Meta coverage do painel HTML
+
+O HTML autocontido gerado por `muso central --html` declara uma única meta inline
+`<meta name="coverage" content="Brasil">` no `<head>`, informando declarativamente
+que a cobertura geográfica indicada pelo projeto é Brasil. O metadado não comprova
+alcance, disponibilidade ou atendimento em todas as regiões. Não adiciona JavaScript,
+dependências ou recursos de rede. Um teste offline verifica unicidade, conteúdo exato,
+posição no `<head>` e ausência de scripts ou referências HTTP(S).
+
+### Meta target do painel HTML
+
+O HTML autocontido gerado por `muso central --html` declara uma única meta inline
+`<meta name="target" content="Brasil">` no `<head>`, após a meta `audience` e
+antes da meta `creator`. O valor identifica declarativamente o país-alvo informado
+pelo projeto; não comprova disponibilidade, alcance ou atendimento em território
+nacional. A declaração não adiciona JavaScript, dependências ou recursos de rede.
+Um teste offline verifica unicidade, conteúdo exato, posição no `<head>` e
+ausência de scripts ou referências HTTP(S).

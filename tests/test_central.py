@@ -1423,7 +1423,9 @@ def test_central_html_is_responsive_and_readable_on_mobile(tmp_path, monkeypatch
 
     output = render_central_html(tmp_path)
 
-    assert '<meta name="viewport" content="width=device-width, initial-scale=1">' in output
+    expected_viewport = '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
+    assert expected_viewport in output
+    assert output.count('<meta name="viewport"') == 1
     assert "*,*::before,*::after{box-sizing:border-box}" in output
     assert "html{max-inline-size:100%;overflow-x:clip}" in output
     assert "inline-size:100%;min-width:0;max-inline-size:900px" in output
@@ -1789,6 +1791,860 @@ def test_central_html_includes_single_inline_robots_noindex_nofollow_meta(
     assert output.count('<meta name="robots"') == 1
     assert expected in output
     assert output.index(expected) < output.index("</head>")
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+
+def test_central_html_includes_single_inline_referrer_no_referrer_meta(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-20261212-017 — Meta referrer no-referrer\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="referrer" content="no-referrer">'
+    assert output.count('<meta name="referrer"') == 1
+    assert expected in output
+    assert output.index(expected) < output.index("</head>")
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+def test_central_html_includes_single_restrictive_inline_content_security_policy(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-20261212-019 — CSP restritiva do painel HTML\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = (
+        '<meta http-equiv="Content-Security-Policy" '
+        'content="default-src \'none\'; style-src \'unsafe-inline\'; '
+        'base-uri \'none\'; form-action \'none\'">'
+    )
+    assert output.count('http-equiv="Content-Security-Policy"') == 1
+    assert expected in output
+    assert output.index(expected) < output.index("</head>")
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+def test_central_html_disables_automatic_telephone_detection_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-20261212-021 — Desativar detecção automática de telefone no HTML local\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="format-detection" content="telephone=no">'
+    assert output.count('<meta name="format-detection"') == 1
+    assert expected in output
+    assert output.index(expected) < output.index("</head>")
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+def test_central_html_applies_safe_area_insets_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [x] TASK-1 — Concluída\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    for inset in ("top", "right", "bottom", "left"):
+        assert output.count(f"env(safe-area-inset-{inset})") == 2
+    assert "padding:env(safe-area-inset-top)" in output
+    assert "calc(.75rem + env(safe-area-inset-top))" in output
+    assert "@media (max-width: 600px)" in output
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+def test_central_html_includes_single_application_name_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-20261212-027 — Meta application-name Agente Muso\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="application-name" content="Agente Muso">'
+    assert output.count('<meta name="application-name"') == 1
+    assert expected in output
+    assert output.index(expected) < output.index("</head>")
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+def test_central_html_includes_single_mobile_web_app_capable_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-20261212-029 — Meta mobile-web-app-capable\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="mobile-web-app-capable" content="yes">'
+    assert output.count('<meta name="mobile-web-app-capable"') == 1
+    assert expected in output
+    assert output.index(expected) < output.index("</head>")
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+def test_central_html_includes_single_apple_mobile_web_app_capable_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-20261212-031 — Meta apple-mobile-web-app-capable\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="apple-mobile-web-app-capable" content="yes">'
+    assert output.count('<meta name="apple-mobile-web-app-capable"') == 1
+    assert expected in output
+    assert output.index(expected) < output.index("</head>")
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+def test_central_html_includes_single_apple_status_bar_style_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-20261212-033 — Meta apple-mobile-web-app-status-bar-style\\n",
+        "## M-20261212-001 — Memória\\n- Status: ativo\\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="apple-mobile-web-app-status-bar-style" content="default">'
+    assert output.count('<meta name="apple-mobile-web-app-status-bar-style"') == 1
+    assert expected in output
+    head_start = output.index("<head>")
+    head_end = output.index("</head>")
+    assert head_start < output.index(expected) < head_end
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+def test_central_html_includes_single_apple_mobile_web_app_title_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-20261212-035 — Meta apple-mobile-web-app-title\\n",
+        "## M-20261212-001 — Memória\\n- Status: ativo\\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="apple-mobile-web-app-title" content="Agente Muso">'
+    assert output.count('<meta name="apple-mobile-web-app-title"') == 1
+    assert expected in output
+    head_start = output.index("<head>")
+    head_end = output.index("</head>")
+    assert head_start < output.index(expected) < head_end
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+def test_central_html_includes_single_apple_touch_fullscreen_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-20261212-045 — Meta apple-touch-fullscreen\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="apple-touch-fullscreen" content="yes">'
+    assert output.count('<meta name="apple-touch-fullscreen"') == 1
+    assert expected in output
+    head_start = output.index("<head>")
+    head_end = output.index("</head>")
+    assert head_start < output.index(expected) < head_end
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+
+def test_central_html_includes_single_msapplication_tilecolor_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-20261212-037 — Meta msapplication-TileColor\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="msapplication-TileColor" content="#111827">'
+    assert output.count('<meta name="msapplication-TileColor"') == 1
+    assert expected in output
+    head_start = output.index("<head>")
+    head_end = output.index("</head>")
+    assert head_start < output.index(expected) < head_end
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+def test_central_html_includes_single_handheld_friendly_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-20261212-039 — Meta HandheldFriendly\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="HandheldFriendly" content="true">'
+    assert output.count('<meta name="HandheldFriendly"') == 1
+    assert expected in output
+    head_start = output.index("<head>")
+    head_end = output.index("</head>")
+    assert head_start < output.index(expected) < head_end
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+def test_central_html_includes_single_mobile_optimized_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-20261212-041 — Meta MobileOptimized\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="MobileOptimized" content="true">'
+    assert output.count('<meta name="MobileOptimized"') == 1
+    assert expected in output
+    head_start = output.index("<head>")
+    head_end = output.index("</head>")
+    assert head_start < output.index(expected) < head_end
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+def test_central_html_includes_single_msapplication_navbutton_color_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-20261212-043 — Meta msapplication-navbutton-color\\n",
+        "## M-20261212-001 — Memória\\n- Status: ativo\\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="msapplication-navbutton-color" content="#111827">'
+    assert output.count('<meta name="msapplication-navbutton-color"') == 1
+    assert expected in output
+    head_start = output.index("<head>")
+    head_end = output.index("</head>")
+    assert head_start < output.index(expected) < head_end
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+
+def test_central_html_includes_single_rating_general_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-20261212-047 — Meta rating general\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="rating" content="general">'
+    assert output.count('<meta name="rating"') == 1
+    assert expected in output
+    head_start = output.index("<head>")
+    head_end = output.index("</head>")
+    assert head_start < output.index(expected) < head_end
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+
+def test_central_html_includes_single_global_distribution_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-20261212-049 — Meta distribution global\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="distribution" content="global">'
+    assert output.count('<meta name="distribution"') == 1
+    assert expected in output
+    head_start = output.index("<head>")
+    head_end = output.index("</head>")
+    assert head_start < output.index(expected) < head_end
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+def test_central_html_includes_single_revisit_after_seven_days_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-20261212-051 — Meta revisit-after\\n",
+        "## M-20261212-001 — Memória\\n- Status: ativo\\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="revisit-after" content="7 days">'
+    assert output.count('<meta name="revisit-after"') == 1
+    assert expected in output
+    head_start = output.index("<head>")
+    head_end = output.index("</head>")
+    assert head_start < output.index(expected) < head_end
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+def test_central_html_includes_single_author_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-20261212-053 — Meta author Agente Muso\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="author" content="Agente Muso">'
+    assert output.count('<meta name="author"') == 1
+    assert expected in output
+    head_start = output.index("<head>")
+    head_end = output.index("</head>")
+    assert head_start < output.index(expected) < head_end
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+def test_central_html_includes_single_designer_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] [TASK-20261212-061] — Meta designer do painel local\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="designer" content="Agente Muso">'
+    assert output.count('<meta name="designer"') == 1
+    assert output.count(expected) == 1
+    head_start = output.index("<head>")
+    head_end = output.index("</head>")
+    assert head_start < output.index(expected) < head_end
+    assert output.index('<meta name="author"') < output.index(expected)
+    assert output.index(expected) < output.index('<meta name="keywords"')
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+
+def test_central_html_includes_single_web_author_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] [TASK-20261212-063] — Meta web_author do painel local\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="web_author" content="Agente Muso">'
+    assert output.count('<meta name="web_author"') == 1
+    assert output.count(expected) == 1
+    head_start = output.index("<head>")
+    head_end = output.index("</head>")
+    assert head_start < output.index(expected) < head_end
+    assert output.index('<meta name="designer"') < output.index(expected)
+    assert output.index(expected) < output.index('<meta name="keywords"')
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+
+def test_central_html_includes_single_owner_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] [TASK-20261212-065] — Meta owner do painel local\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="owner" content="Agente Muso">'
+    assert output.count('<meta name="owner"') == 1
+    assert output.count(expected) == 1
+    head_start = output.index("<head>")
+    head_end = output.index("</head>")
+    assert head_start < output.index(expected) < head_end
+    assert output.index('<meta name="web_author"') < output.index(expected)
+    assert output.index(expected) < output.index('<meta name="keywords"')
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+
+def test_central_html_includes_single_publisher_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] [TASK-20261212-069] — Meta publisher do painel local\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="publisher" content="Agente Muso">'
+    assert output.count('<meta name="publisher"') == 1
+    assert output.count(expected) == 1
+    head_start = output.index("<head>")
+    head_end = output.index("</head>")
+    assert head_start < output.index(expected) < head_end
+    assert output.index('<meta name="owner"') < output.index(expected)
+    assert output.index(expected) < output.index('<meta name="creator"')
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+def test_central_html_includes_single_creator_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] [TASK-20261212-067] — Meta creator do painel local\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="creator" content="Agente Muso">'
+    assert output.count('<meta name="creator"') == 1
+    assert output.count(expected) == 1
+    head_start = output.index("<head>")
+    head_end = output.index("</head>")
+    assert head_start < output.index(expected) < head_end
+    assert output.index('<meta name="owner"') < output.index(expected)
+    assert output.index(expected) < output.index('<meta name="keywords"')
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+def test_central_html_includes_single_keywords_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-20261212-055 — Meta keywords do painel local\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="keywords" content="agente, muso, painel local">'
+    assert output.count('<meta name="keywords"') == 1
+    assert output.count(expected) == 1
+    head_start = output.index("<head>")
+    head_end = output.index("</head>")
+    assert head_start < output.index(expected) < head_end
+    assert output.index('<meta name="author"') < output.index(expected)
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+def test_central_html_includes_single_copyright_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] TASK-20261212-057 — Meta copyright do painel local\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="copyright" content="Agente Muso">'
+    assert output.count('<meta name="copyright"') == 1
+    assert output.count(expected) == 1
+    head_start = output.index("<head>")
+    head_end = output.index("</head>")
+    assert head_start < output.index(expected) < head_end
+    assert output.index('<meta name="keywords"') < output.index(expected)
+    assert output.index(expected) < output.index('<meta name="application-name"')
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+def test_central_html_includes_single_pt_br_language_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] [TASK-20261212-059] — Meta language pt-BR do painel local\\n",
+        "## M-20261212-001 — Memória\\n- Status: ativo\\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="language" content="pt-BR">'
+    assert output.count('<meta name="language"') == 1
+    assert output.count(expected) == 1
+    head_start = output.index("<head>")
+    head_end = output.index("</head>")
+    assert head_start < output.index(expected) < head_end
+    assert output.index('<meta charset="utf-8">') < output.index(expected)
+    assert '<html lang="pt-BR">' in output
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+
+def test_central_html_includes_single_sponsor_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] [TASK-20261212-073] — Meta sponsor do painel local\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="sponsor" content="Agente Muso">'
+    assert output.count('<meta name="sponsor"') == 1
+    assert output.count(expected) == 1
+    head_start = output.index("<head>")
+    head_end = output.index("</head>")
+    assert head_start < output.index(expected) < head_end
+    assert output.index('<meta name="publisher"') < output.index(expected)
+    assert output.index(expected) < output.index('<meta name="creator"')
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+def test_central_html_includes_single_funding_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] [TASK-20261212-075] — Meta funding do painel local\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="funding" content="Agente Muso">'
+    assert output.count('<meta name="funding"') == 1
+    assert output.count(expected) == 1
+    head_start = output.index("<head>")
+    head_end = output.index("</head>")
+    assert head_start < output.index(expected) < head_end
+    assert output.index('<meta name="sponsor"') < output.index(expected)
+    assert output.index(expected) < output.index('<meta name="creator"')
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+
+def test_central_html_includes_single_coverage_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] [TASK-20261212-077] — Meta coverage Brasil do painel local\\n",
+        "## M-20261212-001 — Memória\\n- Status: ativo\\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="coverage" content="Brasil">'
+    assert output.count('<meta name="coverage"') == 1
+    assert output.count(expected) == 1
+    head_start = output.index("<head>")
+    head_end = output.index("</head>")
+    assert head_start < output.index(expected) < head_end
+    assert output.index('<meta name="funding"') < output.index(expected)
+    assert output.index(expected) < output.index('<meta name="creator"')
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+def test_central_html_includes_single_audience_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] [TASK-20261212-079] — Meta audience Brasil do painel local\\n",
+        "## M-20261212-001 — Memória\\n- Status: ativo\\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="audience" content="Brasil">'
+    assert output.count('<meta name="audience"') == 1
+    assert output.count(expected) == 1
+    head_start = output.index("<head>")
+    head_end = output.index("</head>")
+    assert head_start < output.index(expected) < head_end
+    assert output.index('<meta name="coverage"') < output.index(expected)
+    assert output.index(expected) < output.index('<meta name="creator"')
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
+
+def test_central_html_includes_single_target_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] [TASK-20261212-081] — Meta target Brasil do painel local\\n",
+        "## M-20261212-001 — Memória\\n- Status: ativo\\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="target" content="Brasil">'
+    assert output.count('<meta name="target"') == 1
+    assert output.count(expected) == 1
+    head_start = output.index("<head>")
+    head_end = output.index("</head>")
+    assert head_start < output.index(expected) < head_end
+    assert output.index('<meta name="audience"') < output.index(expected)
+    assert output.index(expected) < output.index('<meta name="creator"')
     assert "<script" not in output.lower()
     assert "http://" not in output.lower()
     assert "https://" not in output.lower()
