@@ -466,7 +466,10 @@
 
 ## M-20261212-056 — Fechamento TASK-20261212-014
 - Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-014 / estado operacional do meta generator no Command Center.
-- Status: PR #125 integrada por squash; TASK-20261212-014 concluída [x].
-- Evidências: PR #125 head `66fedb2235a4bfe089a0cc73855adc292490cea1`, base `03584616616278245021d36374c202f3dae41d92`, diff 2 arquivos (+16/-0); Tests #559/run `48916154680` pull_request/success no head exato (203 testes). Merge SHA `71b3f004886bcfdbc7805cdb383deb83d29168ca`; GitHub confirmou `merged=true` e `main` idêntica ao merge SHA. CI pós-merge Tests #560/run `48916264403`, evento push, completed/success no merge SHA exato (203 testes; job `tests` e etapa `Run tests` success).
-- Governança: fechamento documental separado em PR própria; exige novo `AUTHORIZE_MERGE` específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em `main`.
+- Ciclo/Tarefa: TASK-20261212-014 / atualização documental do estado operacional do meta generator no Command Center.
+- Objetivo: registrar a integração autorizada da PR #125 e o CI pós-merge com evidências vinculadas aos SHAs exatos.
+- Decisão: manter a tarefa [x] após squash autorizado; fechar documentalmente em PR separada, preservando a memória ativa abaixo de 51.200 bytes por arquivamento integral de M-20261211-008.
+- Status: PR #125 integrada por squash; TASK-20261212-014 concluída [x]; PR documental #126 aberta, sem autorização de merge.
+- Evidências: PR #125 head `66fedb2235a4bfe089a0cc73855adc292490cea1`, base `03584616616278245021d36374c202f3dae41d92`; Tests #559, run 48916154680, pull_request/success no head exato (203 testes); merge SHA `71b3f004886bcfdbc7805cdb383deb83d29168ca`, main idêntica; Tests #560, run 48916264403, push/success no merge SHA exato (203 testes).
+- Bloqueios: nenhum na integração da PR #125; o fechamento documental #126 aguarda CI verde no head vigente e revisão de Thiago.
+- Próximo passo: revisar PR #126 e exigir novo `AUTHORIZE_MERGE` específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em `main`.
