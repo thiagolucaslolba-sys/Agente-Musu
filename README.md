@@ -384,3 +384,13 @@ autoria humana, nem garante interpretação por navegadores ou mecanismos de bus
 Não adiciona JavaScript, dependências ou recursos de rede. Um teste offline
 verifica unicidade, conteúdo exato, posição no <head> e ausência de scripts
 ou referências HTTP(S).
+
+### Meta owner do painel HTML
+
+O HTML autocontido gerado por `muso central --html` declara uma única meta inline
+`<meta name="owner" content="Agente Muso">` no `<head>`, como metadado
+declarativo. A declaração não comprova propriedade legal, identidade ou autoria
+humana, nem garante interpretação por navegadores ou mecanismos de busca.
+Não adiciona JavaScript, dependências ou recursos de rede. Um teste offline
+verifica unicidade, conteúdo exato, posição no `<head>` e ausência de scripts
+ou referências HTTP(S).
