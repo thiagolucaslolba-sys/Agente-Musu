@@ -678,3 +678,17 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 ### Governança e atribuição
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**.
 - Toda alteração segue branch + PR; nunca push direto em `main`. Sem Grok. Esta atualização é documental e não altera código funcional, configurações, credenciais, billing, provedores ou produção.
+
+## Atualização operacional — 12/12/2026 (main fd4ddbf944f5; TASK-20261212-054)
+
+### Command Center — meta author e estado confirmado das PRs #203/#204
+- O HTML local, estático, autocontido e somente leitura gerado por `muso central --html` declara uma única meta `<meta name="author" content="Agente Muso">` no `<head>`. É somente um metadado declarativo de autoria; não autentica o autor, não verifica identidade, não altera a interface e não adiciona JavaScript, chamadas de rede, dependências ou execução em segundo plano.
+- A implementação foi integrada pela PR #203 por squash: head `08e281424dcbe09bb4e6d56c78fe5800828cfa3d`, base `448bc770854819766b9e424e519739dfae23659b`, diff 4 arquivos (+38/-1). Tests #759 / run `48942462197`, evento `pull_request`, `completed/success` no head exato (225 testes). Merge SHA `01237ee034245c1ee8a3175d836dd758f8d1aef2`; CI pós-merge Tests #760 / run `48942615874`, evento `push`, `completed/success` no merge SHA exato (225 testes).
+- O fechamento documental foi integrado separadamente pela PR #204 por squash: head `a763950ee4d1ba04069d3b81d4772efab2d7a04a`, base `01237ee034245c1ee8a3175d836dd758f8d1aef2`, diff 3 arquivos (+19/-1). Tests #761 / run `48942701083`, evento `pull_request`, `completed/success` no head exato. Merge SHA `fd4ddbf944f5dd7ece56e4781f7c5aabcdf8ec78`; CI pós-merge Tests #762 / run `48942792403`, evento `push`, `completed/success` no merge SHA exato.
+- Correção de estado vigente: PRs #203 e #204 estão fechadas e integradas; TASK-20261212-053 está concluída [x]. A PR #203 implementou a meta, o teste offline e a documentação README; a PR #204 encerrou separadamente a documentação (QUEUE, MEMORY e LOG). Qualquer referência anterior que apresente #203/#204 como abertas, aguardando CI, revisão, autorização ou integração, ou que descreva o fechamento documental como pendente, é um snapshot histórico superado.
+- Estado confirmado nesta atualização: `main` em `fd4ddbf944f5dd7ece56e4781f7c5aabcdf8ec78`; PRs #203/#204 fechadas e integradas; Tests #762 / run `48942792403`, evento `push`, `completed/success` no merge SHA exato.
+- A descrição limita-se à presença da meta estática no HTML local e aos registros de integração. Não promete autenticação, validação de identidade, suporte universal ou qualquer efeito além do metadado declarativo.
+
+### Governança e atribuição
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. As autorizações anteriores das PRs #203/#204 foram específicas àquelas PRs e não se estendem a esta atualização.
+- Toda alteração segue branch + PR; nunca push direto em `main`. Sem Grok. Esta atualização é documental e não altera código funcional, configurações, credenciais, billing, provedores ou produção.
