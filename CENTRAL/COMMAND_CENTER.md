@@ -1,7 +1,7 @@
 # Central de Comando — Agente Muso
 
 **Dono da direção e autoridade final:** Thiago  
-**Metadados declarativos do painel:** `owner=Agente Muso`, `creator=Agente Muso`, `publisher=Agente Muso`, `contributor=Agente Muso`, `sponsor=Agente Muso` e `funding=Agente Muso` no HTML local; não representam autenticação, comprovação de autoria ou propriedade legal  
+**Metadados declarativos do painel:** `owner=Agente Muso`, `creator=Agente Muso`, `publisher=Agente Muso`, `contributor=Agente Muso`, `sponsor=Agente Muso`, `funding=Agente Muso` e `coverage=Brasil` no HTML local; são declarações estáticas e não representam autenticação, comprovação de autoria ou propriedade legal, nem comprovam alcance ou atendimento nacional  
 **Gerente de trabalho:** Muse (orquestração)  
 **Projeto:** Agente Muso  
 **Repositório oficial:** https://github.com/thiagolucaslolba-sys/Agente-Musu  
@@ -858,3 +858,17 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - Esta atualização documental é a TASK-20261212-076 e permanece [~] enquanto sua própria PR aguarda CI verde no head exato e revisão independente. Não integrar sem `NO_BLOCKERS` e `AUTHORIZE_MERGE` específico do Muse sob delegação limitada D-019 de Thiago para PR/head/base/método, seguido de revalidação imediata.
 - Toda alteração segue branch + PR; nunca push direto em `main`. Sem Grok. Esta atualização não altera código funcional, configurações, credenciais, billing, provedores ou produção e não promete capacidades além das implementadas.
 
+
+
+## Atualização operacional — 12/12/2026 (TASK-20261212-078; coverage e estado das PRs #251/#252)
+
+### Metadado coverage e estado confirmado
+- O HTML autocontido gerado por `muso central --html` declara uma única meta `<meta name="coverage" content="Brasil">` no `<head>`, após `funding` e antes de `creator`. Trata-se de metadado declarativo; não comprova alcance, disponibilidade ou atendimento em todas as regiões do Brasil, nem garante indexação, SEO ou interpretação específica por consumidores.
+- **PR #251 — implementação de coverage:** fechada e integrada por squash. Head `d702750988e456e6175d4fadb9c6a6723abe8dbc`; base `4ed7293dea0e413ede0716f7220b677fd9a5667b`; diff 4 arquivos (+41/-1). Tests #880 / run `48958261660`, evento `pull_request`, `completed/success` no head exato (233 testes). Merge SHA `ddbd10f59ab1c97de92cff7a805d20edc833c172`; CI pós-merge Tests #881 / run `48958577850`, evento `push`, `completed/success` no merge SHA exato (233 testes).
+- **PR #252 — fechamento documental da TASK-20261212-077:** fechada e integrada por squash. Head `bca1eb1bf9a86bcecff1e032bd258d8a34c568aa`; base `ddbd10f59ab1c97de92cff7a805d20edc833c172`; diff 3 arquivos (+20/-12). Tests #882 / run `48958761643`, evento `pull_request`, `completed/success` no head exato; job `tests` e etapa `Run tests` concluídos com sucesso. Merge SHA `d014052da18ee97dc96cb7dfed16e8b153f90047`; CI pós-merge Tests #883 / run `48958860170`, evento `push`, `completed/success` no merge SHA exato; job `tests` e etapa `Run tests` concluídos com sucesso.
+- **Correção de estado vigente:** PRs #251 e #252 estão fechadas e integradas; a #251 implementou o metadado e a #252 registrou o fechamento documental. TASK-20261212-077 está [x] em `CENTRAL/QUEUE.md`; não há pendência dessas PRs. Qualquer snapshot anterior que as descreva como abertas, aguardando CI, revisão, autorização ou integração está superado.
+- Estado-base confirmado desta atualização: `main` em `d014052da18ee97dc96cb7dfed16e8b153f90047`, merge SHA da PR #252. O painel continua local, estático, autocontido e somente leitura; esta atualização documental não adiciona publicação, hospedagem, autenticação, chamadas de rede ou execução em segundo plano.
+
+### Governança e atribuição
+- A atribuição canônica permanece: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. As autorizações das PRs #251/#252 eram específicas àquelas PRs e não se estendem a esta atualização documental.
+- Esta TASK-20261212-078 segue branch + PR; nenhuma alteração direta em `main`. Sem Grok; nunca push direto em `main`. Não fazer merge desta PR sem revisão independente Muse `NO_BLOCKERS` e novo `AUTHORIZE_MERGE` específico para esta PR, head, base e método sob D-019.
