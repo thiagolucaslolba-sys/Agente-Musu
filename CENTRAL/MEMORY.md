@@ -1,4 +1,4 @@
-<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-006, M-20261211-007, M-20261211-008, M-20261212-051, M-20261212-052, M-20261212-058 e M-20261212-059. -->
+<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-006, M-20261211-007, M-20261211-008, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059 e M-20261212-060. -->
 
 
 ## M-20261211-009 — TASK-20261211-009: atualização do estado operacional
@@ -465,12 +465,12 @@
 - Bloqueios: nenhum conhecido na implementação; PR documental aguarda CI/revisão e novo AUTHORIZE_MERGE.
 - Próximo passo: revisar PR documental #128; não integrar sem autorização específica para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em main.
 
-## M-20261212-060 — TASK-20261212-018
+## M-20261212-061 — TASK-20261212-019
 - Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-018 / atualização documental do Command Center sobre meta referrer e estado atual.
-- Objetivo: registrar correção documental e integração SHA-bound, sem ampliar funcionalidades.
-- Decisão: PR #133 squash após revisão Muse NO_BLOCKERS e autorização específica D-019; detalhes completos do ciclo preservados no LOG.
-- Status: PR #133 integrada; TASK-018 [x]; PR documental #134 aberta, sem autorização de merge.
-- Evidências: PR #133 head 5696e4736d8eec4e23d7fb2696cd9aacf7ea8782, base 9e57c5177ede532db6a8b731cfa7ecfefe61bc25, diff 2 arquivos (+17/-0); Tests #581/run 48918929504 pull_request/success (205); merge/main 0763d439c73c65025a113d7c11ad538da0189894; Tests #582/run 48919254137 push/success no merge SHA (205).
-- Bloqueios: nenhum na PR #133; fechamento documental #134 depende de CI verde no head exato, revisão e novo AUTHORIZE_MERGE.
-- Próximo passo: revisar PR #134; não integrar sem autorização específica para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; sem push direto em main.
+- Ciclo/Tarefa: TASK-20261212-019 / CSP restritiva no HTML local do painel.
+- Objetivo: registrar implementação, integração autorizada e CI SHA-bound, mantendo o painel estático e sem rede.
+- Decisão: meta CSP única: default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; teste offline e README; PR #135 squash com expected_head_sha após NO_BLOCKERS e autorização explícita.
+- Status: PR #135 integrada; TASK-019 [x]; fechamento documental separado em PR #136, sem autorização de merge.
+- Evidências: head f2adf03ab14f2a3ceed40fceee4e8d7b14e3536e; base 15a65af6cb3b0923f56d34869076fccc21bfe6d3; diff 4 arquivos (+36/-2); Tests #587/run 48920077397 pull_request/success (206); merge/main d87bd9ee0a4d63288f83a7e9a9d7736edc26d723; Tests #588/run 48920241321 push/success no merge SHA (206).
+- Bloqueios: nenhum conhecido na implementação; fechamento documental não pode ser integrado sem nova autorização específica.
+- Próximo passo: revisar PR #136; não integrar sem AUTHORIZE_MERGE para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok; sem push direto em main.
