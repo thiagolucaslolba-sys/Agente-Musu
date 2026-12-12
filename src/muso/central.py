@@ -749,7 +749,7 @@ def render_central_html(
 
     return (
         "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n"
-        "<meta charset=\"utf-8\">\n<meta name=\"description\" content=\"Painel local do Agente Muso: fila oficial, saúde, memória e orçamento em modo somente leitura.\">\n<meta name=\"color-scheme\" content=\"light dark\">\n<meta name=\"theme-color\" media=\"(prefers-color-scheme: light)\" content=\"#f6f7f9\">\n<meta name=\"theme-color\" media=\"(prefers-color-scheme: dark)\" content=\"#111827\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
+        "<meta charset=\"utf-8\">\n<meta name=\"generator\" content=\"Agente Muso "+ __version__ +"\">\n<meta name=\"description\" content=\"Painel local do Agente Muso: fila oficial, saúde, memória e orçamento em modo somente leitura.\">\n<meta name=\"color-scheme\" content=\"light dark\">\n<meta name=\"theme-color\" media=\"(prefers-color-scheme: light)\" content=\"#f6f7f9\">\n<meta name=\"theme-color\" media=\"(prefers-color-scheme: dark)\" content=\"#111827\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
         "<title>Central do Agente Muso</title>\n"
         "<style>:root{color-scheme:light dark;--page-bg:#f6f7f9;--text:#20242a;--muted:#4b5563;"
         "--surface:#fff;--surface-border:#778391;--track:#e5e9ef;--healthy-bg:#f0fff4;--healthy-border:#2f855a;"
