@@ -26,12 +26,12 @@ def test_worker_design_documents_all_phases_and_safe_boundary():
     assert "Não executar código gerado" in design
 
 
-def test_worker_schedule_matches_thiago_local_window_and_utc_cron():
+def test_worker_schedule_matches_continuous_five_minute_utc_cron():
     design = DESIGN.read_text(encoding="utf-8")
-    assert "America/Sao_Paulo" in design
-    assert "08:00, 08:30, 09:00, 09:30, 10:00, 10:30, 11:00, 11:30, 12:00, 12:30, 13:00, 13:30, 14:00, 14:30, 15:00, 15:30, 16:00, 16:30, 17:00, 17:30, 18:00, 18:30, 19:00, 19:30 e 20:00" in design
-    assert "`*/30 11-23 * * *`" in design
+    assert "a cada 5 minutos, 24 horas por dia, todos os dias" in design
+    assert "`*/5 * * * *`" in design
     assert "`workflow_dispatch`" in design
+
 
 
 def test_queue_contract_matches_supported_statuses_and_single_active_rule():
