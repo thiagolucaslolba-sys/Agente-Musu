@@ -1,4 +1,4 @@
-<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021 e M-20261211-022 e M-20261211-023, M-20261211-024 e M-20261211-025. -->
+<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021 e M-20261211-022 e M-20261211-023, M-20261211-024 e M-20261211-025 e M-20261212-086. -->
 
 
 
@@ -473,12 +473,12 @@
 - Bloqueios: fechamento documental aguarda CI verde no HEAD exato e autorização específica; sem outros bloqueios
 - Próximo passo: revisar PR documental de fechamento e não integrar sem AUTHORIZE_MERGE específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
 
-## M-20261212-086 — TASK-20261212-044: fechamento documental
+## M-20261212-087 — Fechamento TASK-20261212-045
 - Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-044 / atualização documental do Command Center sobre msapplication-navbutton-color e estados das PRs #183/#184
-- Objetivo: registrar a atualização integrada, confirmar estados reais das PRs #183/#184, corrigir referências obsoletas e fechar a tarefa com evidências verificáveis
-- Decisão: PR #185 integrada por squash após revalidação imediata e CI verde no HEAD exato, usando expected_head_sha; fechamento documental separado por PR própria. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
-- Status: PR #185 integrada; TASK-20261212-044 [x]; PR documental de fechamento aberta, aguardando CI próprio e novo AUTHORIZE_MERGE específico
-- Evidências: PR #185; head 49c02b160b6430fa6dc5484b2e4b93bc5896ec9d; base 08fcdbf6566257120d81d538f272fd72992a4964; diff 2 arquivos (+16/-1); Tests #712 / run 48936336116 pull_request/completed/success no head exato (217 testes); merge SHA 536fc977c2b0137c645462a797d4adbb7b29a411; main confirmada no mesmo SHA; Tests #713 / run 48936532896 push/completed/success no merge SHA exato (217 testes)
-- Bloqueios: nenhum na atualização principal integrada; fechamento documental aguarda CI verde no HEAD exato e novo AUTHORIZE_MERGE específico
+- Ciclo/Tarefa: TASK-20261212-045 / meta apple-touch-fullscreen no painel HTML local
+- Objetivo: registrar a integração da meta apple-touch-fullscreen com content="yes", teste offline de unicidade/posição/sem script/sem rede e README, com evidências da PR e CI pós-merge
+- Decisão: PR #187 integrada por squash após revalidação imediata de head/base/mergeability e CI verde no head exato, usando expected_head_sha; fechamento documental separado por PR própria. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+- Status: PR #187 integrada; TASK-20261212-045 [x]; PR documental de fechamento aberta, aguardando CI próprio e novo AUTHORIZE_MERGE específico
+- Evidências: PR #187; head a5736ae45e2c0046537fcc7251eafeaf04fb9ac4; base 78a11d0e65def466447698053e0ed5c5574261e5; diff 4 arquivos (+42/-1); Tests #716 / run 48937069697 pull_request/completed/success no head exato (218 testes); merge SHA 1bcfd0c1b2d3c9cd33c01027d83fe4999af47da1; main confirmada no mesmo SHA; Tests #717 / run 48937175970 push/completed/success no merge SHA exato (218 testes)
+- Bloqueios: nenhum na implementação integrada; fechamento documental aguarda CI verde no head exato e novo AUTHORIZE_MERGE específico
 - Próximo passo: revisar a PR documental de fechamento; não integrar sem AUTHORIZE_MERGE específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
