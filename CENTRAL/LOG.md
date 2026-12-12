@@ -966,3 +966,10 @@
 - TASK-20261212-025 marcada [x] na QUEUE. Registro ativo M-20261212-067 em MEMORY.md.
 - Fechamento documental separado aberto nesta PR: QUEUE, MEMORY e LOG. Não integrar esta PR sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
 - Governança: atribuição “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok; sem push direto em main; executor ChatGPT, coordenação/revisão Muse.
+
+
+## Fechamento TASK-20261212-026 — PR #149
+- PR documental atualizou COMMAND_CENTER.md e registrou TASK-026 [~] na QUEUE; corrigiu estado das PRs #145–#148. Head `d51ba247ee54517ad40784fc23c78f78de6efd83`, base `f855fc38a1c89c4dd4c028ef688bef9a6d747498`, diff 2 arquivos (+18/-0); Tests #622/run `48924980422` pull_request/success no head exato (208 testes).
+- Muse NO_BLOCKERS; autorização específica de Thiago. Revalidação confirmou PR aberta, não merged, mergeable, head/base exatos, main na base e CI verde. Squash com expected_head_sha; merged=true.
+- Merge SHA `3c9792ee7abe96a8c1e09f8529a93fa1592be8fe`; PR fechada, main no mesmo SHA. Tests #623/run `48925102751` push/completed/success no merge SHA exato; job tests e Run tests success (208 testes).
+- TASK-026 marcada [x] na QUEUE; M-20261212-068 em MEMORY. Esta PR documental é separada e aguarda autorização própria. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto.
