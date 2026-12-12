@@ -1,15 +1,4 @@
-<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-006, M-20261211-007, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061. -->
-
-
-## M-20261211-011 — TASK-20261211-011: fila local no painel texto
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-011 / exibir fila JSON local no painel texto
-- Objetivo: mostrar contagens e próxima tarefa local sem confundir com a fila oficial Markdown
-- Decisão: reutilizar `_local_queue_json()`; manter JSON estável e operação somente leitura; arquivo ausente não é erro
-- Status: concluído; PR #35 integrada por squash após revisão Muse NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago para PR/head/base/método exatos. Thiago aprovou o ciclo, não emitiu pessoalmente a autorização de merge.
-- Evidências: PR #35; base f0029a1984ec8c348cfeee2be7fd47fdf28f83b8; head 4daefe18a9e04d7a9c934417300c3d0b89ab9f34; diff final 5 arquivos, +138/-0; Tests #241 / run 48846941667 success no head exato (148 testes); squash merge d1fe26af55f840d5b5d1fdde447e6bcc2c0b6a94; Tests #242 / run 48847262864 push/success no commit de merge; revisão/autorizações: Muse emitiu `AUTHORIZE_MERGE` sob delegação limitada D-019 de Thiago
-- Bloqueios: nenhum no escopo concluído; a PR documental de fechamento aguarda revisão e novo AUTHORIZE_MERGE específico de Thiago
-- Próximo passo: manter o painel textual e os testes offline; não ampliar escopo, rede, escrita, execução ou despacho sem autorização específica.
+<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061. -->
 
 
 ## M-20261211-012 — TASK-20261211-012: saída HTML estática do Command Center
@@ -497,3 +486,13 @@
 - Evidências: head 126383465a0a658e69945e645c8fd01a1ceffb68; base a74775a430686b88514b4997dd08a3013b2f2bec; merge fdd2bcd125f77ae7eb0b660e2ab9e5670fed26eb; run 48927354055 (PR, 210 testes) e run 48927543663 (push, 210 testes).
 - Bloqueios: nenhum na implementação; fechamento documental aguarda CI/autorização.
 - Próximo passo: revisar PR documental; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok/push direto em main.
+
+## M-20261212-072 — Fechamento TASK-20261212-030
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-030 / atualização do Command Center sobre mobile-web-app-capable e correção de estado.
+- Objetivo: registrar a atualização documental integrada e seu CI.
+- Decisão: PR #157 squash com expected_head_sha após revalidação imediata; fechamento desta tarefa em PR documental separada.
+- Status: PR #157 integrada; TASK-030 [x]; PR #158 de fechamento aguarda CI/revisão/autorização próprias.
+- Evidências: head 5c56a245919e2d6402ea58c114fa59eb4dd1971c; base a509a80a248f91a52565ae02fc3a81169a8bf621; merge 74ade6fcca93f73774f9912f7eb09246d6fed328; run 48928058739 (PR, 210 testes) e run 48928188893 (push, 210 testes).
+- Bloqueios: nenhum na atualização principal; fechamento documental #158 não integrado.
+- Próximo passo: revisar PR #158; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok/push direto em main.
