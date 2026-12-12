@@ -86,3 +86,14 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #8 head 53cf6b5d591f40970bd653a9a92e2c9935927dff; Tests #118 run 47969013276 success no head; merge commit b6f2d3917e577f1e49f7c8a6e3ebfd7404021d40; Tests #120 run 48655892244 success na main; PR #6 fechado sem merge
 - Bloqueios: não existe executor nem sandbox; o método não bloqueia outras rotas de execução ou subclasses
 - Próximo passo: manter execução desabilitada e validar separadamente o desenho documental do sandbox no PR #12
+
+
+## M-20261212-043 — Fechamento TASK-20261212-001
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-001 / semântica de tabelas e listas no HTML do painel.
+- Objetivo: Melhorar a estrutura semântica das tabelas e listas do painel HTML sem introduzir JavaScript, rede ou recursos externos.
+- Decisão: Tabelas de contagens e orçamento usam `caption`, cabeçalhos de coluna `scope="col"` e cabeçalhos de linha `scope="row"`; conjuntos de tarefas, bloqueios e avisos continuam em listas; pares de rótulo/valor de memória e colaboração usam `dl`, `dt` e `dd`. CSS permanece inline, com ajustes para telas menores e impressão. Teste estrutural offline e README atualizados.
+- Status: PR #99 squash integrada; CI pós-merge verde no SHA exato; TASK-001 marcada [x] na QUEUE. Fechamento documental nesta PR separada, aguardando CI/revisão e novo AUTHORIZE_MERGE.
+- Evidências: PR #99 head `284d70fce72e027b52ea9c8af5897f0b5069be50`, base `5f9bb7d370c1f3601df63963cde0c55e3f49c081`, 4 arquivos (+164/-67); Tests #468 run 48903656225, pull_request/completed/success no head exato; squash com `expected_head_sha` exato e GitHub `merged=true`; merge SHA `db84f9bdbcd923208dd0184607123d8e3755b9ca`; Tests #469 run 48903890611, push/completed/success no merge SHA exato (200 testes).
+- Bloqueios: Nenhum na integração técnica. A PR documental aguarda revisão e autorização própria.
+- Próximo passo: Revisar a PR documental de fechamento; não integrar sem novo AUTHORIZE_MERGE específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em main.
