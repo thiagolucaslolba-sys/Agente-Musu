@@ -1121,3 +1121,23 @@ Os registros históricos abaixo foram movidos integralmente para manter CENTRAL/
 - Evidências: head 0a99d1115900760f67587ca76cf02eaf278518b3; base d2628e9fe9ca3025c5f691a904ad81ae3689aa13; diff 2 arquivos (+19/-2); Tests #654/run 48929365089 pull_request/success no head (211); merge c433f485398d423dd86e885ac74c7a2db62e281d; Tests #655/run 48929526961 push/success no merge SHA (211).
 - Bloqueios: PR #162 aguarda CI, revisão e autorização próprias.
 - Próximo passo: revisar #162; sem novo AUTHORIZE_MERGE específico, sem Grok e sem push direto em main.
+
+## M-20261212-128 — Fechamento TASK-20261212-087
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-087 / tratamento do bloqueio de criação de PR pelo GitHub Actions.
+- Objetivo: registrar integração autorizada da PR #272, confirmação da main, CI pós-merge e fechamento documental separado.
+- Decisão: squash com expected_head_sha b7929ee18585acef732df25b30d963c60a9661dc após revalidação de head/base, mergeable=true, CI verde e autorização específica Muse D-019.
+- Status: PR #272 merged=true; TASK-087 [x]; main confirmada no merge SHA 82925618983cdc3bc7772a8058f8ae2cd243c4e6; PR documental separada aberta, sem autorização de merge.
+- Evidências: base b64d197b4d8ef9d2775b008e3fa31084105af577; diff 3 arquivos (+30/-2); Tests #950 run 48973580991 pull_request/success no head (252 testes); Tests #951 run 48973896950 push/success no merge SHA (252 testes).
+- Bloqueios: nenhum na correção integrada; não alteradas permissões de Actions, segredos, PAT, provedores ou execução do worker.
+- Próximo passo: revisão independente da PR documental e novo AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago antes de qualquer merge. Executor ChatGPT; sem Grok; PR-only.
+
+## M-20261212-129 — Primeiro disparo manual bem-sucedido do worker
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-088 / primeiro workflow_dispatch manual do worker; encerramento da PR sintética #274 sem merge.
+- Objetivo: registrar o primeiro disparo bem-sucedido, a prova sintética #274 encerrada sem integração e o fechamento documental autorizado.
+- Decisão: manter worker em modo manual; PR #274 fechada sem merge; PR documental #276 integrada por squash com expected_head_sha após NO_BLOCKERS e AUTHORIZE_MERGE específico D-019.
+- Status: TASK-20261212-088 [x]; PR #274 closed/merged=false; PR #276 merged=true; main confirmada no merge SHA 2045251327b9a821a69db87ef0e1faa98077e75c.
+- Evidências: workflow run 48975938322 workflow_dispatch/success na main 6f9cf97524d16f12667ed75747394014eb139d1d; PR #274 head fa59ebebd8ca2cecc43bf1d6b67467a5dafd8f08/base 6f9cf97524d16f12667ed75747394014eb139d1d; Tests #954 run 48975952016 success (252 testes); PR #276 head 2baf37d8dd805d4f3f007b19d4472f5d9ced8a6e/base 6f9cf97524d16f12667ed75747394014eb139d1d; merge SHA 2045251327b9a821a69db87ef0e1faa98077e75c; Tests #959 run 48979806135 pull_request/success e Tests #960 run 48979948838 push/success no merge SHA (252 testes).
+- Bloqueios: nenhum no escopo documental; sem tarefa real reivindicada, segredos, chamadas a provedores, execução de código gerado, merge automático ou schedule. Nenhuma alteração direta na main.
+- Próximo passo: worker permanece manual-only; qualquer ativação de schedule depende de autorização específica futura de Thiago. Sem Grok; PR-only.
