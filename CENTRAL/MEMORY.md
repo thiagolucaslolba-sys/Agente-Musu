@@ -442,42 +442,48 @@
 - Bloqueios: nenhum conhecido na integração da PR #137; esta PR documental aguarda CI verde no head exato e revisão de Thiago.
 - Próximo passo: revisar esta PR documental; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em `main`.
 
-## M-20261212-065 — Fechamento TASK-20261212-023
+## M-20261212-065 — TASK-023
 - Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-023 / viewport-fit=cover no HTML local.
-- Objetivo: registrar integração autorizada e CI pós-merge com evidências SHA-bound.
-- Decisão: PR #143 squash com expected_head_sha; meta viewport existente alterada sem duplicação, teste offline e README atualizados.
-- Status: PR #143 integrada; TASK-20261212-023 concluída [x]. Fechamento documental separado na PR #144, sem autorização de merge.
-- Evidências: PR #143 head 95ab6403cb3052992a700bff1cde925b0d048485; base 81e4acb556cd23023fd944ba54224a2f70b301d9; diff 4 arquivos (+10/-3); Tests #608/run 48923219141 pull_request/success no head (207); merge SHA 58afa098e63d83be1131f4a34faa17e23f74f833; Tests #609/run 48923323445 push/success no merge SHA.
-- Bloqueios: nenhum conhecido na implementação; PR documental aguarda CI verde e nova autorização.
-- Próximo passo: revisar PR #144; não integrar sem AUTHORIZE_MERGE específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok; sem push direto em main.
-
-## M-20261212-066 — Fechamento TASK-20261212-024
+- Ciclo/Tarefa: TASK-20261212-023 / viewport-fit=cover.
+- Objetivo: registrar integração da PR #143.
+- Decisão: viewport existente atualizada sem duplicação; teste offline/README.
+- Status: PR #143 integrada; TASK-023 [x].
+- Evidências: head 95ab6403cb3052992a700bff1cde925b0d048485; base 81e4acb556cd23023fd944ba54224a2f70b301d9; merge 58afa098e63d83be1131f4a34faa17e23f74f833; runs 48923219141/48923323445 (207 testes).
+- Bloqueios: nenhum.
+- Próximo passo: D-019; sem Grok/push direto em main.
+## M-20261212-066 — TASK-024
 - Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-024 / PR #145.
-- Objetivo: registrar atualização do Command Center, merge autorizado e CI pós-merge.
-- Decisão: PR #145 squash com expected_head_sha; correção documental limitada a viewport-fit e estados reais das PRs #143/#144.
-- Status: PR #145 integrada; TASK-20261212-024 concluída [x]. Fechamento documental separado nesta PR, sem autorização de merge.
-- Evidências: head 977469aa69f77614e21bfc0e779701916b36de74; base 3f777e1407e87b21d246b4e73ff4667b6adb8126; diff 2 arquivos (+16/-1); Tests #612/run 48923745377 pull_request/success no head (207); merge SHA 7629b97b1e92c58cb2c9245904fc61ce026500b1; Tests #613/run 48923842981 push/success no merge SHA (207).
-- Bloqueios: nenhum na PR #145; PR documental exige CI verde e nova autorização específica.
-- Próximo passo: revisar a PR documental de fechamento; não integrar sem AUTHORIZE_MERGE específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok; sem push direto em main.
-
+- Ciclo/Tarefa: TASK-20261212-024 / atualização Command Center.
+- Objetivo: registrar integração da PR #145.
+- Decisão: viewport-fit e estados #143/#144 documentados; squash com expected_head_sha.
+- Status: PR #145 integrada; TASK-024 [x].
+- Evidências: head 977469aa69f77614e21bfc0e779701916b36de74; base 3f777e1407e87b21d246b4e73ff4667b6adb8126; merge 7629b97b1e92c58cb2c9245904fc61ce026500b1; runs 48923745377/48923842981 (207 testes).
+- Bloqueios: nenhum.
+- Próximo passo: D-019; sem Grok/push direto em main.
 ## M-20261212-067 — TASK-025
 - Data (UTC): 2026-12-12
 - Ciclo/Tarefa: TASK-20261212-025 / safe-area CSS.
-- Objetivo: registrar PR #147 integrada.
-- Decisão: padding env(safe-area-inset-*) geral/móvel; fallback e teste offline.
-- Status: concluída [x]; fechamento documental separado.
-- Evidências: head 28c33d6785ecb33bda4d25c973060da68945e79c; merge 6edbcb68943680982931714fc655960cf67a339d; run 48924400697 e run 48924535205 (208 testes).
+- Objetivo: registrar integração PR #147.
+- Decisão: insets CSS gerais/móveis, fallback e teste offline.
+- Status: concluída [x].
+- Evidências: head 28c33d6785ecb33bda4d25c973060da68945e79c; merge 6edbcb68943680982931714fc655960cf67a339d; runs 48924400697/48924535205 (208 testes).
 - Bloqueios: nenhum.
-- Próximo passo: revisar PR documental; D-019; sem Grok/push direto.
-
+- Próximo passo: D-019; sem Grok/push direto.
 ## M-20261212-068 — TASK-026
 - Data (UTC): 2026-12-12
 - Ciclo/Tarefa: TASK-20261212-026 / Command Center safe-area e estado PRs.
-- Objetivo: corrigir status obsoleto #145–#148.
-- Decisão: PR #149 squash após NO_BLOCKERS e revalidação SHA-bound.
-- Status: concluída [x]; fechamento documental separado.
-- Evidências: head d51ba247ee54517ad40784fc23c78f78de6efd83; merge 3c9792ee7abe96a8c1e09f8529a93fa1592be8fe; run 48924980422 e run 48925102751 (208 testes).
+- Objetivo: corrigir estados #145–#148.
+- Decisão: PR #149 squash após NO_BLOCKERS.
+- Status: concluída [x].
+- Evidências: head d51ba247ee54517ad40784fc23c78f78de6efd83; merge 3c9792ee7abe96a8c1e09f8529a93fa1592be8fe; runs 48924980422/48925102751 (208 testes).
 - Bloqueios: nenhum.
-- Próximo passo: revisar esta PR documental; atribuição D-019 de Thiago; sem Grok/push direto.
+- Próximo passo: D-019; sem Grok/push direto.
+## M-20261212-069 — Fechamento TASK-20261212-027
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-027 / meta application-name no HTML local.
+- Objetivo: registrar integração autorizada e CI pós-merge SHA-bound.
+- Decisão: PR #151 squash com expected_head_sha; meta única, teste offline e README; sem JS/rede.
+- Status: PR #151 integrada; TASK-027 [x]. Fechamento documental em PR separada, sem autorização de merge.
+- Evidências: head 771d4734f34f0122408ba70b9e77f72683022269; base 755b471ea86a7c599ae126da47328dc21fdc60bd; diff 4 arquivos (+33/-1); Tests #627/run 48925770791 pull_request/success (212); merge 62d40a108c33ae85809358339b82195f848f6a1a; Tests #628/run 48925905911 push/success no merge SHA (212).
+- Bloqueios: nenhum conhecido na integração; PR documental aguarda CI/revisão e nova autorização.
+- Próximo passo: revisar PR documental; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok/push direto em main.

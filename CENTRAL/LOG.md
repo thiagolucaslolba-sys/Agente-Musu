@@ -973,3 +973,10 @@
 - Muse NO_BLOCKERS; autorização específica de Thiago. Revalidação confirmou PR aberta, não merged, mergeable, head/base exatos, main na base e CI verde. Squash com expected_head_sha; merged=true.
 - Merge SHA `3c9792ee7abe96a8c1e09f8529a93fa1592be8fe`; PR fechada, main no mesmo SHA. Tests #623/run `48925102751` push/completed/success no merge SHA exato; job tests e Run tests success (208 testes).
 - TASK-026 marcada [x] na QUEUE; M-20261212-068 em MEMORY. Esta PR documental é separada e aguarda autorização própria. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto.
+
+## Fechamento TASK-20261212-027 — PR #151
+- PR #151 adicionou a meta única application-name Agente Muso ao HTML local; teste offline e README atualizados. Head 771d4734f34f0122408ba70b9e77f72683022269, base 755b471ea86a7c599ae126da47328dc21fdc60bd, diff 4 arquivos (+33/-1); Tests #627/run 48925770791 pull_request/completed/success no head exato (212 testes).
+- Muse NO_BLOCKERS; autorização específica de Thiago. Revalidação imediata confirmou PR aberta, não merged, mergeable=true, head/base exatos, main na base e CI verde. Squash com expected_head_sha; GitHub confirmou merged=true.
+- Merge SHA 62d40a108c33ae85809358339b82195f848f6a1a; PR fechada/integrada; main confirmada no mesmo SHA. CI pós-merge Tests #628/run 48925905911, evento push, completed/success no merge SHA exato; job tests concluído (212 testes).
+- TASK-20261212-027 marcada [x] na QUEUE; registro M-20261212-069 em MEMORY. Fechamento documental separado nesta PR, sem autorização de merge.
+- Governança: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok; nunca push direto em main.
