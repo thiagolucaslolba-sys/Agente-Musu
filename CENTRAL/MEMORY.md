@@ -6,14 +6,13 @@
 
 ## M-20261212-054 — Fechamento TASK-20261212-012
 - Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-012 / atualização documental do Command Center sobre meta description e estado atual.
-- Objetivo: registrar o fechamento da atualização documental com evidências verificáveis, mantendo a fila oficial e os limites implementados.
-- Decisão: PR #121 atualizou somente `CENTRAL/COMMAND_CENTER.md` e `CENTRAL/QUEUE.md`, documentando a meta description já integrada e o estado operacional; nenhuma alteração de produto, schema JSON ou comportamento foi introduzida.
-- Status: PR #121 integrada por squash após revisão Muse `NO_BLOCKERS` e `AUTHORIZE_MERGE` específico de Thiago sob D-019; TASK-20261212-012 marcada [x] na QUEUE. Esta PR separada registra o fechamento em QUEUE, MEMORY e LOG; aguarda CI e revisão/autorização próprias.
-- Evidências: PR #121 head `5cd90dfbe77ea9573126ba4059cbc67cb6109a7f`, base `a9d417f0aaecd90741f7240198b1534da57959f2`, diff 2 arquivos (+16/-0); Tests #544, run 48914294152, pull_request/completed/success no head exato (203 testes); squash com `expected_head_sha` exato e GitHub `merged=true`; merge SHA `5464871c243b3392fd887ba1e89cdacc0dfb1ff3`, main confirmada no mesmo SHA. CI pós-merge Tests #545, run 48914418331, evento push, completed/success no merge SHA exato (203 testes); job `tests` e etapa `Run tests` success.
-- Bloqueios: nenhum conhecido na integração da PR #121; CI pós-merge #545 concluído com sucesso no merge SHA exato (203 testes).
-- Próximo passo: revisar a PR documental; não integrar sem autorização específica PR/head/base/método. Atribuição: Muse/D-019/Thiago. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em `main`.
-
+- Ciclo/Tarefa: TASK-20261212-012 / meta description no Command Center.
+- Objetivo: Registrar integração documental e evidências.
+- Decisão: PR #121 documentou meta description; sem mudança funcional.
+- Status: PR #121 integrada; TASK-012 [x]. Registro integral em CENTRAL/MEMORY-ARCHIVE-2026.md.
+- Evidências: PR #121; head 5cd90dfbe77ea9573126ba4059cbc67cb6109a7f; merge 5464871c243b3392fd887ba1e89cdacc0dfb1ff3; run 48914294152 e run 48914418331.
+- Bloqueios: Nenhum conhecido na integração.
+- Próximo passo: Consultar o registro integral no arquivo histórico; governança D-019 mantida.
 ## M-20261212-057 — Fechamento TASK-20261212-015
 - Data (UTC): 2026-12-12
 - Ciclo/Tarefa: TASK-20261212-015 / meta robots noindex,nofollow no HTML local do painel.
@@ -400,3 +399,13 @@
 - Evidências: PR #251 head d702750988e456e6175d4fadb9c6a6723abe8dbc; base 4ed7293dea0e413ede0716f7220b677fd9a5667b; diff 4 arquivos (+41/-1); Tests #880 run 48958261660 pull_request/success (233); merge SHA ddbd10f59ab1c97de92cff7a805d20edc833c172; Tests #881 run 48958577850 push/success (233).
 - Bloqueios: Fechamento aguarda NO_BLOCKERS e novo AUTHORIZE_MERGE D-019.
 - Próximo passo: Muse revisar PR documental; integrar após NO_BLOCKERS e AUTHORIZE_MERGE específico sob D-019 de Thiago. ChatGPT executa; Muse revisa; sem Grok; PR-only.
+
+## M-20261212-120 — Fechamento TASK-20261212-078
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-078 — atualização Command Center, coverage e PRs #251/#252.
+- Objetivo: Registrar integração da PR #253 e fechar a tarefa em PR separada.
+- Decisão: PR #253 squash com expected_head_sha após Muse NO_BLOCKERS e AUTHORIZE_MERGE D-019 específico.
+- Status: #253 merged=true; main 0bdce34a2248d3aa9c57bb97cf87203e1ee0d62b; QUEUE [x]; esta PR aguarda autorização própria.
+- Evidências: #253 head 3ac1a3c53c1007ed6d2e19a33d24c3069aebea0d; base d014052da18ee97dc96cb7dfed16e8b153f90047; diff 2 (+18/-1); Tests #884 run 48959076755 pull_request/success (233); merge 0bdce34a2248d3aa9c57bb97cf87203e1ee0d62b; Tests #885 run 48959359287 push/success (233).
+- Bloqueios: Fechamento documental aguarda CI verde no head exato, NO_BLOCKERS e novo AUTHORIZE_MERGE específico D-019.
+- Próximo passo: Muse revisar esta PR; ChatGPT integra somente após autorização específica PR/head/base/método. Sem Grok; PR-only.
