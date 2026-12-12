@@ -1,18 +1,8 @@
-<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021 e M-20261211-022 e M-20261211-023, M-20261211-024 e M-20261211-025 e M-20261212-086, M-20261211-026, M-20261211-027, M-20261211-028 e M-20261211-029. -->
+<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021 e M-20261211-022 e M-20261211-023, M-20261211-024 e M-20261211-025 e M-20261212-086, M-20261211-026, M-20261211-027, M-20261211-028 e M-20261211-029., M-20261211-030 -->
 
 
 
 <!-- D-019 attribution guard: entries appended after this marker must use canonical merge attribution -->
-## M-20261211-030 — Painel HTML responsivo
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-030 / responsividade móvel do painel HTML.
-- Objetivo: Melhorar telas estreitas sem alterar texto/JSON, temas ou cores.
-- Decisão: viewport; CSS inline/media até 600 px; box sizing, minmax(0,1fr), min-width:0, overflow-x:clip, quebra de conteúdo; tipografia/espaçamento/barras ajustados; temas, saúde, orçamento e ARIA preservados; sem JS/externos; README.
-- Status: PR #73 squash após NO_BLOCKERS e autorização D-019 de Thiago.
-- Evidências: head e595b337bebcd0be90e17e37f9b46d77ae2ce5c0/base 72a93e08855c21ac3067842e7788992c019d0852; 4 arquivos (+49/-5); #379/run 48886225195 success (194); merge 0d3cc5b050e3f040f3bd6f424c4a4be61a5daca0; pós #380/run 48886489572 push/success (194); PR #74 documental squash, merge b1633e8c29c8207050be63178674106dc754906f, pós #382/run 48887117487 push/success (194).
-- Bloqueios: nenhum no escopo.
-- Próximo passo: novas ordens; PR #74 integrada, sem pendência de autorização.
-
 ## M-20261211-031 — Incidente PR-only
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: Incidente pós-PR #74.
@@ -462,4 +452,14 @@
 - Evidências: PR #191 head fb40bc57ed4ac9b89e8670b15085f0b35dc2c43b; base 8d3b258b702f62a4eb3241549a9a636883e0bf07; diff 4 arquivos (+44/-1); Tests #724 run 48938076373 pull_request/completed/success no head exato (219 testes); merge SHA 021ab288b5521b2b4e5fde5833f9c1d79f8424ae; main confirmada no mesmo SHA; Tests #725 run 48938177254 push/completed/success no merge SHA exato (219 testes).
 - Bloqueios: nenhum na implementação integrada; fechamento documental aguarda CI verde no head exato e novo AUTHORIZE_MERGE específico.
 - Próximo passo: revisar a PR documental de fechamento; não integrar sem novo AUTHORIZE_MERGE específico para PR/head/base/método. Sem Grok; nunca push direto em main.
+
+## M-20261212-090 — Fechamento TASK-20261212-048
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-048 / docs rating general.
+- Objetivo: Registrar meta e estado das PRs #191/#192.
+- Decisão: PR #193 squash após autorização D-019 específica. “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+- Status: PR #193 integrada; tarefa [x]; fechamento documental separado pendente.
+- Evidências: head 3954374890920e785c1cbf365b087767de0f3b4b; base 0260d214c0d657d28d920ee166c2322b7d03282f; merge 5e8cd8727bdd9e2415f8601a9b1200169c230677; Tests #728 run 48938604250 success (219); #729 run 48938701276 push/success (219).
+- Bloqueios: Fechamento aguarda CI e novo AUTHORIZE_MERGE específico.
+- Próximo passo: Revisar PR documental; não integrar sem autorização específica.
 
