@@ -1,18 +1,8 @@
-<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021. -->
+<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021 e M-20261211-022. -->
 
 
 
 <!-- D-019 attribution guard: entries appended after this marker must use canonical merge attribution -->
-## M-20261211-022 — TASK-20261211-022: atualização operacional do Command Center
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-022 / atualizar `CENTRAL/COMMAND_CENTER.md` e registrar estado operacional
-- Objetivo: documentar texto/JSON/HTML, `--output`, `--check` com warning em 80%, health nas três saídas e autonomia de ciclos do Muse com ações reservadas a Thiago
-- Decisão: atualização documental limitada a `CENTRAL/COMMAND_CENTER.md` e `CENTRAL/QUEUE.md`; fila marcada [x] após integração. Sem prometer daemon 24/7, executor, despacho, execução de código ou comunicação instantânea; Grok permanece fora da operação.
-- Status: concluído; PR #57 integrada por squash após revisão Muse `NO_BLOCKERS` e autorização específica de Thiago. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
-- Evidências: PR #57; head `fccb936617f50962d658c789756a2b2b13ee3b38`; base `fe3d37fb204b37be723e5e82208723816aaf61bf`; diff 2 arquivos (+26/-7); Tests #319 / run 48874174038 success no head exato; merge SHA `31b8f71157b785e8d00293a78c3c6f4af16c3cbe`; Tests #320 / run 48874400237 push/success pós-merge no merge SHA. Suíte integrada de referência: 175 testes.
-- Bloqueios: nenhum no escopo documental
-- Próximo passo: manter o Command Center alinhado ao comportamento efetivamente implementado; novas capacidades exigem tarefa e evidência próprias.
-
 ## M-20261211-023 — Painel: concluídas recentes
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-023 / recentes concluídas no painel.
@@ -492,3 +482,13 @@
 - Evidências: PR #179; head 65c6bb877865f35011ed627797d3dba1b81e456c; base 2033ded9ebbf844dfa4f137c05b4d2adb4eaaa4d; diff 4 arquivos (+39/-2); Tests #700 run 48934626264 pull_request/completed/success no head exato (216 testes); merge SHA 327616452adc593162345e31cc165194b52baaad; main confirmada no mesmo SHA; Tests #701 run 48934756852 push/completed/success no merge SHA exato (216 testes)
 - Bloqueios: nenhum na implementação integrada; fechamento documental aguarda CI próprio e novo AUTHORIZE_MERGE específico
 - Próximo passo: revisar PR documental de fechamento; não integrar sem AUTHORIZE_MERGE específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+
+## M-20261212-084 — Fechamento TASK-20261212-042
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-042 / atualização documental do Command Center e estados MobileOptimized
+- Objetivo: registrar a meta MobileOptimized, estados confirmados das PRs #179/#180 e corrigir texto obsoleto; fechar a tarefa após integração da PR #181
+- Decisão: PR #181 integrada por squash após autorização específica D-019, revalidação imediata e CI verde no HEAD exato; fechamento documental separado por PR própria, sem integração sem nova autorização
+- Status: implementação documental integrada; TASK-20261212-042 [x]; PR de fechamento documental aberta, aguardando CI e AUTHORIZE_MERGE específico próprio
+- Evidências: PR #181; head 5251a10e9edbaa2123ce272d48ec61de537cc59a; base 5f7da51c4ec1ca98accc4af8e588e996fa766269; diff 2 arquivos (+17/-2); Tests #704 run 48935195821 pull_request/completed/success no head exato (216 testes); merge SHA 64254731f0878e546376717e81221f0ae5299654; main confirmada no mesmo SHA; Tests #705 run 48935310492 push/completed/success no merge SHA exato (216 testes)
+- Bloqueios: fechamento documental aguarda CI verde no HEAD exato e autorização específica; sem outros bloqueios
+- Próximo passo: revisar PR documental de fechamento e não integrar sem AUTHORIZE_MERGE específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
