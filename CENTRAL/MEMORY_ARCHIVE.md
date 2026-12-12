@@ -260,3 +260,16 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Evidências: PR #117 head `a8130d7c7321156cbd15a47c95966f9a5480352a`, base `5918ca6647568b1415e192903dffa9588934133f`, diff 2 arquivos (+18/-0); Tests #528, run 48912126101 pull_request/completed/success no head exato (202 testes); squash com `expected_head_sha` exato e GitHub `merged=true`; merge SHA `5dfa8ec90e4d566bab6841496671bc55f20f9485`; `main` confirmada no mesmo SHA; CI pós-merge Tests #529, run 48912350179, evento push, completed/success no merge SHA exato; job `tests` e etapa `Run tests` success.
 - Bloqueios: nenhum para a TASK-20261212-010; esta PR documental aguarda CI e revisão/autorização próprias.
 - Próximo passo: revisar a PR documental de fechamento; não integrar sem novo `AUTHORIZE_MERGE` específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em `main`.
+
+
+## Registro integral arquivado — M-20261212-058
+
+## M-20261212-058 — TASK-20261212-016
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-016 / fechamento documental do Command Center.
+- Objetivo: registrar integração autorizada e CI SHA-bound.
+- Decisão: PR #129 squash; atualização documental, sem ampliar produto.
+- Status: PR #129 integrada; tarefa [x]; fechamento desta PR aguarda CI/revisão/autorização própria.
+- Evidências: head d8a0d3dc3a303d6c266e3d9b1424d92444698db1; base e5e4b6f571310411e82eebcd730e91b50186ccc8; Tests #569/run 48917356386 pull_request/success (204); merge 30d96d080a3cdb0e73b8153cc2b15a2627c4aad6; main idêntica; Tests #570/run 48917482552 push/success no merge SHA (204).
+- Bloqueios: nenhum na PR #129; fechamento documental depende de CI, revisão e novo AUTHORIZE_MERGE.
+- Próximo passo: revisar PR documental; não integrar sem autorização específica PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; executor ChatGPT, revisão Muse; sem Grok/sem push direto.
