@@ -72,7 +72,7 @@ def test_phase_one_worker_workflow_is_manual_idempotent_and_provider_free():
     assert "schedule:" not in source
     assert "group: muso-worker-dry-run" in source
     assert "Check for an existing open proof PR" in source
-    assert "gh pr list --state open --base main" in source
+    assert 'gh pr list --repo "$GITHUB_REPOSITORY" --state open --base main' in source
     assert 'BRANCH="worker/$TASK_ID"' in source
     assert "gh workflow run tests.yml --ref" in source
     assert "gh pr create" in source
