@@ -466,11 +466,10 @@
 
 ## M-20261212-064 — Fechamento TASK-20261212-022
 - Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-022 / atualização documental do Command Center sobre format-detection e correção de estados obsoletos.
-- Objetivo: registrar a integração autorizada da PR #141 e a CI pós-merge, com evidências ligadas aos SHAs exatos.
-- Decisão: PR #141 integrada por squash com expected_head_sha; atualização somente documental em CENTRAL/COMMAND_CENTER.md e CENTRAL/QUEUE.md.
-- Status: PR #141 fechada e integrada; TASK-20261212-022 concluída [x]. Fechamento documental separado nesta PR, aguardando CI e revisão; não integrar sem novo AUTHORIZE_MERGE.
-- Evidências pré-merge: PR #141 head 6a3eb5b875133eb9069785d05d31d9985bb6a57f, base b0ea3c06c1345916c60b52c8c1feab5bf2262c97, diff 2 arquivos (+22/-4); Tests #601/run 48922374389, pull_request/completed/success no head exato (207 testes).
-- Autorização: AUTHORIZE_MERGE específico de Thiago, revisão Muse NO_BLOCKERS, método squash e PR/head/base exatos. GitHub confirmou merged=true; merge SHA 396225ad8671e9f0b6f3bef7be8f70dcb8012c91; PR fechada/integrada.
-- CI pós-merge: Tests #602/run 48922601357, evento push, completed/success no merge SHA exato; job tests e etapa Run tests concluídos com sucesso (207 testes).
-- Governança: atribuição “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; executor ChatGPT, coordenação/revisão Muse; sem Grok; nunca push direto em main.
+- Ciclo/Tarefa: TASK-20261212-022 / PR #141.
+- Objetivo: registrar merge e CI pós-merge.
+- Decisão: PR #141 squash com expected_head_sha; somente docs.
+- Status: TASK-20261212-022 [x]; fechamento documental na PR #142, sem autorização de merge.
+- Evidências: head 6a3eb5b875133eb9069785d05d31d9985bb6a57f; base b0ea3c06c1345916c60b52c8c1feab5bf2262c97; merge 396225ad8671e9f0b6f3bef7be8f70dcb8012c91; Tests #601/run 48922374389 pull_request/success (207); Tests #602/run 48922601357 push/success (207).
+- Bloqueios: nenhum na PR #141; PR #142 exige CI verde e nova autorização.
+- Próximo passo: revisar PR #142; não integrar sem AUTHORIZE_MERGE específico de Thiago. Atribuição: AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago; sem Grok; sem push direto em main.
