@@ -1569,10 +1569,10 @@ def test_central_html_uses_semantic_tables_definition_lists_and_item_lists(
 
     _write_central(
         tmp_path,
-        "- [ ] TASK-SEMANTICS — Próxima tarefa\\n"
-        "- [!] TASK-BLOCKED — Tarefa bloqueada\\n"
-        "- [x] TASK-DONE — Tarefa concluída\\n",
-        "## M-20261212-001 — Memória semântica\\n- Status: ativo\\n",
+        "- [ ] TASK-SEMANTICS — Próxima tarefa\n"
+        "- [!] TASK-BLOCKED — Tarefa bloqueada\n"
+        "- [x] TASK-DONE — Tarefa concluída\n",
+        "## M-20261212-001 — Memória semântica\n- Status: ativo\n",
     )
     monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
     monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
