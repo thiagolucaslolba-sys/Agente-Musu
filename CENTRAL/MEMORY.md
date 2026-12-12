@@ -379,3 +379,14 @@
 - Evidências: PR #245 head 9a9cf21698c7977b471cf971b16201e5c9cafd0f; base 9ab537d5a994c15a04f36474805ffe6214944f37; diff 2 arquivos (+18/-2); Tests #867 run 48954153336 pull_request/completed/success no head exato; merge SHA 07a731ca3eb26565d850cb586df1d375aadbb592; main confirmada no mesmo SHA; Tests #868 run 48954351974 push/completed/success no merge SHA exato; job tests e etapa Run tests success.
 - Bloqueios: nenhum na atualização integrada; fechamento documental aguarda revisão independente NO_BLOCKERS e novo AUTHORIZE_MERGE específico para esta PR/head/base/método.
 - Próximo passo: revisão independente do Muse para esta PR documental; somente após NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago poderá ser considerada a integração. Executor ChatGPT; coordenação/revisão Muse; sem Grok; nunca push direto em main.
+
+
+## M-20261212-117 — Fechamento TASK-20261212-075
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-075 / meta funding do painel HTML local e fechamento documental.
+- Objetivo: registrar a implementação, os testes offline, a integração autorizada e as evidências de CI; marcar a tarefa concluída e manter o fechamento documental em PR separada.
+- Decisão: PR #247 adicionou uma única meta funding no head HTML, entre sponsor e creator; teste offline cobre unicidade, conteúdo exato, posição no head, ausência de scripts e referências HTTP(S); README atualizado. Merge squash executado com expected_head_sha após revalidação imediata.
+- Status: PR #247 merged=true; TASK-20261212-075 marcada [x] na QUEUE. Esta PR separada documenta o fechamento em QUEUE, MEMORY e LOG; não integrar sem novo NO_BLOCKERS e AUTHORIZE_MERGE específico sob D-019.
+- Evidências: PR #247 head 36194621e93e6e182ca75df90d2ce1aca6ac519d; base d20b6fa087c657b5ed2463ca1ca27a9fec05f151; diff 4 arquivos (+44/-1); Tests #872 run 48955681110 pull_request/completed/success no head exato, 232 testes; merge SHA 38294004ce9cbcb144425913a2ebe5e3d6c5c743; main confirmada nesse SHA; Tests #873 run 48955961357 push/completed/success no merge SHA exato, 232 testes.
+- Bloqueios: nenhum na implementação integrada; fechamento documental aguarda CI verde no head exato, revisão independente Muse NO_BLOCKERS e novo AUTHORIZE_MERGE específico para a PR documental.
+- Próximo passo: revisão independente do Muse para a PR documental; somente após NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago poderá ser considerada a integração. Executor ChatGPT; coordenação/revisão Muse; sem Grok; nunca push direto em main.
