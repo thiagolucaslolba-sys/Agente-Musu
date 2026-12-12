@@ -465,14 +465,22 @@
 - Bloqueios: nenhum conhecido na implementação; PR documental aguarda CI/revisão e novo AUTHORIZE_MERGE.
 - Próximo passo: revisar PR documental #128; não integrar sem autorização específica para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em main.
 
-## M-20261212-058 — TASK-20261212-016 (resumo ativo)
-- Status: PR #129 integrada; TASK-016 [x]. Registro integral e evidências detalhadas preservados em `CENTRAL/MEMORY_ARCHIVE.md`.
-- Merge: `30d96d080a3cdb0e73b8153cc2b15a2627c4aad6`; Tests #570/run `48917482552` push/success.
-- Atribuição: D-019; sem Grok/sem push direto.
- 
+## M-20261212-058 — TASK-20261212-016
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-016 / Command Center.
+- Objetivo: registrar fechamento documental PR #129.
+- Decisão: squash; detalhes integrais no MEMORY_ARCHIVE.md.
+- Status: PR #129 integrada; TASK-016 [x].
+- Evidências: merge 30d96d080a3cdb0e73b8153cc2b15a2627c4aad6; Tests #570/run 48917482552 push/success.
+- Bloqueios: nenhum.
+- Próximo passo: consultar MEMORY_ARCHIVE.md; D-019.
+
 ## M-20261212-059 — TASK-20261212-017
-- Data: 2026-12-12. Meta `referrer=no-referrer` inline no painel HTML; teste offline e README.
-- Status: PR #131 integrada; TASK-017 [x]. Head `8bcc41075edcfd05463d66fa44a16291f3669071`; merge/main `1d37e4ae60b5d14207a03b1d0982adee87f84166`.
-- CI: Tests #574/run `48917996741` pull_request/success e #575/run `48918173552` push/success, ambos no SHA correspondente (205 testes).
-- Bloqueios: nenhum. Fechamento documental em PR separada, aguardando revisão e autorização específica.
-- Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok/sem push direto.
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-017 / meta referrer no-referrer.
+- Objetivo: registrar integração e CI.
+- Decisão: PR #131 squash; revisão Muse NO_BLOCKERS; autorização D-019.
+- Status: PR #131 integrada; TASK-017 [x]; PR documental #132 aberta, não integrada.
+- Evidências: head 8bcc41075edcfd05463d66fa44a16291f3669071; base 9a36abb2225250d4205bac949b115036976dd161; Tests #574/run 48917996741 success (205); merge/main 1d37e4ae60b5d14207a03b1d0982adee87f84166; Tests #575/run 48918173552 push/success (205).
+- Bloqueios: CI #576 da PR #132 falhou por formato de memória; corrigido nesta branch; nova execução pendente.
+- Próximo passo: validar CI #132; não integrar sem novo AUTHORIZE_MERGE específico. Atribuição D-019; sem Grok/sem push direto.
