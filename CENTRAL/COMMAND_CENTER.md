@@ -753,3 +753,17 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 ### Governança e atribuição
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. As autorizações das PRs #219/#220 foram específicas àquelas PRs e não se estendem a esta atualização documental.
 - Esta tarefa segue branch + PR; não altera `main` diretamente. Sem Grok; nunca push direto em `main`. Não fazer merge sem revisão independente NO_BLOCKERS e autorização específica aplicável.
+
+## Atualização operacional — 12/12/2026 (TASK-20261212-064; PRs #223/#224)
+
+### Estado confirmado das PRs #223 e #224
+- **PR #223 — implementação de `web_author`:** fechada e integrada por squash. Head `287189956fe891ccd0f05f6b0e9ad6ae331fdf73`; base `311d15f2247532ae1a1f5ed07c2f403d772fc5a2`; diff 4 arquivos (+43/-1). Tests #810 / run `48948236694`, evento `pull_request`, `completed/success` no head exato (227 testes). Merge SHA `68104af0da607485eba13656da9ac1b56f57f4fc`; CI pós-merge Tests #811 / run `48948369005`, evento `push`, `completed/success` no merge SHA exato (227 testes).
+- **PR #224 — fechamento documental da TASK-20261212-063:** fechada e integrada por squash. Head `37d62e918e434ae00988bbeeefb3cd70d7d2cae5`; base `68104af0da607485eba13656da9ac1b56f57f4fc`; diff 4 arquivos (+30/-11). Tests #812 / run `48948512478`, evento `pull_request`, `completed/success` no head exato (227 testes). Merge SHA `5f127f8e02a9d237baad728e9b6a520df90b0b5a`; CI pós-merge Tests #813 / run `48948629453`, evento `push`, `completed/success` no merge SHA exato (227 testes).
+- **Correção de estado vigente:** PRs #223 e #224 estão fechadas e integradas; TASK-20261212-063 está concluída [x] em `CENTRAL/QUEUE.md`. A #223 implementou a meta declarativa e os testes offline; a #224 concluiu o fechamento documental em PR separada. Qualquer texto anterior que apresente qualquer uma delas como aberta, aguardando CI, revisão, autorização ou integração está obsoleto.
+- Estado-base desta atualização: `main` em `5f127f8e02a9d237baad728e9b6a520df90b0b5a`; ambas as PRs integradas e CI pós-merge da #224 Tests #813 / run `48948629453`, `push/completed/success`, 227 testes.
+- A meta `web_author` é somente declarativa no HTML local. Não autentica identidade, não comprova autoria, não altera a interface nem garante indexação, SEO, suporte universal ou efeitos específicos em navegadores/mecanismos de busca. O painel continua local, estático, autocontido e somente leitura; não adiciona execução em segundo plano, publicação ou chamadas de rede.
+
+### Governança e atribuição
+- A atribuição canônica permanece: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. As autorizações das PRs #223/#224 eram específicas àquelas PRs e não se estendem a esta atualização.
+- Esta tarefa segue branch + PR; nenhuma alteração direta em `main`. Sem Grok. Nunca push direto em `main`; não fazer merge sem revisão independente Muse `NO_BLOCKERS` e `AUTHORIZE_MERGE` específico para esta PR/head/base/método sob D-019.
+
