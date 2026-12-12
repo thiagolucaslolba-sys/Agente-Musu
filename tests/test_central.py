@@ -1872,3 +1872,29 @@ def test_central_html_disables_automatic_telephone_detection_inline_without_scri
     assert "<script" not in output.lower()
     assert "http://" not in output.lower()
     assert "https://" not in output.lower()
+
+
+def test_central_html_applies_safe_area_insets_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [x] TASK-1 — Concluída\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    for inset in ("top", "right", "bottom", "left"):
+        assert output.count(f"env(safe-area-inset-{inset})") == 2
+    assert "padding:env(safe-area-inset-top)" in output
+    assert "calc(.75rem + env(safe-area-inset-top))" in output
+    assert "@media (max-width: 600px)" in output
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()

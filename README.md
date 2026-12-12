@@ -244,3 +244,8 @@ O HTML autocontido de `muso central --html` declara uma única meta inline `<met
 ### Área segura do viewport no painel HTML
 
 A meta viewport única do HTML gerado por `muso central --html` inclui `viewport-fit=cover`, permitindo que o layout ocupe a área total da tela em dispositivos compatíveis com recortes e áreas seguras. O valor é acrescentado à declaração existente, sem criar uma segunda meta viewport; um teste offline verifica o conteúdo exato e a presença única.
+
+ 
+### Padding CSS para áreas seguras no painel HTML
+
+O CSS inline do HTML gerado por `muso central --html` soma `env(safe-area-inset-top/right/bottom/left)` ao padding do corpo, tanto nas regras gerais quanto no layout móvel (600 px ou menos). Assim, o conteúdo mantém espaçamento mínimo e evita recortes por notch, cantos arredondados e áreas reservadas do dispositivo quando `viewport-fit=cover` está ativo. Declarações de padding anteriores permanecem como fallback para navegadores sem suporte a `env()`. A implementação não usa JavaScript nem recursos externos; o teste correspondente valida os quatro insets nos dois contextos e a ausência de scripts/rede.
