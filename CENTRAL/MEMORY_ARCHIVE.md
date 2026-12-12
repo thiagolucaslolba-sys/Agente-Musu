@@ -584,3 +584,26 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Evidências: head 3c5287c/base 9e4a7a6; +98/-6; #352/run 48881574938 e pós #353/run 48881769197 success (188); merge 501ec73. LOG; fechamento documental #68 pendente naquele ciclo.
 - Bloqueios: nenhum na implementação.
 - Próximo passo: novas ordens de Thiago.
+
+## Registro integral arquivado — M-20261211-028 e M-20261211-029
+
+## M-20261211-028 — Cores semânticas
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-028 / cores de saúde e orçamento.
+- Objetivo: Distinguir healthy/warning/unhealthy e faixas de orçamento.
+- Decisão: <80% verde, 80–<100% amarelo, >=100% vermelho; zero neutro; texto/ARIA preservados; CSS inline, sem JS/externos; testes dos estados.
+- Status: PR #69 squash após NO_BLOCKERS e autorização D-019.
+- Evidências: head 2d51908/base 973a886; +41/-5; #359/run 48882902063 e pós #360/run 48883180790 success (189); merge 632199c. LOG.
+- Bloqueios: nenhum.
+- Próximo passo: novas ordens de Thiago.
+
+## M-20261211-029 — Tema escuro
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-029 / tema escuro automático do painel HTML.
+- Objetivo: Seguir prefers-color-scheme sem perder contraste ou cores semânticas.
+- Decisão: Adaptar textos, superfícies, bordas e barras; preservar cores semânticas; CSS inline, sem JS/externos; teste e README.
+- Status: PR #71 squash após NO_BLOCKERS e autorização D-019.
+- Evidências: head ac5a93a/base df5ab2d; +59/-11; #372/run 48884602594 success (190); merge 75205ec; pós #373/run 48884864797 success (193). LOG.
+- Bloqueios: nenhum.
+- Próximo passo: novas ordens de Thiago.
+
