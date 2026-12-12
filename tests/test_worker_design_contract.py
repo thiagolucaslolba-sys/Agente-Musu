@@ -76,6 +76,9 @@ def test_phase_one_worker_workflow_is_manual_idempotent_and_provider_free():
     assert 'BRANCH="worker/$TASK_ID"' in source
     assert "gh workflow run tests.yml --ref" in source
     assert "gh pr create" in source
+    assert "GitHub Actions is not permitted to create or approve pull requests" in source
+    assert "manual action required" in source
+    assert "GITHUB_STEP_SUMMARY" in source
     assert "gh pr merge" not in source
     assert "--auto" not in source
     assert "GEMINI_API_KEY" not in source
