@@ -375,3 +375,18 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - Toda alteração permanece em branch + PR; sem push direto em `main`. Não integrar sem revisão de Thiago e `AUTHORIZE_MERGE` específico para PR/head/base/método, sob delegação limitada D-019.
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Grok permanece fora da operação atual.
 
+## Atualização operacional — 12/12/2026 (main 035846166162; estado após Tests #556)
+
+### Command Center — meta generator e estado integrado
+- O HTML autocontido produzido por `muso central --html` contém uma única meta tag `<meta name="generator">` no `<head>`, com o identificador `Agente Muso` e a versão atual obtida de `__version__` em `src/muso/_version.py`. O valor é interpolado pelo gerador Python no momento da renderização.
+- O teste offline verifica que a tag aparece uma única vez, contém a versão corrente e está posicionada dentro do `<head>`; também verifica ausência de scripts e referências de rede. A implementação não introduz JavaScript, chamadas de rede ou recursos externos e não altera o schema JSON.
+- A implementação funcional foi integrada pela PR #123: head `c808685c746d87e9c1fdd95c9a74939922660f25`, base `7bcfbf414be5d3f728c670257f89ca3d6232a542`, diff 4 arquivos (+14/-1); Tests #551 / run `48915140520`, `pull_request/completed/success` no head exato (199 testes). Merge SHA `dae04b1cc1ec035a2cd3d560d3ea524fdc2f3867`; Tests #552 / run `48915264133`, evento `push`, `completed/success` no merge SHA exato (199 testes).
+- O fechamento documental da TASK-20261212-013 foi integrado separadamente pela PR #124: head `3748330dc8bef37c63cc068516addf1cc88ec3b5`, base `dae04b1cc1ec035a2cd3d560d3ea524fdc2f3867`, diff 4 arquivos (+40/-11); Tests #555 / run `48915498248`, `pull_request/completed/success` no head exato (199 testes). Merge SHA `03584616616278245021d36374c202f3dae41d92`; `main` foi confirmada nesse SHA.
+- Estado-base atual: `main` em `03584616616278245021d36374c202f3dae41d92`; CI pós-merge Tests #556 / run `48915922379`, evento `push`, `completed/success` no SHA exato, com 203 testes offline aprovados conforme os logs do job `tests`.
+- O painel permanece local e somente leitura nas saídas texto, JSON e HTML, dentro dos limites descritos nesta central. A meta generator identifica o gerador e sua versão; não implica SEO amplo, indexação garantida, hospedagem, sincronização remota, execução contínua, comunicação instantânea ou novas funcionalidades.
+
+### Governança e atualização documental
+- Esta atualização documental está registrada como [~] na TASK-20261212-014 de `CENTRAL/QUEUE.md`; a PR permanece aberta até revisão de Thiago e autorização específica. O CI deve ser conferido no head exato vigente.
+- Toda alteração permanece em branch + PR; sem push direto em `main`. Não integrar sem revisão de Thiago e `AUTHORIZE_MERGE` específico para PR/head/base/método, sob delegação limitada D-019.
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Grok permanece fora da operação atual.
+
