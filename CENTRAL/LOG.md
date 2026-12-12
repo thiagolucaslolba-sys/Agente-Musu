@@ -1265,3 +1265,12 @@
 - TASK-20261212-057 marcada [x]; MEMORY M-20261212-099 com oito campos em linhas separadas, evidência run 48944908330 sem crases, tamanho 51200/51200 bytes.
 - PR #212 aberta separadamente para fechamento documental; requer CI verde, NO_BLOCKERS e novo AUTHORIZE_MERGE específico antes de qualquer merge.
 - Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+
+## TASK-20261212-057 — fechamento documental concluído
+- PR #212 revalidada aberta/merged=false/mergeable=true; head bd10c09a0f4f5e733b53a5806947d44259e45f1c; base 08b3b6426bf0fcf2fc79bf89f2963dcccf44ffde; main no base.
+- CI pré-merge: Tests #782 / run 48945161697 pull_request/completed/success no head exato, 224 testes.
+- Muse: NO_BLOCKERS; AUTHORIZE_MERGE específico sob D-019 de Thiago; squash com expected_head_sha bd10c09a0f4f5e733b53a5806947d44259e45f1c; merged=true.
+- Merge SHA/main: c3ae419a09405e4500c9edf51e5580756d7b0186.
+- CI pós-merge: Tests #783 / run 48945274371 push/completed/success no merge SHA exato, 224 testes.
+- QUEUE [x]; MEMORY M-099 com oito campos; run 48945274371 sem crases; MEMORY 51161/51200 bytes.
+- Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
