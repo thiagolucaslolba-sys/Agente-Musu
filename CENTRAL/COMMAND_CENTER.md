@@ -573,3 +573,18 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 ### Governança e atribuição
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**.
 - Toda alteração segue branch + PR; nunca push direto em `main`. Sem Grok. Esta atualização é documental e não altera código, configurações, credenciais, billing, provedores ou produção.
+
+## Atualização operacional — 12/12/2026 (main 2a2f07b38de1; após PRs #175/#176)
+
+### Command Center — HandheldFriendly e estado atual
+- O HTML local, autocontido e somente leitura gerado por `muso central --html` contém uma única meta estática no `<head>`: `<meta name="HandheldFriendly" content="true">`. A declaração é uma convenção de compatibilidade para navegadores móveis legados que a reconhecem; não altera o layout por si só nem garante comportamento uniforme em navegadores atuais.
+- A meta foi implementada pela PR #175 e integrada por squash. Head `96fab1fb769b9696ef8f1ad52c4ced1e28f72f94`, base `51c7f005b2f8874842829457e9e6196cb968edf7`, diff 4 arquivos (+40/-1). Tests #691 / run `48933579325`, evento `pull_request`, `completed/success` no head exato (215 testes). Merge SHA `44b53b47dbd674e1bb61ab1973d4b28c7d3de592`; CI pós-merge Tests #692 / run `48933678534`, evento `push`, `completed/success` no merge SHA exato (215 testes).
+- O fechamento documental da TASK-20261212-039 foi integrado separadamente pela PR #176 por squash. Head `fffc8b4d9ed9558ff44ddd2ba47e67e5bbd46f61`, base `44b53b47dbd674e1bb61ab1973d4b28c7d3de592`, diff 4 arquivos (+32/-11). Tests #693 / run `48933766576`, evento `pull_request`, `completed/success` no head exato (215 testes). Merge SHA `2a2f07b38de165be62c9be960d709530eb168deb`; CI pós-merge Tests #694 / run `48933910866`, evento `push`, `completed/success` no merge SHA exato (215 testes). GitHub confirmou `merged=true`, PR #176 fechada e `main` no mesmo SHA.
+- Correção de estado: PRs #175 e #176 estão fechadas e integradas; TASK-20261212-039 está concluída [x]. Qualquer referência anterior que as apresente como abertas, aguardando CI, revisão ou autorização está superada.
+- Correção de histórico: TASK-20261212-038 também está concluída [x], com PRs #173 e #174 integradas; referências anteriores nesta documentação que a indiquem como [~] ou com fechamento pendente descrevem somente snapshots históricos.
+- O painel permanece local, estático, autocontido e somente leitura. A meta não adiciona JavaScript, chamadas de rede, dependências, manifest, service worker, instalação, hospedagem, notificações ou execução em segundo plano. Não se promete suporte universal ou comportamento idêntico em todos os navegadores/dispositivos.
+
+### Governança e atribuição
+- Estado-base desta atualização: `main` em `2a2f07b38de165be62c9be960d709530eb168deb`; Tests #694 / run `48933910866`, evento `push`, `completed/success`, 215 testes.
+- Esta atualização documental é a TASK-20261212-040 e permanece [~] enquanto sua própria PR aguarda CI verde no head exato e revisão; não integrar sem `AUTHORIZE_MERGE` específico para PR/head/base/método e revalidação imediata.
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Toda alteração segue branch + PR; nunca push direto em `main`. Sem Grok.
