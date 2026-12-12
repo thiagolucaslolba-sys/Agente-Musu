@@ -614,5 +614,10 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - A descrição limita-se à presença da meta estática no HTML local. Não promete suporte universal, mudança visual em todos os navegadores/dispositivos, instalação, notificações, execução em segundo plano ou hospedagem.
 
 ### Governança e atribuição
-- A TASK-20261212-044 é esta atualização documental e permanece [~] enquanto sua PR aguarda CI verde no HEAD exato; não integrar sem `AUTHORIZE_MERGE` específico para PR/HEAD/base/método e revalidação imediata.
+- A TASK-20261212-044 foi concluída [x] após integração da PR #185 por squash. O fechamento documental segue em PR separada e exige CI próprio e novo AUTHORIZE_MERGE específico; não há autorização de merge para essa PR.
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Toda alteração segue branch + PR; nunca push direto em `main`. Sem Grok.
+
+### Fechamento TASK-20261212-044 — estado confirmado
+- PR #185 fechada e integrada; merge SHA 536fc977c2b0137c645462a797d4adbb7b29a411 confirmado como HEAD atual de main.
+- CI pós-merge Tests #713 / run 48936532896: push/completed/success no merge SHA exato (217 testes).
+- TASK-20261212-044 concluída [x]. O fechamento documental está em PR separada e permanece sujeito a CI e autorização específica próprias.
