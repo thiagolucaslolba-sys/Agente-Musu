@@ -488,3 +488,14 @@
 - Evidências: PR #169; head ab7ab8bbb1b336bdaf40b9c29c66eb78a696e69a; base cf3ed9ef5ba9c45469cfd869e32bb0ea97acd975; diff 2 arquivos (+18/-1); Tests #672 run 48931928798 pull_request/success (213 testes); merge SHA a046fa4b335b7503eb405ea58904685c8ce34ea7; main confirmada; Tests #673 run 48932019151 push/success no merge SHA (213 testes)
 - Bloqueios: nenhum na implementação/documentação principal; fechamento documental aguarda CI próprio e novo AUTHORIZE_MERGE específico
 - Próximo passo: revisar PR documental #170; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+
+
+## M-20261212-079 — TASK-20261212-037: fechamento documental
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-037 / meta msapplication-TileColor no painel HTML local
+- Objetivo: registrar a meta única com cor #111827, o teste offline, a documentação e as evidências de integração
+- Decisão: PR #171 integrada por squash após revalidação imediata de head/base/CI/mergeability com expected_head_sha; fechamento documental em PR separada
+- Status: PR #171 integrada; TASK-20261212-037 [x]; PR documental #172 aberta e aguardando CI/revisão/autorização próprias
+- Evidências: PR #171; head 86a36263f999dfbfde83abd699c5b9bcbcd30c40; base f02bba8f8bdc878f3694a028b263690298430408; diff 4 arquivos (+30/-2); Tests #679 run 48932451186 pull_request/success (214 testes); merge SHA fb8b609d4c230de10f3981c63014edfc103f43bd; main confirmada no mesmo SHA; Tests #680 run 48932544033 push/success no merge SHA (214 testes)
+- Bloqueios: nenhum na implementação integrada; fechamento documental exige CI próprio e novo AUTHORIZE_MERGE específico
+- Próximo passo: revisar PR documental #172; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
