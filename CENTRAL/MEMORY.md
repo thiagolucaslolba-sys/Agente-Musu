@@ -4,36 +4,6 @@
 
 <!-- D-019 attribution guard: entries appended after this marker must use canonical merge attribution -->
 
-## M-20261211-034 — Fechamento TASK-033
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-033 / versão painel.
-- Objetivo: Versão em texto, JSON e HTML.
-- Decisão: `src/muso/_version.py` fonte única; JSON `version`, schema_version 1; README/testes offline.
-- Status: PR #80 integrada; QUEUE [x].
-- Evidências: +41/-1; #403/run 48893005611 PR; merge `5ad4cad`; #404/run 48893314054 push (195). LOG.
-- Bloqueios: Nenhum.
-- Próximo passo: PR-only; D-019.
-
-## M-20261211-035 — Fechamento TASK-20261211-034
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-034 / versão do Command Center.
-- Objetivo: Registrar documentação de CLI/painel 0.1.0 e baseline.
-- Decisão: PR #82 squash integrada; revisão Muse NO_BLOCKERS e autorização D-019 específica do Muse; QUEUE [x].
-- Status: Concluída; fechamento documental separado na PR #83.
-- Evidências: PR #82 head 0499ff385ec1de5e8d19cb3fb45f790bd81c7e9e; Tests #407 run 48894417376 success; merge a7793a5d85c9544e0f6dfb52bd021aeb8e3d2e7f; Tests #408 run 48894942285 success.
-- Bloqueios: Nenhum conhecido.
-- Próximo passo: Revisar PR #83; não integrar sem novo AUTHORIZE_MERGE específico.
-
-## M-20261211-036 — Fechamento TASK-20261211-035
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-035 / CSS print painel.
-- Objetivo: Impressão HTML; @media print inline, claro, sem sombras, paginação; sem JS/rede.
-- Decisão: Teste offline e README atualizados.
-- Status: PR #84 squash; QUEUE [x]; Muse NO_BLOCKERS; D-019 Thiago.
-- Evidências: PR #84 head cc4c5f7 base e0a47b5; run 48895944878 success (196); merge 285d08e; pós run 48896099752 success (196).
-- Bloqueios: Nenhum.
-- Próximo passo: PR documental aguarda autorização específica.
-
 ## M-20261211-037 — Fechamento TASK-20261211-036
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-20261211-036 / acessibilidade HTML central.
@@ -441,4 +411,14 @@
 - Status: PR #223 integrada; TASK-20261212-063 [x]; fechamento documental em PR separada, sem autorização de merge.
 - Evidências: PR #223 head 287189956fe891ccd0f05f6b0e9ad6ae331fdf73; base 311d15f2247532ae1a1f5ed07c2f403d772fc5a2; diff 4 arquivos (+43/-1); Tests #810 run 48948236694 pull_request/completed/success no head exato; merge SHA 68104af0da607485eba13656da9ac1b56f57f4fc; main confirmada nesse SHA; Tests #811 run 48948369005 push/completed/success no merge SHA exato.
 - Bloqueios: Nenhum na implementação integrada; fechamento documental aguarda CI verde no head exato, NO_BLOCKERS e novo AUTHORIZE_MERGE específico.
+- Próximo passo: Revisar a PR documental separada; não integrar sem autorização específica para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+
+## M-20261212-106 — Fechamento TASK-20261212-064
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-064 — atualização do Command Center sobre web_author e PRs #223/#224.
+- Objetivo: Registrar correção de estado, integração autorizada da PR #225 e evidências pós-merge.
+- Decisão: PR #225 integrada por squash com expected_head_sha após revalidação imediata; Muse NO_BLOCKERS e AUTHORIZE_MERGE específico sob delegação limitada D-019 de Thiago.
+- Status: PR #225 integrada; TASK-20261212-064 [x]; fechamento documental aberto em PR separada, sem autorização de merge.
+- Evidências: PR #225 head c75c703066a93cfbaa3bd57b05cdfd06df20b11d; base 5f127f8e02a9d237baad728e9b6a520df90b0b5a; diff 2 arquivos (+15/-0); Tests #814 run 48948775201 pull_request/completed/success no head exato (227 testes); merge SHA efa47e186a5279120f587bb68d249e671b6886f7; main confirmada nesse SHA; Tests #815 run 48948857236 push/completed/success no merge SHA exato (227 testes).
+- Bloqueios: Nenhum na atualização integrada; fechamento documental aguarda CI verde no head exato, revisão independente NO_BLOCKERS e novo AUTHORIZE_MERGE específico.
 - Próximo passo: Revisar a PR documental separada; não integrar sem autorização específica para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
