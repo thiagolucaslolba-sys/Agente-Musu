@@ -355,3 +355,14 @@
 - Evidências: PR #268 head db2c5ea7bd3f3b423befda317196b3eacf31d9e4/base d290a52637eb43e3fbe17bffaebea25d291c4fce; diff 4 arquivos (+5/-3); Tests #945 run 48972222431 pull_request/success e Tests #946 run 48972590039 push/success no merge SHA (252 testes); posteriormente run 48972816794 workflow_dispatch chegou à publicação da branch e CI, mas a criação de PR foi bloqueada pela política do GITHUB_TOKEN; primeiro disparo manual completo bem-sucedido run 48975938322; Tests #954 run 48975952016 success no head fa59ebebd8ca2cecc43bf1d6b67467a5dafd8f08 (252 testes).
 - Bloqueios: nenhum na correção integrada; o bloqueio posterior de criação de PR foi tratado na TASK-087/PR #272; PR sintética #274 encerrada sem merge; sem tarefa real reivindicada, provedor, execução de código gerado ou schedule.
 - Próximo passo: manter workflow manual-only; PR #271 requer CI verde no novo head exato, revisão independente Muse NO_BLOCKERS e autorização específica D-019 antes de merge. Sem Grok; PR-only; nunca push direto em main.
+
+
+## M-20261212-131 — Encerramento sem integração da prova sintética #275
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-089 / validação e encerramento da PR sintética #275.
+- Objetivo: registrar a prova seca do worker, a CI da branch e o encerramento sem incorporar qualquer artefato à main.
+- Decisão: comentário de validação publicado e PR #275 fechada com merged=false; documentação separada em PR própria baseada na main f6b3f38d5711c7280e0a16e3ca45d07c46e56dbb.
+- Status: PR #275 closed/merged=false; tarefa documental em validação; nenhuma integração nesta rodada.
+- Evidências: PR #275 head 160dabf12b1cac75371c9f91d361bf789e4cc759/base 6f9cf97524d16f12667ed75747394014eb139d1d; diff 4 arquivos (+31/-0); workflow run 48972816794 success; CI branch run 48979700208 success (252 testes).
+- Bloqueios: nenhum na prova sintética; sem tarefa real, segredo, chamada a provedor, execução de código gerado, merge automático, push direto em main ou schedule.
+- Próximo passo: aguardar CI verde no head exato, revisão independente Muse NO_BLOCKERS e autorização específica D-019 antes de integrar a PR documental; worker manual-only.

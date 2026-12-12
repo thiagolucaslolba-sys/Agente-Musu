@@ -1554,3 +1554,12 @@
 - A afirmação “worker não disparado” vale somente para o estado na conclusão da TASK-086; não descreve o estado posterior. O run 48972816794 workflow_dispatch avançou até publicar branch e CI, mas gh pr create foi bloqueado pela política do GITHUB_TOKEN; a correção fail-closed foi integrada na TASK-087/PR #272.
 - O primeiro disparo manual completo bem-sucedido foi posteriormente confirmado pelo run 48975938322 workflow_dispatch/success; a prova sintética #274 foi encerrada sem merge e Tests #954 / run 48975952016 passou no head exato (252 testes), conforme TASK-088 e M-20261212-129.
 - Worker permanece manual-only; schedule não ativado; nenhuma tarefa real reivindicada, chamada a provedor, execução de código gerado ou alteração direta na main.
+
+
+## TASK-20261212-089 — encerramento sem integração da prova sintética #275
+- PR #275 validada e encerrada: head 160dabf12b1cac75371c9f91d361bf789e4cc759; base 6f9cf97524d16f12667ed75747394014eb139d1d; 4 arquivos (+31/-0); estado final closed, merged=false.
+- Comentário de validação publicado. Workflow sintético run 48972816794: job synthetic-task completed/success. CI da branch run 48979700208: job tests e etapa Run tests completed/success; 252 testes.
+- Escopo da prova: somente artefatos sintéticos; nenhuma tarefa real da fila reivindicada, segredo, chamada a provedor, execução de código gerado ou integração automática.
+- Salvaguardas: nenhum push direto em main; nenhuma integração nesta rodada; worker permanece manual-only; schedule não ativado.
+- Atualização documental em PR separada baseada na main f6b3f38d5711c7280e0a16e3ca45d07c46e56dbb: QUEUE registra TASK-20261212-089 em [~]; MEMORY recebe M-20261212-131 com oito campos de uma linha cada; MEMORY medido em 51001 bytes (<51200); LOG registra evidências e limites.
+- PR documental aguarda CI verde no head exato, revisão independente Muse NO_BLOCKERS e autorização específica D-019 antes de qualquer integração. Nenhum merge nesta rodada.
