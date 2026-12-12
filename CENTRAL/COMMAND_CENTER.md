@@ -1,7 +1,7 @@
 # Central de Comando — Agente Muso
 
 **Dono da direção e autoridade final:** Thiago  
-**Metadados declarativos do painel:** `owner=Agente Muso`, `creator=Agente Muso` e `publisher=Agente Muso` no HTML local; não representam autenticação, comprovação de autoria ou propriedade legal  
+**Metadados declarativos do painel:** `owner=Agente Muso`, `creator=Agente Muso`, `publisher=Agente Muso` e `contributor=Agente Muso` no HTML local; não representam autenticação, comprovação de autoria ou propriedade legal  
 **Gerente de trabalho:** Muse (orquestração)  
 **Projeto:** Agente Muso  
 **Repositório oficial:** https://github.com/thiagolucaslolba-sys/Agente-Musu  
@@ -814,3 +814,18 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 ### Governança e atribuição
 - A atribuição canônica permanece: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. As autorizações das PRs #235/#236 eram específicas àquelas PRs e não se estendem a esta atualização documental.
 - Esta tarefa segue branch + PR; nenhuma alteração direta em `main`. Sem Grok; nunca push direto em `main`. Não fazer merge desta PR sem revisão independente `NO_BLOCKERS` e novo `AUTHORIZE_MERGE` específico para esta PR, head, base e método sob D-019.
+
+
+## Atualização operacional — 12/12/2026 (TASK-20261212-072; contributor e estado das PRs #239/#240)
+
+### Metadado contributor e estado confirmado
+- O HTML local gerado por `muso central --html` contém uma única declaração `<meta name="contributor" content="Agente Muso">` no `<head>`, adicionada pela PR #239 após `publisher` e antes de `creator`. O teste correspondente é offline e verifica unicidade, valor/posição no `<head>`, ausência de scripts e referências HTTP(S). O metadado é declarativo: não autentica identidade, não comprova autoria humana ou propriedade legal e não garante indexação, SEO ou interpretação por consumidores.
+- **PR #239 — implementação contributor:** fechada e integrada por squash. Head `52226f22c56514bdc5a80cd8eb69b79d2e9c63a2`; base `8b56796ae45bc88ea466ecfb69b070badf229068`; diff 4 arquivos (+44/-1). Tests #850 / run `48952406992`, evento `pull_request`, `completed/success` no head exato (231 testes). Merge SHA `f7568707a9ec7f81efedec8c200f1a94274eaa78`; CI pós-merge Tests #851 / run `48952510162`, evento `push`, `completed/success` no merge SHA exato (231 testes).
+- **PR #240 — fechamento documental da TASK-20261212-071:** fechada e integrada por squash. Head `7ba630daaef2d3b238fa78cac27547c8bd29a7f1`; base `f7568707a9ec7f81efedec8c200f1a94274eaa78`; diff 3 arquivos (+21/-1). Tests #852 / run `48952631944`, evento `pull_request`, `completed/success` no head exato (231 testes). Merge SHA `a5ef35826385e57b79961c2f53abd7775e938a0c`; CI pós-merge Tests #853 / run `48952733816`, evento `push`, `completed/success` no merge SHA exato (231 testes).
+- **Correção de estado vigente:** PRs #239 e #240 estão fechadas e integradas; TASK-20261212-071 está concluída [x] em `CENTRAL/QUEUE.md`. Qualquer texto anterior que apresente essas PRs como abertas, aguardando CI, revisão, autorização ou integração é snapshot histórico superado. A fila oficial permanece a fonte do estado das tarefas.
+- Estado-base confirmado desta atualização: `main` em `a5ef35826385e57b79961c2f53abd7775e938a0c`; CI pós-merge #853 / run `48952733816` passou nesse SHA (231 testes).
+- O painel permanece local, estático, autocontido e somente leitura. Esta atualização documental não adiciona publicação, hospedagem, autenticação, execução em segundo plano, scripts, chamadas de rede ou garantias de indexação/SEO.
+
+### Governança e atribuição
+- A atribuição canônica permanece: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. As autorizações das PRs #239/#240 eram específicas àquelas PRs e não se estendem a esta nova atualização documental.
+- Esta tarefa segue branch + PR; nenhuma alteração direta em `main`. Sem Grok; nunca push direto em `main`. Não fazer merge desta PR sem revisão independente Muse `NO_BLOCKERS` e novo `AUTHORIZE_MERGE` específico para esta PR, head, base e método sob D-019.
