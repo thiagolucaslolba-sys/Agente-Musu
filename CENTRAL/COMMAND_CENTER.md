@@ -429,6 +429,21 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - Estado-base desta atualização: `main` em `9bcc4718fc3881ad09fe435e4e97e8f80c858cd6`; Tests #590 / run `48920505731`, evento `push`, `completed/success`, 206 testes.
 
 ### Governança e atualização documental
-- Esta atualização está registrada como [~] na fila oficial enquanto a PR documental aguarda CI no head exato e revisão de Thiago. Não integrar sem `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Correção de estado: a atualização documental do Command Center sobre CSP foi integrada pela PR #137 (merge SHA `1b2d1139c7544f30acf886de2d9f80f0c8b7bbc9`); o fechamento documental da TASK-20261212-020 foi integrado pela PR #138. A indicação anterior de PR documental pendente está superada.
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Toda alteração segue branch + PR; nunca push direto em `main`. Sem Grok.
 - Esta atualização descreve somente a CSP e o estado efetivamente implementados e verificados. Não promete autenticação, hospedagem, execução contínua, comunicação instantânea ou novas funcionalidades.
+
+
+## Atualização operacional — 12/12/2026 (main b0ea3c06c134; Tests #600)
+
+### Command Center — format-detection e estado atual
+- O HTML autocontido produzido por `muso central --html` contém uma única meta tag inline `<meta name="format-detection" content="telephone=no">` no `<head>`. Em navegadores compatíveis, a diretiva desativa a detecção automática de números telefônicos e sua conversão automática em links; não altera o conteúdo textual nem substitui controles de acessibilidade.
+- A implementação funcional foi integrada pela PR #139: head `970e80270785f44f07e50d26ff006e9679eac0de`, base `bdef9111e097a67640922f5d624a050c6e1b233b`, diff 4 arquivos (+29/-1). Tests #596 / run `48921634637`, evento `pull_request`, `completed/success` no head exato (207 testes). Squash merge SHA `e310351f1aef38e020dd6733f924685934cf9685`; Tests #597 / run `48921758546`, evento `push`, `completed/success` no merge SHA exato (207 testes).
+- O fechamento documental da TASK-20261212-021 foi integrado pela PR #140: head `3c694be60e7f4457fdda859d3bd954d3b35d6ed9`, base `e310351f1aef38e020dd6733f924685934cf9685`, diff 4 arquivos (+35/-13); Tests #599 / run `48921947116`, evento `pull_request`, `completed/success` no head exato. Merge SHA `b0ea3c06c1345916c60b52c8c1feab5bf2262c97`; GitHub confirmou `merged=true` e `main` no mesmo SHA.
+- Estado-base atual verificado: `main` em `b0ea3c06c1345916c60b52c8c1feab5bf2262c97`. Tests #600 / run `48922100418`, evento `push`, `completed/success` no SHA exato; job `tests` e etapa `Run tests` concluídos com sucesso (207 testes).
+- Correção de estado: a TASK-20261212-021 está concluída [x]. PR #139 e PR #140 estão fechadas e integradas; nenhuma delas permanece aguardando revisão, CI ou autorização. As referências históricas a fechamento documental pendente foram superadas pela PR #140.
+- O HTML continua autocontido e sem JavaScript, chamadas de rede ou recursos externos introduzidos por esta meta. Esta atualização registra somente o comportamento implementado e os estados verificados; não promete compatibilidade universal, privacidade adicional, hospedagem, sincronização ou execução contínua.
+
+### Governança
+- Esta atualização documental está registrada como [~] em `CENTRAL/QUEUE.md` enquanto sua própria PR aguarda revisão de Thiago e CI verde no head exato.
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Sem Grok; sem push direto em `main`; não integrar sem revisão e `AUTHORIZE_MERGE` específico para PR/head/base/método.
