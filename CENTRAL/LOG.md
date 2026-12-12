@@ -1320,3 +1320,11 @@
 - Pós-merge: PR #221 closed/merged=true; main no merge SHA. Tests #807 / run 48947836836 push/completed/success no merge SHA exato; job tests e Run tests success.
 - TASK-20261212-062 [x] na QUEUE. MEMORY M-20261212-104 em oito campos, um por linha; run 48947836836 sem crases. M-103 preservado integralmente em MEMORY_ARCHIVE.md e indexado em MEMORY.md. Limite MEMORY: 51200 bytes.
 - PR documental separada aberta; não integrar sem NO_BLOCKERS e novo AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+
+## TASK-20261212-063 — integração e fechamento documental
+- Revisão independente do Muse: NO_BLOCKERS. AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago recebido para PR #223, head 287189956fe891ccd0f05f6b0e9ad6ae331fdf73, base 311d15f2247532ae1a1f5ed07c2f403d772fc5a2, método squash.
+- PR #223 revalidada imediatamente antes do merge: aberta, merged=false, mergeable=true; head/base exatos. CI pré-merge Tests #810 / run 48948236694 pull_request/completed/success no head exato.
+- Squash executado com expected_head_sha 287189956fe891ccd0f05f6b0e9ad6ae331fdf73; GitHub confirmou merged=true; merge SHA 68104af0da607485eba13656da9ac1b56f57f4fc.
+- Pós-merge: PR #223 closed/merged=true; main confirmada exatamente no merge SHA. CI Tests #811 / run 48948369005 push/completed/success no merge SHA exato; job tests e etapa Run tests concluídos com sucesso.
+- TASK-20261212-063 marcada [x] na QUEUE; MEMORY M-20261212-105 com oito campos, um por linha; evidência run 48948369005 sem crases. M-102 movido integralmente para MEMORY_ARCHIVE.md e indexado em MEMORY.md; histórico preservado e limite de 51200 bytes revalidado.
+- PR documental separada aberta para fechamento; não integrar sem CI verde no head exato, revisão independente NO_BLOCKERS e novo AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
