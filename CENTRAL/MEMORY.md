@@ -1,15 +1,4 @@
-<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-006, M-20261211-007, M-20261211-008, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059 e M-20261212-060 e M-20261212-061. -->
-
-
-## M-20261211-010 — TASK-20261211-010: fluxo ponta a ponta offline
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-010 / integração sintética plan, fila, central JSON e colaboração
-- Objetivo: provar o fluxo ponta a ponta com provedores falsos, orçamento local e relatório persistido sem prompts ou saídas
-- Decisão: preservar QUEUE.md como fila oficial e expor a fila JSON auxiliar separadamente em local_queue; nenhuma chamada real, executor, sandbox ou despacho
-- Status: concluído; PR #33 integrada por squash após AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago
-- Evidências: PR #33; base 494cb360dc5a41ca5bae2770b510bbd00a890b83; head 670e44468996783826eca261119445f787431cae; diff 5 arquivos, +208/-1; `src/muso/central.py`; `tests/test_workflow_e2e_offline.py`; revisão Muse NO_BLOCKERS; AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago para PR #33/head/base/método squash; Tests #234 / run 48844500558 success no head exato; squash merge 69cba8c29b79035801f9e6d4d292a5e3706d4a1f; Tests #235 / run 48844847740 push/success pós-merge
-- Bloqueios: nenhum no escopo concluído
-- Próximo passo: manter a fila e os testes ponta a ponta atualizados; não ampliar chamadas reais, executor, sandbox ou despacho sem autorização específica
+<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-006, M-20261211-007, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061. -->
 
 
 ## M-20261211-011 — TASK-20261211-011: fila local no painel texto
