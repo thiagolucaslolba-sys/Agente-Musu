@@ -1754,7 +1754,11 @@ def test_central_html_includes_inline_meta_description_without_scripts_or_networ
     output = render_central_html(tmp_path)
 
     expected = '<meta name="description" content="Painel local do Agente Muso: fila oficial, saúde, memória e orçamento em modo somente leitura.">'
+    generator = '<meta name="generator" content="Agente Muso 0.1.0">'
     assert output.count('<meta name="description"') == 1
+    assert output.count('<meta name="generator"') == 1
+    assert generator in output
+    assert output.index(generator) < output.index("</head>")
     assert expected in output
     assert output.index(expected) < output.index("</head>")
     assert "<script" not in output.lower()
