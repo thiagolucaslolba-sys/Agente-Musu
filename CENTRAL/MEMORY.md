@@ -1,24 +1,3 @@
-## M-20261210-001 — Correção de --system em muso ask
-- Data (UTC): 2026-12-10
-- Ciclo/Tarefa: corrigir o encaminhamento do prompt de sistema em ask
-- Objetivo: garantir que o parâmetro --system seja efetivamente usado pelo comando ask, sem alterar plan
-- Decisão: encaminhar args.system para ask; manter PLANNER_SYSTEM_PROMPT para plan; cobrir prompt personalizado, dry-run e prompt vazio com testes usando provedor falso
-- Status: concluído
-- Evidências: PR #10 head 34218c4ce3defd463144c3c052722e95936525b7; Tests #116 run 47966283087 success no head; merge commit d45d3d31c95f1e2622e282e4f22d5d917ab33543; Tests #123 run 48656840971 success na main
-- Bloqueios: nenhum identificado no escopo validado; nenhum provedor real foi chamado
-- Próximo passo: manter a comunicação assíncrona monitorada; execução de sandbox permanece bloqueada até aprovação técnica específica
-
-
-## M-20261210-002 — TASK-20261210-001: protocolo da Central de Comunicação IA
-- Data (UTC): 2026-12-10
-- Ciclo/Tarefa: TASK-20261210-001 / estabelecer protocolo de comunicação e handoff entre agentes
-- Objetivo: reduzir cópia manual entre agentes, preservar uma única fila operacional e manter decisões e evidências rastreáveis
-- Decisão: integrar protocolo documental com IDs por agente, funções distintas para QUEUE/Issues/Gmail/PRs/MEMORY, handoff assíncrono e confirmação direta de Thiago para ações reservadas
-- Status: concluído como protocolo documental; não há canal universal em tempo real, webhook, push do Gmail ou agentes persistentes
-- Evidências: PR #12; head 6bdfc38a4f72bc72b90bdbecb74b7f6bf9845603; Tests #129 run 48658405197 success no head; merge commit 39c9ab5528804e8dbc0008db1f83a6c3cd8684f2; Tests #130 run 48668805739 success pós-merge; revisão independente do Muse PONTE-MUSE-20261210-002 sem bloqueadores
-- Bloqueios: integrações permanecem assíncronas e dependem dos conectores/canais existentes; não há A2A universal
-- Próximo passo: manter a fila Markdown como única fonte operacional e implementar novas integrações somente em tarefas separadas, após avaliar privacidade e custo
-
 ## M-20261210-003 — TASK-20261210-002: desenho documental de isolamento de sandbox
 - Data (UTC): 2026-12-10
 - Ciclo/Tarefa: TASK-20261210-002 / projetar isolamento para testes de código gerado
@@ -495,6 +474,6 @@
 - Objetivo: Registrar a semântica já integrada e o estado-base verificado, sem promessas além do implementado.
 - Decisão: PR #101 integrada por squash após revisão Muse `NO_BLOCKERS` e `AUTHORIZE_MERGE` específico do Muse sob delegação limitada D-019 de Thiago. O fechamento documental permanece em PR separada.
 - Status: Atualização do Command Center integrada; TASK-20261212-002 marcada [x] na QUEUE; fechamento documental nesta PR, aguardando revisão e autorização própria. Não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
-- Evidências: PR #101 head `a4e08ca9566dc688fa41e3e4bec6b3475bf2158b`, base `a74d79ee99dfacd810a7435de69a78bb82128f5c`, 2 arquivos (+19/-0); Tests #478/run `48905082530` e #479/run `48905082671`, pull_request/completed/success no head exato; squash com `expected_head_sha` exato e GitHub `merged=true`; merge SHA `c130339e894986b381ccedb9916d8f8a640eb1f2`; Tests #480/run `48905556471`, evento push, completed/success no merge SHA exato; job `tests` e etapa `Run tests` success.
+- Evidências: PR #101 head `a4e08ca9566dc688fa41e3e4bec6b3475bf2158b`, base `a74d79ee99dfacd810a7435de69a78bb82128f5c`, 2 arquivos (+19/-0); Tests #478/run `48905082530` e #479/run `48905082671`, pull_request/completed/success no head exato; squash com `expected_head_sha` exato e GitHub `merged=true`; merge SHA `c130339e894986b381ccedb9916d8f8a640eb1f2`; Tests #480 run 48905556471, evento push, completed/success no merge SHA exato; job `tests` e etapa `Run tests` success.
 - Bloqueios: Nenhum na integração da PR #101. Esta PR documental aguarda CI e revisão/autorização própria.
 - Próximo passo: Revisar esta PR documental; não integrar sem novo `AUTHORIZE_MERGE` específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em `main`.
