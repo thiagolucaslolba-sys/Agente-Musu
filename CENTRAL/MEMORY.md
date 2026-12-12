@@ -1,28 +1,8 @@
-<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021 e M-20261211-022 e M-20261211-023, M-20261211-024 e M-20261211-025 e M-20261212-086. -->
+<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021 e M-20261211-022 e M-20261211-023, M-20261211-024 e M-20261211-025 e M-20261212-086, M-20261211-026 e M-20261211-027. -->
 
 
 
 <!-- D-019 attribution guard: entries appended after this marker must use canonical merge attribution -->
-## M-20261211-026 — Percentuais de orçamento
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-026 / percentuais de chamadas e tokens.
-- Objetivo: Exibir percentuais nas saídas texto, JSON e HTML, preservando schema.
-- Decisão: Somente leitura; limite zero null/n/d; sem divisão por zero; README atualizado.
-- Status: PR #65 squash após NO_BLOCKERS e autorização D-019 de Thiago.
-- Evidências: head 81f2007/base ecf549e; +103/-1; #347/run 48880107559 e pós #348/run 48880427861 success (187); merge 495c048. LOG.
-- Bloqueios: nenhum.
-- Próximo passo: novas ordens de Thiago.
-
-## M-20261211-027 — Barras acessíveis HTML
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-027 / barras de orçamento HTML.
-- Objetivo: Barras para chamadas/tokens via usage_percent, com largura 0–100 e ARIA.
-- Decisão: Percentual real em texto/aria-valuetext; largura/aria-valuenow limitados; limite zero indeterminado; CSS inline, sem JS/externos; testes 0/80/100/>100/zero.
-- Status: PR #67 squash após NO_BLOCKERS e autorização D-019.
-- Evidências: head 3c5287c/base 9e4a7a6; +98/-6; #352/run 48881574938 e pós #353/run 48881769197 success (188); merge 501ec73. LOG; fechamento documental #68 pendente naquele ciclo.
-- Bloqueios: nenhum na implementação.
-- Próximo passo: novas ordens de Thiago.
-
 ## M-20261211-028 — Cores semânticas
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-028 / cores de saúde e orçamento.
@@ -482,3 +462,13 @@
 - Evidências: PR #187; head a5736ae45e2c0046537fcc7251eafeaf04fb9ac4; base 78a11d0e65def466447698053e0ed5c5574261e5; diff 4 arquivos (+42/-1); Tests #716 / run 48937069697 pull_request/completed/success no head exato (218 testes); merge SHA 1bcfd0c1b2d3c9cd33c01027d83fe4999af47da1; main confirmada no mesmo SHA; Tests #717 / run 48937175970 push/completed/success no merge SHA exato (218 testes)
 - Bloqueios: nenhum na implementação integrada; fechamento documental aguarda CI verde no head exato e novo AUTHORIZE_MERGE específico
 - Próximo passo: revisar a PR documental de fechamento; não integrar sem AUTHORIZE_MERGE específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+
+## M-20261212-088 — Fechamento TASK-20261212-046
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-046 / atualização documental apple-touch-fullscreen
+- Objetivo: registrar Command Center atualizado, PRs #187/#188 integradas e corrigir referência obsoleta; fila concluída.
+- Decisão: PR #189 integrada por squash com expected_head_sha após revalidação D-019. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
+- Status: PR #189 integrada; TASK-20261212-046 [x]; fechamento documental separado aberto, aguardando CI e autorização própria.
+- Evidências: PR #189; head a22a617253caea49fe1f83ba154c1ce280abe697; base 1ace9749e02b1bafd5c42bac8f06cb211c42937b; merge SHA 22218136b697dc96dbedcf90f9e0d6bc13ce492c; Tests #720 run 48937568277 success no head (218 testes); Tests #721 run 48937661777 push/success no merge SHA (218 testes).
+- Bloqueios: nenhum na tarefa integrada; fechamento documental aguarda CI verde no head exato e novo AUTHORIZE_MERGE específico.
+- Próximo passo: revisar PR documental separada; não integrar sem autorização específica para PR/head/base/método.
