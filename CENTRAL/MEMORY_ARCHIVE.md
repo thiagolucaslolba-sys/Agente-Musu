@@ -820,3 +820,14 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Evidências: PR #84 head cc4c5f7 base e0a47b5; run 48895944878 success (196); merge 285d08e; pós run 48896099752 success (196).
 - Bloqueios: Nenhum.
 - Próximo passo: PR documental aguarda autorização específica.
+
+## M-20261212-094 — Fechamento TASK-20261212-052
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-052 / atualização documental revisit-after e estado das PRs #199/#200.
+- Objetivo: Registrar atualização do Command Center, correção da QUEUE, integração autorizada da PR #201 e CI pós-merge.
+- Decisão: PR #201 integrada por squash com expected_head_sha após revalidação imediata. Atribuição: Muse/D-019/Thiago.
+- Status: PR #201 integrada; TASK-20261212-052 [x]; fechamento documental separado aberto, aguardando CI verde no head exato e nova autorização específica.
+- Evidências: PR #201 head 47a5785987c03a347a4a93e27196e074bc5cbe01; base d3188d25632506eb67c81ded36564f48b20bbe47; diff 2 arquivos (+18/-1); Tests #751 run 48941694157 pull_request/completed/success no head exato (221 testes); merge SHA ab1fcaec01ec6b1ebc7a92576b4d11bef9153546; Tests #752 run 48941828591 push/completed/success no merge SHA exato (221 testes).
+- Bloqueios: Nenhum na atualização integrada; fechamento documental depende de CI verde no head exato e novo AUTHORIZE_MERGE específico.
+- Próximo passo: Revisar a PR documental separada; não integrar sem autorização específica PR/head/base/método. Sem Grok; PR-only.
+
