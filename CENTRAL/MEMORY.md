@@ -1,43 +1,3 @@
-## M-20261211-002 — TASK-20261210-005: fechamento documental da evidência Groq
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261210-005 / registrar evidência Eloísa e delimitar o HTTP 403 local do Muso
-- Objetivo: preservar evidência documental do smoke test sintético e separar a integração do site do diagnóstico da chave local
-- Decisão: integrar somente a PR #15 por squash após autorização específica do Muse baseada na confirmação direta de Thiago; não realizar chamadas adicionais a provedores
-- Status: concluído; PR #15 integrada e CI pós-merge aprovado
-- Evidências: head PR `5d1a26806656008fd32b752320fb86bd153cd3b7`; Tests #165 run 48684244069 success; Muse PONTE-MUSE-20261210-025 NO_BLOCKERS; autorização PONTE-MUSE-20261211-028 Gmail `1a2647aa3f185803`; merge `7507d8a5b9c83fa5f3c9884e8f5676f1a7e99f6c`; Tests #166 run 48758628354 push/success
-- Bloqueios: HTTP 403 da geração Groq no CLI local permanece sem causa confirmada; teste local sanitizado no Termux pelo fundador continua pendente; billing/cota do smoke test da Eloísa não foi consultado
-- Próximo passo: selecionar a próxima tarefa desbloqueada da QUEUE.md em ciclo separado; manter chamadas reais, credenciais e billing fora do escopo autorizado
-
-## M-20261211-003 — TASK-20261211-004: corrigir User-Agent do adaptador Groq
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-004 / corrigir HTTP 403 por ausência de User-Agent próprio no adaptador
-- Objetivo: enviar User-Agent estável e validar o cabeçalho offline, mantendo chamadas reais opt-in e desativadas por padrão
-- Decisão: integrar o patch mínimo em `src/muso/providers/groq.py` e o teste simulado em `tests/test_groq_provider.py`; registrar o reteste Windows como relato de Thiago/Muse, não como execução desta sessão
-- Status: concluído; PR #21 integrada por squash
-- Evidências: head PR `5b0323da92c5824a022c280e158916bf7981bee3`; Tests #176 run 48809176170 success; merge `bff5f41d6d762418541482d844cc034c520fe041`; Tests #177 run 48818416945 success pós-merge; reteste Windows relatado: HTTP 200, `CONEXAO_GROQ_OK`, 106 tokens de entrada/58 de saída
-- Bloqueios: nenhum no escopo do adaptador; billing/cota não foi consultado, portanto custo financeiro não confirmado; o reteste local é relato externo e não foi reproduzido nesta sessão
-- Próximo passo: manter chamadas reais desativadas por padrão; colaboração multi-API continua bloqueada até confirmação do segundo provedor e autorização específica para dados sintéticos/públicos
-
-## M-20261211-004 — TASK-20261211-002: gate de revisão de diff e aprovação SHA-bound
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-002 / estabelecer revisão independente e aprovação explícita para alterações no próprio agente
-- Objetivo: exigir revisão do diff e autorização vinculada a PR, head, base e método antes de merge
-- Decisão: integrar o gate documental e alinhar COMMAND_CENTER, COMMUNICATION_PROTOCOL, DECISIONS e QUEUE à delegação limitada, específica e revogável de D-019; sem push direto em main
-- Status: concluído; PR #20 integrada por squash
-- Evidências: head PR `f804df75fabd02fc5294b66959a76d9c7bb70371`; base `bff5f41d6d762418541482d844cc034c520fe041`; Tests #184 run 48820738608 success; revisão independente Muse `NO_BLOCKERS` + `AUTHORIZE_MERGE` específico, sob delegação registrada por Thiago em 2026-12-11 13:01 -03; merge `454f6c6af6aa177ffd799a7108e6f70e9cafc509`; Tests #185 run 48821040571 success pós-merge
-- Bloqueios: nenhum no escopo da entrega documental; autorização valeu somente para PR #20/head/base/método especificados e não constitui autorização genérica para futuras integrações
-- Próximo passo: aplicar o gate em mudanças futuras; revalidar head/base/diff/CI e obter autorização SHA-bound antes de qualquer merge
-
-
-## M-20261211-005 — TASK-20261211-005: validação sintética Groq + Gemini
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-005 / validar resposta Groq e revisão Gemini no Windows do fundador, com dados sintéticos; autorização direta de Thiago em 2026-12-11 13:19 -03.
-- Objetivo: confirmar colaboração sequencial sem dados reais.
-- Decisão: só evidência sanitizada; sem repetir chamadas, persistir prompts/conteúdo ou compartilhar credenciais; limite de 4096 tokens restrito àquela execução.
-- Status: concluído documentalmente; PR #24 squash.
-- Evidências: PR #24, head `5a59bce239d5f68671c5ee96dacfb4577961b3de`, base `7601442f101593b92c93fd3d13043aafbcf971cb`; Tests #197/run 48836016784 success no head; merge `3642090d88c41b98619c6d2f3504353125faf0ae`; Tests #198/run 48836214989 push/success; relatório `collab-20261211T172133Z-3c6f45837c05` recebido do Muse/Windows, não reproduzido nesta sessão; Groq `openai/gpt-oss-20b` 148 entrada/213 saída e Gemini `gemini-3.1-flash-lite` 127 entrada/252 saída, ambos `COLAB_OK`.
-- Bloqueios: Gemini Project “Teste sem custo financeiro”, pré-pagamento não configurado, Free Tier; billing não auditado, logo custo zero não comprovado. HTTP 400 `API_KEY_INVALID` inicial por texto extra no clipboard; corrigido localmente com chave limpa, sem compartilhar segredo.
-- Próximo passo: provedores opt-in; novas chamadas reais exigem autorização. Custo da execução reportada não confirmado.
 ## M-20261211-006 — TASK-20261211-003: primeiro incremento do Command Center
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-20261211-003 / painel local somente leitura para fila e memória
@@ -468,3 +428,12 @@
 - Evidências: PR #111 head `6cff970d5ac385d6ffe788afc7721066226afac1`, base `4df0b629f24802dd3f748c818e3c2b963516d1c7`; Tests #508 run 48909434836 pull_request/completed/success no head exato (202 testes); merge SHA `a354e801e14cbbb3fd401a6211dbcd5891b257cc`; Tests #509 run 48909600071 push/completed/success no merge SHA exato (202 testes). PR #112 head `ef8d551afec51ae767598f0f667323fc81117e2c`, base `a354e801e14cbbb3fd401a6211dbcd5891b257cc`, diff 4 arquivos (+26/-11); Tests #511 run 48909774273 pull_request/completed/success no head exato (202 testes); merge SHA `7e71dea3d1b97f17f8acae847db2bbb17f472a49`; Tests #512 run 48909957654 push/completed/success no merge SHA exato (202 testes).
 - Bloqueios: Nenhum para a TASK-20261212-007; PR #112 está integrada. A atualização documental do estado vigente segue como tarefa separada na fila.
 - Próximo passo: Nenhuma ação pendente para esta tarefa concluída. Atribuição do merge: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em main.
+
+## M-20261212-050 — Fechamento TASK-20261212-008
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-008 / atualizar Command Center e corrigir o estado documental da PR #112.
+- Objetivo: registrar apenas o que está integrado, com evidências de PR, CI e limites implementados.
+- Status: PR #113 integrada por squash após revisão Muse `NO_BLOCKERS` e `AUTHORIZE_MERGE` específico de Thiago sob D-019; TASK-20261212-008 [x] na QUEUE.
+- Evidências: PR #113 head `7aa654941a32bed2c98094c433ca983f02263d3a`, base `7e71dea3d1b97f17f8acae847db2bbb17f472a49`, diff 4 arquivos (+22/-6); Tests #514/run `48910244135` pull_request/success no head (202 testes); merge SHA `3631485a72a9e018817c8fc21152744805c3a8d8`; Tests #515/run `48910435367` push/success no merge SHA (202 testes).
+- Bloqueios: nenhum para a TASK-20261212-008; fechamento documental desta evidência segue em PR separada e aguarda revisão/CI/autorização próprias.
+- Próximo passo: revisar a PR documental separada; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em `main`.
