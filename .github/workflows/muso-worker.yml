@@ -23,7 +23,7 @@ jobs:
       - name: Check for an existing open proof PR
         id: idempotency
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           OPEN_PROOF_PR="$(gh pr list --state open --base main --json number,headRefName,title \
@@ -45,9 +45,9 @@ jobs:
       - name: Build exactly one synthetic task
         if: steps.idempotency.outputs.skip != 'true'
         env:
-          TASK_ID: \${{ github.run_id }}-\${{ github.run_attempt }}
-          RUN_ID: \${{ github.run_id }}
-          BASE_SHA: \${{ github.sha }}
+          TASK_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+          RUN_ID: ${{ github.run_id }}
+          BASE_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
           TASK_ID="dry-run-$TASK_ID"
@@ -62,8 +62,8 @@ jobs:
       - name: Publish branch, verify exact-head CI, and open PR
         if: steps.idempotency.outputs.skip != 'true'
         env:
-          GH_TOKEN: \${{ github.token }}
-          TASK_ID: dry-run-\${{ github.run_id }}-\${{ github.run_attempt }}
+          GH_TOKEN: ${{ github.token }}
+          TASK_ID: dry-run-${{ github.run_id }}-${{ github.run_attempt }}
         run: |
           set -euo pipefail
           BRANCH="worker/$TASK_ID"
