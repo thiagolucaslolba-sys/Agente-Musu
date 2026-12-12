@@ -1580,5 +1580,6 @@
 - TASK-20261212-091 adicionada à QUEUE como pendente e não executada: somente fixture JSON de três registros sintéticos e teste pytest em dois arquivos, reversível por remoção.
 - Testes offline em tests/test_worker_phase2_contract.py cobrem spec/fila, workflow manual atual sem secrets, pytest/CodeExecutionGate, endpoints/nomes de secrets e preflight de ledger/limites/allowlist sem rede.
 - Escopo: não criar/configurar secrets; não chamar Groq/Gemini; não disparar workflow algum; não ativar schedule; não executar TASK-091; não alterar workflow existente; não mergear; main permanece inalterada.
-- CI/run/head e metadados da PR serão acrescentados após criação e validação. Evidências deste ciclo permanecem em branch e PR documental separada.
+- Validação de CI anterior à atualização documental: Tests #972 / run 48999473710 pull_request/completed/success no head 2c48a3d429de7ff788c858e6503f9e742f4d44c0; 261 testes passaram. Os runs #969/48999206204 e #971/48999330443 falharam durante as correções de teste e árvore Git; os problemas foram corrigidos/restaurados antes da validação verde.
+- PR #280 aberta, merged=false, mergeable=true; branch docs/worker-phase2-contract-TASK-20261212-090; base 505fafc8417427990897d5dfe59741edc11aa050; head então validado 2c48a3d429de7ff788c858e6503f9e742f4d44c0; diff 7 arquivos (+388/-12). A anotação central segue em branch; validar novamente o head resultante. Sem integração.
 

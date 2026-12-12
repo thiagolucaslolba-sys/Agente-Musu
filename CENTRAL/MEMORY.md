@@ -362,6 +362,6 @@
 - Objetivo: definir uma tarefa pequena e reversível com dados sintéticos, Groq executor, Gemini revisor, orçamento preexistente obrigatório, secrets por nome, egress restrito, CI pytest, workflow manual e entrega somente por PR.
 - Decisão: TASK-091 propõe apenas fixture JSON sintética de três registros e teste pytest em dois caminhos; nenhuma chamada, segredo, workflow ou execução da tarefa nesta rodada.
 - Status: especificação e helper offline em PR documental; TASK-090 em revisão; TASK-091 permanece [ ]; main preservada em 505fafc8417427990897d5dfe59741edc11aa050.
-- Evidências: base 505fafc8417427990897d5dfe59741edc11aa050; helper exige ledger existente, snapshot válido e reserve antes de chamada; testes offline cobrem ausência/corrupção/limite/allowlist; CI inicial run 48999206204 pull_request/failure no primeiro head; falha localizada em teste de memória (evidência) e contagem de referências à TASK-091; correções registradas para nova execução.
+- Evidências: PR #280 head 2c48a3d429de7ff788c858e6503f9e742f4d44c0/base 505fafc8417427990897d5dfe59741edc11aa050; diff 7 arquivos (+388/-12); Tests #972 run 48999473710 pull_request/completed/success no head exato (261 testes).
 - Bloqueios: ledger ausente/inválido bloqueia chamadas; sem secrets GROQ_API_KEY/GEMINI_API_KEY, chamadas Groq/Gemini, disparo de workflow, schedule, execução de código gerado, merge ou push em main.
 - Próximo passo: revisar PR e CI do head exato; somente então avaliar autorização separada para TASK-091. Sem integração; parar após abertura da PR.
