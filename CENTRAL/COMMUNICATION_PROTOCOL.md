@@ -19,7 +19,7 @@ Esta central usa canais que já existem. Ela não presume que um agente esteja s
 | `CENTRAL/QUEUE.md` | Fila operacional oficial para tarefas exclusivas do repositório Muso | Tarefas globais/cross-agent ou estado global paralelo |
 | Linear issue | Registro canônico de tarefas globais/cross-agent, prioridade, responsável, dependências e estado | Uma fila ou status concorrente em GitHub/Gmail |
 | GitHub Issue #2 | Painel/índice: aponta para regras, fila, memória, Actions e canais | Fila separada |
-| GitHub Issues de tarefa | Entrada de solicitações; uma solicitação só vira trabalho depois de triagem e inclusão na fila | Autorização implícita ou tarefa já aceita |
+| GitHub Issues de tarefa | Intake: após triagem, trabalho global/cross-agent é registrado na issue Linear canônica; trabalho exclusivamente local do Muso entra em `CENTRAL/QUEUE.md` | Fila global paralela, autorização implícita ou tarefa já aceita |
 | GitHub Issue #7 | Sala de revisão adversarial e discussão de arquitetura com Grok | Canal de segredos ou prova de que Grok respondeu diretamente |
 | Gmail thread `1a252e2668e0b180` | Ponte assíncrona ChatGPT ↔ Muse por mensagens PONTE | Fila operacional ou canal de credenciais |
 | Pull requests | Artefatos propostos, diffs, revisões e CI | Aprovação automática de merge |

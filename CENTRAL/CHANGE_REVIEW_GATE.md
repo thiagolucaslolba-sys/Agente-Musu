@@ -4,7 +4,7 @@
 
 ## 1. Preparação da mudança
 
-1. Identificar a tarefa única na `CENTRAL/QUEUE.md`, seu critério de aceite e arquivos permitidos.
+1. Identificar o registro canônico da tarefa conforme o escopo: issue Linear para trabalho global/cross-agent ou linha da `CENTRAL/QUEUE.md` para trabalho exclusivamente local do Muso. Registrar o critério de aceite e os arquivos permitidos.
 2. Criar branch a partir da `main` observada e registrar o SHA-base.
 3. Manter a PR limitada à tarefa. Não misturar manutenção, governança e mudanças funcionais sem justificativa explícita.
 4. Antes de pedir revisão, registrar head SHA, base SHA, lista de arquivos, resumo do diff e testes executados.
