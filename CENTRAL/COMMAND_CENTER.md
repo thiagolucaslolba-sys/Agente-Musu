@@ -447,3 +447,17 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 ### Governança
 - Esta atualização documental está registrada como [~] em `CENTRAL/QUEUE.md` enquanto sua própria PR aguarda revisão de Thiago e CI verde no head exato.
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Sem Grok; sem push direto em `main`; não integrar sem revisão e `AUTHORIZE_MERGE` específico para PR/head/base/método.
+
+## Atualização operacional — 12/12/2026 (main 3f777e1407e8; após PR #144 / Tests #611)
+
+### Command Center — viewport-fit e estado integrado
+- O HTML local e autocontido gerado por `muso central --html` mantém uma única meta viewport, agora com `width=device-width, initial-scale=1, viewport-fit=cover`. A diretiva permite que navegadores compatíveis exponham a área de viewport estendida para layouts que considerem áreas seguras; ela não adiciona, por si só, padding ou tratamento visual de safe areas ao conteúdo.
+- A alteração funcional foi integrada pela PR #143: head `95ab6403cb3052992a700bff1cde925b0d048485`, base `81e4acb556cd23023fd944ba54224a2f70b301d9`, diff 4 arquivos (+10/-3). Tests #608 / run `48923219141`, evento `pull_request`, `completed/success` no head exato (207 testes). Squash merge SHA `58afa098e63d83be1131f4a34faa17e23f74f833`; CI pós-merge Tests #609 / run `48923323445`, evento `push`, `completed/success` no merge SHA exato.
+- O fechamento documental da TASK-20261212-023 foi integrado separadamente pela PR #144: head `8ca0dbd6277d0347c9fb5a76e5474d016b933bb2`, base `58afa098e63d83be1131f4a34faa17e23f74f833`, diff 4 arquivos (+36/-12). Tests #610 / run `48923475607`, evento `pull_request`, `completed/success` no head exato (207 testes). Squash merge SHA `3f777e1407e87b21d246b4e73ff4667b6adb8126`; CI pós-merge Tests #611 / run `48923595623`, evento `push`, `completed/success` no merge SHA exato (207 testes).
+- Correção explícita de estado: PRs #143 e #144 estão fechadas e integradas. Qualquer texto histórico anterior que indique PR #144 aguardando CI, revisão ou autorização está superado; a PR #144 foi autorizada, revalidada e integrada. A TASK-20261212-023 está concluída [x].
+- Estado-base desta atualização: `main` em `3f777e1407e87b21d246b4e73ff4667b6adb8126`; Tests #611 / run `48923595623`, evento `push`, `completed/success`, 207 testes. A fila oficial não tinha tarefas ativas no snapshot-base; a tarefa desta atualização será registrada como [~] na QUEUE.
+
+### Governança
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Toda alteração segue branch + PR; nunca push direto em `main`.
+- Esta atualização descreve somente a meta viewport, testes, PRs e estado efetivamente verificados. Não promete suporte universal a safe areas, alterações de layout/padding, autenticação, hospedagem, execução contínua ou comunicação instantânea.
+- Sem Grok. A autonomia do Muse permite iniciar ciclos quando a sessão e o ambiente estão disponíveis, mas não representa execução persistente 24/7.
