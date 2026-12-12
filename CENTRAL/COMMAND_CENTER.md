@@ -330,3 +330,18 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - Grok permanece fora da operação; não contatar nem atribuir tarefas. Toda alteração segue branch + PR, sem push direto em `main`; integração exige revisão, CI verde no head exato, revalidação e `AUTHORIZE_MERGE` específico conforme D-019.
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Esta PR aguarda revisão de Thiago e autorização específica; não integrar sem ela.
 - Esta atualização não promete execução contínua, comunicação instantânea, hospedagem, sincronização remota, despacho de agentes ou funcionalidades além das efetivamente implementadas.
+
+## Atualização operacional — 12/12/2026 (main 7e71dea3d1b9; estado após Tests #512)
+
+### Command Center — esquema de cores e estado integrado
+- O HTML autocontido do painel inclui `<meta name="color-scheme" content="light dark">`, permitindo ao navegador reconhecer suporte aos esquemas claro e escuro para a interface nativa. A preferência visual do painel continua sendo tratada pelo CSS `prefers-color-scheme` já implementado.
+- A meta tag é HTML estático; não adiciona JavaScript, chamadas de rede, recursos externos, alternância manual de tema ou serviço persistente.
+- A implementação foi integrada pela PR #111 (head `6cff970d5ac385d6ffe788afc7721066226afac1`; merge SHA `a354e801e14cbbb3fd401a6211dbcd5891b257cc`). O fechamento documental foi integrado separadamente pela PR #112 (head `ef8d551afec51ae767598f0f667323fc81117e2c`; merge SHA `7e71dea3d1b97f17f8acae847db2bbb17f472a49`).
+- A PR #112 está fechada e integrada; `main` foi confirmada no merge SHA `7e71dea3d1b97f17f8acae847db2bbb17f472a49`. A referência anterior em MEMORY/LOG que dizia que a PR #112 aguardava revisão/autorização foi superada pela integração e está sendo corrigida nesta atualização documental.
+- CI pós-merge da base: Tests #512 / run `48909957654`, evento `push`, `completed/success` no SHA exato `7e71dea3d1b97f17f8acae847db2bbb17f472a49`; job `tests` e etapa `Run tests` concluídos com sucesso (202 testes offline).
+- Este estado descreve somente o que está integrado e verificado. Não promete alternância manual de tema, sincronização remota, hospedagem, execução contínua, comunicação instantânea ou funcionalidades além das implementadas.
+
+### Governança e próxima atualização
+- A fila oficial continua em `CENTRAL/QUEUE.md`. A atualização documental deste estado está registrada como [~] enquanto sua própria PR aguarda CI e revisão.
+- Toda alteração permanece em branch + PR; sem push direto em `main`. A integração desta PR depende de revisão e `AUTHORIZE_MERGE` específico para PR/head/base/método, sob delegação limitada D-019.
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Grok permanece fora da operação atual.
