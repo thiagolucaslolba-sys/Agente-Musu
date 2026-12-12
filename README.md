@@ -267,3 +267,13 @@ um aplicativo nativo, manifesto, service worker ou processo de instalação.
 Não adiciona JavaScript, dependências ou recursos de rede. Um teste offline
 verifica presença única, valor exato, posição no `<head>` e ausência de scripts
 ou referências HTTP(S).
+
+### Estilo da barra de status Apple no painel HTML
+
+O HTML autocontido de `muso central --html` declara uma única meta inline
+`<meta name="apple-mobile-web-app-status-bar-style" content="default">`
+no `<head>`. O valor `default` solicita o estilo padrão da barra de status
+em contextos Apple compatíveis; não altera a aparência fora desses contextos
+nem substitui configurações nativas. A declaração não adiciona JavaScript,
+dependências ou recursos de rede. Um teste offline verifica presença única,
+valor exato, posição no `<head>` e ausência de scripts ou referências HTTP(S).
