@@ -205,3 +205,8 @@ O HTML de `muso central --html` inclui um link de salto acessível no início do
 ### Landmarks semânticos do painel HTML
 
 O HTML estático do painel identifica o cabeçalho como landmark `banner` e a área de conteúdo como landmark `main`. Cada uma das sete seções operacionais recebe um nome acessível por `aria-labelledby`, ligado ao identificador único do respectivo título; o título de contexto do conteúdo principal permanece visualmente oculto, mas disponível às tecnologias assistivas. A implementação é inline, sem JavaScript, rede ou recursos externos, e é verificada por teste offline.
+
+
+### Foco visível específico para links
+
+No HTML de `muso central --html`, links recebem uma regra explícita `:focus-visible`: contorno de 3 px com afastamento, sublinhado reforçado e espessura de 2 px. A cor do contorno muda no tema escuro para manter a indicação visual perceptível. A regra é CSS inline, sem JavaScript ou recursos externos; um teste offline verifica os estilos dos dois temas e a ausência de dependências de rede.
