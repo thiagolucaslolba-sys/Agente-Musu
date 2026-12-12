@@ -1284,3 +1284,11 @@
 - TASK-20261212-058 marcada [x] na QUEUE. MEMORY M-20261212-100 registrado com oito campos, cada um em uma linha; registros M-20261212-098 e M-20261212-099 preservados integralmente em MEMORY_ARCHIVE.md e indexados. MEMORY.md: 51182/51200 bytes.
 - PR documental separada aberta para registrar o fechamento desta tarefa; aguarda CI verde no head exato, revisão independente NO_BLOCKERS e novo AUTHORIZE_MERGE específico. Nenhum merge autorizado para a PR de fechamento.
 - Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+
+## TASK-20261212-059 — integração e fechamento documental
+- Revisão independente Muse: NO_BLOCKERS. AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago recebido para PR #215, head 561fcee7bee4550d2911c4e7d726ec5675a91d45, base b754fcfb806a19556a78cb4522d7ebd2f2ec55d5, método squash.
+- PR #215 revalidada imediatamente antes do merge: aberta, merged=false, mergeable=true; head/base exatos e main na base autorizada. CI pré-merge Tests #793 / run 48946227385 pull_request/completed/success no head exato.
+- Squash executado com expected_head_sha 561fcee7bee4550d2911c4e7d726ec5675a91d45; GitHub confirmou merged=true; merge SHA f37b311ba78e7ec3a9d185c3cd80b1c30f004eb1.
+- Pós-merge: PR #215 closed/merged=true; main confirmada exatamente no merge SHA. CI Tests #794 / run 48946318613 push/completed/success no merge SHA exato.
+- TASK-20261212-059 marcada [x] na QUEUE; M-20261212-101 adicionado à MEMORY.md com oito campos, um por linha; evidência run 48946318613 sem crases. MEMORY.md validada em 50844/51200 bytes; M-100 arquivado integralmente em MEMORY_ARCHIVE.md e indexado.
+- PR documental separada aberta para fechamento desta tarefa; não integrar sem CI verde no head exato, NO_BLOCKERS e novo AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.

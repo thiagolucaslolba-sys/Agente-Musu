@@ -740,3 +740,13 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Evidências: #209 head 57b7cdb21429a4e528d36754116b53babfee1f14; merge f5ea9232df8646196bd04df65975d6bde630d7ea; Tests #775 run 48944153052 push/success, 223 testes.
 - Bloqueios: #210 requer CI verde e nova autorização.
 - Próximo passo: NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob D-019 de Thiago para #210. Sem Grok; sem push direto.
+
+## M-20261212-100 — Fechamento TASK-20261212-058
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-058 / fechamento documental das PRs #211/#212.
+- Objetivo: Confirmar estado, concluir fila e registrar evidências de integração e CI.
+- Decisão: PR #213 integrada por squash com expected_head_sha após revalidação; Muse NO_BLOCKERS e autorização D-019 específica fornecida.
+- Status: PR #213 integrada; TASK-20261212-058 [x]; PR de fechamento aberta, sem autorização de merge.
+- Evidências: PR #213 head ea8cc2ac3c5a0a63781502146439df4e5cf54144; base 8ba8aad1e8cdcf913273801478f6588488966e36; diff 2 arquivos (+16/-0); Tests #787 run 48945631666 pull_request/success no head; merge SHA 5495cf9cdf6fc3dda4d85e8340ccdc3996e76658; Tests #788 run 48945785727 push/success no merge SHA (224 testes).
+- Bloqueios: Nenhum na TASK-058; fechamento documental aguarda revisão independente NO_BLOCKERS e novo AUTHORIZE_MERGE específico.
+- Próximo passo: Revisar a PR documental de fechamento; não integrar sem autorização específica PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
