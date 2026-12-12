@@ -1423,7 +1423,9 @@ def test_central_html_is_responsive_and_readable_on_mobile(tmp_path, monkeypatch
 
     output = render_central_html(tmp_path)
 
-    assert '<meta name="viewport" content="width=device-width, initial-scale=1">' in output
+    expected_viewport = '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
+    assert expected_viewport in output
+    assert output.count('<meta name="viewport"') == 1
     assert "*,*::before,*::after{box-sizing:border-box}" in output
     assert "html{max-inline-size:100%;overflow-x:clip}" in output
     assert "inline-size:100%;min-width:0;max-inline-size:900px" in output

@@ -240,3 +240,7 @@ O HTML autocontido de `muso central --html` inclui uma única meta Content Secur
 ### Desativar detecção automática de telefone no painel HTML
 
 O HTML autocontido de `muso central --html` declara uma única meta inline `<meta name="format-detection" content="telephone=no">` no `<head>`. Isso orienta navegadores compatíveis a não converter automaticamente sequências numéricas em links telefônicos. A configuração não usa JavaScript, rede ou recursos externos; um teste offline verifica presença única, valor exato, posição no `<head>` e ausência de scripts ou referências externas.
+
+### Área segura do viewport no painel HTML
+
+A meta viewport única do HTML gerado por `muso central --html` inclui `viewport-fit=cover`, permitindo que o layout ocupe a área total da tela em dispositivos compatíveis com recortes e áreas seguras. O valor é acrescentado à declaração existente, sem criar uma segunda meta viewport; um teste offline verifica o conteúdo exato e a presença única.
