@@ -1076,3 +1076,13 @@
 - TASK-20261212-037 marcada [x] na QUEUE. Registro M-20261212-079 adicionado à MEMORY.md com oito campos, cada campo em uma linha; tamanho UTF-8 51072 bytes, abaixo de 51200.
 - PR documental separada #172 aberta para fechamento do ciclo; não integrar sem novo AUTHORIZE_MERGE específico para PR/head/base/método.
 - Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+
+## TASK-20261212-038 — fechamento da atualização do Command Center
+- PR #173 revalidada imediatamente antes do merge: aberta, head bf804efbf2b7bda92c21e621962a22ae0c5d3c35, base 32435b245921cf701e29a86a3a1c222b57404d4d, mergeability true; Tests #684/run 48932950004 pull_request/completed/success no head exato (214 testes).
+- Autorização específica recebida para PR #173, head/base acima, método squash, sob delegação limitada D-019.
+- Merge squash executado com expected_head_sha bf804efbf2b7bda92c21e621962a22ae0c5d3c35; GitHub confirmou merged=true, merge SHA 038b75206de2bec5f135a7165ab6422234179f61; main confirmada exatamente no mesmo SHA.
+- CI pós-merge Tests #685 run 48933052972, evento push/completed/success no merge SHA exato (214 testes).
+- TASK-20261212-038 marcada [x] na QUEUE. Registro M-20261212-080 adicionado à MEMORY.md com oito campos, cada campo em uma linha; tamanho UTF-8 49878 bytes, abaixo de 51200.
+- Para preservar o histórico e manter MEMORY.md abaixo do limite, os registros M-20261211-017 e M-20261211-018 foram movidos integralmente para CENTRAL/MEMORY_ARCHIVE.md; referência de arquivo ativo atualizada.
+- PR documental separada #174 aberta para fechamento do ciclo; não integrar sem novo AUTHORIZE_MERGE específico para PR/head/base/método.
+- Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
