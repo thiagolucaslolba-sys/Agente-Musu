@@ -11,7 +11,7 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: muso-worker-\${{ github.ref }}
+  group: muso-worker-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -28,9 +28,9 @@ jobs:
 
       - name: Build exactly one synthetic task
         env:
-          TASK_ID: \${{ github.run_id }}-\${{ github.run_attempt }}
-          RUN_ID: \${{ github.run_id }}
-          BASE_SHA: \${{ github.sha }}
+          TASK_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+          RUN_ID: ${{ github.run_id }}
+          BASE_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
           TASK_ID="dry-run-$TASK_ID"
@@ -44,8 +44,8 @@ jobs:
 
       - name: Publish branch, verify exact-head CI, and open PR
         env:
-          GH_TOKEN: \${{ github.token }}
-          TASK_ID: dry-run-\${{ github.run_id }}-\${{ github.run_attempt }}
+          GH_TOKEN: ${{ github.token }}
+          TASK_ID: dry-run-${{ github.run_id }}-${{ github.run_attempt }}
         run: |
           set -euo pipefail
           BRANCH="worker/$TASK_ID"
