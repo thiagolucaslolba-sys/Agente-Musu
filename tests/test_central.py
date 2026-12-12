@@ -2369,8 +2369,8 @@ def test_central_html_includes_single_creator_meta_inline_without_scripts_or_net
 
     _write_central(
         tmp_path,
-        "- [ ] [TASK-20261212-067] — Meta creator do painel local\\n",
-        "## M-20261212-001 — Memória\\n- Status: ativo\\n",
+        "- [ ] [TASK-20261212-067] — Meta creator do painel local\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
     )
     monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
     monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
