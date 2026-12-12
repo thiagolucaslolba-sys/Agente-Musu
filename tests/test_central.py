@@ -2010,7 +2010,7 @@ def test_central_html_includes_single_apple_mobile_web_app_title_meta_inline_wit
     _write_central(
         tmp_path,
         "- [ ] TASK-20261212-035 — Meta apple-mobile-web-app-title\\n",
-        "## M-20261212-001 — Memória\\n- Status: ativo\\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
     )
     monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
     monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
