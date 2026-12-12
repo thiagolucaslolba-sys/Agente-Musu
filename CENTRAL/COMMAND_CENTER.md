@@ -720,3 +720,18 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 ### Governança e atribuição
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. As autorizações das PRs #211/#212 foram específicas àquelas PRs e não se estendem a esta tarefa documental.
 - Esta atualização segue branch + PR; não altera `main` diretamente. Sem Grok; nunca push direto em `main`. Não fazer merge sem revisão independente e autorização específica aplicável.
+
+
+## Atualização operacional — 12/12/2026 (TASK-20261212-060; language pt-BR e PRs #215/#216)
+
+### Estado confirmado do painel e das PRs
+- O painel HTML local gerado por `muso central --html` contém a declaração `<html lang="pt-BR">` e a meta estática única `<meta name="language" content="pt-BR">` no `<head>`. A meta language é declarativa; não altera idioma do conteúdo, não traduz a interface, não garante detecção por navegadores/mecanismos de busca nem promete indexação ou suporte universal. A declaração semântica do idioma do documento continua sendo `html lang="pt-BR"`.
+- **PR #215 — implementação:** fechada e integrada por squash. Head `561fcee7bee4550d2911c4e7d726ec5675a91d45`; base `b754fcfb806a19556a78cb4522d7ebd2f2ec55d5`; diff 4 arquivos (+43/-1). Tests #793 / run `48946227385`, evento `pull_request`, `completed/success` no head exato (225 testes). Merge SHA `f37b311ba78e7ec3a9d185c3cd80b1c30f004eb1`; CI pós-merge Tests #794 / run `48946318613`, evento `push`, `completed/success` no merge SHA exato (225 testes).
+- **PR #216 — fechamento documental da TASK-20261212-059:** fechada e integrada por squash. Head `f46775a641add5962ee87a77053b43c6c4b7f113`; base `f37b311ba78e7ec3a9d185c3cd80b1c30f004eb1`; diff 4 arquivos (+30/-11). Tests #795 / run `48946449318`, evento `pull_request`, `completed/success` no head exato (225 testes). Merge SHA `d02b45ff03b526c570fc0b144eafa1245661d671`; CI pós-merge Tests #796 / run `48946544290`, evento `push`, `completed/success` no merge SHA exato (225 testes).
+- **Correção de estado:** PRs #215 e #216 estão fechadas e integradas; TASK-20261212-059 está concluída [x] na fila oficial. Referências anteriores que apresentem a implementação language ou seu fechamento documental como abertos, pendentes de CI/revisão/autorização ou ainda não integrados são snapshots históricos superados.
+- Estado-base confirmado nesta atualização: `main` em `d02b45ff03b526c570fc0b144eafa1245661d671`; Tests #796 / run `48946544290`, evento `push`, `completed/success` no merge SHA exato.
+- O painel continua local, estático, autocontido e somente leitura. Esta atualização descreve apenas metadados declarativos e estados de integração verificados; não promete tradução, indexação, SEO, alteração de conteúdo ou comportamento não implementado.
+
+### Governança e atribuição
+- A atribuição canônica permanece: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. As autorizações das PRs #215/#216 foram específicas àquelas PRs e não se estendem a esta atualização.
+- Toda alteração segue branch + PR; nunca push direto em `main`. Sem Grok. Esta atualização é documental e não altera código funcional, configurações, credenciais, billing, provedores ou produção.
