@@ -663,3 +663,18 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 ### Governança e atribuição
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**.
 - Toda alteração segue branch + PR; nunca push direto em `main`. Sem Grok. Esta atualização é documental e não altera código, configurações, credenciais, billing, provedores ou produção.
+
+
+## Atualização operacional — 12/12/2026 (main d3188d256325; TASK-20261212-052)
+
+### Command Center — revisit-after e estado confirmado das PRs #199/#200
+- O HTML local, estático, autocontido e somente leitura gerado por `muso central --html` contém uma única meta estática no `<head>`: `<meta name="revisit-after" content="7 days">`. O valor declara um intervalo de sete dias; não agenda rastreamento, não força revisitas e não garante que mecanismos de busca ou navegadores respeitem a declaração. A implementação não adiciona JavaScript, chamadas de rede, dependências, hospedagem, instalação, manifest, service worker ou execução em segundo plano.
+- A implementação funcional foi integrada pela PR #199 por squash: head `d951cc39676ef0430d9ffa6aa0144107036f7f85`, base `5a78fb6334a916da005560d9146765c72d0a2de8`, diff 4 arquivos (+32/-3). Tests #746 / run `48941059366`, evento `pull_request`, `completed/success` no head exato (224 testes). Merge SHA `5dcbb6e2a8a3b9466a2f8ed8c653a932af2c62b7`; CI pós-merge Tests #747 / run `48941190164`, evento `push`, `completed/success` no merge SHA exato (224 testes).
+- O fechamento documental da TASK-20261212-051 foi integrado separadamente pela PR #200 por squash: head `44cee400434d196fb09c092ac28d32fbd6819f67`, base `5dcbb6e2a8a3b9466a2f8ed8c653a932af2c62b7`, diff 4 arquivos (+44/-19). Tests #749 / run `48941374019`, evento `pull_request`, `completed/success` no head exato (225 testes). Merge SHA `d3188d25632506eb67c81ded36564f48b20bbe47`; CI pós-merge Tests #750 / run `48941496969`, evento `push`, `completed/success` no merge SHA exato (225 testes).
+- Correção de estado: PRs #199 e #200 estão fechadas e integradas; TASK-20261212-051 está concluída [x]. A PR #199 implementou a meta e os testes; a PR #200 encerrou separadamente a documentação. Qualquer referência anterior que diga que o fechamento documental da TASK-051 ainda aguarda integração está obsoleta.
+- Estado confirmado para esta atualização: `main` em `d3188d25632506eb67c81ded36564f48b20bbe47`; PRs #199/#200 fechadas e integradas; Tests #750 / run `48941496969`, evento `push`, `completed/success`, 225 testes.
+- A descrição limita-se à presença da meta declarativa no HTML local. Não promete revisita por robôs, indexação, melhor posicionamento, suporte universal ou qualquer efeito adicional.
+
+### Governança e atribuição
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**.
+- Toda alteração segue branch + PR; nunca push direto em `main`. Sem Grok. Esta atualização é documental e não altera código funcional, configurações, credenciais, billing, provedores ou produção.
