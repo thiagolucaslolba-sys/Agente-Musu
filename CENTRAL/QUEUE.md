@@ -266,3 +266,6 @@ Não apagar itens concluídos. Registrar novas tarefas no final.
 
 
 - [x] [TASK-20261212-072] Atualização documental de CENTRAL/COMMAND_CENTER.md: contributor=Agente Muso e estados confirmados das PRs #239/#240; correção de texto obsoleto sem promessas além do implementado. PR #241 integrada por squash após Muse NO_BLOCKERS e AUTHORIZE_MERGE específico D-019: head 5368ab9ae86e7850e87f158fbd86b75caeeca0ac; base a5ef35826385e57b79961c2f53abd7775e938a0c; diff 2 arquivos (+19/-1); Tests #854 run 48952874496 pull_request/completed/success no head exato (231 testes); merge SHA 4fac34c8a8e509588129aea63235c2b29b432359; main confirmada nesse SHA; CI pós-merge Tests #855 run 48952965683 push/completed/success no merge SHA exato (231 testes). Fechamento documental separado nesta PR; não integrar sem NO_BLOCKERS e AUTHORIZE_MERGE específico sob D-019. Atribuição: "AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago". Sem Grok; nunca push direto em main.
+
+
+- [~] [TASK-20261212-073] Meta `sponsor` (`content="Agente Muso"`) no `<head>` do painel HTML local; teste offline de unicidade, valor, posição, ausência de scripts e referências HTTP(S); README atualizado. PR #243 aberta para revisão e CI. Não integrar sem revisão independente Muse `NO_BLOCKERS` e `AUTHORIZE_MERGE` específico sob D-019 de Thiago. Sem Grok; nunca push direto em `main`.
