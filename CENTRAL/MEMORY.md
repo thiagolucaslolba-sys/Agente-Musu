@@ -1,27 +1,8 @@
-<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015 e M-20261211-016. -->
+<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018. -->
 
 
 
 <!-- D-019 attribution guard: entries appended after this marker must use canonical merge attribution -->
-## M-20261211-017 — TASK-20261211-017: verificação de saúde do Command Center
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-017 / adicionar `muso central --check`
-- Objetivo: verificar localmente e em modo somente leitura a fila oficial e os limites diários de chamadas/tokens, com resumo curto e código de saída utilizável por automação
-- Decisão: saudável retorna 0; tarefa oficial `[!]` ou chamadas/tokens em >=100% retornam 1; erro de leitura/configuração retorna 2; `--check --json` acrescenta `health`; sem `--check`, comportamento preservado; sem rede, escrita, execução, despacho, Grok ou provedores
-- Status: concluído; PR #47 integrada por squash após revisão Muse `NO_BLOCKERS` e autorização específica de Thiago; atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
-- Evidências: PR #47; head afe41b460165525a1bd53684f9b975898fc237e0; base ea04199246c9a19a2331750703d8d0f6d3b7b988; diff 5 arquivos, +182/-3; Tests #285 / run 48866396205 success no head exato; merge SHA 0603f271a51520c1598e9441adbad65c680accbd; Tests #286 / run 48866586343 push/success pós-merge no merge SHA
-- Bloqueios: nenhum na implementação integrada; a PR documental de fechamento permanece aberta e aguarda revisão e CI verde no head exato
-- Próximo passo: revisar a PR documental separada; não integrar sem novo `AUTHORIZE_MERGE` específico para PR, head, base e método
-
-## M-20261211-018 — TASK-20261211-018: aviso de orçamento a partir de 80%
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-018 / aviso em `muso central --check`.
-- Objetivo: avisar quando chamadas, tokens de entrada/saída atingem 80% e ficam abaixo de 100%, sem bloquear execução saudável.
-- Decisão: `warning`/exit 0 e `health.warnings` no JSON; 100%+ ou tarefa [!] = `unhealthy`/exit 1; erro de leitura/configuração = exit 2; sem `--check`, saídas preservadas. Somente leitura; sem rede, escrita, execução, despacho, Grok, credenciais ou gastos.
-- Status: concluído; testes offline cobrem 79% saudável, 80% warning/exit 0, 100% exit 1 e warnings JSON; CI 165 testes. PR #49 squash após Muse `NO_BLOCKERS` e autorização de Thiago; atribuição D-019 canônica.
-- Evidências: PR #49, head `0197c268fa4da9e7117531df4b340a8f636c7107`, base `4afee95a07c60cba7f8f726661c25763888059dd`, 5 arquivos (+92/-6); Tests #294/run 48868165046 success no head (165); merge `f12d072c9b5cbf34ad52209b6405b4b5e62f886e`; Tests #295/run 48868438630 push/success pós-merge (165).
-- Bloqueios: nenhum no escopo.
-- Próximo passo: preservar limiar e códigos; mudanças futuras exigem tarefa/PR separada e gate D-019.
 ## M-20261211-019 — TASK-20261211-019: saúde no painel HTML
 - Data (UTC): 2026-12-11
 - Ciclo/Tarefa: TASK-019 / exibir saúde no topo de `muso central --html`.
@@ -499,3 +480,13 @@
 - Evidências: PR #171; head 86a36263f999dfbfde83abd699c5b9bcbcd30c40; base f02bba8f8bdc878f3694a028b263690298430408; diff 4 arquivos (+30/-2); Tests #679 run 48932451186 pull_request/success (214 testes); merge SHA fb8b609d4c230de10f3981c63014edfc103f43bd; main confirmada no mesmo SHA; Tests #680 run 48932544033 push/success no merge SHA (214 testes)
 - Bloqueios: nenhum na implementação integrada; fechamento documental exige CI próprio e novo AUTHORIZE_MERGE específico
 - Próximo passo: revisar PR documental #172; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+
+## M-20261212-080 — TASK-20261212-038: fechamento documental
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-038 / atualização do Command Center sobre msapplication-TileColor e estado das PRs #171/#172
+- Objetivo: registrar a meta estática #111827, confirmar as PRs #171/#172 integradas e corrigir referências obsoletas; fechar a tarefa com evidências
+- Decisão: PR #173 integrada por squash após revalidação de head/base/CI/mergeability e autorização específica; fechamento documental em PR separada
+- Status: PR #173 integrada; TASK-20261212-038 [x]; PR documental #174 aberta, aguardando CI próprio e nova autorização específica
+- Evidências: PR #173; head bf804efbf2b7bda92c21e621962a22ae0c5d3c35; base 32435b245921cf701e29a86a3a1c222b57404d4d; diff 2 arquivos (+17/-1); Tests #684 run 48932950004 pull_request/completed/success no head exato (214 testes); merge SHA 038b75206de2bec5f135a7165ab6422234179f61; main confirmada no mesmo SHA; Tests #685 run 48933052972 push/completed/success no merge SHA exato (214 testes)
+- Bloqueios: nenhum na atualização principal; fechamento documental aguarda CI próprio e novo AUTHORIZE_MERGE específico
+- Próximo passo: revisar PR documental #174; não integrar sem AUTHORIZE_MERGE específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
