@@ -462,3 +462,14 @@
 - Bloqueios: nenhum conhecido na integração da PR #139; esta PR documental aguarda CI verde no head exato e revisão de Thiago.
 - Próximo passo: revisar esta PR documental; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em `main`.
 
+
+
+## M-20261212-064 — Fechamento TASK-20261212-022
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-022 / PR #141.
+- Objetivo: registrar merge e CI pós-merge.
+- Decisão: PR #141 squash com expected_head_sha; somente docs.
+- Status: TASK-20261212-022 [x]; fechamento documental na PR #142, sem autorização de merge.
+- Evidências: head 6a3eb5b875133eb9069785d05d31d9985bb6a57f; base b0ea3c06c1345916c60b52c8c1feab5bf2262c97; merge 396225ad8671e9f0b6f3bef7be8f70dcb8012c91; Tests #601/run 48922374389 pull_request/success (207); Tests #602/run 48922601357 push/success (207).
+- Bloqueios: nenhum na PR #141; PR #142 exige CI verde e nova autorização.
+- Próximo passo: revisar PR #142; não integrar sem AUTHORIZE_MERGE específico de Thiago. Atribuição: AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago; sem Grok; sem push direto em main.

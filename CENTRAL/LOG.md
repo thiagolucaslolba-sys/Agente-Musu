@@ -920,3 +920,15 @@
 - TASK-20261212-021 marcada [x] na QUEUE. Registro ativo M-20261212-063 em MEMORY.md; M-20261211-009 preservado integralmente em MEMORY_ARCHIVE.md para manter MEMORY.md abaixo do limite estrito de 51.200 bytes.
 - Fechamento documental separado aberto em PR: QUEUE, MEMORY, MEMORY_ARCHIVE e LOG. Não integrar esta PR sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
 - Governança: sem Grok, sem push direto em main. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; executor ChatGPT, coordenação/revisão Muse.
+
+
+## Fechamento TASK-20261212-022 / PR #141 — 2026-12-12
+
+- Escopo: atualização documental de CENTRAL/COMMAND_CENTER.md sobre format-detection telephone=no, estado real das PRs #137–#140 e evidências da base; correções correlatas na QUEUE. PR #141 alterou somente documentação.
+- Revalidação imediatamente antes do merge: PR #141 aberta, não integrada, mergeable=true; head 6a3eb5b875133eb9069785d05d31d9985bb6a57f, base b0ea3c06c1345916c60b52c8c1feab5bf2262c97. Tests #601/run 48922374389, evento pull_request, completed/success no head exato; job tests e etapa Run tests success (207 testes).
+- Autorização: AUTHORIZE_MERGE específico de Thiago, revisão Muse NO_BLOCKERS, método squash, PR/head/base exatos. Merge executado com expected_head_sha; GitHub confirmou merged=true.
+- Merge SHA: 396225ad8671e9f0b6f3bef7be8f70dcb8012c91; PR #141 fechada/integrada; branch main confirmada no merge SHA.
+- CI pós-merge: Tests #602/run 48922601357, evento push, completed/success no merge SHA exato; job tests e etapa Run tests concluídos com sucesso (207 testes).
+- TASK-20261212-022 marcada [x] na QUEUE. Registro ativo M-20261212-064 em MEMORY.md.
+- Fechamento documental separado aberto em PR: QUEUE, MEMORY e LOG. Não integrar esta PR sem novo AUTHORIZE_MERGE específico para PR/head/base/método.
+- Governança: atribuição “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok; sem push direto em main; executor ChatGPT, coordenação/revisão Muse.
