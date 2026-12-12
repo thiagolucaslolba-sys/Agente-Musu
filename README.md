@@ -220,3 +220,9 @@ O HTML autocontido gerado por `muso central --html` inclui no `<head>` uma únic
 ### Meta generator com versão do painel HTML
 
 O HTML autocontido de `muso central --html` inclui uma única tag `<meta name="generator">` no `<head>`, com o nome do Agente Muso e a versão atual obtida diretamente de `src/muso/_version.py` (`__version__`). O valor é interpolado pelo gerador Python no momento da renderização; não usa JavaScript, rede, recursos externos nem altera o schema JSON. Um teste offline verifica a presença única, o valor da versão e a posição dentro do `<head>`, junto da ausência de scripts e referências de rede.
+
+
+
+### Indexação do painel HTML
+
+O HTML local gerado por `muso central --html` declara no `<head>` a meta robots `noindex,nofollow`, orientando mecanismos de busca a não indexar a página nem seguir seus links. A declaração é inline e não depende de JavaScript, rede ou recursos externos; um teste offline verifica presença única, conteúdo e posição dentro do `<head>`.
