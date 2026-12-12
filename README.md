@@ -438,3 +438,12 @@ não comprova financiamento, doação, patrocínio financeiro ou relação comer
 Não adiciona JavaScript, dependências ou recursos de rede. Um teste offline
 verifica unicidade, conteúdo exato, posição no `<head>` e ausência de scripts
 ou referências HTTP(S).
+
+### Meta coverage do painel HTML
+
+O HTML autocontido gerado por `muso central --html` declara uma única meta inline
+`<meta name="coverage" content="Brasil">` no `<head>`, informando declarativamente
+que a cobertura geográfica indicada pelo projeto é Brasil. O metadado não comprova
+alcance, disponibilidade ou atendimento em todas as regiões. Não adiciona JavaScript,
+dependências ou recursos de rede. Um teste offline verifica unicidade, conteúdo exato,
+posição no `<head>` e ausência de scripts ou referências HTTP(S).
