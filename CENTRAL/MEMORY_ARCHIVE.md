@@ -189,3 +189,33 @@ Quando CENTRAL/MEMORY.md alcançar 200 registros ou 50 KB, arquivar registros an
 - Evidências: PR #24, head `5a59bce239d5f68671c5ee96dacfb4577961b3de`, base `7601442f101593b92c93fd3d13043aafbcf971cb`; Tests #197/run 48836016784 success no head; merge `3642090d88c41b98619c6d2f3504353125faf0ae`; Tests #198/run 48836214989 push/success; relatório `collab-20261211T172133Z-3c6f45837c05` recebido do Muse/Windows, não reproduzido nesta sessão; Groq `openai/gpt-oss-20b` 148 entrada/213 saída e Gemini `gemini-3.1-flash-lite` 127 entrada/252 saída, ambos `COLAB_OK`.
 - Bloqueios: Gemini Project “Teste sem custo financeiro”, pré-pagamento não configurado, Free Tier; billing não auditado, logo custo zero não comprovado. HTTP 400 `API_KEY_INVALID` inicial por texto extra no clipboard; corrigido localmente com chave limpa, sem compartilhar segredo.
 - Próximo passo: provedores opt-in; novas chamadas reais exigem autorização. Custo da execução reportada não confirmado.
+
+
+# Arquivamento complementar — 2026-12-12
+
+Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para manter o índice ativo abaixo de 50 KiB. IDs, datas, campos e evidências preservados sem alteração.
+
+## M-20261211-006 — TASK-20261211-003: primeiro incremento do Command Center
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-003 / painel local somente leitura para fila e memória
+- Objetivo: consultar a fila oficial e o último registro de memória sem rede, provedores, escrita ou execução
+- Decisão: adicionar `muso central --root PATH`, parser determinístico de Markdown e testes offline com fixtures temporárias
+- Status: concluído; PR #25 integrada por squash
+- Evidências: head PR `0909b4a7c9963a1f159b8bfe6a6efaf08de95f1d`; base `3642090d88c41b98619c6d2f3504353125faf0ae`; revisão Muse `NO_BLOCKERS` e `AUTHORIZE_MERGE` específico do Muse sob delegação limitada D-019 de Thiago; Tests #200 run 48836942411 success (139 testes); merge `49c73b8eab3484c83f09684dc40e0cb40a862457`; Tests #201 run 48837218743 success pós-merge; 4 arquivos, +219/-0
+- Bloqueios: nenhum no escopo do primeiro incremento; não lê Issues/GitHub/Gmail, não despacha agentes e não altera fila; painel é estritamente local
+- Próximo passo: evoluções adicionais do Command Center devem ser propostas como tarefas separadas, sem ampliar este comando silenciosamente
+
+
+
+
+## M-20261211-007 — TASK-20261211-006: segundo incremento do Command Center
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-006 / orçamento diário e último relatório de colaboração no painel local
+- Objetivo: consultar limites/uso do orçamento e metadados da colaboração persistida sem conteúdo, rede ou mutações
+- Decisão: reutilizar `UsageBudget.snapshot()` e `load_collaboration_report()`; caminhos padrão sob `--root`, com overrides locais; ausência de registros não gera erro
+- Status: concluído; PR #27 integrada por squash
+- Evidências: head `95e7634ed74cb1749a8d33bd604004a123e9f116`; base `57da82076bc0a6a94b14e1a16993b92c8ab893bc`; Muse `NO_BLOCKERS`; `AUTHORIZE_MERGE` específico do Muse sob delegação limitada D-019 de Thiago; Tests #206 run 48839342825 success; merge `6439d5de2b2c9256780875c121d750b59b78b6f9`; Tests #207 run 48839596744 push/success pós-merge; diff 5 arquivos, +221/-6; 2 testes offline novos
+- Bloqueios: nenhum no escopo; painel não mostra prompts/saídas, não chama provedores, não grava, executa ou despacha; sem registros exibe “Nenhum registro.”
+- Próximo passo: manter futuras ampliações como tarefas separadas e exigir revisão/autorização SHA-bound conforme D-019
+
+

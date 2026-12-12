@@ -803,3 +803,21 @@
 - CI pós-merge: Tests #537/run `48913364477`, evento `push`, completed/success no merge SHA exato (203 testes); job `tests` e etapa `Run tests` success.
 - TASK-20261212-011 marcada [x]. PR documental separada #120 altera QUEUE, MEMORY e LOG; aguarda CI, revisão Muse e novo `AUTHORIZE_MERGE` específico de Thiago.
 - Governança: sem Grok, sem push direto em `main`. Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse.
+
+
+## Integração TASK-20261212-012 / PR #121 — 2026-12-12
+
+- Escopo: atualização documental do Command Center com a meta description estática já integrada ao HTML autocontido e o estado atual da main após PR #119/#120; sem alteração de produto, schema JSON ou comportamento.
+- PR #121: head `5cd90dfbe77ea9573126ba4059cbc67cb6109a7f`; base `a9d417f0aaecd90741f7240198b1534da57959f2`; diff 2 arquivos (+16/-0). Revalidação imediata confirmou PR aberta, `merged=false`, `mergeable=true`, head/base exatos e Tests #544/run `48914294152` pull_request/completed/success no head exato (203 testes). Revisão Muse `NO_BLOCKERS` e autorização específica de Thiago sob D-019.
+- Squash executado com `expected_head_sha=5cd90dfbe77ea9573126ba4059cbc67cb6109a7f`; GitHub confirmou `merged=true`. Merge SHA `5464871c243b3392fd887ba1e89cdacc0dfb1ff3`; PR #121 fechada/integrada e `main` confirmada no mesmo SHA.
+- CI pós-merge: Tests #545/run `48914418331`, evento `push`, completed/success no merge SHA exato (203 testes); job `tests` e etapa `Run tests` success.
+- TASK-20261212-012 marcada [x]. Esta PR documental separada altera somente `CENTRAL/QUEUE.md`, `CENTRAL/MEMORY.md` e `CENTRAL/LOG.md`; aguarda CI/revisão e não deve ser integrada sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método.
+- Governança: sem Grok, sem push direto em `main`. Atribuição canônica: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse.
+
+
+## Correção da PR #122 — CI e arquivamento de memória — 2026-12-12
+
+- Corrigido o formato de evidência do registro M-20261212-054 para identificar explicitamente “Tests #545, run 48914418331”, atendendo ao padrão verificável `run N`.
+- Arquivados integralmente os registros mais antigos M-20261211-006 e M-20261211-007 em `CENTRAL/MEMORY_ARCHIVE.md`; o índice ativo mantém referência explícita aos IDs e todo o histórico permanece versionado.
+- Tamanho de `CENTRAL/MEMORY.md` após a transferência: 50674 bytes, abaixo do limite estrito de 51.200 bytes.
+- A PR #122 permanece aberta e não integrada; correções seguem na branch `docs/close-task-20261212-012-postmerge`, sem push direto em `main`. Nenhum merge autorizado nesta etapa.
