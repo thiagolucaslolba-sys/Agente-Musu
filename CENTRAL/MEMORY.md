@@ -400,3 +400,13 @@
 - Evidências: PR #251 head d702750988e456e6175d4fadb9c6a6723abe8dbc; base 4ed7293dea0e413ede0716f7220b677fd9a5667b; diff 4 arquivos (+41/-1); Tests #880 run 48958261660 pull_request/success (233); merge SHA ddbd10f59ab1c97de92cff7a805d20edc833c172; Tests #881 run 48958577850 push/success (233).
 - Bloqueios: Fechamento aguarda NO_BLOCKERS e novo AUTHORIZE_MERGE D-019.
 - Próximo passo: Muse revisar PR documental; integrar após NO_BLOCKERS e AUTHORIZE_MERGE específico sob D-019 de Thiago. ChatGPT executa; Muse revisa; sem Grok; PR-only.
+
+## M-20261212-120 — Fechamento TASK-20261212-078
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-078 — atualização Command Center, coverage e PRs #251/#252.
+- Objetivo: Registrar integração da PR #253 e fechar a tarefa em PR separada.
+- Decisão: PR #253 squash com expected_head_sha após Muse NO_BLOCKERS e AUTHORIZE_MERGE D-019 específico.
+- Status: #253 merged=true; main 0bdce34a2248d3aa9c57bb97cf87203e1ee0d62b; QUEUE [x]; esta PR aguarda autorização própria.
+- Evidências: #253 head 3ac1a3c53c1007ed6d2e19a33d24c3069aebea0d; base d014052da18ee97dc96cb7dfed16e8b153f90047; diff 2 (+18/-1); Tests #884 run 48959076755 pull_request/success (233); merge 0bdce34a2248d3aa9c57bb97cf87203e1ee0d62b; Tests #885 run 48959359287 push/success (237).
+- Bloqueios: Fechamento documental aguarda CI verde no head exato, NO_BLOCKERS e novo AUTHORIZE_MERGE específico D-019.
+- Próximo passo: Muse revisar esta PR; ChatGPT integra somente após autorização específica PR/head/base/método. Sem Grok; PR-only.
