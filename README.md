@@ -292,9 +292,9 @@ ausência de scripts ou referências HTTP(S).
 
 ### Meta MobileOptimized do painel HTML
 
-O HTML autocontido gerado por \`muso central --html\` declara uma única meta inline
-\`<meta name="MobileOptimized" content="true">\` no \`<head>\`. Essa convenção
+O HTML autocontido gerado por `muso central --html` declara uma única meta inline
+`<meta name="MobileOptimized" content="true">` no `<head>`. Essa convenção
 legada pode ser reconhecida por alguns navegadores móveis; não altera o layout
 por si só nem garante comportamento uniforme nos navegadores atuais. Não adiciona
 JavaScript, dependências ou recursos de rede. Um teste offline verifica presença
-única, valor exato, posição no \`<head>\` e ausência de scripts ou referências HTTP(S).
+única, valor exato, posição no `<head>` e ausência de scripts ou referências HTTP(S).
