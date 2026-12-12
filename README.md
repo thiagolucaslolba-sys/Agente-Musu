@@ -210,3 +210,8 @@ O HTML estático do painel identifica o cabeçalho como landmark `banner` e a á
 ### Foco visível específico para links
 
 No HTML de `muso central --html`, links recebem uma regra explícita `:focus-visible`: contorno de 3 px com afastamento, sublinhado reforçado e espessura de 2 px. A cor do contorno muda no tema escuro para manter a indicação visual perceptível. A regra é CSS inline, sem JavaScript ou recursos externos; um teste offline verifica os estilos dos dois temas e a ausência de dependências de rede.
+
+
+### Meta description do painel HTML
+
+O HTML autocontido gerado por `muso central --html` inclui no `<head>` uma única meta description estática que resume o painel local e seu modo somente leitura. A descrição é emitida inline pelo gerador, sem JavaScript, recursos de rede ou alteração do schema JSON; um teste offline verifica presença única, conteúdo e ausência de dependências externas.
