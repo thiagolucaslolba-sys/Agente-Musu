@@ -463,13 +463,21 @@
 - Próximo passo: revisar a PR documental de fechamento; não integrar sem AUTHORIZE_MERGE específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok; sem push direto em main.
 
 ## M-20261212-067 — TASK-025
-- Data UTC: 2026-12-12; PR #147 integrou padding CSS `env(safe-area-inset-*)` geral/móvel; fallback, teste offline e README.
-- Status: concluída [x]. Head 28c33d6785ecb33bda4d25c973060da68945e79c; base 99b682723182d7dc165419b86c4ff37899b45b17; diff +34/-2; Tests #618/run 48924400697 success (208); merge 6edbcb68943680982931714fc655960cf67a339d; Tests #619/run 48924535205 push/success (208).
-- Bloqueios: nenhum conhecido. Atribuição D-019; sem Grok/push direto.
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-025 / safe-area CSS.
+- Objetivo: registrar PR #147 integrada.
+- Decisão: padding env(safe-area-inset-*) geral/móvel; fallback e teste offline.
+- Status: concluída [x]; fechamento documental separado.
+- Evidências: head 28c33d6785ecb33bda4d25c973060da68945e79c; merge 6edbcb68943680982931714fc655960cf67a339d; run 48924400697 e run 48924535205 (208 testes).
+- Bloqueios: nenhum.
+- Próximo passo: revisar PR documental; D-019; sem Grok/push direto.
 
 ## M-20261212-068 — TASK-026
-- Data UTC: 2026-12-12; atualização documental do Command Center: safe-area, limites implementados e correção de PRs #145–#148 obsoletas.
-- Decisão/status: PR #149 autorizada após NO_BLOCKERS e revalidação; squash integrado; TASK-026 concluída [x]. Fechamento documental separado.
-- Evidências: head d51ba247ee54517ad40784fc23c78f78de6efd83; base f855fc38a1c89c4dd4c028ef688bef9a6d747498; diff +18/-0; Tests #622/run 48924980422 pull_request/success (208); merge 3c9792ee7abe96a8c1e09f8529a93fa1592be8fe; Tests #623/run 48925102751 push/success (208).
-- Bloqueios: nenhum conhecido na integração. Próximo passo: revisar PR documental separada; não integrar sem autorização específica.
-- Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”; sem Grok; nunca push direto em main.
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-026 / Command Center safe-area e estado PRs.
+- Objetivo: corrigir status obsoleto #145–#148.
+- Decisão: PR #149 squash após NO_BLOCKERS e revalidação SHA-bound.
+- Status: concluída [x]; fechamento documental separado.
+- Evidências: head d51ba247ee54517ad40784fc23c78f78de6efd83; merge 3c9792ee7abe96a8c1e09f8529a93fa1592be8fe; run 48924980422 e run 48925102751 (208 testes).
+- Bloqueios: nenhum.
+- Próximo passo: revisar esta PR documental; atribuição D-019 de Thiago; sem Grok/push direto.
