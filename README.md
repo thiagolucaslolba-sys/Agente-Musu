@@ -249,3 +249,8 @@ A meta viewport única do HTML gerado por `muso central --html` inclui `viewport
 ### Padding CSS para áreas seguras no painel HTML
 
 O CSS inline do HTML gerado por `muso central --html` soma `env(safe-area-inset-top/right/bottom/left)` ao padding do corpo, tanto nas regras gerais quanto no layout móvel (600 px ou menos). Assim, o conteúdo mantém espaçamento mínimo e evita recortes por notch, cantos arredondados e áreas reservadas do dispositivo quando `viewport-fit=cover` está ativo. Declarações de padding anteriores permanecem como fallback para navegadores sem suporte a `env()`. A implementação não usa JavaScript nem recursos externos; o teste correspondente valida os quatro insets nos dois contextos e a ausência de scripts/rede.
+
+
+### Nome da aplicação no painel HTML
+
+O HTML autocontido gerado por muso central --html declara uma única meta inline `<meta name="application-name" content="Agente Muso">` no `<head>`, identificando o nome da aplicação para navegadores e plataformas compatíveis. A declaração é estática, sem JavaScript, rede ou recursos externos; um teste offline verifica presença única, conteúdo exato, posição no `<head>` e ausência de scripts ou referências de rede.
