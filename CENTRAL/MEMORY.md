@@ -490,3 +490,13 @@
 - Evidências: PR #165 head 20ba9aa9647cdacec0ecef2be9c5619a284025e1, base b4ea88c2451a489295bf97adf10b50a31d27d4c0, diff 2 arquivos (+20/-2), Tests #664 run 48931016386 pull_request/success (212 testes); merge SHA acb0368bb1bacab14f3ad165abd84d18856e5c80, main confirmada no mesmo SHA, Tests #665 run 48931116037 push/success (212 testes).
 - Bloqueios: nenhum na atualização integrada; fechamento documental exige novo AUTHORIZE_MERGE específico.
 - Próximo passo: revisar a PR documental de fechamento; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+
+## M-20261212-077 — TASK-20261212-035: meta Apple title
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-035 / apple-mobile-web-app-title no painel local
+- Objetivo: definir título Apple como Agente Muso sem scripts, rede ou dependências
+- Decisão: adicionar meta única no head; testar unicidade, posição, ausência de scripts e URLs HTTP(S); atualizar README
+- Status: implementação integrada pela PR #167; fechamento documental em PR separada
+- Evidências: PR #167; head 76868f02a8da3066eafc81c222db541a6b3295e6; base 58c999a8f36edcc06a0f6d8b4e0c7f3f447796aa; diff 4 arquivos (+31/-1); Tests #668 run 48931489898 pull_request/success (213 testes); merge SHA 86831420f8e8db16d2d8b9e866d8904045435f87; Tests #669 run 48931581730 push/success (213 testes)
+- Bloqueios: nenhum na implementação; fechamento aguarda autorização específica
+- Próximo passo: revisar PR documental; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
