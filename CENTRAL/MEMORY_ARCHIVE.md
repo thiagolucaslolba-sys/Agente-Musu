@@ -616,3 +616,36 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Evidências: head e595b337bebcd0be90e17e37f9b46d77ae2ce5c0/base 72a93e08855c21ac3067842e7788992c019d0852; 4 arquivos (+49/-5); #379/run 48886225195 success (194); merge 0d3cc5b050e3f040f3bd6f424c4a4be61a5daca0; pós #380/run 48886489572 push/success (194); PR #74 documental squash, merge b1633e8c29c8207050be63178674106dc754906f, pós #382/run 48887117487 push/success (194).
 - Bloqueios: nenhum no escopo.
 - Próximo passo: novas ordens; PR #74 integrada, sem pendência de autorização.
+
+
+## Registros integrais arquivados — M-20261211-031, M-20261211-032 e M-20261211-033
+
+## M-20261211-031 — Incidente PR-only
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: Incidente pós-PR #74.
+- Objetivo: Commits fora do fluxo PR.
+- Decisão: Preservar histórico; reforçar CHANGE_REVIEW_GATE.
+- Status: PR #75 regularizou; merge `d066533`.
+- Evidências: #383/run 48887223460; #384/run 48887230878.
+- Bloqueios: Nenhum.
+- Próximo passo: PR-only.
+
+## M-20261211-032 — Fechamento TASK-031
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-031 / Command Center.
+- Objetivo: Fechamento documental.
+- Decisão: PR #76 squash autorizada; QUEUE [x].
+- Status: Concluída.
+- Evidências: +21/-0; #388/run 48888890182 success (194); merge `260229f`; #389/run 48889144761 push/success (194). LOG.
+- Bloqueios: Nenhum.
+- Próximo passo: PR-only.
+
+## M-20261211-033 — Fechamento TASK-032
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-032 / versão CLI.
+- Objetivo: `muso --version` e `-V`.
+- Decisão: `src/muso/_version.py` fonte única; metadados dinâmicos, testes offline, README.
+- Status: PR #78 integrada; QUEUE [x].
+- Evidências: +57/-1; #394/run 48890596283 success (197); merge `8fa05b5`; #395/run 48890892152 push/success (197). LOG.
+- Bloqueios: Nenhum.
+- Próximo passo: PR-only.
