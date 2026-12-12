@@ -356,12 +356,20 @@
 - Bloqueios: nenhum; sem tarefa real, segredo, provedor, execução de código gerado, schedule ou push direto em main.
 - Próximo passo: worker manual-only; schedule exige autorização específica futura de Thiago.
 
-## M-20261212-132 — Especificação da primeira prova controlada da Fase 2
+## M-20261212-132 — Especificação Fase 2
 - Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-090 / especificar Fase 2 e preparar preflight de orçamento offline; TASK-091 fica pendente como primeira prova real.
-- Objetivo: definir uma tarefa pequena e reversível com dados sintéticos, Groq executor, Gemini revisor, orçamento preexistente obrigatório, secrets por nome, egress restrito, CI pytest, workflow manual e entrega somente por PR.
-- Decisão: TASK-091 propõe apenas fixture JSON sintética de três registros e teste pytest em dois caminhos; nenhuma chamada, segredo, workflow ou execução da tarefa nesta rodada.
-- Status: TASK-090 concluída [x]; PR #280 merged=true por squash; TASK-091 permanece [ ]; main confirmada em 619e562ff69997e21a0000b4bd0f291ff7643095.
-- Evidências: PR #280 head ee3005e71a7210a16221a1f781afdebae2fb2a1f/base 505fafc8417427990897d5dfe59741edc11aa050; diff 7 arquivos (+389/-12); Tests #973 run 48999614419 pull_request/success (261); merge SHA 619e562ff69997e21a0000b4bd0f291ff7643095; Tests #974 run 48999953725 push/success no merge SHA (261).
-- Bloqueios: sem secrets, chamadas Groq/Gemini, execução da TASK-091, workflow dispatch de worker, schedule ou automerge; PR parada após squash autorizado D-019.
-- Próximo passo: TASK-091 permanece bloqueada até autorização específica de execução, ledger preexistente verificável e demais gates da Fase 2. Qualquer código futuro deve ir para branch e PR, sem merge automático.
+- Ciclo/Tarefa: TASK-090 especificou Fase 2; TASK-091 é a prova real proposta.
+- Objetivo: tarefa sintética reversível, Groq executor, Gemini revisor, ledger obrigatório e PR-only.
+- Decisão: contrato e suporte offline definidos; TASK-091 não executada.
+- Status: TASK-090 concluída pela PR #280; merge 619e562ff69997e21a0000b4bd0f291ff7643095; TASK-091 pendente.
+- Evidências: PR #280 head ee3005e71a7210a16221a1f781afdebae2fb2a1f/base 505fafc8417427990897d5dfe59741edc11aa050; Tests #973 run 48999614419 e #974 run 48999953725 success (261 testes).
+- Bloqueios: sem secrets, chamadas reais, dispatch, schedule ou execução da TASK-091.
+- Próximo passo: validar ledger e obter autorização específica antes da TASK-091; PR-only.## M-20261212-133 — Ledger inicial para preflight Fase 2
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-092 / ledger inicial e teste offline do preflight.
+- Objetivo: permitir reserva em data/usage.json preexistente sem alterar produção.
+- Decisão: fixture version 1/days vazio; teste usa cópia temporária, sem rede.
+- Status: PR aberta sem merge; TASK-091 segue pendente e não executada.
+- Evidências: base 96f8a71f61fc3d363c670a9b4fc77877a2f4fc5e; ledger e teste offline adicionados; CI a registrar no head final.
+- Bloqueios: sem secrets, provedores, dispatch, schedule ou código gerado.
+- Próximo passo: validar CI/PR; merge somente com autorização D-019; TASK-091 exige autorização própria.
