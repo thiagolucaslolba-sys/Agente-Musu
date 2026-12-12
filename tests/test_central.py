@@ -1329,9 +1329,9 @@ def test_central_html_includes_dark_theme_rules_and_preserves_health_colors(tmp_
     assert "@media (prefers-color-scheme: dark)" in output
     assert "--page-bg:#111827" in output
     assert "--text:#f3f4f6" in output
-    assert "--muted:#cbd5e1" in output
+    assert "--muted:#d1d5db" in output
     assert "--surface:#1f2937" in output
-    assert "--surface-border:#4b5563" in output
+    assert "--surface-border:#9ca3af" in output
     assert "--track:#374151" in output
     assert "--healthy-bg:#123326" in output
     assert "--warning-bg:#3b2f12" in output
@@ -1357,8 +1357,8 @@ def test_central_html_secondary_text_and_borders_meet_contrast_in_both_themes(
 
     _write_central(
         tmp_path,
-        "- [x] TASK-1 — Concluída\\n",
-        "## M-20261211-001 — Memória\\n- Status: ativo\\n",
+        "- [x] TASK-1 — Concluída\n",
+        "## M-20261211-001 — Memória\n- Status: ativo\n",
     )
     monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
     monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
