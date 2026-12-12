@@ -227,3 +227,13 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Evidências: PR #115 head `dee04f2dbda8c5d6f930cffc870b29dd76015edf`, base `818d6f5898c913d473ab92889706c831e02780c5`, diff 4 arquivos (+7/-2); Tests #521 run 48911174473 pull_request/completed/success no head exato (202 testes); merge SHA `4f452092dc4e825cd1621fb61321b4a656f8706c`, main confirmada no mesmo SHA; Tests #522 run 48911334057 push/completed/success no merge SHA exato (202 testes).
 - Bloqueios: nenhum para a TASK-20261212-009; PR documental separada aguarda CI e revisão/autorização próprias.
 - Próximo passo: revisar a PR documental; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em `main`.
+
+## M-20261211-008 — TASK-20261211-007: saída JSON do Command Center
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-007 / saída JSON estável do painel local
+- Objetivo: adicionar muso central --json com schema_version, queue counts/next/blocked, last_memory, budget e last_collaboration, preservando a saída textual padrão
+- Decisão: usar somente dados locais e leitura sem mutações; não expor prompts, conteúdo ou saídas de modelos; ausência de registros não cria arquivos; sem rede, provedores, escrita em runtime, execução ou despacho
+- Status: concluído; PR #29 integrada por squash; fechamento documental em PR separada
+- Evidências: PR #29; head 44652addd0379a45277836bed47e2cfecfc7c46b; base ccbb0776e73168e1e28c7c870efaf4a75a163dc9; diff 4 arquivos, +312/-2; revisão Muse NO_BLOCKERS; AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago; merge SHA 7efc319e3dba4e24fc897406a0913f6660ffa2cd; Tests #213/run 48841124038 success no head e Tests #214/run 48841365427 push/success pós-merge; testes offline cobrem JSON/schema, registros presentes/ausentes, ausência de conteúdo, preservação dos arquivos e saída textual
+- Bloqueios: nenhum no escopo implementado; o comando permanece local e somente leitura
+- Próximo passo: manter futuras evoluções em tarefas independentes; esta PR documental aguarda revisão e autorização específica antes do merge
