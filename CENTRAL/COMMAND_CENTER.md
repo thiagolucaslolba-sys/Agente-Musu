@@ -345,3 +345,18 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - A fila oficial continua em `CENTRAL/QUEUE.md`. A atualização documental deste estado está registrada como [~] enquanto sua própria PR aguarda CI e revisão.
 - Toda alteração permanece em branch + PR; sem push direto em `main`. A integração desta PR depende de revisão e `AUTHORIZE_MERGE` específico para PR/head/base/método, sob delegação limitada D-019.
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Grok permanece fora da operação atual.
+
+
+## Atualização operacional — 12/12/2026 (main 5918ca664756; estado após Tests #526)
+
+### Command Center — metas theme-color e estado atual
+- O HTML autocontido do painel inclui duas metas `theme-color`: `#f6f7f9` para `prefers-color-scheme: light` e `#111827` para `prefers-color-scheme: dark`. O navegador recebe a cor correspondente à preferência de esquema do sistema.
+- As metas são HTML estático inline. Não adicionam JavaScript, chamadas de rede, recursos externos, seletor manual de tema, persistência de preferência ou sincronização.
+- A implementação foi integrada pela PR #115 (head `dee04f2dbda8c5d6f930cffc870b29dd76015edf`; merge SHA `4f452092dc4e825cd1621fb61321b4a656f8706c`). Tests #521 / run `48911174473` passou no head exato, com 202 testes offline.
+- O fechamento documental da TASK-20261212-009 foi integrado separadamente pela PR #116; merge SHA `5918ca6647568b1415e192903dffa9588934133f`. Tests #525 / run `48911577685` passou no head documental exato, com 202 testes.
+- Estado-base atual: `main` em `5918ca6647568b1415e192903dffa9588934133f`; Tests #526 / run `48911805394`, evento `push`, `completed/success` no SHA exato, com 202 testes offline aprovados.
+- O painel permanece local e somente leitura nas saídas texto, JSON e HTML. Esta atualização registra o comportamento implementado; não promete alternância manual, hospedagem, execução contínua, sincronização remota ou comunicação instantânea.
+
+### Governança e atualização documental
+- Esta atualização documental está em preparação por branch + PR e aguarda CI no head exato, revisão de Thiago e `AUTHORIZE_MERGE` específico. Não integrar antes dessa autorização.
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Grok permanece fora da operação; sem push direto em `main`.
