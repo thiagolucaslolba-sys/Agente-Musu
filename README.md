@@ -239,4 +239,4 @@ O HTML autocontido de `muso central --html` inclui uma única meta Content Secur
 
 ### Desativar detecção automática de telefone no painel HTML
 
-O HTML autocontido de \`muso central --html\` declara uma única meta inline \`<meta name="format-detection" content="telephone=no">\` no \`<head>\`. Isso orienta navegadores compatíveis a não converter automaticamente sequências numéricas em links telefônicos. A configuração não usa JavaScript, rede ou recursos externos; um teste offline verifica presença única, valor exato, posição no \`<head>\` e ausência de scripts ou referências externas.
+O HTML autocontido de `muso central --html` declara uma única meta inline `<meta name="format-detection" content="telephone=no">` no `<head>`. Isso orienta navegadores compatíveis a não converter automaticamente sequências numéricas em links telefônicos. A configuração não usa JavaScript, rede ou recursos externos; um teste offline verifica presença única, valor exato, posição no `<head>` e ausência de scripts ou referências externas.
