@@ -51,7 +51,7 @@ class WorkerDryRunTests(unittest.TestCase):
                     output_dir=output,
                 )
 
-    def test_worker_workflow_is_scheduled_manual_and_fail_closed(self):
+    def test_worker_workflow_is_manual_idempotent_and_fail_closed(self):
         workflow = (
             Path(__file__).resolve().parents[1]
             / ".github"
@@ -59,8 +59,13 @@ class WorkerDryRunTests(unittest.TestCase):
             / "muso-worker.yml"
         )
         source = workflow.read_text(encoding="utf-8")
-        self.assertIn('cron: "*/5 * * * *"', source)
         self.assertIn("workflow_dispatch:", source)
+        self.assertNotIn("schedule:", source)
+        self.assertIn("group: muso-worker-dry-run", source)
+        self.assertIn("Check for an existing open proof PR", source)
+        self.assertIn("gh pr list --state open --base main", source)
+        self.assertIn("startswith(\"worker/dry-run-\")", source)
+        self.assertIn("steps.idempotency.outputs.skip != 'true'", source)
         self.assertIn('BRANCH="worker/$TASK_ID"', source)
         self.assertIn("gh workflow run tests.yml --ref", source)
         self.assertIn("gh pr create", source)
