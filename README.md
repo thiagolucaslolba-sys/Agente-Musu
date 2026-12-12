@@ -226,3 +226,9 @@ O HTML autocontido de `muso central --html` inclui uma única tag `<meta name="g
 ### Indexação do painel HTML
 
 O HTML local gerado por `muso central --html` declara no `<head>` a meta robots `noindex,nofollow`, orientando mecanismos de busca a não indexar a página nem seguir seus links. A declaração é inline e não depende de JavaScript, rede ou recursos externos; um teste offline verifica presença única, conteúdo e posição dentro do `<head>`.
+
+
+
+### Política de referrer do painel HTML
+
+O HTML autocontido de `muso central --html` declara uma única meta `referrer` com o valor `no-referrer` no `<head>`, evitando o envio de informações de referência em navegações iniciadas pelo painel. A política é emitida inline pelo gerador, sem JavaScript, rede ou recursos externos; um teste offline verifica presença única, valor exato, posição no `<head>` e ausência de dependências externas.
