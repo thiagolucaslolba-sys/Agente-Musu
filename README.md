@@ -474,3 +474,11 @@ configurada em workflow.
 O workflow `.github/workflows/muso-worker.yml` está limitado a despacho manual por `workflow_dispatch`; não há `schedule` nesta etapa. Uma trava global impede execuções simultâneas e uma verificação de idempotência encerra o ciclo sem criar outra tarefa/PR se já existir uma PR sintética aberta. Quando prossegue, cria uma tarefa sintética, publica uma branch `worker/<task-id>` e abre PR somente depois de CI verde no head exato. Cada PR contém plano, diff descritivo, registro de testes e relatório.
 
 Esta fase não reivindica tarefas reais da fila, não chama provedores, não usa chaves de provedor, não executa código gerado, não faz push direto em `main` e não realiza merge automático. O workflow usa o token efêmero do GitHub Actions com permissões mínimas necessárias para consultar PRs, branch, CI e PR. O schedule `*/5 * * * *` só poderá ser adicionado depois do primeiro disparo manual bem-sucedido e de autorização específica de Thiago; integrar esta PR não ativa cron nem substitui essa autorização.
+
+### Observação somente leitura da fila — workflow independente
+
+O observador de fila/orçamento roda em `.github/workflows/muso-worker-observe.yml`, separado da prova seca já integrada em `.github/workflows/muso-worker.yml`. A prova seca continua apenas com `workflow_dispatch`, sem cron e com trava de idempotência.
+
+O observador permite disparo manual e declara cron UTC `*/5 * * * *`, mas o job agendado só executa quando `MUSO_WORKER_SCHEDULE_ENABLED=true` e o ref é `main`. A variável não é configurada nesta mudança. Ela deve permanecer ausente/desativada até um primeiro disparo manual bem-sucedido e autorização específica de Thiago.
+
+O ciclo é somente leitura: valida `CENTRAL/QUEUE.md` e `data/usage.json`, publica relatório apenas no resumo do GitHub Actions e bloqueia seleção quando os dados estão ausentes ou inválidos. Não altera fila, orçamento ou arquivos versionados, não executa código gerado e não chama provedores. Permissões: somente `contents: read`; checkout sem persistência de credenciais; sem secrets, escrita ou merge automático.
