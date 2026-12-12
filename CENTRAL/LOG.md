@@ -1583,3 +1583,11 @@
 - Validação de CI anterior à atualização documental: Tests #972 / run 48999473710 pull_request/completed/success no head 2c48a3d429de7ff788c858e6503f9e742f4d44c0; 261 testes passaram. Os runs #969/48999206204 e #971/48999330443 falharam durante as correções de teste e árvore Git; os problemas foram corrigidos/restaurados antes da validação verde.
 - PR #280 aberta, merged=false, mergeable=true; branch docs/worker-phase2-contract-TASK-20261212-090; base 505fafc8417427990897d5dfe59741edc11aa050; head então validado 2c48a3d429de7ff788c858e6503f9e742f4d44c0; diff 7 arquivos (+388/-12). A anotação central segue em branch; validar novamente o head resultante. Sem integração.
 
+
+## TASK-20261212-090 — integração da especificação Fase 2
+- Revisão independente Muse: NO_BLOCKERS; AUTHORIZE_MERGE específico sob delegação limitada D-019 de Thiago para PR #280, head ee3005e71a7210a16221a1f781afdebae2fb2a1f, base 505fafc8417427990897d5dfe59741edc11aa050, método squash.
+- Revalidação imediata: PR #280 aberta, merged=false, mergeable=true; head/base exatos; Tests #973 / run 48999614419 pull_request/completed/success no head exato (261 testes).
+- Squash executado com expected_head_sha ee3005e71a7210a16221a1f781afdebae2fb2a1f; GitHub confirmou merged=true; merge SHA 619e562ff69997e21a0000b4bd0f291ff7643095.
+- Pós-merge: PR #280 closed/merged=true; main confirmada exatamente no merge SHA; compare main...merge SHA identical, ahead_by=0, behind_by=0. Tests #974 / run 48999953725 push/completed/success no merge SHA exato (261 testes).
+- QUEUE TASK-090 passa a [x]; TASK-091 permanece [ ] e sem execução. MEMORY M-132 atualizado em oito campos, cada um em uma linha; tamanho 50717 bytes (<51200).
+- Salvaguardas: nenhuma alteração direta em main; nenhum secret configurado; nenhuma chamada Groq/Gemini; nenhum workflow de worker disparado; nenhum schedule ativado; sem automerge.
