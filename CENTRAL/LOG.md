@@ -1247,3 +1247,10 @@
 - CI pós-merge Tests #768 / run 48943547466, evento push/completed/success no merge SHA exato (223 testes).
 - TASK-20261212-055 marcada [x] na QUEUE; M-20261212-097 adicionado à MEMORY.md com oito campos, um por linha; evidência run 48943547466 sem crases. MEMORY.md mantida abaixo de 51200 bytes com atribuições históricas preservadas por legenda abreviada.
 - PR documental separada #208 aberta para fechamento; não integrar sem NO_BLOCKERS e novo AUTHORIZE_MERGE específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Sem Grok; nunca push direto em main.
+
+## TASK-20261212-056 — fechamento
+- PR #209 squash integrada após NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob D-019; revalidada e mergeada com expected_head_sha 57b7cdb21429a4e528d36754116b53babfee1f14.
+- merged=true; merge SHA e main: f5ea9232df8646196bd04df65975d6bde630d7ea.
+- Tests #775 / run 48944153052 push/completed/success no merge SHA exato (223 testes).
+- QUEUE [x]; M-098 com oito campos em linhas separadas; evidência run 48944153052 sem crases; MEMORY 51160/51200 bytes.
+- PR #210 aberta para fechamento documental; aguardar NO_BLOCKERS e novo AUTHORIZE_MERGE específico. Sem Grok; nunca push direto.
