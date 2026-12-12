@@ -26,11 +26,12 @@ def test_worker_design_documents_all_phases_and_safe_boundary():
     assert "Não executar código gerado" in design
 
 
-def test_worker_schedule_matches_continuous_five_minute_utc_cron():
+def test_worker_schedule_is_gated_after_manual_observation():
     design = DESIGN.read_text(encoding="utf-8")
-    assert "a cada 5 minutos, 24 horas por dia, todos os dias" in design
     assert "`*/5 * * * *`" in design
     assert "`workflow_dispatch`" in design
+    assert "primeiro disparo manual deve terminar com sucesso" in design
+    assert "autorização específica de Thiago" in design
 
 
 
@@ -63,13 +64,21 @@ def test_budget_contract_matches_existing_limits_and_fail_closed_behavior():
     assert "nunca prompts" in design
 
 
-def test_phase_zero_does_not_add_an_active_scheduled_worker_workflow():
+def test_phase_one_worker_workflow_is_manual_idempotent_and_provider_free():
     workflow_dir = ROOT / ".github" / "workflows"
-    worker_workflows = [
-        path for path in workflow_dir.glob("*")
-        if path.is_file() and path.name.lower() not in {"tests.yml"}
-        and path.suffix.lower() in {".yml", ".yaml"}
-    ]
-    assert worker_workflows == []
+    worker_workflow = workflow_dir / "muso-worker.yml"
+    source = worker_workflow.read_text(encoding="utf-8")
+    assert "workflow_dispatch:" in source
+    assert "schedule:" not in source
+    assert "group: muso-worker-dry-run" in source
+    assert "Check for an existing open proof PR" in source
+    assert "gh pr list --state open --base main" in source
+    assert 'BRANCH="worker/$TASK_ID"' in source
+    assert "gh workflow run tests.yml --ref" in source
+    assert "gh pr create" in source
+    assert "gh pr merge" not in source
+    assert "--auto" not in source
+    assert "GEMINI_API_KEY" not in source
+    assert "GROQ_API_KEY" not in source
     tests_workflow = (workflow_dir / "tests.yml").read_text(encoding="utf-8")
     assert "schedule:" not in tests_workflow

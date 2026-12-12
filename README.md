@@ -468,3 +468,9 @@ A frequência escolhida para uma futura Fase 1 é contínua: a cada 5 minutos,
 24 horas por dia, todos os dias, com cron UTC `*/5 * * * *` e despacho
 manual `workflow_dispatch`. A expressão está documentada, mas ainda não está
 configurada em workflow.
+
+### Worker autônomo — Fase 1, prova seca em modo observação
+
+O workflow `.github/workflows/muso-worker.yml` está limitado a despacho manual por `workflow_dispatch`; não há `schedule` nesta etapa. Uma trava global impede execuções simultâneas e uma verificação de idempotência encerra o ciclo sem criar outra tarefa/PR se já existir uma PR sintética aberta. Quando prossegue, cria uma tarefa sintética, publica uma branch `worker/<task-id>` e abre PR somente depois de CI verde no head exato. Cada PR contém plano, diff descritivo, registro de testes e relatório.
+
+Esta fase não reivindica tarefas reais da fila, não chama provedores, não usa chaves de provedor, não executa código gerado, não faz push direto em `main` e não realiza merge automático. O workflow usa o token efêmero do GitHub Actions com permissões mínimas necessárias para consultar PRs, branch, CI e PR. O schedule `*/5 * * * *` só poderá ser adicionado depois do primeiro disparo manual bem-sucedido e de autorização específica de Thiago; integrar esta PR não ativa cron nem substitui essa autorização.
