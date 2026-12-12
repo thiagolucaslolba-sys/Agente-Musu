@@ -1,18 +1,8 @@
 > Legenda de atribuição histórica: “AM-Muse/D-019/Thiago” significa “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”.
 
-<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021 e M-20261211-022 e M-20261211-023, M-20261211-024 e M-20261211-025 e M-20261212-086, M-20261211-026, M-20261211-027, M-20261211-028 e M-20261211-029., M-20261211-030, M-20261211-031, M-20261211-032 e M-20261211-033, M-20261212-091, M-20261212-088, M-20261212-089 e M-20261212-093, M-20261212-098 e M-20261212-099, M-20261212-100, M-20261212-101, M-20261212-103, M-20261212-097, M-20261212-102, M-20261211-037 a M-20261211-040, M-20261212-108, M-20261211-041, M-20261212-042 e M-20261212-044 -->
+<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-014, M-20261211-006, M-20261211-007, M-20261211-011, M-20261211-008, M-20261211-010, M-20261212-051, M-20261212-052, M-20261212-058, M-20261212-059, M-20261212-060 e M-20261212-061, M-20261212-065, M-20261212-071, M-20261211-012, M-20261211-013, M-20261211-015, M-20261211-016, M-20261211-017 e M-20261211-018, M-20261211-019, M-20261211-020 e M-20261211-021 e M-20261211-022 e M-20261211-023, M-20261211-024 e M-20261211-025 e M-20261212-086, M-20261211-026, M-20261211-027, M-20261211-028 e M-20261211-029., M-20261211-030, M-20261211-031, M-20261211-032 e M-20261211-033, M-20261212-091, M-20261212-088, M-20261212-089 e M-20261212-093, M-20261212-098 e M-20261212-099, M-20261212-100, M-20261212-101, M-20261212-103, M-20261212-097, M-20261212-102, M-20261211-037 a M-20261211-040, M-20261212-108, M-20261211-041, M-20261212-042 e M-20261212-044 e M-20261212-072 -->
 
 <!-- D-019 attribution guard: entries appended after this marker must use canonical merge attribution -->
-
-## M-20261212-072 — Fechamento TASK-20261212-030
-- Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-030 / atualização do Command Center sobre mobile-web-app-capable e correção de estado.
-- Objetivo: registrar a atualização documental integrada e seu CI.
-- Decisão: PR #157 squash com expected_head_sha após revalidação imediata; fechamento desta tarefa em PR documental separada.
-- Status: PR #157 integrada; TASK-030 [x]; PR #158 de fechamento aguarda CI/revisão/autorização próprias.
-- Evidências: head 5c56a245919e2d6402ea58c114fa59eb4dd1971c; base a509a80a248f91a52565ae02fc3a81169a8bf621; merge 74ade6fcca93f73774f9912f7eb09246d6fed328; run 48928058739 (PR, 210 testes) e run 48928188893 (push, 210 testes).
-- Bloqueios: nenhum na atualização principal; fechamento documental #158 não integrado.
-- Próximo passo: revisar PR #158; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AM-Muse/D-019/Thiago”; sem Grok/push direto em main.
 
 ## M-20261212-073 — Fechamento TASK-20261212-031
 - Data (UTC): 2026-12-12
@@ -373,3 +363,14 @@
 - Evidências: head autorizado f11d264c431586e0ff9fee3fd842c071b4e13723; base fab5823953d9ed7868c9021bd805dd4b345b197e; diff 3 arquivos (+11/-6); Tests #940 / run 48970166462 pull_request/completed/success no head exato (252 testes); squash com expected_head_sha exato; Tests #941 / run 48971257075 push/completed/success no merge SHA (252 testes).
 - Bloqueios: nenhum na integração autorizada; workflow continua apenas workflow_dispatch, sem schedule, segredo, mudança de permissões, provedor ou alteração da fila real. Nenhum worker dispatch executado; cron não ativado.
 - Próximo passo: Muse revisar esta PR documental; integrar somente após NO_BLOCKERS e novo AUTHORIZE_MERGE específico sob delegação limitada D-019 de Thiago para esta PR/head/base/método. Primeiro disparo manual do worker segue gate separado, com autorização específica de Thiago. Executor ChatGPT; revisão Muse; sem Grok; PR-only.
+
+
+## M-20261212-128 — Fechamento TASK-20261212-087
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-087 / tratamento do bloqueio de criação de PR pelo GitHub Actions.
+- Objetivo: registrar integração autorizada da PR #272, confirmação da main, CI pós-merge e fechamento documental separado.
+- Decisão: squash com expected_head_sha b7929ee18585acef732df25b30d963c60a9661dc após revalidação de head/base, mergeable=true, CI verde e autorização específica Muse D-019.
+- Status: PR #272 merged=true; TASK-087 [x]; main confirmada no merge SHA 82925618983cdc3bc7772a8058f8ae2cd243c4e6; PR documental separada aberta, sem autorização de merge.
+- Evidências: base b64d197b4d8ef9d2775b008e3fa31084105af577; diff 3 arquivos (+30/-2); Tests #950 run 48973580991 pull_request/success no head (252 testes); Tests #951 run 48973896950 push/success no merge SHA (252 testes).
+- Bloqueios: nenhum na correção integrada; não alteradas permissões de Actions, segredos, PAT, provedores ou execução do worker.
+- Próximo passo: revisão independente da PR documental e novo AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago antes de qualquer merge. Executor ChatGPT; sem Grok; PR-only.
