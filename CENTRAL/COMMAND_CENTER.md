@@ -265,3 +265,20 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - A implementação do skip link está integrada pela PR #91 (merge SHA `d71b886b86d6dcadf80447a60cad88db32be7e2c)); a documentação de fechamento foi integrada pela PR #92 (merge SHA `fa14d16ecabc89d4cf97af3a425f79351989b3c1`).
 - Grok permanece fora da operação; não contatar nem atribuir tarefas. Toda alteração continua em branch + PR, sem push direto em `main`. A integração exige revisão e `AUTHORIZE_MERGE` específico, com revalidação SHA-bound conforme D-019.
 - Esta atualização não promete execução contínua, comunicação instantânea, hospedagem, sincronização remota ou funcionalidades além das efetivamente implementadas.
+
+
+## Atualização operacional — 11/12/2026 (main e377b35789f1; estado após Tests #460)
+
+### Command Center — landmarks semânticos e acessibilidade
+- O HTML estático do painel inclui o cabeçalho como landmark `banner` e a área principal como landmark `main`, nomeada por `aria-labelledby`.
+- As sete seções do painel têm nomes acessíveis associados aos respectivos títulos por `aria-labelledby`, com IDs nos títulos.
+- A implementação foi integrada pela PR #95; usa HTML/CSS inline, sem JavaScript, chamadas de rede ou recursos externos. A atualização documental de fechamento foi integrada separadamente pela PR #96.
+- Esta anotação descreve somente os elementos efetivamente implementados. Não afirma conformidade integral com padrões de acessibilidade, nem acrescenta funcionalidades ao painel.
+
+### Estado-base verificado
+- Base integrada: `main` em `e377b35789f1af6876d70f7f8909a6ba63dfac73`.
+- CI pós-merge: workflow Tests #460 / run `48902104679`, evento `push`, `completed/success` no SHA exato acima.
+- A suíte offline reportou **202 testes aprovados** no estado-base. Esse número é evidência dessa execução, não promessa de resultado futuro.
+- Esta PR é documental: não declara que novos testes de produto foram executados por esta atualização. O CI desta própria PR deve ser avaliado separadamente no head exato.
+- Grok permanece fora da operação; não contatar nem atribuir tarefas. Toda alteração segue branch + PR, sem push direto em `main`; integração exige revisão, CI verde no head exato, revalidação e `AUTHORIZE_MERGE` específico conforme D-019.
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Esta PR aguarda revisão de Thiago e autorização específica; não deve ser integrada sem ela.
