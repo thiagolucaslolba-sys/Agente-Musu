@@ -1744,8 +1744,8 @@ def test_central_html_includes_inline_meta_description_without_scripts_or_networ
 
     _write_central(
         tmp_path,
-        "- [ ] TASK-META-DESCRIPTION — Meta description\\n",
-        "## M-20261212-001 — Memória\\n- Status: ativo\\n",
+        "- [ ] TASK-META-DESCRIPTION — Meta description\n",
+        "## M-20261212-001 — Memória\n- Status: ativo\n",
     )
     monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
     monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
