@@ -448,7 +448,7 @@
 - Objetivo: registrar integração da PR #143.
 - Decisão: viewport existente atualizada sem duplicação; teste offline/README.
 - Status: PR #143 integrada; TASK-023 [x].
-- Evidências: head 95ab6403cb3052992a700bff1cde925b0d048485; base 81e4acb556cd23023fd944ba54224a2f70b301d9; merge 58afa098e63d83be1131f4a34faa17e23f74f833; runs 48923219141/48923323445 (207 testes).
+- Evidências: head 95ab6403cb3052992a700bff1cde925b0d048485; base 81e4acb556cd23023fd944ba54224a2f70b301d9; merge 58afa098e63d83be1131f4a34faa17e23f74f833; run 48923219141 e run 48923323445 (207 testes).
 - Bloqueios: nenhum.
 - Próximo passo: D-019; sem Grok/push direto em main.
 ## M-20261212-066 — TASK-024
@@ -457,7 +457,7 @@
 - Objetivo: registrar integração da PR #145.
 - Decisão: viewport-fit e estados #143/#144 documentados; squash com expected_head_sha.
 - Status: PR #145 integrada; TASK-024 [x].
-- Evidências: head 977469aa69f77614e21bfc0e779701916b36de74; base 3f777e1407e87b21d246b4e73ff4667b6adb8126; merge 7629b97b1e92c58cb2c9245904fc61ce026500b1; runs 48923745377/48923842981 (207 testes).
+- Evidências: head 977469aa69f77614e21bfc0e779701916b36de74; base 3f777e1407e87b21d246b4e73ff4667b6adb8126; merge 7629b97b1e92c58cb2c9245904fc61ce026500b1; run 48923745377 e run 48923842981 (207 testes).
 - Bloqueios: nenhum.
 - Próximo passo: D-019; sem Grok/push direto em main.
 ## M-20261212-067 — TASK-025
@@ -466,7 +466,7 @@
 - Objetivo: registrar integração PR #147.
 - Decisão: insets CSS gerais/móveis, fallback e teste offline.
 - Status: concluída [x].
-- Evidências: head 28c33d6785ecb33bda4d25c973060da68945e79c; merge 6edbcb68943680982931714fc655960cf67a339d; runs 48924400697/48924535205 (208 testes).
+- Evidências: head 28c33d6785ecb33bda4d25c973060da68945e79c; merge 6edbcb68943680982931714fc655960cf67a339d; run 48924400697 e run 48924535205 (208 testes).
 - Bloqueios: nenhum.
 - Próximo passo: D-019; sem Grok/push direto.
 ## M-20261212-068 — TASK-026
@@ -475,7 +475,7 @@
 - Objetivo: corrigir estados #145–#148.
 - Decisão: PR #149 squash após NO_BLOCKERS.
 - Status: concluída [x].
-- Evidências: head d51ba247ee54517ad40784fc23c78f78de6efd83; merge 3c9792ee7abe96a8c1e09f8529a93fa1592be8fe; runs 48924980422/48925102751 (208 testes).
+- Evidências: head d51ba247ee54517ad40784fc23c78f78de6efd83; merge 3c9792ee7abe96a8c1e09f8529a93fa1592be8fe; run 48924980422 e run 48925102751 (208 testes).
 - Bloqueios: nenhum.
 - Próximo passo: D-019; sem Grok/push direto.
 ## M-20261212-069 — Fechamento TASK-20261212-027
