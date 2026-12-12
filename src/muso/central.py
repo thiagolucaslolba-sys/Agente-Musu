@@ -607,8 +607,8 @@ def render_central_html(
     def esc(value: object) -> str:
         return html.escape(str(value), quote=True)
 
-    def item(value: object) -> str:
-        return f"<li>{esc(value)}</li>"
+    def item(label: str, value: object) -> str:
+        return f"<li><strong>{esc(label)}:</strong> {esc(value)}</li>"
 
     def task_item(label: str, value: object) -> str:
         return f"<li><strong>{esc(label)}</strong> — {esc(value)}</li>"
@@ -803,8 +803,8 @@ def render_central_html(
         '<h2 id="main-content-title" class="visually-hidden">Resumo operacional</h2>'
         f"<section class=\"health health-{esc(health['status'])}\" aria-labelledby=\"health-heading\"><h2 id=\"health-heading\">Saúde da central</h2>"
         f"<p><strong>Estado:</strong> {esc(health['status'])}</p>"
-        f"<h3>Motivos</h3><ul>{''.join(item(reason) for reason in health['reasons']) or '<li>Nenhum.</li>'}</ul>"
-        f"<h3>Avisos</h3><ul>{''.join(item(warning) for warning in health['warnings']) or '<li>Nenhum.</li>'}</ul></section>"
+        f"<h3>Motivos</h3><ul>{''.join(item('Motivo', reason) for reason in health['reasons']) or '<li>Nenhum.</li>'}</ul>"
+        f"<h3>Avisos</h3><ul>{''.join(item('Aviso', warning) for warning in health['warnings']) or '<li>Nenhum.</li>'}</ul></section>"
         f"<section aria-labelledby=\"official-queue-heading\"><h2 id=\"official-queue-heading\">Fila oficial</h2>{queue_rows}"
         f"<p><strong>Próxima tarefa:</strong> {esc(next_task)}</p>"
         f"<h3>Tarefas bloqueadas</h3><ul>{blocked_rows}</ul></section>"
