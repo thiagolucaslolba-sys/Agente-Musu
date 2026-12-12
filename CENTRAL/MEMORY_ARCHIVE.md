@@ -524,3 +524,13 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Evidências: PR #57; head `fccb936617f50962d658c789756a2b2b13ee3b38`; base `fe3d37fb204b37be723e5e82208723816aaf61bf`; diff 2 arquivos (+26/-7); Tests #319 / run 48874174038 success no head exato; merge SHA `31b8f71157b785e8d00293a78c3c6f4af16c3cbe`; Tests #320 / run 48874400237 push/success pós-merge no merge SHA. Suíte integrada de referência: 175 testes.
 - Bloqueios: nenhum no escopo documental
 - Próximo passo: manter o Command Center alinhado ao comportamento efetivamente implementado; novas capacidades exigem tarefa e evidência próprias.
+
+## M-20261211-023 — Painel: concluídas recentes
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-023 / recentes concluídas no painel.
+- Objetivo: Até 5 concluídas da fila em texto, JSON (recent_completed) e HTML; sem dados privados, somente leitura.
+- Decisão: Preservar ordem da fila; retornar menos de 5 ou lista vazia; limitar a ID/título curto; escape HTML.
+- Status: PR #59 squash após NO_BLOCKERS e autorização de Thiago.
+- Evidências: head 1804cd72e96e3d46b0cde5c5f2127978c6512efc/base 56548f7b1051bf813086eae5ad4cadae3d4ebc63; #326/run 48875652878 success (179); merge fbaa30bd49fc52c1dffdfb0a2664dd6381c9214f; #327/run 48875996467 push/success pós-merge. LOG.
+- Bloqueios: nenhum.
+- Próximo passo: novas tarefas autorizadas; ações reservadas com Thiago.
