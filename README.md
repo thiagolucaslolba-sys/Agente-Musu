@@ -232,3 +232,7 @@ O HTML local gerado por `muso central --html` declara no `<head>` a meta robots 
 ### Política de referrer do painel HTML
 
 O HTML autocontido de `muso central --html` declara uma única meta `referrer` com o valor `no-referrer` no `<head>`, evitando o envio de informações de referência em navegações iniciadas pelo painel. A política é emitida inline pelo gerador, sem JavaScript, rede ou recursos externos; um teste offline verifica presença única, valor exato, posição no `<head>` e ausência de dependências externas.
+
+### Política CSP do painel HTML
+
+O HTML autocontido de `muso central --html` inclui uma única meta Content Security Policy inline: `default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'`. A política bloqueia por padrão carregamentos de recursos, permite somente os estilos inline necessários ao layout e impede alteração da URL-base e envio por formulários. É compatível com o painel estático, que não usa JavaScript nem recursos de rede. A política é declarada por `meta http-equiv` no documento gerado; testes offline verificam presença única, conteúdo exato, posição no `<head>` e ausência de scripts ou referências externas.
