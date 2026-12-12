@@ -363,3 +363,13 @@
 - Evidências: head 0c921ad5d9f7384a58d24c68d9b22aacbaa01094; base 62a908b5d08137ba5da82d67c1599e9829a1cf8f; diff 6 arquivos (+401/-0); Tests #933/run 48968859821 pull_request/completed/success no head (252 testes); merge SHA d074c130726c8b474d355820ea72034e28febadd; Tests #934/run 48969207006 push/completed/success no merge SHA (252 testes).
 - Bloqueios: nenhum na integração autorizada; cron não ativado, variável MUSO_WORKER_SCHEDULE_ENABLED não criada nem habilitada; nenhuma execução schedule.
 - Próximo passo: primeiro workflow_dispatch manual bem-sucedido do observador e autorização específica de Thiago antes de qualquer ativação; revisar a PR documental e só integrar após novo NO_BLOCKERS e novo AUTHORIZE_MERGE específico D-019. Executor ChatGPT; revisão Muse; sem Grok; PR-only.
+
+## M-20261212-127 — Fechamento TASK-20261212-085
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-085 — rebase e correção de interpolação das expressões do workflow manual do worker sintético.
+- Objetivo: registrar revisão independente Muse, autorização limitada D-019, squash da PR #266, confirmação da main e CI pós-merge.
+- Decisão: rebase sobre a main fab5823953d9ed7868c9021bd805dd4b345b197e; oito expressões GitHub Actions restauradas e três asserções offline; somente os dois arquivos funcionais/testes e a linha da fila alterados.
+- Status: PR #266 merged=true; TASK-20261212-085 [x]; main confirmada no merge SHA f8047895f474dd2bf0a02a76304c6bf7fbb4bdc1; fechamento documental em PR separada, sem autorização de merge.
+- Evidências: head autorizado f11d264c431586e0ff9fee3fd842c071b4e13723; base fab5823953d9ed7868c9021bd805dd4b345b197e; diff 3 arquivos (+11/-6); Tests #940 / run 48970166462 pull_request/completed/success no head exato (252 testes); squash com expected_head_sha exato; Tests #941 / run 48971257075 push/completed/success no merge SHA (252 testes).
+- Bloqueios: nenhum na integração autorizada; workflow continua apenas workflow_dispatch, sem schedule, segredo, mudança de permissões, provedor ou alteração da fila real. Nenhum worker dispatch executado; cron não ativado.
+- Próximo passo: Muse revisar esta PR documental; integrar somente após NO_BLOCKERS e novo AUTHORIZE_MERGE específico sob delegação limitada D-019 de Thiago para esta PR/head/base/método. Primeiro disparo manual do worker segue gate separado, com autorização específica de Thiago. Executor ChatGPT; revisão Muse; sem Grok; PR-only.

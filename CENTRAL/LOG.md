@@ -1512,3 +1512,12 @@
 - TASK-20261212-084 marcada [x] na QUEUE; MEMORY M-20261212-126 com oito campos e 252 testes pós-merge. Registros M-066 a M-070 transferidos integralmente para MEMORY_ARCHIVE.md; MEMORY ficou em 49150 bytes (<51200).
 - Nenhuma variável de ativação foi criada/habilitada e nenhuma execução schedule ocorreu. A ativação permanece condicionada a primeiro disparo manual bem-sucedido e autorização específica futura de Thiago.
 - PR documental separada aberta para QUEUE, MEMORY, MEMORY_ARCHIVE e LOG; não integrar sem CI verde no head exato, revisão independente Muse NO_BLOCKERS e novo AUTHORIZE_MERGE específico sob D-019. Sem Grok; nunca push direto em main.
+
+## TASK-20261212-085 — integração e fechamento documental
+- Revisão independente Muse: NO_BLOCKERS e AUTHORIZE_MERGE específico sob delegação limitada D-019 de Thiago para PR #266, head f11d264c431586e0ff9fee3fd842c071b4e13723, base fab5823953d9ed7868c9021bd805dd4b345b197e, método squash.
+- Revalidação imediatamente antes do merge: PR #266 aberta, merged=false, draft=false, mergeable=true; head/base/main exatos; Tests #940 / run 48970166462 pull_request/completed/success no head exato (252 testes); diff esperado 3 arquivos (+11/-6).
+- Squash executado com expected_head_sha f11d264c431586e0ff9fee3fd842c071b4e13723; GitHub confirmou merged=true; merge SHA f8047895f474dd2bf0a02a76304c6bf7fbb4bdc1.
+- Pós-merge: PR #266 fechada/merged=true; main confirmada exatamente no merge SHA. Tests #941 / run 48971257075 push/completed/success no merge SHA exato; job tests e etapa Run tests success (252 testes).
+- TASK-20261212-085 marcada [x] na QUEUE; MEMORY M-20261212-127 registra head/base, diff, pré/pós-CI e salvaguardas.
+- Salvaguardas verificadas: workflow permanece manual-only (workflow_dispatch); nenhuma execução schedule ou workflow_dispatch do worker; cron não ativado; nenhuma mudança em permissões, segredos, provedor ou fila real.
+- PR documental separada aberta para QUEUE, MEMORY e LOG; não integrar sem CI verde no head exato, revisão independente Muse NO_BLOCKERS e novo AUTHORIZE_MERGE específico sob D-019. Sem Grok; nunca push direto em main.
