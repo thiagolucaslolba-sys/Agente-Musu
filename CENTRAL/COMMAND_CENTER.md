@@ -282,3 +282,20 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - Esta PR é documental: não declara que novos testes de produto foram executados por esta atualização. O CI desta própria PR deve ser avaliado separadamente no head exato.
 - Grok permanece fora da operação; não contatar nem atribuir tarefas. Toda alteração segue branch + PR, sem push direto em `main`; integração exige revisão, CI verde no head exato, revalidação e `AUTHORIZE_MERGE` específico conforme D-019.
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Esta PR aguarda revisão de Thiago e autorização específica; não deve ser integrada sem ela.
+
+
+## Atualização operacional — 12/12/2026 (main a74d79ee99df; estado após Tests #474)
+
+### Command Center — semântica de tabelas e listas
+- O HTML do painel mantém as tabelas de contagens da fila oficial e do orçamento com `caption`; os cabeçalhos de coluna usam `scope="col"` e os cabeçalhos de linha usam `scope="row"`.
+- Conjuntos de tarefas, bloqueios e avisos permanecem representados como listas HTML. Os metadados de memória e colaboração usam a estrutura de definição `dl`, `dt` e `dd`, em vez de pares genéricos sem semântica.
+- A implementação está integrada pela PR #99. O CSS permanece inline, incluindo regras responsivas e de impressão. O teste estrutural é offline; a mudança não introduz JavaScript, chamadas de rede ou recursos externos.
+- O painel local continua disponível nas saídas texto, JSON e HTML e mantém seu escopo somente leitura. A semântica descrita refere-se ao HTML efetivamente implementado; não afirma conformidade integral com padrões de acessibilidade nem acrescenta comportamento interativo.
+
+### Estado-base verificado
+- `main`: `a74d79ee99dfacd810a7435de69a78bb82128f5c`.
+- CI pós-merge da base: workflow Tests #474 / run `48904537338`, evento `push`, `completed/success` no SHA exato acima.
+- A execução reportou **200 testes offline aprovados**. Esse número descreve somente o estado-base verificado; não é promessa para execuções futuras.
+- Esta atualização é documental e não afirma que a suíte de produto foi executada novamente por esta PR. O CI desta PR deve ser avaliado separadamente no head exato.
+- A atualização documental atual está em validação. Toda alteração segue branch + PR, sem push direto em `main`; merge exige revisão de Thiago e `AUTHORIZE_MERGE` específico, com revalidação SHA-bound conforme D-019.
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Sem Grok; não contatar nem atribuir tarefas.
