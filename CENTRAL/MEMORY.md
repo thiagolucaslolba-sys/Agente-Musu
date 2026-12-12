@@ -4,53 +4,6 @@
 
 <!-- D-019 attribution guard: entries appended after this marker must use canonical merge attribution -->
 
-## M-20261212-066 — TASK-024
-- Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-024 / atualização Command Center.
-- Objetivo: registrar integração da PR #145.
-- Decisão: viewport-fit e estados #143/#144 documentados; squash com expected_head_sha.
-- Status: PR #145 integrada; TASK-024 [x].
-- Evidências: head 977469aa69f77614e21bfc0e779701916b36de74; base 3f777e1407e87b21d246b4e73ff4667b6adb8126; merge 7629b97b1e92c58cb2c9245904fc61ce026500b1; run 48923745377 e run 48923842981 (207 testes).
-- Bloqueios: nenhum.
-- Próximo passo: D-019; sem Grok/push direto em main.
-## M-20261212-067 — TASK-025
-- Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-025 / safe-area CSS.
-- Objetivo: registrar integração PR #147.
-- Decisão: insets CSS gerais/móveis, fallback e teste offline.
-- Status: concluída [x].
-- Evidências: head 28c33d6785ecb33bda4d25c973060da68945e79c; merge 6edbcb68943680982931714fc655960cf67a339d; run 48924400697 e run 48924535205 (208 testes).
-- Bloqueios: nenhum.
-- Próximo passo: D-019; sem Grok/push direto.
-## M-20261212-068 — TASK-026
-- Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-026 / Command Center safe-area e estado PRs.
-- Objetivo: corrigir estados #145–#148.
-- Decisão: PR #149 squash após NO_BLOCKERS.
-- Status: concluída [x].
-- Evidências: head d51ba247ee54517ad40784fc23c78f78de6efd83; merge 3c9792ee7abe96a8c1e09f8529a93fa1592be8fe; run 48924980422 e run 48925102751 (208 testes).
-- Bloqueios: nenhum.
-- Próximo passo: D-019; sem Grok/push direto.
-## M-20261212-069 — Fechamento TASK-20261212-027
-- Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-027 / meta application-name no HTML local.
-- Objetivo: registrar integração autorizada e CI pós-merge SHA-bound.
-- Decisão: PR #151 squash com expected_head_sha; meta única, teste offline e README; sem JS/rede.
-- Status: PR #151 integrada; TASK-027 [x]. Fechamento documental em PR separada, sem autorização de merge.
-- Evidências: head 771d4734f34f0122408ba70b9e77f72683022269; base 755b471ea86a7c599ae126da47328dc21fdc60bd; diff 4 arquivos (+33/-1); Tests #627/run 48925770791 pull_request/success (212); merge 62d40a108c33ae85809358339b82195f848f6a1a; Tests #628/run 48925905911 push/success no merge SHA (212).
-- Bloqueios: nenhum conhecido na integração; PR documental aguarda CI/revisão e nova autorização.
-- Próximo passo: revisar PR documental; não integrar sem AUTHORIZE_MERGE específico. Atribuição: “AM-Muse/D-019/Thiago”; sem Grok/push direto em main.
-
-## M-20261212-070 — TASK-20261212-028
-- Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-028 / Command Center.
-- Objetivo: registrar PR #153 integrada e CI pós-merge.
-- Decisão: squash com expected_head_sha; somente documentação.
-- Status: PR #153 integrada; TASK-028 [x]; PR documental #154 aguarda CI/revisão/autorização própria.
-- Evidências: head 253eec830efe3238e3a60e732d80c6d6c32c6fc2; base 3b969a7df33352363663e4694a16b31d5fd1db17; merge b428a5182e3ca3c436543e5fdcfbd7f784e7afcb; Tests #632/run 48926592868 e #633/run 48926717945 success (201 testes no head).
-- Bloqueios: nenhum na PR #153; fechamento documental aguarda revisão.
-- Próximo passo: não integrar PR #154 sem AUTHORIZE_MERGE específico. Atribuição: “AM-Muse/D-019/Thiago”; sem Grok/push direto.
-
 ## M-20261212-072 — Fechamento TASK-20261212-030
 - Data (UTC): 2026-12-12
 - Ciclo/Tarefa: TASK-030 / atualização do Command Center sobre mobile-web-app-capable e correção de estado.
@@ -400,3 +353,13 @@
 - Evidências: PR #263 head d30f33879a048398d021686613294b5978999584; base 00fb884a8a9eaa60ccbcf19fe63227c62ed1c976; 7 arquivos (+329/-9); Tests #927 run 48967369686 pull_request/success no head (244 testes); merge SHA 9e027fc0a137cbdb9ee4b83cf817f9cc08c2fc68; Tests #930 run 48967680235 push/success no merge SHA (244 testes).
 - Bloqueios: nenhum para a Fase 1 manual; sem autorização para cron, tarefas reais, chamadas a provedores ou execução de código gerado.
 - Próximo passo: observar execuções manuais; cron exige primeiro disparo manual bem-sucedido e autorização específica de Thiago. Executor ChatGPT; revisão Muse; D-019 limitado; sem Grok; PR-only.
+
+## M-20261212-126 — Fechamento TASK-20261212-084
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-084 / rebase e integração da observação somente leitura combinada com a prova seca #263.
+- Objetivo: registrar revisão independente Muse, squash autorizado da PR #264, confirmação da main e CI pós-merge, sem ativar o cron.
+- Decisão: PR #264 rebaseada sobre 62a908b5d08137ba5da82d67c1599e9829a1cf8f; workflow da prova seca preservado byte a byte; observador separado em muso-worker-observe.yml; squash com expected_head_sha 0c921ad5d9f7384a58d24c68d9b22aacbaa01094 após revalidação D-019.
+- Status: PR #264 merged=true; TASK-20261212-084 [x]; main confirmada no merge SHA d074c130726c8b474d355820ea72034e28febadd; PR documental separada aberta e sem autorização de merge.
+- Evidências: head 0c921ad5d9f7384a58d24c68d9b22aacbaa01094; base 62a908b5d08137ba5da82d67c1599e9829a1cf8f; diff 6 arquivos (+401/-0); Tests #933/run 48968859821 pull_request/completed/success no head (252 testes); merge SHA d074c130726c8b474d355820ea72034e28febadd; Tests #934/run 48969207006 push/completed/success no merge SHA (252 testes).
+- Bloqueios: nenhum na integração autorizada; cron não ativado, variável MUSO_WORKER_SCHEDULE_ENABLED não criada nem habilitada; nenhuma execução schedule.
+- Próximo passo: primeiro workflow_dispatch manual bem-sucedido do observador e autorização específica de Thiago antes de qualquer ativação; revisar a PR documental e só integrar após novo NO_BLOCKERS e novo AUTHORIZE_MERGE específico D-019. Executor ChatGPT; revisão Muse; sem Grok; PR-only.
