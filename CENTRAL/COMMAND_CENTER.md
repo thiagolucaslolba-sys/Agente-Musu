@@ -358,5 +358,5 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - O painel permanece local e somente leitura nas saídas texto, JSON e HTML. Esta atualização registra o comportamento implementado; não promete alternância manual, hospedagem, execução contínua, sincronização remota ou comunicação instantânea.
 
 ### Governança e atualização documental
-- Esta atualização documental está em preparação por branch + PR e aguarda CI no head exato, revisão de Thiago e `AUTHORIZE_MERGE` específico. Não integrar antes dessa autorização.
+- A atualização documental está na PR #117, aguardando CI no head exato, revisão de Thiago e `AUTHORIZE_MERGE` específico. Não integrar antes dessa autorização.
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Grok permanece fora da operação; sem push direto em `main`.
