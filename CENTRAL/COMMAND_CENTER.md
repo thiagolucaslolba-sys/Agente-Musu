@@ -220,7 +220,7 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - A regra PR-only foi reforçada em `CENTRAL/CHANGE_REVIEW_GATE.md`: toda alteração, inclusive documental, deve ocorrer em branch e PR; nunca fazer push direto em `main`. CI verde não substitui revisão nem autorização específica. Merge exige revisão independente, CI verde no head exato, revalidação imediata e `AUTHORIZE_MERGE` específico para PR/head/base/método.
 - A suíte do repositório no estado-base integrado passou com 194 testes em Tests #387 / run `48888533485` (evento push, success) no merge SHA `d066533c8451f94dfa545e357830535d9100f10e`. Esta atualização é documental; não afirma que foram executados novos testes de produto.
 - Grok permanece fora da operação atual; não contatar nem atribuir tarefas.
-- A atribuição canônica de merge é: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. A autorização de uma tarefa não autoriza o merge da PR; aguardar revisão de Thiago e `AUTHORIZE_MERGE` específico para esta PR.
+- A atribuição canônica de merge é: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. A autorização de uma tarefa não autoriza o merge de uma PR; cada integração exige revisão independente, CI verde no head exato e autorização específica para PR/head/base/método.
 
 ## Atualização operacional — 11/12/2026 (main 6ef9e173d055; estado após Tests #406)
 
@@ -281,7 +281,7 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - A suíte offline reportou **202 testes aprovados** no estado-base. Esse número é evidência dessa execução, não promessa de resultado futuro.
 - Esta PR é documental: não declara que novos testes de produto foram executados por esta atualização. O CI desta própria PR deve ser avaliado separadamente no head exato.
 - Grok permanece fora da operação; não contatar nem atribuir tarefas. Toda alteração segue branch + PR, sem push direto em `main`; integração exige revisão, CI verde no head exato, revalidação e `AUTHORIZE_MERGE` específico conforme D-019.
-- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Esta PR aguarda revisão de Thiago e autorização específica; não deve ser integrada sem ela.
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. O fechamento documental deste registro foi integrado pela PR #96, merge SHA `e377b35789f1af6876d70f7f8909a6ba63dfac73`.
 
 
 ## Atualização operacional — 12/12/2026 (main a74d79ee99df; estado após Tests #474)
