@@ -461,8 +461,10 @@
 
 ## M-20261212-049 — Fechamento TASK-20261212-007
 - Data (UTC): 2026-12-12
-- Ciclo: meta `color-scheme` no HTML do painel.
+- Ciclo/Tarefa: TASK-20261212-007 / meta `color-scheme` no HTML do painel.
+- Objetivo: Registrar o fechamento técnico e documental com evidências verificáveis, preservando a governança de PRs.
 - Decisão: PR #111 integrada por squash após revisão Muse `NO_BLOCKERS` e `AUTHORIZE_MERGE` específico de Thiago sob D-019.
-- Status: TASK-20261212-007 concluída e marcada [x] na QUEUE; fechamento documental nesta PR separada, sem merge sem nova autorização específica.
-- Evidências: PR #111 head `6cff970d5ac385d6ffe788afc7721066226afac1`, base `4df0b629f24802dd3f748c818e3c2b963516d1c7`, diff 4 arquivos (+5/-2); Tests #508/run `48909434836`, pull_request/completed/success no head exato (202 testes); squash com `expected_head_sha`, GitHub `merged=true`; merge SHA `a354e801e14cbbb3fd401a6211dbcd5891b257cc`, main confirmada no mesmo SHA; Tests #509/run `48909600071`, push/completed/success no merge SHA exato, job `tests` e etapa `Run tests` success (202 testes).
-- Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em main.
+- Status: PR #111 integrada; TASK-20261212-007 marcada [x] na QUEUE; fechamento documental na PR #112, ainda sem merge.
+- Evidências: PR #111 head `6cff970d5ac385d6ffe788afc7721066226afac1`, base `4df0b629f24802dd3f748c818e3c2b963516d1c7`; Tests #508 run 48909434836 pull_request/completed/success no head exato (202 testes); merge SHA `a354e801e14cbbb3fd401a6211dbcd5891b257cc`; Tests #509 run 48909600071 push/completed/success no merge SHA exato (202 testes).
+- Bloqueios: Nenhum técnico na integração; PR documental #112 aguarda CI/revisão e autorização específica.
+- Próximo passo: Revisar PR #112; não integrar sem novo `AUTHORIZE_MERGE` específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em main.
