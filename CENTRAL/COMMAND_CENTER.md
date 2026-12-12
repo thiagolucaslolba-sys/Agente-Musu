@@ -558,3 +558,18 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 ### Governança e atribuição
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**.
 - Toda alteração segue branch + PR; nunca push direto em `main`. Sem Grok. Esta atualização é documental e não altera código, configurações, credenciais, billing, provedores ou produção.
+
+
+## Atualização operacional — 12/12/2026 (main 32435b245921; após PRs #171/#172)
+
+### Command Center — msapplication-TileColor e estado confirmado
+- O HTML local e autocontido gerado por `muso central --html` contém uma única meta estática no `<head>`: `<meta name="msapplication-TileColor" content="#111827">`. A alteração não adiciona JavaScript, chamadas de rede, dependências, instalação de aplicativo ou comportamento além da declaração dessa cor para ambientes compatíveis.
+- A implementação foi integrada pela PR #171 por squash. Head `86a36263f999dfbfde83abd699c5b9bcbcd30c40`; base `f02bba8f8bdc878f3694a028b263690298430408`; diff 4 arquivos (+30/-2). Tests #679 / run `48932451186`, evento `pull_request`, `completed/success` no head exato (214 testes). Merge SHA `fb8b609d4c230de10f3981c63014edfc103f43bd`; CI pós-merge Tests #680 / run `48932544033`, evento `push`, `completed/success` no merge SHA (214 testes).
+- O fechamento documental da TASK-20261212-037 foi integrado separadamente pela PR #172 por squash. Head `2f6263e475ecae486d99e7addf383f7ddd8986a6`; base `fb8b609d4c230de10f3981c63014edfc103f43bd`; diff 3 arquivos (+22/-1). Tests #681 / run `48932651260`, evento `pull_request`, `completed/success` no head exato (214 testes). Merge SHA `32435b245921cf701e29a86a3a1c222b57404d4d`; GitHub confirmou `merged=true`, PR #172 fechada e `main` no mesmo SHA. CI pós-merge Tests #682 / run `48932753436`, evento `push`, `completed/success` no merge SHA exato (214 testes).
+- Correção de estado: PRs #171 e #172 estão fechadas e integradas; TASK-20261212-037 está concluída [x]. Qualquer referência anterior que apresente a PR #172 como documentalmente pendente, aguardando autorização, CI ou integração está superada. A implementação pertence à #171; a #172 concluiu o registro documental (QUEUE, MEMORY e LOG).
+- Estado-base desta atualização: `main` em `32435b245921cf701e29a86a3a1c222b57404d4d`. A nova tarefa documental TASK-20261212-038 está [~] enquanto sua PR aguarda CI verde no head exato; não integrar sem `AUTHORIZE_MERGE` específico para PR/head/base/método e revalidação imediata.
+- A descrição limita-se ao HTML local e à meta estática implementada. Não promete suporte universal, instalação, notificações, execução em segundo plano, hospedagem ou comportamento idêntico em todos os navegadores/dispositivos.
+
+### Governança e atribuição
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**.
+- Toda alteração segue branch + PR; nunca push direto em `main`. Sem Grok. Esta atualização é documental e não altera código, configurações, credenciais, billing, provedores ou produção.
