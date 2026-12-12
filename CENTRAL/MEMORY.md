@@ -443,7 +443,7 @@
 ## M-20261212-099 — Fechamento TASK-20261212-057
 - Data (UTC): 2026-12-12
 - Ciclo/Tarefa: TASK-20261212-057 — meta copyright do painel HTML local.
-- Objetivo: Registrar integração, teste e CI.
+- Objetivo: Registrar integração e CI.
 - Decisão: PR #211 squash via expected_head_sha após revalidação, NO_BLOCKERS e D-019.
 - Status: #211 integrada; TASK-20261212-057 [x]; #212 documental aberta, sem autorização.
 - Evidências: #211 head 3974dbb8564a375c25c3a5a7b461eb95ea6d7d3e/base 01b1ccc60af0b7b0487dad887951d76d819ce5c8; diff 4 (+32/-2); #779 run 48944719125 PR success, 224 testes; merge/main 08b3b6426bf0fcf2fc79bf89f2963dcccf44ffde; #780 run 48944908330 push success, 224 testes.
