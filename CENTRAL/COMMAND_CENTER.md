@@ -299,3 +299,18 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - Esta atualização é documental e não afirma que a suíte de produto foi executada novamente por esta PR. O CI desta PR deve ser avaliado separadamente no head exato.
 - A PR #101 está aberta e aguarda revisão de Thiago e `AUTHORIZE_MERGE` específico. Toda alteração segue branch + PR, sem push direto em `main`; a integração exige revalidação SHA-bound conforme D-019.
 - A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Sem Grok; não contatar nem atribuir tarefas.
+
+## Atualização operacional — 11/12/2026 (main 5baff3c83a80; estado após Tests #489)
+
+### Command Center — contraste e estado atual
+- O HTML estático do painel aplica contraste reforçado ao texto secundário e às bordas nos temas claro e escuro. Os critérios cobertos pelos testes offline são razão mínima de 4,5:1 para texto secundário e 3:1 para bordas.
+- A implementação de contraste foi integrada pela PR #103 (merge SHA `b6314cea29633e05fd4dc74bc62962c938b9f3b2`). O fechamento documental correspondente foi integrado separadamente pela PR #104 (merge SHA `5baff3c83a808dccfce57304a52b51d8495d5161`).
+- O contraste usa CSS inline no HTML; a mudança não adiciona JavaScript, chamadas de rede ou recursos externos. Os limiares acima descrevem as verificações implementadas, não uma declaração de conformidade integral do painel com WCAG.
+- O painel permanece local e somente leitura nas saídas texto, JSON e HTML, conforme as capacidades já descritas nesta central. Esta atualização não adiciona hospedagem, sincronização remota, execução persistente, despacho de agentes ou comunicação instantânea.
+
+### Estado-base verificado
+- Base integrada: `main` em `5baff3c83a808dccfce57304a52b51d8495d5161`.
+- CI pós-merge da base: workflow Tests #489 / run `48906830156`, evento `push`, `completed/success` no SHA exato acima; a saída do pytest mostra a suíte offline completa aprovada (**201 testes**).
+- Os 201 testes descrevem somente o estado-base verificado por Tests #489. Esta PR é documental e não afirma que executou novamente a suíte de produto.
+- Grok permanece fora da operação; não contatar nem atribuir tarefas. Toda alteração segue branch + PR, sem push direto em `main`; integração exige revisão, CI verde no head exato, revalidação e `AUTHORIZE_MERGE` específico conforme D-019.
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. Esta PR documental aguarda revisão de Thiago e autorização específica; não deve ser integrada sem ela.
