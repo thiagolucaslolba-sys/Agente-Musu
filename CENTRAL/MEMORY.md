@@ -1,14 +1,5 @@
-<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-006 e M-20261211-007. -->
+<!-- Registros históricos anteriores preservados em CENTRAL/MEMORY_ARCHIVE.md: M-20261211-006, M-20261211-007 e M-20261211-008. -->
 
-## M-20261211-008 — TASK-20261211-007: saída JSON do Command Center
-- Data (UTC): 2026-12-11
-- Ciclo/Tarefa: TASK-20261211-007 / saída JSON estável do painel local
-- Objetivo: adicionar muso central --json com schema_version, queue counts/next/blocked, last_memory, budget e last_collaboration, preservando a saída textual padrão
-- Decisão: usar somente dados locais e leitura sem mutações; não expor prompts, conteúdo ou saídas de modelos; ausência de registros não cria arquivos; sem rede, provedores, escrita em runtime, execução ou despacho
-- Status: concluído; PR #29 integrada por squash; fechamento documental em PR separada
-- Evidências: PR #29; head 44652addd0379a45277836bed47e2cfecfc7c46b; base ccbb0776e73168e1e28c7c870efaf4a75a163dc9; diff 4 arquivos, +312/-2; revisão Muse NO_BLOCKERS; AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago; merge SHA 7efc319e3dba4e24fc897406a0913f6660ffa2cd; Tests #213/run 48841124038 success no head e Tests #214/run 48841365427 push/success pós-merge; testes offline cobrem JSON/schema, registros presentes/ausentes, ausência de conteúdo, preservação dos arquivos e saída textual
-- Bloqueios: nenhum no escopo implementado; o comando permanece local e somente leitura
-- Próximo passo: manter futuras evoluções em tarefas independentes; esta PR documental aguarda revisão e autorização específica antes do merge
 
 ## M-20261211-009 — TASK-20261211-009: atualização do estado operacional
 
@@ -472,3 +463,13 @@
 - Evidências: PR #123 head `c808685c746d87e9c1fdd95c9a74939922660f25`, base `7bcfbf414be5d3f728c670257f89ca3d6232a542`, diff 4 arquivos (+14/-1); Tests #551, run 48915140520, pull_request/success (199 testes); merge `dae04b1cc1ec035a2cd3d560d3ea524fdc2f3867`; main idêntica ao merge SHA; Tests #552, run 48915264133, push/success no merge SHA (199 testes).
 - Bloqueios: nenhum na implementação; PR documental #124 não autorizada para merge.
 - Próximo passo: revisão da PR #124; exigir novo `AUTHORIZE_MERGE` específico. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em `main`.
+
+## M-20261212-056 — Fechamento TASK-20261212-014
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-014 / atualização documental do estado operacional do meta generator no Command Center.
+- Objetivo: registrar a integração autorizada da PR #125 e o CI pós-merge com evidências vinculadas aos SHAs exatos.
+- Decisão: manter a tarefa [x] após squash autorizado; fechar documentalmente em PR separada, preservando a memória ativa abaixo de 51.200 bytes por arquivamento integral de M-20261211-008.
+- Status: PR #125 integrada por squash; TASK-20261212-014 concluída [x]; PR documental #126 aberta, sem autorização de merge.
+- Evidências: PR #125 head `66fedb2235a4bfe089a0cc73855adc292490cea1`, base `03584616616278245021d36374c202f3dae41d92`; Tests #559, run 48916154680, pull_request/success no head exato (203 testes); merge SHA `71b3f004886bcfdbc7805cdb383deb83d29168ca`, main idêntica; Tests #560, run 48916264403, push/success no merge SHA exato (203 testes).
+- Bloqueios: nenhum na integração da PR #125; o fechamento documental #126 aguarda CI verde no head vigente e revisão de Thiago.
+- Próximo passo: revisar PR #126 e exigir novo `AUTHORIZE_MERGE` específico para PR/head/base/método. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. Executor ChatGPT; coordenação/revisão Muse; sem Grok; sem push direto em `main`.
