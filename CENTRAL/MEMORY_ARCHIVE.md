@@ -718,3 +718,14 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Evidências: PR #199 head d951cc39676ef0430d9ffa6aa0144107036f7f85; base 5a78fb6334a916da005560d9146765c72d0a2de8; diff 4 arquivos (+32/-3); Tests #746 run 48941059366 pull_request/completed/success no head exato (224 testes); merge SHA 5dcbb6e2a8a3b9466a2f8ed8c653a932af2c62b7; Tests #747 run 48941190164 push/completed/success no merge SHA exato (224 testes).
 - Bloqueios: Nenhum na implementação integrada; fechamento documental aguarda CI verde no head exato e novo AUTHORIZE_MERGE específico.
 - Próximo passo: Revisar PR documental separada; não integrar sem autorização específica para PR/head/base/método. Sem Grok; nunca push direto em main.
+
+
+## M-20261212-099 — Fechamento TASK-20261212-057
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-20261212-057 — meta copyright.
+- Objetivo: Registrar implementação e fechamento.
+- Decisão: #211/#212 squash após NO_BLOCKERS e D-019 específico.
+- Status: #211/#212 integradas; tarefa [x].
+- Evidências: #211 head 3974dbb8564a375c25c3a5a7b461eb95ea6d7d3e/base 01b1ccc60af0b7b0487dad887951d76d819ce5c8; merge 08b3b6426bf0fcf2fc79bf89f2963dcccf44ffde; #780 run 48944908330 push success, 224 testes. #212 head bd10c09a0f4f5e733b53a5806947d44259e45f1c/base 08b3b6426bf0fcf2fc79bf89f2963dcccf44ffde; merge c3ae419a09405e4500c9edf51e5580756d7b0186; #783 run 48945274371 push success, 224 testes.
+- Bloqueios: Nenhum.
+- Próximo passo: Tarefa concluída. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”. PR-only.
