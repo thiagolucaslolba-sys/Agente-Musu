@@ -514,3 +514,13 @@ Registros mais antigos transferidos integralmente de `CENTRAL/MEMORY.md` para ma
 - Evidências: PR #55; head `6aab4fda75e01f989b070da86de5972d4452754a`; base `e784e866e99cd80cce2b3ee53b1108071f872d5f`; diff 5 arquivos, +85/-10; Tests #314 / run 48872653171 success no head exato (175 testes); merge SHA `8fc115c35994f887993e3dd87eb19f5ee89a8847`; Tests #315 / run 48872941223 push/success pós-merge no merge SHA (175 testes)
 - Bloqueios: nenhum no escopo concluído
 - Próximo passo: manter `health` como parte obrigatória do schema JSON; qualquer evolução futura exige tarefa/PR separada e segue o gate D-019
+
+## M-20261211-022 — TASK-20261211-022: atualização operacional do Command Center
+- Data (UTC): 2026-12-11
+- Ciclo/Tarefa: TASK-20261211-022 / atualizar `CENTRAL/COMMAND_CENTER.md` e registrar estado operacional
+- Objetivo: documentar texto/JSON/HTML, `--output`, `--check` com warning em 80%, health nas três saídas e autonomia de ciclos do Muse com ações reservadas a Thiago
+- Decisão: atualização documental limitada a `CENTRAL/COMMAND_CENTER.md` e `CENTRAL/QUEUE.md`; fila marcada [x] após integração. Sem prometer daemon 24/7, executor, despacho, execução de código ou comunicação instantânea; Grok permanece fora da operação.
+- Status: concluído; PR #57 integrada por squash após revisão Muse `NO_BLOCKERS` e autorização específica de Thiago. Atribuição: “AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”
+- Evidências: PR #57; head `fccb936617f50962d658c789756a2b2b13ee3b38`; base `fe3d37fb204b37be723e5e82208723816aaf61bf`; diff 2 arquivos (+26/-7); Tests #319 / run 48874174038 success no head exato; merge SHA `31b8f71157b785e8d00293a78c3c6f4af16c3cbe`; Tests #320 / run 48874400237 push/success pós-merge no merge SHA. Suíte integrada de referência: 175 testes.
+- Bloqueios: nenhum no escopo documental
+- Próximo passo: manter o Command Center alinhado ao comportamento efetivamente implementado; novas capacidades exigem tarefa e evidência próprias.
