@@ -1,6 +1,7 @@
 # Central de Comando — Agente Muso
 
-**Dono:** Thiago  
+**Dono da direção e autoridade final:** Thiago  
+**Software/projeto identificado no painel:** Agente Muso (meta declarativa `owner=Agente Muso` no HTML local)  
 **Gerente de trabalho:** Muse (orquestração)  
 **Projeto:** Agente Muso  
 **Repositório oficial:** https://github.com/thiagolucaslolba-sys/Agente-Musu  
@@ -767,3 +768,18 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - A atribuição canônica permanece: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. As autorizações das PRs #223/#224 eram específicas àquelas PRs e não se estendem a esta atualização.
 - Esta tarefa segue branch + PR; nenhuma alteração direta em `main`. Sem Grok. Nunca push direto em `main`; não fazer merge sem revisão independente Muse `NO_BLOCKERS` e `AUTHORIZE_MERGE` específico para esta PR/head/base/método sob D-019.
 
+
+
+## Atualização operacional — 12/12/2026 (TASK-20261212-066; owner e estado das PRs #227/#228)
+
+### Estado confirmado
+- O cabeçalho distingue Thiago como dono da direção e autoridade final do projeto; **Agente Muso** é o valor do metadado declarativo `owner` presente no HTML local produzido pelo painel. Essa meta é texto declarativo: não comprova propriedade legal, identidade, autoria humana, controle de acesso ou reconhecimento por navegadores/mecanismos de busca.
+- **PR #227 — implementação da meta owner:** fechada e integrada por squash. Head `006fc91f92f8603494e8059f2b2e1e4978bbdb47`; base `bde834e20dc386ab663e6866eaccca197e3764d9`; diff 4 arquivos (+44/-1). Tests #820 / run `48949312825`, evento `pull_request`, `completed/success` no head exato (228 testes). Merge SHA `4dd556144824e4e03f9997e0f0549d420dab87ab`; CI pós-merge Tests #821 / run `48949398222`, evento `push`, `completed/success` no merge SHA exato (228 testes).
+- **PR #228 — fechamento documental da TASK-20261212-065:** fechada e integrada por squash. Head `61cda453c2bea718d7df38355264052726b756fb`; base `4dd556144824e4e03f9997e0f0549d420dab87ab`; diff 4 arquivos (+31/-11). Tests #822 / run `48949475074`, evento `pull_request`, `completed/success` no head exato (228 testes). Merge SHA `134dca1dca8cf253af02f7850e91967ba7433f51`; CI pós-merge Tests #823 / run `48949569763`, evento `push`, `completed/success` nesse SHA (job de testes concluído com sucesso).
+- **Correção de estado vigente:** #227 e #228 estão ambas fechadas e integradas; TASK-20261212-065 está [x] na fila oficial. Qualquer referência anterior que as descreva como abertas, aguardando CI, revisão, autorização ou integração está superada. A fila oficial `CENTRAL/QUEUE.md` permanece a fonte de estado das tarefas.
+- Estado-base verificado para esta atualização: `main` em `134dca1dca8cf253af02f7850e91967ba7433f51`. O CI pós-merge #823/run `48949569763` confirmou sucesso no SHA. A contagem individual de testes dessa run não foi recuperada; não inferir contagem a partir de execuções anteriores.
+- O painel continua local, estático, autocontido e somente leitura. A meta `owner` não adiciona autenticação, autorização, publicação, hospedagem, scripts, chamadas de rede ou qualquer comportamento não implementado.
+
+### Governança e atribuição
+- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. As autorizações das PRs #227/#228 eram específicas àquelas PRs e não se estendem a esta atualização.
+- Esta atualização segue branch + PR; nunca push direto em `main`. Sem Grok. Não fazer merge desta PR sem revisão independente `NO_BLOCKERS` e novo `AUTHORIZE_MERGE` específico para PR/head/base/método sob D-019.
