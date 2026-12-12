@@ -2563,3 +2563,32 @@ def test_central_html_includes_single_funding_meta_inline_without_scripts_or_net
     assert "<script" not in output.lower()
     assert "http://" not in output.lower()
     assert "https://" not in output.lower()
+
+
+def test_central_html_includes_single_coverage_meta_inline_without_scripts_or_network(
+    tmp_path, monkeypatch
+):
+    from muso.central import render_central_html
+
+    _write_central(
+        tmp_path,
+        "- [ ] [TASK-20261212-077] — Meta coverage Brasil do painel local\\n",
+        "## M-20261212-001 — Memória\\n- Status: ativo\\n",
+    )
+    monkeypatch.setenv("MUSO_USAGE_FILE", str(tmp_path / "missing-usage.json"))
+    monkeypatch.setenv("MUSO_QUEUE_FILE", str(tmp_path / "missing-queue.json"))
+    monkeypatch.setenv("MUSO_COLLAB_REPORT_DIR", str(tmp_path / "missing-reports"))
+
+    output = render_central_html(tmp_path)
+
+    expected = '<meta name="coverage" content="Brasil">'
+    assert output.count('<meta name="coverage"') == 1
+    assert output.count(expected) == 1
+    head_start = output.index("<head>")
+    head_end = output.index("</head>")
+    assert head_start < output.index(expected) < head_end
+    assert output.index('<meta name="funding"') < output.index(expected)
+    assert output.index(expected) < output.index('<meta name="creator"')
+    assert "<script" not in output.lower()
+    assert "http://" not in output.lower()
+    assert "https://" not in output.lower()
