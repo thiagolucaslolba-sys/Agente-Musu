@@ -282,10 +282,10 @@ valor exato, posição no `<head>` e ausência de scripts ou referências HTTP(S
 
 ### Meta HandheldFriendly do painel HTML
 
-O HTML autocontido gerado por \`muso central --html\` declara uma única meta inline
-\`<meta name="HandheldFriendly" content="true">\` no \`<head>\`. A declaração
+O HTML autocontido gerado por `muso central --html` declara uma única meta inline
+`<meta name="HandheldFriendly" content="true">` no `<head>`. A declaração
 estática sinaliza compatibilidade com navegadores móveis legados que reconhecem
 essa convenção; não altera o layout por si só nem garante comportamento uniforme
 em navegadores atuais. Não adiciona JavaScript, dependências ou recursos de rede.
-Um teste offline verifica presença única, valor exato, posição no \`<head>\` e
+Um teste offline verifica presença única, valor exato, posição no `<head>` e
 ausência de scripts ou referências HTTP(S).
