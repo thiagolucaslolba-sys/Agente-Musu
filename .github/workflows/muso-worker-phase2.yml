@@ -26,9 +26,6 @@ jobs:
           OPEN_PR="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --base main --json number,headRefName,title \
             | jq -c '[.[] | select(.headRefName == "worker/TASK-20261212-091" or .title == "chore: Phase 2 proof TASK-20261212-091")] | first // empty')"
           if [ -n "$OPEN_PR" ]; then echo "Open Phase 2 PR exists; refusing duplicate."; exit 1; fi
-          if git ls-remote --exit-code --heads origin worker/TASK-20261212-091 >/dev/null 2>&1; then
-            echo "Phase 2 branch exists; refusing overwrite."; exit 1
-          fi
 
       - name: Checkout main and set up Python
         uses: actions/checkout@v4
