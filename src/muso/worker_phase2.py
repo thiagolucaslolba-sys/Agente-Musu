@@ -53,13 +53,18 @@ def reserve_phase2_provider_call(
 
 def _strip_generated_wrappers(value: str) -> str:
     """Remove a BOM, surrounding whitespace, and one complete Markdown fence."""
-    value = value.lstrip("\ufeff").strip()
+    value = value.strip()
+    if value.startswith("\ufeff"):
+        value = value[1:].strip()
     fence = chr(96) * 3
     if value.startswith(fence):
         lines = value.splitlines()
         if len(lines) >= 3 and lines[-1].strip() == fence:
             value = "\n".join(lines[1:-1]).strip()
-    return value.lstrip("\ufeff").strip()
+    value = value.strip()
+    if value.startswith("\ufeff"):
+        value = value[1:].strip()
+    return value
 
 
 def _unescape_json_whitespace_outside_strings(value: str) -> str:

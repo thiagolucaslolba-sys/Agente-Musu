@@ -16,7 +16,7 @@ def test_recovers_literal_escaped_whitespace_outside_json_strings():
 
 
 def test_strips_bom_whitespace_and_markdown_json_fence():
-    fenced = "\ufeff  \n" + chr(96) * 3 + 'json\n[{"id":"sample-001"}]\n' + chr(96) * 3 + "  "
+    fenced = "  \ufeff  \n" + chr(96) * 3 + 'json\n[{"id":"sample-001"}]\n' + chr(96) * 3 + "  "
     records = parse_generated_json(fenced)
     assert records == [{"id": "sample-001"}]
 
