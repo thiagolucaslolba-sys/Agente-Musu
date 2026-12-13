@@ -401,7 +401,7 @@
 - Ciclo/Tarefa: TASK-20261213-007; incidente run 49159932935.
 - Objetivo: corrigir candidate.json entre generate e review.
 - Decisão: persistir files[]/path/content; erro identifica arquivo/campo sem conteúdo sensível.
-- Status: PR #300 aberta; mergeable=true; merged=false; TASK-091 [ ].
-- Evidências: base d81f74f990ad337ccebf49fce5b959dd1bf0e39e; head 33ab58ad8d0fe0c9936ba2230535fa9594375a29; diff 5 arquivos (+185/-52); Tests #1071 run 49160926352 pull_request/success; 294 testes.
-- Bloqueios: revisão independente Muse pendente; sem merge nesta rodada.
-- Próximo passo: aguardar NO_BLOCKERS e AUTHORIZE_MERGE específico Muse sob D-019; executor ChatGPT; PR-only.
+- Status: PR #300 integrada por squash; merge SHA 3be8f817188e2397194411b0779d4e49c75b9efa; main confirmada.
+- Evidências: base d81f74f990ad337ccebf49fce5b959dd1bf0e39e; head 52cf5643611a17a29fe0639b581942661580c483; diff 5 arquivos (+185/-52); Tests #1073 run 49161005544 pull_request/success; #1074 run 49161568303 push/success no merge SHA; 294 testes.
+- Bloqueios: nenhum para a correção; TASK-091 permanece pendente e não foi repetida.
+- Próximo passo: qualquer nova prova da TASK-091 exige gates e autorização próprios; sem dispatch, schedule, secrets ou chamadas reais.
