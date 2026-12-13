@@ -99,17 +99,17 @@ def _safe_exception_detail(exc, *secrets):
     for secret in secrets:
         if isinstance(secret, str) and secret:
             message = message.replace(secret, "[REDACTED]")
-    message = re.sub(r"(?i)\\bBearer\\s+[^\\s,;]+", "Bearer [REDACTED]", message)
-    message = re.sub(r"(?i)\\bgsk_[A-Za-z0-9_-]{8,}\\b", "[REDACTED]", message)
-    message = re.sub(r"(?i)\\bAIza[0-9A-Za-z_-]{20,}\\b", "[REDACTED]", message)
+    message = re.sub(r"(?i)\bBearer\s+[^\s,;]+", "Bearer [REDACTED]", message)
+    message = re.sub(r"(?i)\bgsk_[A-Za-z0-9_-]{8,}\b", "[REDACTED]", message)
+    message = re.sub(r"(?i)\bAIza[0-9A-Za-z_-]{20,}\b", "[REDACTED]", message)
     message = re.sub(
-        r"(?i)(?:x-goog-api-key|api[_-]?key)\\s*[:=]\\s*['\"]?[^\\s,'\"]+",
-        r"\\1[REDACTED]",
+        r"(?i)(?:x-goog-api-key|api[_-]?key)\s*[:=]\s*['\"]?[^\s,'\"]+",
+        r"\1[REDACTED]",
         message,
     )
     status = getattr(exc, "status_code", None) or getattr(exc, "code", None)
     if isinstance(status, int) and not isinstance(status, bool) and 100 <= status <= 599:
-        if not re.search(rf"(?i)\\bHTTP\\s+{status}\\b|\\bstatus\\s+{status}\\b", message):
+        if not re.search(rf"(?i)\bHTTP\s+{status}\b|\bstatus\s+{status}\b", message):
             message = f"{message} (HTTP {status})"
     return " ".join(message.split())[:600]
 
