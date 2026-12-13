@@ -274,6 +274,7 @@ def test_empty_content_reports_success_http_status_and_completion_metadata():
     message = str(caught.value)
     assert "HTTP 200" in message
     assert "message.content vazio" in message
+    assert "content_state=blank" in message
     assert "finish_reason=length" in message
     assert "completion_tokens=512" in message
     assert "reasoning_tokens=500" in message
