@@ -159,6 +159,10 @@ class GroqProvider:
             "temperature": 0.2,
             "stream": False,
         }
+        # GPT-OSS is a reasoning model. A low effort leaves more of the
+        # bounded completion budget available for the requested final answer.
+        if self.model in {"openai/gpt-oss-20b", "openai/gpt-oss-120b"}:
+            payload["reasoning_effort"] = "low"
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         http_request = Request(
             API_URL,
@@ -172,8 +176,21 @@ class GroqProvider:
         )
 
         # Deliberately no retry: retrying can duplicate API usage.
+        http_status: int | None = None
+        content_type: str | None = None
         try:
             with self._transport(http_request, timeout=self.timeout) as response:
+                status = getattr(response, "status", None)
+                if status is None:
+                    getcode = getattr(response, "getcode", None)
+                    status = getcode() if callable(getcode) else None
+                if isinstance(status, int) and not isinstance(status, bool):
+                    http_status = status
+                headers = getattr(response, "headers", None)
+                if headers is not None and hasattr(headers, "get"):
+                    header_value = headers.get("Content-Type")
+                    if isinstance(header_value, str):
+                        content_type = header_value[:100]
                 raw_response = response.read()
         except HTTPError as exc:
             detail, error_code = _safe_error_details(exc, self._api_key)
@@ -202,27 +219,76 @@ class GroqProvider:
             raise GroqProviderError(
                 f"Falha HTTP do Groq (status {exc.code}).{code_suffix}{suffix} Nenhuma nova tentativa automática foi feita."
             ) from None
-        except (TimeoutError, URLError):
+        except TimeoutError:
             raise GroqProviderError(
-                "Falha de rede ou timeout ao conectar ao Groq. Nenhuma nova tentativa automática foi feita."
+                "Timeout ao aguardar resposta do Groq; nenhuma resposta HTTP foi recebida. Nenhuma nova tentativa automática foi feita."
+            ) from None
+        except URLError as exc:
+            if isinstance(getattr(exc, "reason", None), TimeoutError):
+                raise GroqProviderError(
+                    "Timeout de rede ao aguardar o Groq; nenhuma resposta HTTP foi recebida. Nenhuma nova tentativa automática foi feita."
+                ) from None
+            raise GroqProviderError(
+                "Falha de rede ao conectar ao Groq; nenhuma resposta HTTP foi recebida. Nenhuma nova tentativa automática foi feita."
             ) from None
         except OSError:
             raise GroqProviderError(
-                "Não foi possível completar a conexão com o Groq."
+                "Falha de transporte ao conectar ao Groq; status HTTP indisponível."
             ) from None
+
+        status_label = f"HTTP {http_status}" if http_status is not None else "status HTTP indisponível"
+        if not raw_response:
+            raise GroqProviderError(
+                f"Groq retornou corpo HTTP vazio ({status_label}; model={self.model})."
+            )
 
         try:
             data = json.loads(raw_response.decode("utf-8"))
-            choices = data["choices"]
-            message = choices[0]["message"]
-            text = message["content"]
-        except (UnicodeDecodeError, json.JSONDecodeError, KeyError, IndexError, TypeError):
+        except (UnicodeDecodeError, json.JSONDecodeError):
             raise GroqProviderError(
-                "Resposta do Groq inválida ou incompatível com Chat Completions."
+                f"Resposta do Groq não é JSON UTF-8 válido ({status_label}; bytes={len(raw_response)}; content_type={content_type or 'indisponível'})."
             ) from None
+        if not isinstance(data, dict):
+            raise GroqProviderError(
+                f"Resposta JSON do Groq tem estrutura inválida ({status_label}; raiz não é objeto)."
+            )
+        choices = data.get("choices")
+        if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict):
+            raise GroqProviderError(
+                f"Resposta JSON do Groq sem choices válidas ({status_label}; model={self.model})."
+            )
+        choice = choices[0]
+        message = choice.get("message")
+        if not isinstance(message, dict):
+            raise GroqProviderError(
+                f"Resposta JSON do Groq sem message válida ({status_label}; model={self.model})."
+            )
+        text = message.get("content")
 
         if not isinstance(text, str) or not text.strip():
-            raise GroqProviderError("O Groq retornou uma resposta vazia.")
+            usage_data = data.get("usage") if isinstance(data.get("usage"), dict) else {}
+            completion_details = usage_data.get("completion_tokens_details")
+            if not isinstance(completion_details, dict):
+                completion_details = {}
+            reasoning = message.get("reasoning")
+            tool_calls = message.get("tool_calls")
+            refusal = message.get("refusal")
+            finish_reason = choice.get("finish_reason")
+            completion_tokens = usage_data.get("completion_tokens")
+            reasoning_tokens = completion_details.get("reasoning_tokens")
+            model_name = data.get("model") or self.model
+            diagnostics = (
+                f"{status_label}; model={str(model_name)[:100]}; "
+                f"finish_reason={str(finish_reason)[:40]}; "
+                f"completion_tokens={completion_tokens if isinstance(completion_tokens, int) and not isinstance(completion_tokens, bool) else 'indisponível'}; "
+                f"reasoning_tokens={reasoning_tokens if isinstance(reasoning_tokens, int) and not isinstance(reasoning_tokens, bool) else 'indisponível'}; "
+                f"reasoning_chars={len(reasoning) if isinstance(reasoning, str) else 0}; "
+                f"refusal={bool(refusal)}; "
+                f"tool_calls={len(tool_calls) if isinstance(tool_calls, list) else 0}"
+            )
+            raise GroqProviderError(
+                f"Groq retornou message.content vazio ({diagnostics})."
+            )
 
         usage = data.get("usage") or {}
         input_tokens = usage.get("prompt_tokens")
