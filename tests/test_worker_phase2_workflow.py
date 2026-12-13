@@ -180,12 +180,12 @@ def test_generate_persists_the_same_file_envelope_that_review_consumes(monkeypat
             '{"id":"sample-003","category":"demo","value":99}]'
         ),
         "tests/test_worker_phase2_sample_records.py": (
-            "import json\\nfrom pathlib import Path\\n\\n"
-            "def test_sample_records_are_valid():\\n"
-            "    records = json.loads(Path('examples/worker_phase2/sample_records.json').read_text(encoding='utf-8'))\\n"
-            "    assert len(records) == 3\\n"
-            "    for record in records:\\n"
-            "        assert record['category'] == 'demo'\\n"
+            "import json\nfrom pathlib import Path\n\n"
+            "def test_sample_records_are_valid():\n"
+            "    records = json.loads(Path('examples/worker_phase2/sample_records.json').read_text(encoding='utf-8'))\n"
+            "    assert len(records) == 3\n"
+            "    for record in records:\n"
+            "        assert record['category'] == 'demo'\n"
         ),
     }
     envelope = {"files": [
