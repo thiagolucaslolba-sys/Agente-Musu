@@ -1750,3 +1750,12 @@
 - QUEUE: TASK-006 concluída; TASK-091 [ ]; sem novo dispatch.
 - Governança: executor ChatGPT; revisão Muse; D-019 restrito ao PR/head/base/método autorizado.
 - Salvaguardas: sem push direto à main, schedule, secrets, chamadas Groq/Gemini ou execução gerada.
+ 
+## TASK-20261213-007 — sétima falha da TASK-091: envelope entre generate e review
+- Base confirmada: main d81f74f990ad337ccebf49fce5b959dd1bf0e39e; incidente run 49159932935, job phase2-proof.
+- Evidência no log do job: Groq executor terminou success com “Groq proposal validated; response withheld.”; Gemini independent reviewer falhou imediatamente com “Phase 2 stopped safely (RuntimeError): file envelope invalid”; publicação foi skipped.
+- Causa confirmada no código: generate() chama validate_files(), que retorna um dicionário interno path→content, e grava esse dicionário diretamente em candidate.json. review() lê candidate.json e passa o objeto novamente a validate_files(), que exige envelope {"files":[{"path","content"}]}. A representação persistida não corresponde ao contrato esperado pelo consumidor.
+- Correção proposta nesta PR: persistir candidate.json como envelope canônico files[] com path/content; review lê JSON e valida o mesmo formato. Erros estruturais passam a indicar candidate.json, índice/campo esperado e motivo, sem valores de conteúdo, nomes de chaves arbitrários, prompts ou secrets.
+- Testes offline: round-trip generate→candidate.json→validate_files; envelope ausente, files com tipo incorreto, campo content ausente e path de tipo inválido; nenhum provider/network, segredo ou código gerado executado.
+- Governança: executor ChatGPT; revisão independente Muse pendente. D-019 é delegação limitada, não autorização automática. PR será aberta para main e não será integrada nesta rodada.
+- Salvaguardas: branch isolada; main não alterada; TASK-091 permanece [ ]; nenhum novo dispatch, schedule ativado, secret configurado ou chamada real Groq/Gemini.
