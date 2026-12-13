@@ -71,7 +71,6 @@ def _safe_syntax_preview(line, *secrets):
     for secret in secrets:
         if isinstance(secret, str) and secret:
             preview = preview.replace(secret, "[REDACTED]")
-    preview = re.sub(r"(?i)\\bBearer\\s+[^\\s,;]+", "Bearer [REDACTED]", preview)
     preview = re.sub(r"[A-Za-z0-9_]+", "[REDACTED]", preview)
     return preview[:180]
 
