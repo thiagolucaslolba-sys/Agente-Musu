@@ -375,3 +375,13 @@
 - Evidências: head 30d6811090b3aede35be79db2477eafa85ce76c8/base a8881bfcf018006730e22301f699d15df98047b2; diff 7 arquivos (+199/-14); Tests #1038 run 49154173677 pull_request/success e #1039 run 49154386462 push/success no merge SHA; 285 testes.
 - Bloqueios: nenhum para TASK-004; TASK-091 segue pendente, sem novo dispatch, schedule, secrets ou chamada real a provedor.
 - Próximo passo: aguardar autorização própria para qualquer nova prova; revisão Muse NO_BLOCKERS e AUTHORIZE_MERGE específico sob D-019 de Thiago para PR #294.
+
+## M-20261213-139 — Diagnóstico do quinto bloqueio da TASK-091
+- Data (UTC): 2026-12-13
+- Ciclo/Tarefa: TASK-20261213-005; incidente run 49155159627, job phase2-proof.
+- Objetivo: identificar a causa observável do bloqueio AST e tornar o diagnóstico seguro e reproduzível.
+- Decisão: não ampliar allowlist sem evidência; prompt passa a enumerar chamadas permitidas; erro registra callable e lista, sem argumentos/linhas.
+- Status: PR corretiva aberta, sem merge; TASK-091 permanece [ ] e a chamada exata do run não é recuperável (sem artefato e sem detalhe no log).
+- Evidências: base 10edf4ec45e4d6f90d613e43325ea791ae8a6ba9; run 49155159627 falhou em validate_test_source; teste offline cobre chamada rejeitada e diagnóstico sanitizado.
+- Bloqueios: CI da PR pendente; não há evidência para afirmar qual callable o modelo gerou na execução histórica.
+- Próximo passo: revisão independente Muse; integração somente após NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago. Executor ChatGPT; PR-only; sem chamada real, schedule, secrets ou execução do código gerado.
