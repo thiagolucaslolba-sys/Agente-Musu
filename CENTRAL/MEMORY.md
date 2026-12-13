@@ -371,7 +371,7 @@
 - Ciclo/Tarefa: TASK-20261213-004 — corrigir parsing de examples/worker_phase2/sample_records.json após run 49152930697.
 - Objetivo: recuperar JSON com BOM, cercas, whitespace escapado ou dupla codificação sem enfraquecer a validação nem expor dados sensíveis.
 - Decisão: parsing estrito com recuperação limitada; decodificar \\n/\\r/\\t apenas fora de strings; registrar bytes UTF-8 sanitizados em hex somente após falha persistente.
-- Status: PR #294 aberta, merged=false; implementação em branch fix/phase2-generated-json-recovery; TASK-091 permanece pendente e não foi repetida.
-- Evidências: incidente run 49152930697/job phase2-proof; Groq HTTP 200, modelo openai/gpt-oss-20b, finish_reason stop, 212 prompt tokens/442 completion tokens; erro pos=1 causado por sequência literal \\n; base a8881bfcf018006730e22301f699d15df98047b2; head de código 9112d7b9eb94dea2f59f249665dc63ed852125f3.
-- Bloqueios: CI e revisão independente da PR #294 pendentes; nenhum novo dispatch, schedule, secret configurado ou chamada real a provedor.
+- Status: PR #294 aberta, merged=false, mergeable=true; Tests #1035 run 49153891489 pull_request/success no head de código 45702ee4ec86011149bdd5ff87301ad3172d4777 (285 testes); TASK-091 permanece pendente e não foi repetida.
+- Evidências: incidente run 49152930697/job phase2-proof; Groq HTTP 200, modelo openai/gpt-oss-20b, finish_reason stop, 212 prompt tokens/442 completion tokens; erro pos=1 por sequência literal backslash+n; base a8881bfcf018006730e22301f699d15df98047b2; head de código 45702ee4ec86011149bdd5ff87301ad3172d4777; Tests #1035 run 49153891489 success, 285 testes.
+- Bloqueios: revisão independente Muse pendente; nenhum novo dispatch, schedule, secret configurado ou chamada real a provedor.
 - Próximo passo: validar testes offline/CI no head final e aguardar NO_BLOCKERS; executor ChatGPT, revisão Muse e qualquer merge somente por AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago.

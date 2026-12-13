@@ -1697,3 +1697,5 @@
 - Testes offline adicionados para escaped whitespace, BOM, fences, dupla codificação, preservação de escapes em strings, redaction do dump e rejeição de JSON inválido. Nenhuma chamada de rede/provedor ou execução de conteúdo gerado.
 - Governança: executor ChatGPT; revisão independente Muse pendente; nenhum AUTHORIZE_MERGE emitido nesta rodada. Qualquer merge exige NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago para PR/head/base/método exatos.
 - Salvaguardas: PR #294 aberta, merged=false; main não alterada diretamente; TASK-091 permanece [ ] e não foi repetida; nenhum dispatch, schedule, configuração/leitura de secrets, chamada real a Groq/Gemini ou execução de código gerado.
+
+- Validação CI da implementação: PR #294 head de código 45702ee4ec86011149bdd5ff87301ad3172d4777; Tests #1035 / run 49153891489 pull_request/completed/success; 285 testes passaram. A primeira execução Tests #1034 / run 49153796815 falhou em dois testes da dupla codificação; a correção passou na #1035.
