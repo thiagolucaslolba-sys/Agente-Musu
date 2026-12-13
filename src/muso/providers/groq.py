@@ -306,10 +306,21 @@ class GroqProvider:
         if not isinstance(output_tokens, int) or isinstance(output_tokens, bool):
             output_tokens = None
 
+        response_model = str(data.get("model") or self.model)[:100]
+        finish_reason = choice.get("finish_reason")
+        response_metadata = {
+            "http_status": http_status,
+            "content_type": content_type[:100] if content_type else None,
+            "model": response_model,
+            "finish_reason": str(finish_reason)[:40] if finish_reason is not None else None,
+            "prompt_tokens": input_tokens,
+            "completion_tokens": output_tokens,
+        }
         return GenerationResult(
             provider=self.name,
-            model=str(data.get("model") or self.model),
+            model=response_model,
             text=text.strip(),
             input_tokens=input_tokens,
             output_tokens=output_tokens,
+            response_metadata=response_metadata,
         )
