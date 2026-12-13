@@ -347,41 +347,61 @@
 - Próximo passo: worker manual-only; schedule exige autorização específica futura de Thiago.
 
 ## M-20261212-133 — Ledger Fase 2
-- Data: 2026-12-12
-- Ciclo/Tarefa: TASK-092; preparar ledger para TASK-091.
-- Objetivo: garantir ledger versionado antes do preflight.
-- Decisão: data/usage.json inicial válido; teste offline de reserva.
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-092; preflight da TASK-091.
+- Objetivo: ledger versionado antes da reserva.
+- Decisão: data/usage.json válido e teste offline.
 - Status: PR #282 integrada; main 97b44634bc2c3da55673921824eb646a3e5fc080.
-- Evidências: head e846d4aa5f506ca1121cf91322c0757ad58d3300; base 96f8a71f61fc3d363c670a9b4fc77877a2f4fc5e; CI 49002661495/49002889357; 262 testes.
+- Evidências: head e846d4aa5f506ca1121cf91322c0757ad58d3300; base 96f8a71f61fc3d363c670a9b4fc77877a2f4c5e; run 49002661495; run 49002889357; 262 testes.
 - Bloqueios: nenhum para TASK-092; TASK-091 não executada.
 - Próximo passo: TASK-091 exige gates e autorização próprios; PR-only.
 
-## M-20261213-137 — Diagnóstico da terceira falha Groq na Fase 2
+## M-20261213-137 — Diagnóstico 3 / Fase 2
 - Data (UTC): 2026-12-13
-- Ciclo/Tarefa: TASK-20261213-003; fechamento da PR #292.
-- Objetivo: registrar origem do JSON inválido e metadados HTTP sanitizados.
-- Decisão: PR #292 squash; parser distingue falha no arquivo gerado da resposta HTTP.
-- Status: concluída; merge/main 97fbeaf51ec1bcb3d7297025982d85b59c487e0d; TASK-091 pendente.
-- Evidências: head aceab813b319eb6a9b9c42a7833d7e59c3ca497d; base 03df6df2068faf6e0e543dc6ef3c90b3c2fb4a3e; 9 arquivos (+190/-14); Tests #1024 run 49150557845 e #1027 run 49150952046; 278 testes; incidente 49149901077.
-- Bloqueios: nenhum para TASK-003; sem dispatch, schedule, secrets, provedor ou execução gerada.
-- Próximo passo: TASK-091 exige autorização e gates próprios; PR-only.
+- Ciclo/Tarefa: TASK-003; run 49149901077.
+- Objetivo: localizar JSON inválido da proposta.
+- Decisão: distinguir JSON de arquivo e erro HTTP; diagnóstico sanitizado.
+- Status: PR #292 integrada; main 97fbeaf51ec1bcb3d7297025982d85b59c487e0d.
+- Evidências: head aceab813b319eb6a9b9c42a7833d7e59c3ca497d; run 49150557845; run 49150952046; 278 testes.
+- Bloqueios: nenhum na correção; TASK-091 pendente.
+- Próximo passo: TASK-091 exige gates/autorização; PR-only.
 
-## M-20261213-138 — Fechamento TASK-20261213-004 / PR #294
+## M-20261213-138 — TASK-004 / PR #294
 - Data (UTC): 2026-12-13
-- Ciclo/Tarefa: TASK-20261213-004; incidente run 49152930697.
-- Objetivo: registrar a correção do JSON gerado e a integração.
-- Decisão: PR #294 squash; recuperação limitada de whitespace escapado fora de strings.
-- Status: concluída; merge/main a60e9d137e1880362d8d1c2380682360c0bfab48.
-- Evidências: head 30d6811090b3aede35be79db2477eafa85ce76c8; base a8881bfcf018006730e22301f699d15df98047b2; 7 arquivos (+199/-14); Tests #1038 run 49154173677 e #1039 run 49154386462; 285 testes.
-- Bloqueios: nenhum; TASK-091 segue pendente, sem novo dispatch, schedule, secrets ou provedor.
-- Próximo passo: qualquer nova prova requer autorização própria; atribuição Muse/D-019/Thiago; PR-only.
+- Ciclo/Tarefa: TASK-004; run 49152930697.
+- Objetivo: recuperar whitespace JSON escapado.
+- Decisão: recuperação limitada fora de strings.
+- Status: PR #294 integrada; main a60e9d137e1880362d8d1c2380682360c0bfab48.
+- Evidências: head 30d6811090b3aede35be79db2477eafa85ce76c8; run 49154173677; run 49154386462; 285 testes.
+- Bloqueios: nenhum; TASK-091 pendente.
+- Próximo passo: novas provas exigem autorização própria; D-019 limitado; PR-only.
+
+## M-20261213-139 — TASK-005 / PR #296
+- Data (UTC): 2026-12-13
+- Ciclo/Tarefa: TASK-005; run 49155159627.
+- Objetivo: diagnosticar chamada bloqueada pelo AST.
+- Decisão: allowlist fechada; log callable sem argumentos.
+- Status: PR #296 integrada; main 377d4f4aff7be638df023d707880d97b8fffae73.
+- Evidências: head 4c284fac894c944a6640315417686dd94848e; run 49155747256; run 49156575064; 287 testes.
+- Bloqueios: callable histórico não preservado.
+- Próximo passo: TASK-091 pendente; Muse revisa; D-019 limitado; PR-only.
+
+## M-20261213-140 — TASK-006 / PR #298
+- Data (UTC): 2026-12-13
+- Ciclo/Tarefa: TASK-006; run 49157054617.
+- Objetivo: corrigir sintaxe pytest inválida.
+- Decisão: prompt-esqueleto mínimo; allowlist fechada; SyntaxError sanitizado.
+- Status: PR #298 integrada; main 326f8e954a3ddae090fa040a5bc5f8aaf3fcdf78.
+- Evidências: head ceea6feddd8a11e3b00834989995ff4880d6abf3; run 49157904224; run 49158411216; 289 testes.
+- Bloqueios: trecho histórico irrecuperável.
+- Próximo passo: #299 documental integrada; TASK-091 pendente; D-019 limitado.
 
 ## M-20261213-141 — Diagnóstico 7 / envelope
-- Data: 2026-12-13
-- Ciclo/Tarefa: TASK-20261213-007; run 49159932935.
-- Objetivo: corrigir candidate.json entre generate/review.
+- Data (UTC): 2026-12-13
+- Ciclo/Tarefa: TASK-20261213-007; incidente run 49159932935.
+- Objetivo: corrigir candidate.json entre generate e review.
 - Decisão: persistir envelope files[]/path/content; erro identifica arquivo/campo sem conteúdo sensível.
-- Status: PR #300 aberta; mergeable=true; merged=false; TASK-091 [ ].
-- Evidências: base d81f74f990ad337ccebf49fce5b959dd1bf0e39e; head 9a2213336e465f73f391287751422fdcc8a33558; 5 arquivos (+132/-10); Tests #1065 run 49160510316, 294 testes, falha somente no limite MEMORY >50 KiB.
-- Bloqueios: compactar memória; CI verde e revisão Muse pendentes.
-- Próximo passo: atualizar evidências e aguardar NO_BLOCKERS + AUTHORIZE_MERGE específico Muse sob D-019; executor ChatGPT; PR-only.
+- Status: PR #300 aberta; merged=false; TASK-091 [ ]; sem merge nesta rodada.
+- Evidências: base d81f74f990ad337ccebf49fce5b959dd1bf0e39e; head 27c009400b112bfc8709e5658ca1ee9ee2a4cb84; 5 arquivos (+141/-38); run 49160676866 falhou em três asserções de formato dos registros; 294 testes executados.
+- Bloqueios: restaurar esquema canônico de oito campos e obter CI verde; revisão Muse pendente.
+- Próximo passo: atualizar PR/evidências e aguardar NO_BLOCKERS + AUTHORIZE_MERGE específico Muse sob D-019; executor ChatGPT; PR-only.
