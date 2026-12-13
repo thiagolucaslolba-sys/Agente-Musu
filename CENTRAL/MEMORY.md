@@ -377,24 +377,24 @@
 - Próximo passo: qualquer nova prova requer autorização própria; atribuição Muse/D-019/Thiago; PR-only.
 
 ## M-20261213-139 — TASK-005
-- Data (UTC): 2026-12-13
-- Ciclo/Tarefa: TASK-20261213-005; run 49155159627.
-- Objetivo: diagnosticar bloqueio AST da TASK-091.
-- Decisão: allowlist fechada; erro informa callable e allowlist, sem argumentos.
+- Data: 2026-12-13
+- Ciclo/Tarefa: TASK-005; run 49155159627.
+- Objetivo: diagnosticar bloqueio AST.
+- Decisão: allowlist fechada; log callable sem argumentos.
 - Status: PR #296 integrada; main 377d4f4aff7be638df023d707880d97b8fffae73; TASK-091 [ ].
-- Evidências: head 4c284fac894c944a6640315417686dd94848e; CI 49155747256 e 49156575064; 287 testes.
-- Bloqueios: callable histórico não preservado; sem artefato.
+- Evidências: head 4c284fac894c944a6640315417686dd94848e; CI 49155747256/49156575064; 287 testes.
+- Bloqueios: callable histórico não preservado.
 - Próximo passo: TASK-091 pendente; Muse revisa; D-019 limitado; PR-only.
 
 ## M-20261213-140 — TASK-006
-- Data (UTC): 2026-12-13
-- Ciclo/Tarefa: TASK-20261213-006; run 49157054617.
-- Objetivo: corrigir sintaxe inválida em pytest gerado.
-- Decisão: prompt com esqueleto mínimo; allowlist fechada; SyntaxError com linha/coluna/snippet redigido.
+- Data: 2026-12-13
+- Ciclo/Tarefa: TASK-006; run 49157054617.
+- Objetivo: corrigir sintaxe pytest.
+- Decisão: prompt-esqueleto; allowlist fechada; SyntaxError sanitizado.
 - Status: PR #298 integrada; main 326f8e954a3ddae090fa040a5bc5f8aaf3fcdf78; TASK-091 [ ].
-- Evidências: head ceea6feddd8a11e3b00834989995ff4880d6abf3; base ce2e155ba9c0946777f787858511da8254ccf69e9; merge 326f8e954a3ddae090fa040a5bc5f8aaf3fcdf78; CI 49157904224 e 49158411216; 289 testes.
-- Bloqueios: trecho histórico não preservado; pós-merge CI verde.
-- Próximo passo: fechamento documental #299 integrado; TASK-091 pendente; D-019 limitado.
+- Evidências: head ceea6feddd8a11e3b00834989995ff4880d6abf3; base ce2e155ba9c0946777f787858511da8254ccf69e9; merge 326f8e954a3ddae090fa040a5bc5f8aaf3fcdf78; CI 49157904224/49158411216; 289 testes.
+- Bloqueios: trecho histórico irrecuperável.
+- Próximo passo: #299 documental integrada; TASK-091 pendente; D-019 limitado.
 
 ## M-20261213-141 — Diagnóstico 7 / envelope generate-review
 - Data (UTC): 2026-12-13
