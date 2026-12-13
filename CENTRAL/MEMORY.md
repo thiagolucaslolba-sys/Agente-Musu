@@ -346,15 +346,15 @@
 - Bloqueios: nenhum; sem tarefa real, segredo, provedor, execução de código gerado, schedule ou push direto em main.
 - Próximo passo: worker manual-only; schedule exige autorização específica futura de Thiago.
 
-## M-20261212-133 — Ledger inicial para preflight Fase 2
-- Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-092 / fechamento documental após integração da PR #282.
-- Objetivo: registrar ledger inicial preexistente e teste offline de reserva.
-- Decisão: PR #282 integrada por squash; TASK-092 concluída; TASK-091 permanece pendente.
-- Status: merge SHA 97b44634bc2c3da55673921824eb646a3e5fc080; main confirmada nesse SHA.
-- Evidências: PR #282 head e846d4aa5f506ca1121cf91322c0757ad58d3300/base 96f8a71f61fc3d363c670a9b4fc77877a2f4fc5e; diff 5 arquivos (+67/-9); Tests #981 run 49002661495 pull_request/success (262); Tests #982 run 49002889357 push/success no merge SHA (262).
-- Bloqueios: nenhum para TASK-092; sem secrets, provedores, dispatch, schedule ou execução da TASK-091.
-- Próximo passo: TASK-091 exige autorização própria e todos os gates da Fase 2; PR-only.
+## M-20261212-133 — Ledger Fase 2
+- Data: 2026-12-12
+- Ciclo/Tarefa: TASK-092; preparar ledger para TASK-091.
+- Objetivo: garantir ledger versionado antes do preflight.
+- Decisão: data/usage.json inicial válido; teste offline de reserva.
+- Status: PR #282 integrada; main 97b44634bc2c3da55673921824eb646a3e5fc080.
+- Evidências: head e846d4aa5f506ca1121cf91322c0757ad58d3300; base 96f8a71f61fc3d363c670a9b4fc77877a2f4fc5e; CI 49002661495/49002889357; 262 testes.
+- Bloqueios: nenhum para TASK-092; TASK-091 não executada.
+- Próximo passo: TASK-091 exige gates e autorização próprios; PR-only.
 
 ## M-20261213-137 — Diagnóstico da terceira falha Groq na Fase 2
 - Data (UTC): 2026-12-13
@@ -376,32 +376,12 @@
 - Bloqueios: nenhum; TASK-091 segue pendente, sem novo dispatch, schedule, secrets ou provedor.
 - Próximo passo: qualquer nova prova requer autorização própria; atribuição Muse/D-019/Thiago; PR-only.
 
-## M-20261213-139 — TASK-005
+## M-20261213-141 — Diagnóstico 7 / envelope
 - Data: 2026-12-13
-- Ciclo/Tarefa: TASK-005; run 49155159627.
-- Objetivo: diagnosticar bloqueio AST.
-- Decisão: allowlist fechada; log callable sem argumentos.
-- Status: PR #296 integrada; main 377d4f4aff7be638df023d707880d97b8fffae73; TASK-091 [ ].
-- Evidências: head 4c284fac894c944a6640315417686dd94848e; CI 49155747256/49156575064; 287 testes.
-- Bloqueios: callable histórico não preservado.
-- Próximo passo: TASK-091 pendente; Muse revisa; D-019 limitado; PR-only.
-
-## M-20261213-140 — TASK-006
-- Data: 2026-12-13
-- Ciclo/Tarefa: TASK-006; run 49157054617.
-- Objetivo: corrigir sintaxe pytest.
-- Decisão: prompt-esqueleto; allowlist fechada; SyntaxError sanitizado.
-- Status: PR #298 integrada; main 326f8e954a3ddae090fa040a5bc5f8aaf3fcdf78; TASK-091 [ ].
-- Evidências: head ceea6feddd8a11e3b00834989995ff4880d6abf3; base ce2e155ba9c0946777f787858511da8254ccf69e9; merge 326f8e954a3ddae090fa040a5bc5f8aaf3fcdf78; CI 49157904224/49158411216; 289 testes.
-- Bloqueios: trecho histórico irrecuperável.
-- Próximo passo: #299 documental integrada; TASK-091 pendente; D-019 limitado.
-
-## M-20261213-141 — Diagnóstico 7 / envelope generate-review
-- Data (UTC): 2026-12-13
-- Ciclo/Tarefa: TASK-20261213-007; incidente run 49159932935, job phase2-proof.
-- Objetivo: corrigir persistência do envelope entre generate e review e identificar arquivo/campo inválido sem conteúdo sensível.
-- Decisão: generate deve persistir o envelope {"files":[{"path","content"}]}; review consome o mesmo contrato; erros indicam arquivo/campo e motivo estrutural sanitizado.
-- Status: implementação em branch fix/phase2-review-envelope-20261213; PR ainda não aberta; main permanece d81f74f990ad337ccebf49fce5b959dd1bf0e39e; TASK-091 [ ].
-- Evidências: run 49159932935; Groq executor success com proposta validada; Gemini reviewer falhou com file envelope invalid antes da revisão; diagnóstico no scripts/worker_phase2_task091.py.
-- Bloqueios: CI e revisão independente pendentes; nenhum merge autorizado nesta rodada.
-- Próximo passo: validar testes offline, abrir PR para main, obter CI no head exato e aguardar revisão Muse; D-019 não é autorização automática. Executor ChatGPT; revisão Muse independente; PR-only.
+- Ciclo/Tarefa: TASK-20261213-007; run 49159932935.
+- Objetivo: corrigir candidate.json entre generate/review.
+- Decisão: persistir envelope files[]/path/content; erro identifica arquivo/campo sem conteúdo sensível.
+- Status: PR #300 aberta; mergeable=true; merged=false; TASK-091 [ ].
+- Evidências: base d81f74f990ad337ccebf49fce5b959dd1bf0e39e; head 9a2213336e465f73f391287751422fdcc8a33558; 5 arquivos (+132/-10); Tests #1065 run 49160510316, 294 testes, falha somente no limite MEMORY >50 KiB.
+- Bloqueios: compactar memória; CI verde e revisão Muse pendentes.
+- Próximo passo: atualizar evidências e aguardar NO_BLOCKERS + AUTHORIZE_MERGE específico Muse sob D-019; executor ChatGPT; PR-only.
