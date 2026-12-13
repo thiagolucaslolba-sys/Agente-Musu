@@ -1751,6 +1751,8 @@
 - Governança: executor ChatGPT; revisão Muse; D-019 restrito ao PR/head/base/método autorizado.
 - Salvaguardas: sem push direto à main, schedule, secrets, chamadas Groq/Gemini ou execução gerada.
  
+
+
 ## TASK-20261213-007 — sétima falha da TASK-091: envelope entre generate e review
 - Base confirmada: main d81f74f990ad337ccebf49fce5b959dd1bf0e39e; incidente run 49159932935, job phase2-proof.
 - Evidência no log do job: Groq executor terminou success com “Groq proposal validated; response withheld.”; Gemini independent reviewer falhou imediatamente com “Phase 2 stopped safely (RuntimeError): file envelope invalid”; publicação foi skipped.
