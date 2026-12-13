@@ -221,3 +221,37 @@ def test_file_envelope_errors_identify_invalid_file_or_field_without_content(env
     assert expected in message
     assert "safe" not in message
     assert worker.TASK_PROMPT not in message
+
+
+def test_publish_path_check_lists_untracked_files_and_reports_both_sides(tmp_path):
+    import subprocess
+
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    examples = tmp_path / "examples" / "worker_phase2"
+    tests = tmp_path / "tests"
+    examples.mkdir(parents=True)
+    tests.mkdir()
+    (examples / "sample_records.json").write_text("[]", encoding="utf-8")
+    (tests / "test_worker_phase2_sample_records.py").write_text(
+        "def test_sample():\\n    assert True\\n", encoding="utf-8"
+    )
+
+    collapsed = subprocess.run(
+        ["git", "-C", str(tmp_path), "status", "--short"],
+        check=True, capture_output=True, text=True,
+    ).stdout.splitlines()
+    expanded = subprocess.run(
+        ["git", "-C", str(tmp_path), "status", "--short", "--untracked-files=all"],
+        check=True, capture_output=True, text=True,
+    ).stdout.splitlines()
+
+    assert sorted(line[3:] for line in collapsed) == ["examples/", "tests/"]
+    assert sorted(line[3:] for line in expanded) == [
+        "examples/worker_phase2/sample_records.json",
+        "tests/test_worker_phase2_sample_records.py",
+    ]
+
+    workflow = (ROOT / ".github/workflows/muso-worker-phase2.yml").read_text(encoding="utf-8")
+    assert "git status --short --untracked-files=all" in workflow
+    assert 'echo "Expected paths:"' in workflow
+    assert 'echo "Actual paths:"' in workflow

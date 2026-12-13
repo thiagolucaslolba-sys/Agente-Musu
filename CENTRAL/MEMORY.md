@@ -395,13 +395,13 @@
 - Evidências: head ceea6feddd8a11e3b00834989995ff4880d6abf3; run 49157904224; run 49158411216; 289 testes.
 - Bloqueios: trecho histórico irrecuperável.
 - Próximo passo: #299 documental integrada; TASK-091 pendente; D-019 limitado.
-
-## M-20261213-141 — Diagnóstico 7 / envelope
+ 
+## M-20261213-142 — Diagnóstico 8 / caminhos gerados
 - Data (UTC): 2026-12-13
-- Ciclo/Tarefa: TASK-20261213-007; incidente run 49159932935.
-- Objetivo: corrigir candidate.json entre generate e review.
-- Decisão: persistir files[]/path/content; erro identifica arquivo/campo sem conteúdo sensível.
-- Status: PR #300 integrada por squash; merge SHA 3be8f817188e2397194411b0779d4e49c75b9efa; main confirmada.
-- Evidências: base d81f74f990ad337ccebf49fce5b959dd1bf0e39e; head 52cf5643611a17a29fe0639b581942661580c483; diff 5 arquivos (+185/-52); Tests #1073 run 49161005544 pull_request/success; #1074 run 49161568303 push/success no merge SHA; 294 testes.
-- Bloqueios: nenhum para a correção; TASK-091 permanece pendente e não foi repetida.
-- Próximo passo: qualquer nova prova da TASK-091 exige gates e autorização próprios; sem dispatch, schedule, secrets ou chamadas reais.
+- Ciclo/Tarefa: TASK-20261213-008; incidente TASK-091 run 49166496207.
+- Objetivo: corrigir a checagem Git após materializar os dois arquivos aprovados.
+- Decisão: status --untracked-files=all; divergências exibem caminhos esperados/reais; teste offline reproduz diretórios colapsados.
+- Status: PR #302 aberta, sem merge; TASK-091 pendente e não repetida.
+- Evidências: base f1eb6c5f3cf02d76a2c667a536773bc8d905e4f5; head 065b1bf1125c93293ebd5460086c363e1b922706; diff 6 arquivos (+72/-11); run 49166496207; Tests #1080 run 49167039366 success, 295 testes.
+- Bloqueios: log histórico não preservou caminhos reais; causa reproduzida offline; patch sem bloqueios de CI.
+- Próximo passo: revisão independente Muse; merge só com NO_BLOCKERS e AUTHORIZE_MERGE específico D-019 para PR/head/base/método; Thiago mantém ações reservadas.

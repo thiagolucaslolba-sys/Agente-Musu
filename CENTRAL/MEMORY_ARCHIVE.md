@@ -1202,3 +1202,13 @@ Os registros históricos abaixo foram movidos integralmente para manter CENTRAL/
 - Evidências: PR #287 head d79b950948a5a2388d9ff15309bbd14b184338b5/base 6044f646852d865ac52b28558df5edafed4b7739; diff 6 arquivos (+134/-15); Tests #1003 run 49147311109 pull_request/success no head (268 testes); merge 8b24599cc92f2677f3e9ca211ae3961eda5fcb47; Tests #1005 run 49147587066 push/success no merge SHA exato (268 testes).
 - Bloqueios: causa específica do run 49146434227 não recuperável retroativamente; nenhuma nova execução do worker, configuração de segredos ou chamada real a provedor.
 - Próximo passo: manter TASK-091 pendente até autorização própria e gates aplicáveis; sem schedule, sem secrets novos e PR-only.
+
+## M-20261213-141 — Diagnóstico 7 / envelope
+- Data (UTC): 2026-12-13
+- Ciclo/Tarefa: TASK-20261213-007; incidente run 49159932935.
+- Objetivo: corrigir candidate.json entre generate e review.
+- Decisão: persistir files[]/path/content; erro identifica arquivo/campo sem conteúdo sensível.
+- Status: PR #300 integrada por squash; merge SHA 3be8f817188e2397194411b0779d4e49c75b9efa; main confirmada.
+- Evidências: base d81f74f990ad337ccebf49fce5b959dd1bf0e39e; head 52cf5643611a17a29fe0639b581942661580c483; diff 5 arquivos (+185/-52); Tests #1073 run 49161005544 pull_request/success; #1074 run 49161568303 push/success no merge SHA; 294 testes.
+- Bloqueios: nenhum para a correção; TASK-091 permanece pendente e não foi repetida.
+- Próximo passo: qualquer nova prova da TASK-091 exige gates e autorização próprios; sem dispatch, schedule, secrets ou chamadas reais.

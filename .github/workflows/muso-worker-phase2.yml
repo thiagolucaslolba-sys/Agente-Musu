@@ -92,8 +92,15 @@ jobs:
           set -euo pipefail
           PYTHONPATH=src python scripts/worker_phase2_task091.py publish
           EXPECTED="$(printf '%s\n' examples/worker_phase2/sample_records.json tests/test_worker_phase2_sample_records.py | sort)"
-          ACTUAL="$(git status --short | awk '{print $2}' | sort)"
-          if [ "$ACTUAL" != "$EXPECTED" ]; then echo "Unexpected generated paths; stopping."; exit 1; fi
+          ACTUAL="$(git status --short --untracked-files=all | awk '{print $2}' | sort)"
+          if [ "$ACTUAL" != "$EXPECTED" ]; then
+            echo "Unexpected generated paths; stopping." >&2
+            echo "Expected paths:" >&2
+            printf '%s\\n' "$EXPECTED" >&2
+            echo "Actual paths:" >&2
+            if [ -n "$ACTUAL" ]; then printf '%s\\n' "$ACTUAL" >&2; else echo "(none)" >&2; fi
+            exit 1
+          fi
           git diff --check
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
