@@ -266,6 +266,14 @@ class GroqProvider:
         text = message.get("content")
 
         if not isinstance(text, str) or not text.strip():
+            if "content" not in message:
+                content_state = "missing"
+            elif text is None:
+                content_state = "null"
+            elif isinstance(text, str):
+                content_state = "blank"
+            else:
+                content_state = f"type-{type(text).__name__}"
             usage_data = data.get("usage") if isinstance(data.get("usage"), dict) else {}
             completion_details = usage_data.get("completion_tokens_details")
             if not isinstance(completion_details, dict):
@@ -279,7 +287,7 @@ class GroqProvider:
             model_name = data.get("model") or self.model
             diagnostics = (
                 f"{status_label}; model={str(model_name)[:100]}; "
-                f"finish_reason={str(finish_reason)[:40]}; "
+                f"content_state={content_state}; finish_reason={str(finish_reason)[:40]}; "
                 f"completion_tokens={completion_tokens if isinstance(completion_tokens, int) and not isinstance(completion_tokens, bool) else 'indisponível'}; "
                 f"reasoning_tokens={reasoning_tokens if isinstance(reasoning_tokens, int) and not isinstance(reasoning_tokens, bool) else 'indisponível'}; "
                 f"reasoning_chars={len(reasoning) if isinstance(reasoning, str) else 0}; "
