@@ -1791,3 +1791,12 @@
 - Salvaguardas: PR #302 aberta; main não alterada diretamente; TASK-091 não repetida; sem novo dispatch, schedule, configuração/leitura de secrets, chamada real a provedores ou execução de código gerado.
 
 - Validação PR #302: head 065b1bf1125c93293ebd5460086c363e1b922706, base f1eb6c5f3cf02d76a2c667a536773bc8d905e4f5; diff 6 arquivos (+72/-11); Tests #1080 / run 49167039366 pull_request/completed/success no head exato; 295 testes. PR aberta, merged=false, mergeable=true; main permanece na base. Nenhuma integração nesta rodada.
+
+ 
+## Fechamento documental TASK-20261213-008 — PR #302
+- Correção dos caminhos gerados integrada na main pela PR #302; merge SHA 7d47cd3ab6a7666cf56dff4cafd84a8807f73d7e.
+- TASK-20261213-008 marcada [x] na fila oficial; TASK-091 permanece [ ] e não foi repetida.
+- CI pós-merge Tests #1083 / run 49168148949, evento push, completed/success no merge SHA exato; job tests e etapa Run tests success; 295 testes.
+- MEMORY M-142 atualizado em oito campos de uma linha cada; tamanho final 50984 bytes (<51200); evidências incluem run 49166496207 e run 49168148949 sem crases.
+- Esta PR contém somente atualização de CENTRAL/QUEUE.md, CENTRAL/MEMORY.md e CENTRAL/LOG.md; branch docs/close-task-20261213-008 baseada no merge SHA.
+- Salvaguardas: nenhuma alteração direta em main ou merge desta PR; nenhum schedule/dispatch ativado, secret configurado/lido, chamada real a Groq/Gemini ou execução de código gerado.
