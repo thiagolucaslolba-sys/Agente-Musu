@@ -145,15 +145,49 @@ def _provider_metadata_detail(metadata):
 
 
 def validate_files(envelope, *, provider_metadata=None, secrets=()):
-    if set(envelope) != {"files"} or not isinstance(envelope["files"], list):
-        raise RuntimeError("file envelope invalid")
+    if not isinstance(envelope, dict):
+        raise RuntimeError(
+            "file envelope invalid: file=candidate.json; field=root; expected=object"
+        )
+    missing = {"files"} - set(envelope)
+    unexpected = set(envelope) - {"files"}
+    if missing or unexpected:
+        missing_fields = ",".join(sorted(missing)) or "none"
+        raise RuntimeError(
+            "file envelope invalid: file=candidate.json; "
+            f"missing_fields={missing_fields}; unexpected_field_count={len(unexpected)}"
+        )
+    if not isinstance(envelope["files"], list):
+        raise RuntimeError(
+            "file envelope invalid: file=candidate.json; field=files; expected=list"
+        )
     files = {}
-    for item in envelope["files"]:
-        if not isinstance(item, dict) or set(item) != {"path", "content"}:
-            raise RuntimeError("file entry invalid")
+    for index, item in enumerate(envelope["files"]):
+        if not isinstance(item, dict):
+            raise RuntimeError(
+                f"file envelope invalid: file=candidate.json; field=files[{index}]; expected=object"
+            )
+        missing = {"path", "content"} - set(item)
+        unexpected = set(item) - {"path", "content"}
+        if missing or unexpected:
+            missing_fields = ",".join(sorted(missing)) or "none"
+            raise RuntimeError(
+                f"file envelope invalid: file=candidate.json; entry={index}; "
+                f"missing_fields={missing_fields}; unexpected_field_count={len(unexpected)}"
+            )
         path, content = item["path"], item["content"]
-        if path not in ALLOWED or path in files or not isinstance(content, str):
-            raise RuntimeError("file path outside allowlist")
+        if not isinstance(path, str):
+            raise RuntimeError(
+                f"file envelope invalid: file=candidate.json; field=files[{index}].path; expected=string"
+            )
+        if path not in ALLOWED or path in files:
+            raise RuntimeError(
+                f"file envelope invalid: file=candidate.json; field=files[{index}].path; reason=not_allowlisted_or_duplicate"
+            )
+        if not isinstance(content, str):
+            raise RuntimeError(
+                f"file envelope invalid: file=candidate.json; field=files[{index}].content; expected=string"
+            )
         if len(content.encode("utf-8")) > 16000: raise RuntimeError("file too large")
         files[path] = content
     if set(files) != ALLOWED: raise RuntimeError("exactly two allowlisted files required")
@@ -236,14 +270,31 @@ def generate():
         provider_metadata=metadata,
         secrets=(os.environ.get("GROQ_API_KEY", ""), SYSTEM, TASK_PROMPT),
     )
-    (state_dir() / "candidate.json").write_text(json.dumps(candidate, ensure_ascii=False), encoding="utf-8")
+    # Persist the same public envelope contract consumed by review(); do not
+    # serialize validate_files()' internal path->content mapping directly.
+    persisted_envelope = {
+        "files": [
+            {"path": relative, "content": candidate[relative]}
+            for relative in sorted(candidate)
+        ]
+    }
+    (state_dir() / "candidate.json").write_text(
+        json.dumps(persisted_envelope, ensure_ascii=False), encoding="utf-8"
+    )
     print("Groq proposal validated; response withheld.")
 
 
 def review():
     path = state_dir() / "candidate.json"
     if not path.is_file(): raise RuntimeError("candidate missing")
-    files = validate_files(json.loads(path.read_text(encoding="utf-8")))
+    try:
+        envelope = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(
+            "file envelope invalid: file=candidate.json; field=json; "
+            f"reason=invalid_json; line={exc.lineno}; column={exc.colno}"
+        ) from None
+    files = validate_files(envelope)
     prompt = json.dumps({"task": TASK, "allowed_paths": sorted(ALLOWED), "files": files}, ensure_ascii=False)
     review, _metadata = provider_call("gemini", REVIEW_SYSTEM, prompt, "GEMINI_API_KEY")
     if set(review) != {"approved", "blockers", "summary"} or review["approved"] is not True or review["blockers"] != []:
