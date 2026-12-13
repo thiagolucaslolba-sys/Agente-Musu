@@ -371,7 +371,7 @@
 - Ciclo/Tarefa: TASK-20261213-001 — diagnóstico sanitizado do worker TASK-091.
 - Objetivo: preservar mensagem útil da exceção do provedor e status HTTP/API quando disponível, sem registrar credenciais.
 - Decisão: limitar e sanitizar detalhes; redigir segredo exato, tokens de autorização e formatos conhecidos; manter sem retries, sem alteração do fluxo e sem chamadas durante testes.
-- Status: PR #287 aberta, sem merge; TASK-091 permanece pendente após falha do run 49146434227 no passo Groq executor; Gemini não executou.
-- Evidências: base main 6044f646852d865ac52b28558df5edafed4b7739; worker run 49146434227 workflow_dispatch/phase2-proof falhou; scripts/worker_phase2_task091.py preserva detalhe sanitizado; teste offline simula HTTP 429 e comprova redação da chave.
-- Bloqueios: causa específica do run 49146434227 não recuperável retroativamente; nenhuma nova execução do worker, leitura/configuração de segredos ou chamada real a provedor.
-- Próximo passo: validar CI offline no head exato da PR #287; revisão independente Muse e autorização específica D-019 antes de qualquer integração.
+- Status: PR #287 integrada por squash; TASK-20261213-001 concluída. TASK-091 permanece pendente e não foi repetida.
+- Evidências: PR #287 head d79b950948a5a2388d9ff15309bbd14b184338b5/base 6044f646852d865ac52b28558df5edafed4b7739; diff 6 arquivos (+134/-15); Tests #1003 run 49147311109 pull_request/success no head (268 testes); merge 8b24599cc92f2677f3e9ca211ae3961eda5fcb47; Tests #1005 run 49147587066 push/success no merge SHA exato (268 testes).
+- Bloqueios: causa específica do run 49146434227 não recuperável retroativamente; nenhuma nova execução do worker, configuração de segredos ou chamada real a provedor.
+- Próximo passo: manter TASK-091 pendente até autorização própria e gates aplicáveis; sem schedule, sem secrets novos e PR-only.
