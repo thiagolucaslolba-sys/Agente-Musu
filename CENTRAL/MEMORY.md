@@ -400,8 +400,8 @@
 - Data (UTC): 2026-12-13
 - Ciclo/Tarefa: TASK-20261213-007; incidente run 49159932935.
 - Objetivo: corrigir candidate.json entre generate e review.
-- Decisão: persistir envelope files[]/path/content; erro identifica arquivo/campo sem conteúdo sensível.
-- Status: PR #300 aberta; merged=false; TASK-091 [ ]; sem merge nesta rodada.
-- Evidências: base d81f74f990ad337ccebf49fce5b959dd1bf0e39e; head 27c009400b112bfc8709e5658ca1ee9ee2a4cb84; 5 arquivos (+141/-38); run 49160676866 falhou em três asserções de formato dos registros; 294 testes executados.
-- Bloqueios: restaurar esquema canônico de oito campos e obter CI verde; revisão Muse pendente.
-- Próximo passo: atualizar PR/evidências e aguardar NO_BLOCKERS + AUTHORIZE_MERGE específico Muse sob D-019; executor ChatGPT; PR-only.
+- Decisão: persistir files[]/path/content; erro identifica arquivo/campo sem conteúdo sensível.
+- Status: PR #300 aberta; mergeable=true; merged=false; TASK-091 [ ].
+- Evidências: base d81f74f990ad337ccebf49fce5b959dd1bf0e39e; head 7f8feebae4ffdf6cd9700fc026295689959c4eeb; diff 5 arquivos (+176/-53); Tests #1069 run 49160773123 pull_request/success; 294 testes.
+- Bloqueios: revisão independente Muse pendente; sem merge nesta rodada.
+- Próximo passo: aguardar NO_BLOCKERS e AUTHORIZE_MERGE específico Muse sob D-019; executor ChatGPT; PR-only.
