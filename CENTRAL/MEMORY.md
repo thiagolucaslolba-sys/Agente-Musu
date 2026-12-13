@@ -336,16 +336,6 @@
 - Bloqueios: nenhum na integração autorizada; cron não ativado, variável MUSO_WORKER_SCHEDULE_ENABLED não criada nem habilitada; nenhuma execução schedule.
 - Próximo passo: primeiro workflow_dispatch manual bem-sucedido do observador e autorização específica de Thiago antes de qualquer ativação; revisar a PR documental e só integrar após novo NO_BLOCKERS e novo AUTHORIZE_MERGE específico D-019. Executor ChatGPT; revisão Muse; sem Grok; PR-only.
 
-## M-20261212-127 — Fechamento TASK-20261212-085
-- Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-20261212-085 — rebase e correção de interpolação das expressões do workflow manual do worker sintético.
-- Objetivo: registrar revisão independente Muse, autorização limitada D-019, squash da PR #266, confirmação da main e CI pós-merge.
-- Decisão: rebase sobre a main fab5823953d9ed7868c9021bd805dd4b345b197e; oito expressões GitHub Actions restauradas e três asserções offline; somente os dois arquivos funcionais/testes e a linha da fila alterados.
-- Status: PR #266 merged=true; TASK-20261212-085 [x]; main confirmada no merge SHA f8047895f474dd2bf0a02a76304c6bf7fbb4bdc1; fechamento documental em PR separada, sem autorização de merge.
-- Evidências: head autorizado f11d264c431586e0ff9fee3fd842c071b4e13723; base fab5823953d9ed7868c9021bd805dd4b345b197e; diff 3 arquivos (+11/-6); Tests #940 / run 48970166462 pull_request/completed/success no head exato (252 testes); squash com expected_head_sha exato; Tests #941 / run 48971257075 push/completed/success no merge SHA (252 testes).
-- Bloqueios: nenhum na integração autorizada; workflow continua apenas workflow_dispatch, sem schedule, segredo, mudança de permissões, provedor ou alteração da fila real. Nenhum worker dispatch executado; cron não ativado.
-- Próximo passo: Muse revisar esta PR documental; integrar somente após NO_BLOCKERS e novo AUTHORIZE_MERGE específico sob delegação limitada D-019 de Thiago para esta PR/head/base/método. Primeiro disparo manual do worker segue gate separado, com autorização específica de Thiago. Executor ChatGPT; revisão Muse; sem Grok; PR-only.
-
 ## M-20261212-131 — Fechamento TASK-20261212-089
 - Data (UTC): 2026-12-12
 - Ciclo/Tarefa: TASK-20261212-089 / encerrar PR sintética #275 sem merge.
@@ -375,3 +365,13 @@
 - Evidências: PR #284 head f291c7b3df0027f41e1a7791d312bd04713098d5/base 32ab544ac0021ceec170ba8f6bcc60c498e1ecaa; diff 7 (+381/-10); Tests #995 run 49050948895 pull_request/success (266); merge 9ff287f7d3381e4a12e9e155e8f7be5d1cf90b99; Tests #996 run 49051160888 push/success no merge SHA exato (266).
 - Bloqueios: nenhum para TASK-093; TASK-091 requer autorização de execução própria; sem secrets, provedores ou schedule.
 - Próximo passo: manter TASK-091 pendente até autorização e gates próprios; PR-only, revisão Muse e D-019 específico.
+
+## M-20261213-135 — Diagnóstico seguro de falha Groq na Fase 2
+- Data (UTC): 2026-12-13
+- Ciclo/Tarefa: TASK-20261213-001 — diagnóstico sanitizado do worker TASK-091.
+- Objetivo: preservar mensagem útil da exceção do provedor e status HTTP/API quando disponível, sem registrar credenciais.
+- Decisão: limitar e sanitizar detalhes; redigir segredo exato, Bearer e formatos conhecidos; manter sem retries, sem alteração do fluxo e sem chamadas durante testes.
+- Status: PR #286 aberta, sem merge; TASK-091 permanece pendente após falha do run 49146434227 no passo Groq executor; Gemini não executou.
+- Evidências: base main 6044f646852d865ac52b28558df5edafed4b7739; worker run 49146434227 workflow_dispatch/phase2-proof falhou; scripts/worker_phase2_task091.py preserva detalhe sanitizado; teste offline simula HTTP 429 e comprova redação da chave.
+- Bloqueios: causa específica do run 49146434227 não recuperável retroativamente; nenhuma nova execução do worker, leitura/configuração de segredos ou chamada real a provedor.
+- Próximo passo: validar CI offline no head exato da PR #286; revisão independente Muse e autorização específica D-019 antes de qualquer integração.
