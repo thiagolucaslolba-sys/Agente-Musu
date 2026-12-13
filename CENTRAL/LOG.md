@@ -1746,7 +1746,7 @@
 - Revalidação: PR aberta, mergeable=true, head/base exatos; Tests #1058 run 49157904224 pull_request/success, 289 testes.
 - Merge com expected_head_sha; GitHub merged=true, SHA 326f8e954a3ddae090fa040a5bc5f8aaf3fcdf78.
 - Pós-merge: PR fechada/merged=true; main igual ao merge SHA.
-- CI pós-merge: ainda sem run push visível para o merge SHA; aguardar verificação.
+- CI pós-merge: Tests #1059 / run 49158411216 push/completed/success no merge SHA exato 326f8e954a3ddae090fa040a5bc5f8aaf3fcdf78; job tests e etapa Run tests success; 289 testes.
 - QUEUE: TASK-006 concluída; TASK-091 [ ]; sem novo dispatch.
 - Governança: executor ChatGPT; revisão Muse; D-019 restrito ao PR/head/base/método autorizado.
 - Salvaguardas: sem push direto à main, schedule, secrets, chamadas Groq/Gemini ou execução gerada.
