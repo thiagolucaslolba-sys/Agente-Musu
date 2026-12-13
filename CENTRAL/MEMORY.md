@@ -356,16 +356,6 @@
 - Bloqueios: nenhum; sem tarefa real, segredo, provedor, execução de código gerado, schedule ou push direto em main.
 - Próximo passo: worker manual-only; schedule exige autorização específica futura de Thiago.
 
-## M-20261212-132 — Especificação Fase 2
-- Data (UTC): 2026-12-12
-- Ciclo/Tarefa: TASK-090 especificou Fase 2; TASK-091 é a prova real proposta.
-- Objetivo: tarefa sintética reversível, Groq executor, Gemini revisor, ledger obrigatório e PR-only.
-- Decisão: contrato e suporte offline definidos; TASK-091 não executada.
-- Status: TASK-090 concluída pela PR #280; merge 619e562ff69997e21a0000b4bd0f291ff7643095; TASK-091 pendente.
-- Evidências: PR #280 head ee3005e71a7210a16221a1f781afdebae2fb2a1f/base 505fafc8417427990897d5dfe59741edc11aa050; Tests #973 run 48999614419 e #974 run 48999953725 success (261 testes).
-- Bloqueios: sem secrets, chamadas reais, dispatch, schedule ou execução da TASK-091.
-- Próximo passo: validar ledger e obter autorização específica antes da TASK-091; PR-only.
-
 ## M-20261212-133 — Ledger inicial para preflight Fase 2
 - Data (UTC): 2026-12-12
 - Ciclo/Tarefa: TASK-092 / fechamento documental após integração da PR #282.
@@ -375,3 +365,13 @@
 - Evidências: PR #282 head e846d4aa5f506ca1121cf91322c0757ad58d3300/base 96f8a71f61fc3d363c670a9b4fc77877a2f4fc5e; diff 5 arquivos (+67/-9); Tests #981 run 49002661495 pull_request/success (262); Tests #982 run 49002889357 push/success no merge SHA (262).
 - Bloqueios: nenhum para TASK-092; sem secrets, provedores, dispatch, schedule ou execução da TASK-091.
 - Próximo passo: TASK-091 exige autorização própria e todos os gates da Fase 2; PR-only.
+
+## M-20261212-134 — Preparação do workflow manual da Fase 2
+- Data (UTC): 2026-12-13
+- Ciclo/Tarefa: TASK-093 prepara o workflow da TASK-20261212-091.
+- Objetivo: adicionar worker manual-only com Groq executor, Gemini revisor e preflight fail-closed.
+- Decisão: PR #284 aberta sem merge; TASK-091 continua pendente e não executada.
+- Status: workflow separado, secrets por presença em runtime, ledger versionado obrigatório.
+- Evidências: PR #284 head f1e88faccda61ab23b6d937b0cb216807b6f7f67/base 32ab544ac0021ceec170ba8f6bcc60c498e1ecaa; Tests #993 run 49050796000 pull_request/success no head exato (266 testes).
+- Bloqueios: nenhuma chamada real, segredo configurado/lido ou dispatch; schedule ausente; integração proibida nesta rodada.
+- Próximo passo: validar CI no head final, revisar independentemente e aguardar autorização específica D-019; TASK-091 exige autorização de execução separada.
