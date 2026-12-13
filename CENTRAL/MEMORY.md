@@ -366,12 +366,12 @@
 - Bloqueios: nenhum para TASK-092; sem secrets, provedores, dispatch, schedule ou execução da TASK-091.
 - Próximo passo: TASK-091 exige autorização própria e todos os gates da Fase 2; PR-only.
 
-## M-20261212-134 — Preparação do workflow manual da Fase 2
+## M-20261212-134 — Fechamento documental TASK-093
 - Data (UTC): 2026-12-13
-- Ciclo/Tarefa: TASK-093 prepara o workflow da TASK-20261212-091.
-- Objetivo: adicionar worker manual-only com Groq executor, Gemini revisor e preflight fail-closed.
-- Decisão: PR #284 aberta sem merge; TASK-091 continua pendente e não executada.
-- Status: workflow separado, secrets por presença em runtime, ledger versionado obrigatório.
-- Evidências: PR #284 head f1e88faccda61ab23b6d937b0cb216807b6f7f67/base 32ab544ac0021ceec170ba8f6bcc60c498e1ecaa; Tests #993 run 49050796000 pull_request/success no head exato (266 testes).
-- Bloqueios: nenhuma chamada real, segredo configurado/lido ou dispatch; schedule ausente; integração proibida nesta rodada.
-- Próximo passo: validar CI no head final, revisar independentemente e aguardar autorização específica D-019; TASK-091 exige autorização de execução separada.
+- Ciclo/Tarefa: TASK-20261212-093 — fechamento da PR #284.
+- Objetivo: registrar integração e CI pós-merge; concluir TASK-093.
+- Decisão: squash após Muse NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago.
+- Status: TASK-093 [x]; workflow manual-only integrado; TASK-091 segue pendente e não executada.
+- Evidências: PR #284 head f291c7b3df0027f41e1a7791d312bd04713098d5/base 32ab544ac0021ceec170ba8f6bcc60c498e1ecaa; diff 7 (+381/-10); Tests #995 run 49050948895 pull_request/success (266); merge 9ff287f7d3381e4a12e9e155e8f7be5d1cf90b99; Tests #996 run 49051160888 push/success no merge SHA exato (266).
+- Bloqueios: nenhum para TASK-093; TASK-091 requer autorização de execução própria; sem secrets, provedores ou schedule.
+- Próximo passo: manter TASK-091 pendente até autorização e gates próprios; PR-only, revisão Muse e D-019 específico.
