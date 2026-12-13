@@ -372,6 +372,6 @@
 - Objetivo: separar resposta HTTP vazia, JSON inválido, content ausente/nulo/vazio, autenticação e timeout com evidência sanitizada.
 - Decisão: capturar status HTTP e metadados da escolha; GPT-OSS recebe reasoning_effort low; não usar reasoning como resposta final; sem retry.
 - Status: PR #290 aberta, mergeable true, sem merge; Tests #1012 run 49149072851 pull_request/success no head 648f65dae5fa545e4fe6ffd22f1190911a4f00da (274 testes); TASK-091 pendente.
-- Evidências: base 801d67b0ac401a08c3b1be3851870ef105e944c1; incidente run 49148427579; PR #290 head 648f65dae5fa545e4fe6ffd22f1190911a4f00da; Tests run 49149072851 success (274); openai/gpt-oss-20b suportado na doc Groq.
+- Evidências: incidente run 49148427579; PR #290 head 20bb816edce0fe3c4adc07607a8a0e2f1535930f/base 801d67b0ac401a08c3b1be3851870ef105e944c1; merge 1a1cb27263473e82e0bd8fb1dbd03373724ffbf2; Tests #1016 run 49149436915 push/success (274); modelo suportado na doc Groq.
 - Bloqueios: run 49148427579 não registrou status HTTP, finish_reason ou usage; hipótese de limite consumido por reasoning não pode ser confirmada retroativamente; chave antiga e timeout não são indicados pelo log.
 - Próximo passo: validar testes offline/CI na PR; revisão independente Muse e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago antes de qualquer integração.
