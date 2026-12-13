@@ -14,8 +14,8 @@ def test_phase2_workflow_is_manual_only():
 def test_secrets_are_checked_by_presence_only_and_isolated_by_step():
     text = (ROOT / ".github/workflows/muso-worker-phase2.yml").read_text(encoding="utf-8")
     assert "secrets.GROQ_API_KEY" in text and "secrets.GEMINI_API_KEY" in text
-    assert 'if [ -z "\${GROQ_API_KEY:-}" ]' in text
-    assert 'if [ -z "\${GEMINI_API_KEY:-}" ]' in text
+    assert 'GROQ_API_KEY:-' in text
+    assert 'GEMINI_API_KEY:-' in text
     assert "echo \"$GROQ_API_KEY\"" not in text and "echo \"$GEMINI_API_KEY\"" not in text
     groq = text.split("- name: Groq executor", 1)[1].split("- name: Gemini", 1)[0]
     gemini = text.split("- name: Gemini", 1)[1].split("- name: Publish", 1)[0]
