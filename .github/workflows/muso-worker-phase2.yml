@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: write
   contents: write
   pull-requests: write
 
@@ -105,6 +106,29 @@ jobs:
           git commit -m "chore: Phase 2 proof TASK-20261212-091"
           HEAD_SHA="$(git rev-parse HEAD)"
           git push origin "$BRANCH"
+
+          gh workflow run tests.yml --ref "$BRANCH"
+          CI_RUN_ID=""
+          CI_STATUS=""
+          CI_CONCLUSION=""
+          for attempt in $(seq 1 60); do
+            RUN_JSON="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow tests.yml --branch "$BRANCH" --event workflow_dispatch --limit 20 --json databaseId,headSha,status,conclusion | jq -c --arg sha "$HEAD_SHA" '[.[] | select(.headSha == $sha)] | first // empty')"
+            if [ -n "$RUN_JSON" ]; then
+              CI_RUN_ID="$(jq -r '.databaseId' <<< "$RUN_JSON")"
+              CI_STATUS="$(jq -r '.status' <<< "$RUN_JSON")"
+              CI_CONCLUSION="$(jq -r '.conclusion // empty' <<< "$RUN_JSON")"
+              if [ "$CI_STATUS" = "completed" ]; then
+                if [ "$CI_CONCLUSION" != "success" ]; then echo "Exact-head pytest CI failed; no PR will be opened." >&2; exit 1; fi
+                break
+              fi
+            fi
+            sleep 5
+          done
+          if [ -z "$CI_RUN_ID" ] || [ "$CI_STATUS" != "completed" ] || [ "$CI_CONCLUSION" != "success" ]; then
+            echo "Timed out waiting for successful exact-head pytest CI; no PR will be opened." >&2
+            exit 1
+          fi
+
           BODY="$RUNNER_TEMP/phase2-pr-body.md"
           cat > "$BODY" <<EOF
           ## Plano
@@ -119,6 +143,7 @@ jobs:
           Base: $GITHUB_SHA
           Head: $HEAD_SHA
           Revisão Gemini: aprovada sem blockers (resposta não armazenada).
+          Tests workflow_dispatch run: $CI_RUN_ID (success no head exato).
           Reserva pré-chamada: ledger versionado data/usage.json; nenhum prompt, resposta ou segredo anexado.
           ## Limites
           Somente workflow_dispatch; sem schedule; sem retry/fallback; parar após abrir PR; sem merge.
