@@ -6,7 +6,11 @@ from muso.budget import UsageBudget
 from muso.providers.base import GenerationRequest
 from muso.providers.groq import GroqProvider
 from muso.providers.gemini import GeminiProvider
-from muso.worker_phase2 import (\n    parse_generated_json,\n    reserve_phase2_provider_call,\n    sanitized_failed_bytes_hex,\n)
+from muso.worker_phase2 import (
+    parse_generated_json,
+    reserve_phase2_provider_call,
+    sanitized_failed_bytes_hex,
+)
 
 TASK = "TASK-20261212-091"
 ALLOWED = {"examples/worker_phase2/sample_records.json", "tests/test_worker_phase2_sample_records.py"}

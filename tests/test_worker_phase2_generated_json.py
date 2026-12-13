@@ -48,5 +48,6 @@ def test_invalid_generated_json_still_fails_strictly():
     with pytest.raises(json.JSONDecodeError):
         parse_generated_json('[\\n not-json]')
 
-\n\ndef test_recovers_escaped_whitespace_after_double_encoding():
+
+def test_recovers_escaped_whitespace_after_double_encoding():
     assert parse_generated_json(json.dumps(RECORDS)) == parse_generated_json(RECORDS)
