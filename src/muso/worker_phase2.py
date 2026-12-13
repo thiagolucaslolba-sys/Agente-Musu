@@ -6,6 +6,8 @@ construct a provider, read credentials, or perform network requests.
 from __future__ import annotations
 
 from .budget import UsageBudget, UsageBudgetError, UsageReservation
+import json
+import re
 
 _ALLOWED_PROVIDERS = frozenset({"groq", "gemini"})
 
@@ -46,3 +48,88 @@ def reserve_phase2_provider_call(
         user_prompt,
         max_output_tokens,
     )
+
+
+def _strip_generated_wrappers(value: str) -> str:
+    """Remove a BOM, surrounding whitespace, and one complete Markdown fence."""
+    value = value.lstrip("\ufeff").strip()
+    if value.startswith("```"):
+        lines = value.splitlines()
+        if len(lines) >= 3 and lines[-1].strip() == "```":
+            value = "\n".join(lines[1:-1]).strip()
+    return value.lstrip("\ufeff").strip()
+
+
+def _unescape_json_whitespace_outside_strings(value: str) -> str:
+    """Turn literal \\n/\\r/\\t sequences into whitespace only outside JSON strings."""
+    output = []
+    in_string = False
+    escaped = False
+    index = 0
+    replacements = {"n": "\n", "r": "\r", "t": "\t"}
+    while index < len(value):
+        char = value[index]
+        if in_string:
+            output.append(char)
+            if escaped:
+                escaped = False
+            elif char == "\\\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+            index += 1
+            continue
+        if char == '"':
+            in_string = True
+            output.append(char)
+            index += 1
+            continue
+        if char == "\\\\" and index + 1 < len(value) and value[index + 1] in replacements:
+            output.append(replacements[value[index + 1]])
+            index += 2
+            continue
+        output.append(char)
+        index += 1
+    return "".join(output)
+
+
+def parse_generated_json(value: str):
+    """Parse generated JSON with bounded recovery for common serialization wrappers."""
+    if not isinstance(value, str):
+        raise TypeError("generated JSON must be text")
+    candidate = _strip_generated_wrappers(value)
+    last_error = None
+    for attempt in range(3):
+        try:
+            parsed = json.loads(candidate)
+        except json.JSONDecodeError as exc:
+            last_error = exc
+            if attempt == 0:
+                candidate = _unescape_json_whitespace_outside_strings(candidate)
+                continue
+            raise last_error
+        if isinstance(parsed, str):
+            candidate = _strip_generated_wrappers(parsed)
+            continue
+        return parsed
+    if last_error is not None:
+        raise last_error
+    raise ValueError("generated JSON recovery exhausted")
+
+
+def sanitized_failed_bytes_hex(value: str, *sensitive_values: str) -> tuple[int, str]:
+    """Return the full UTF-8 hex dump after redacting prompts and credential patterns."""
+    sanitized = value
+    for sensitive in sensitive_values:
+        if isinstance(sensitive, str) and sensitive:
+            sanitized = sanitized.replace(sensitive, "[REDACTED]")
+    sanitized = re.sub(r"(?i)\\bBearer\\s+[^\\s,;]+", "Bearer [REDACTED]", sanitized)
+    sanitized = re.sub(r"(?i)\\bgsk_[A-Za-z0-9_-]{8,}\\b", "[REDACTED]", sanitized)
+    sanitized = re.sub(r"(?i)\\bAIza[0-9A-Za-z_-]{20,}\\b", "[REDACTED]", sanitized)
+    sanitized = re.sub(
+        r"(?i)(?:x-goog-api-key|api[_-]?key)\\s*[:=]\\s*['\\"]?[^\\s,'\\"]+",
+        "[REDACTED]",
+        sanitized,
+    )
+    raw = sanitized.encode("utf-8", errors="replace")
+    return len(raw), raw.hex()
