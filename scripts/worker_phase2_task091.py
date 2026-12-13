@@ -65,16 +65,14 @@ def parse_object(text):
 
 
 def _safe_syntax_preview(line, *secrets):
-    """Show a bounded syntax line without literals, comments, prompts, or credentials."""
+    """Return punctuation-level context; redact every word, literal, and comment."""
     preview = (line or "").strip()[:240]
-    # Generated literals and comments can contain arbitrary model output; never echo them.
-    preview = re.sub(r"""(?s)(\"\"\"|'''|\\\"|')(?:(?:\\\\.)|(?!\\1).)*?\\1""",
-                     lambda match: match.group(1) + "[REDACTED]" + match.group(1), preview)
     preview = re.sub(r"#.*$", "# [COMMENT REDACTED]", preview)
+    for secret in secrets:
+        if isinstance(secret, str) and secret:
+            preview = preview.replace(secret, "[REDACTED]")
     preview = re.sub(r"(?i)\\bBearer\\s+[^\\s,;]+", "Bearer [REDACTED]", preview)
-    preview = re.sub(r"(?i)\\bgsk_[A-Za-z0-9_-]{8,}\\b|\\bAIza[0-9A-Za-z_-]{20,}\\b",
-                     "[REDACTED]", preview)
-    preview = _safe_exception_detail(RuntimeError(preview), *secrets)
+    preview = re.sub(r"[A-Za-z0-9_]+", "[REDACTED]", preview)
     return preview[:180]
 
 
