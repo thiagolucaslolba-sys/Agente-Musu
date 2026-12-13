@@ -1622,3 +1622,11 @@
 - Diagnóstico de CI durante a preparação: Tests #985 / run 49050520349 e Tests #988 / run 49050595016 falharam porque o novo registro M-134 ainda continha marcador provisório sem número de run; o teste test_each_memory_record_references_verifiable_evidence bloqueou corretamente. O marcador foi substituído por evidência de baseline verificável; CI deve ser repetido no head atualizado.
 - CI validado: Tests #993 / run 49050796000 pull_request/completed/success no head exato f1e88faccda61ab23b6d937b0cb216807b6f7f67; job tests e etapa Run tests success; 266 testes.
 - PR #284: 7 arquivos (+377/-10), base 32ab544ac0021ceec170ba8f6bcc60c498e1ecaa; workflow manual-only separado; mergeability true; main comparada à base: identical, sem alteração direta.
+
+## Fechamento documental TASK-20261212-093 — PR #284
+- PR #284 integrada por squash após revisão independente Muse NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago; sem push direto em main.
+- Head f291c7b3df0027f41e1a7791d312bd04713098d5; base 32ab544ac0021ceec170ba8f6bcc60c498e1ecaa; diff 7 arquivos (+381/-10).
+- Merge SHA 9ff287f7d3381e4a12e9e155e8f7be5d1cf90b99; main confirmada no mesmo SHA.
+- CI pré-merge Tests #995 / run 49050948895 pull_request/completed/success no head exato (266 testes); CI pós-merge Tests #996 / run 49051160888 push/completed/success no merge SHA exato (266 testes).
+- TASK-093 marcada [x], M-134 atualizado; TASK-091 permanece [ ] e não executada.
+- Salvaguardas: workflow_dispatch exclusivo, sem schedule; nenhum segredo configurado, chamada real a Groq/Gemini ou dispatch do worker.
