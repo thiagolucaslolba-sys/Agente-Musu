@@ -19,12 +19,26 @@ SYSTEM = 'Return only JSON: {"files":[{"path":"...","content":"..."}]}. No markd
 TASK_PROMPT = """Create exactly two files for TASK-20261212-091, using only synthetic data.
 examples/worker_phase2/sample_records.json must be a JSON array of exactly three objects:
 sample-001, sample-002, sample-003; each object has only id, category='demo', value integer 0..100.
-tests/test_worker_phase2_sample_records.py must contain plain pytest test functions using assert
-statements to validate exactly those three records, unique IDs, category and integer range.
-For calls in the generated test file, use ONLY these function names: Path, loads, len, set,
-sorted, isinstance, resolve, read_text. Prefer direct assertions and simple indexing/iteration.
-Do not call pytest helpers/decorators (including raises, parametrize, fixture), builtins not listed,
-or any other function. Do not use function calls in decorators. Return only the JSON envelope.
+tests/test_worker_phase2_sample_records.py must be valid, minimal Python pytest source.
+Use exactly this simple structure; replace no names and do not add helpers:
+import json
+from pathlib import Path
+
+def test_sample_records_are_valid():
+    records = json.loads(Path("examples/worker_phase2/sample_records.json").read_text(encoding="utf-8"))
+    assert len(records) == 3
+    assert [records[0]["id"], records[1]["id"], records[2]["id"]] == ["sample-001", "sample-002", "sample-003"]
+    for record in records:
+        assert record["category"] == "demo"
+        assert isinstance(record["value"], int)
+        assert not isinstance(record["value"], bool)
+        assert 0 <= record["value"] <= 100
+Use only the two imports shown, plain def test_...() functions, simple statements and assert expressions.
+Allowed call names are ONLY: Path, loads, len, set, sorted, isinstance, resolve, read_text.
+Do not use decorators, fixtures, parametrization, pytest helpers, additional imports, other calls,
+multiline expressions, f-strings, lambdas, async syntax, try/except, or generated helper functions.
+Keep each assert on one physical line. Do not put prompts, credentials, or unrelated text in comments/strings.
+Return only the JSON envelope with exactly the two allowlisted files; no markdown or explanations.
 Do not create other files, commands, scripts, credentials or external data."""
 REVIEW_SYSTEM = 'Review independently. Return only JSON {"approved":true|false,"blockers":[],"summary":"..."}. Approve only with zero blockers.'
 
@@ -50,9 +64,32 @@ def parse_object(text):
     return result
 
 
-def validate_test_source(source):
-    try: tree = ast.parse(source)
-    except SyntaxError: raise RuntimeError("generated pytest syntax invalid") from None
+def _safe_syntax_preview(line, *secrets):
+    """Show a bounded syntax line without literals, comments, prompts, or credentials."""
+    preview = (line or "").strip()[:240]
+    # Generated literals and comments can contain arbitrary model output; never echo them.
+    preview = re.sub(r"""(?s)(\"\"\"|'''|\\\"|')(?:(?:\\\\.)|(?!\\1).)*?\\1""",
+                     lambda match: match.group(1) + "[REDACTED]" + match.group(1), preview)
+    preview = re.sub(r"#.*$", "# [COMMENT REDACTED]", preview)
+    preview = re.sub(r"(?i)\\bBearer\\s+[^\\s,;]+", "Bearer [REDACTED]", preview)
+    preview = re.sub(r"(?i)\\bgsk_[A-Za-z0-9_-]{8,}\\b|\\bAIza[0-9A-Za-z_-]{20,}\\b",
+                     "[REDACTED]", preview)
+    preview = _safe_exception_detail(RuntimeError(preview), *secrets)
+    return preview[:180]
+
+
+def validate_test_source(source, *, secrets=()):
+    try:
+        tree = ast.parse(source)
+    except SyntaxError as exc:
+        message = _safe_exception_detail(RuntimeError(exc.msg or "invalid syntax"), *secrets, SYSTEM, TASK_PROMPT, REVIEW_SYSTEM)
+        snippet = _safe_syntax_preview(exc.text, *secrets, SYSTEM, TASK_PROMPT, REVIEW_SYSTEM)
+        line = exc.lineno if isinstance(exc.lineno, int) else "unavailable"
+        column = exc.offset if isinstance(exc.offset, int) else "unavailable"
+        raise RuntimeError(
+            f"generated pytest syntax invalid: line={line}; column={column}; "
+            f"message={message}; snippet={json.dumps(snippet, ensure_ascii=True)}"
+        ) from None
     allowed = {"json", "pathlib", "pytest"}
     banned = {"eval", "exec", "compile", "__import__", "open", "input", "subprocess",
               "socket", "requests", "urlopen", "Popen", "system"}
@@ -146,7 +183,7 @@ def validate_files(envelope, *, provider_metadata=None, secrets=()):
     if any(r["category"] != "demo" for r in records): raise RuntimeError("category invalid")
     if any(isinstance(r["value"], bool) or not isinstance(r["value"], int) or not 0 <= r["value"] <= 100 for r in records):
         raise RuntimeError("synthetic value invalid")
-    validate_test_source(files["tests/test_worker_phase2_sample_records.py"])
+    validate_test_source(files["tests/test_worker_phase2_sample_records.py"], secrets=secrets)
     return files
 
 
