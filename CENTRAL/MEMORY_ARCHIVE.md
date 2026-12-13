@@ -1171,3 +1171,13 @@ Os registros históricos abaixo foram movidos integralmente para manter CENTRAL/
 - Evidências: head autorizado f11d264c431586e0ff9fee3fd842c071b4e13723; base fab5823953d9ed7868c9021bd805dd4b345b197e; diff 3 arquivos (+11/-6); Tests #940 / run 48970166462 pull_request/completed/success no head exato (252 testes); squash com expected_head_sha exato; Tests #941 / run 48971257075 push/completed/success no merge SHA (252 testes).
 - Bloqueios: nenhum na integração autorizada; workflow continua apenas workflow_dispatch, sem schedule, segredo, mudança de permissões, provedor ou alteração da fila real. Nenhum worker dispatch executado; cron não ativado.
 - Próximo passo: Muse revisar esta PR documental; integrar somente após NO_BLOCKERS e novo AUTHORIZE_MERGE específico sob delegação limitada D-019 de Thiago para esta PR/head/base/método. Primeiro disparo manual do worker segue gate separado, com autorização específica de Thiago. Executor ChatGPT; revisão Muse; sem Grok; PR-only.
+
+## M-20261212-134 — Fechamento documental TASK-093
+- Data (UTC): 2026-12-13
+- Ciclo/Tarefa: TASK-20261212-093 — fechamento da PR #284.
+- Objetivo: registrar integração e CI pós-merge; concluir TASK-093.
+- Decisão: squash após Muse NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago.
+- Status: TASK-093 [x]; workflow manual-only integrado; TASK-091 segue pendente e não executada.
+- Evidências: PR #284 head f291c7b3df0027f41e1a7791d312bd04713098d5/base 32ab544ac0021ceec170ba8f6bcc60c498e1ecaa; diff 7 (+381/-10); Tests #995 run 49050948895 pull_request/success (266); merge 9ff287f7d3381e4a12e9e155e8f7be5d1cf90b99; Tests #996 run 49051160888 push/success no merge SHA exato (266).
+- Bloqueios: nenhum para TASK-093; TASK-091 requer autorização de execução própria; sem secrets, provedores ou schedule.
+- Próximo passo: manter TASK-091 pendente até autorização e gates próprios; PR-only, revisão Muse e D-019 específico.
