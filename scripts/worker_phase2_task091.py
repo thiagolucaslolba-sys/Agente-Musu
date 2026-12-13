@@ -19,8 +19,12 @@ SYSTEM = 'Return only JSON: {"files":[{"path":"...","content":"..."}]}. No markd
 TASK_PROMPT = """Create exactly two files for TASK-20261212-091, using only synthetic data.
 examples/worker_phase2/sample_records.json must be a JSON array of exactly three objects:
 sample-001, sample-002, sample-003; each object has only id, category='demo', value integer 0..100.
-tests/test_worker_phase2_sample_records.py must contain pytest tests validating exactly those
-three records, unique IDs, category and integer range. Return only the JSON envelope requested.
+tests/test_worker_phase2_sample_records.py must contain plain pytest test functions using assert
+statements to validate exactly those three records, unique IDs, category and integer range.
+For calls in the generated test file, use ONLY these function names: Path, loads, len, set,
+sorted, isinstance, resolve, read_text. Prefer direct assertions and simple indexing/iteration.
+Do not call pytest helpers/decorators (including raises, parametrize, fixture), builtins not listed,
+or any other function. Do not use function calls in decorators. Return only the JSON envelope.
 Do not create other files, commands, scripts, credentials or external data."""
 REVIEW_SYSTEM = 'Review independently. Return only JSON {"approved":true|false,"blockers":[],"summary":"..."}. Approve only with zero blockers.'
 
@@ -53,11 +57,17 @@ def validate_test_source(source):
     banned = {"eval", "exec", "compile", "__import__", "open", "input", "subprocess",
               "socket", "requests", "urlopen", "Popen", "system"}
     allowed_calls = {"Path", "loads", "len", "set", "sorted", "isinstance", "resolve", "read_text"}
+    allowed_detail = ",".join(sorted(allowed_calls))
     for node in ast.walk(tree):
         if isinstance(node, ast.Call):
-            target = node.func.id if isinstance(node.func, ast.Name) else node.func.attr if isinstance(node.func, ast.Attribute) else ""
+            target = node.func.id if isinstance(node.func, ast.Name) else node.func.attr if isinstance(node.func, ast.Attribute) else ast.unparse(node.func)
             if target not in allowed_calls:
-                raise RuntimeError("generated test call outside allowlist")
+                # Report only the callable expression, never arguments or source lines:
+                # generated arguments can contain prompts, credentials, or private data.
+                safe_target = re.sub(r"[^A-Za-z0-9_.]", "?", target)[:100] or "<unknown>"
+                raise RuntimeError(
+                    f"generated test call blocked: {safe_target}; allowed_calls=[{allowed_detail}]"
+                )
         if isinstance(node, ast.Import):
             if any(a.name.split(".")[0] not in allowed for a in node.names):
                 raise RuntimeError("generated test import blocked")
