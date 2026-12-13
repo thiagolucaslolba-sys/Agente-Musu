@@ -1620,3 +1620,5 @@
 - Salvaguardas: nenhum secret configurado ou consultado nesta rodada; nenhuma chamada real a Groq/Gemini; sem dispatch, schedule, push direto em main, merge ou automerge. TASK-091 permanece pendente.
 
 - Diagnóstico de CI durante a preparação: Tests #985 / run 49050520349 e Tests #988 / run 49050595016 falharam porque o novo registro M-134 ainda continha marcador provisório sem número de run; o teste test_each_memory_record_references_verifiable_evidence bloqueou corretamente. O marcador foi substituído por evidência de baseline verificável; CI deve ser repetido no head atualizado.
+- CI validado: Tests #993 / run 49050796000 pull_request/completed/success no head exato f1e88faccda61ab23b6d937b0cb216807b6f7f67; job tests e etapa Run tests success; 266 testes.
+- PR #284: 7 arquivos (+377/-10), base 32ab544ac0021ceec170ba8f6bcc60c498e1ecaa; workflow manual-only separado; mergeability true; main comparada à base: identical, sem alteração direta.
