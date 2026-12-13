@@ -1637,5 +1637,5 @@
 - Causa no código: provider_call capturava a exceção e substituía por “provider call failed; details suppressed”; main imprimia somente o tipo. O adaptador Groq já compunha mensagens sanitizadas com status HTTP/API, mas o worker as descartava.
 - Correção proposta na branch fix/phase2-provider-error-diagnostics: propagar mensagem limitada e sanitizada; incluir status HTTP disponível; remover segredo exato, Bearer e padrões conhecidos de chave; manter registro de falha no orçamento e sem retry.
 - Teste offline em tests/test_worker_phase2_workflow.py simula erro Groq HTTP 429 com chave sintética, verifica detalhe útil no stderr e confirma que a chave não aparece; teste adicional cobre status_code disponível. Nenhum provedor/rede é chamado.
-- PR #286 aberta sem merge; CI automático do PR pendente de validação no head final. TASK-091 permanece pendente.
+- PR #287 aberta sem merge; CI automático do PR pendente de validação no head final. TASK-091 permanece pendente.
 - Salvaguardas: sem push direto em main, sem alteração de workflow/schedule, sem configuração ou leitura de secrets, sem dispatch e sem chamada real a Groq/Gemini. Revisão independente Muse e autorização específica D-019 permanecem obrigatórias para merge.
