@@ -76,7 +76,7 @@ def test_groq_failure_log_preserves_detail_and_http_status_but_redacts_secret(
 
         def generate(self, request):
             raise RuntimeError(
-                f"HTTP 429: synthetic quota diagnostic; credential={secret}"
+                f"Groq retornou message.content vazio (HTTP 200; finish_reason=length; credential={secret})"
             )
 
     monkeypatch.setattr(worker, "UsageBudget", FakeBudget)
@@ -92,8 +92,9 @@ def test_groq_failure_log_preserves_detail_and_http_status_but_redacts_secret(
     assert worker.main() == 1
     logged = capsys.readouterr().err
     assert "RuntimeError" in logged
-    assert "HTTP 429" in logged
-    assert "synthetic quota diagnostic" in logged
+    assert "HTTP 200" in logged
+    assert "finish_reason=length" in logged
+    assert "message.content vazio" in logged
     assert "[REDACTED]" in logged
     assert secret not in logged
 
