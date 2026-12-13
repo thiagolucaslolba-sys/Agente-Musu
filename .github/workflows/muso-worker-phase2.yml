@@ -1,0 +1,120 @@
+name: Muso Worker — Phase 2 manual proof
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: muso-worker-phase2-task-20261212-091
+  cancel-in-progress: false
+
+jobs:
+  phase2-proof:
+    if: github.repository == 'thiagolucaslolba-sys/Agente-Musu' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Refuse duplicate execution
+        env:
+          GH_TOKEN: \${{ github.token }}
+        run: |
+          set -euo pipefail
+          OPEN_PR="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --base main --json number,headRefName,title \
+            | jq -c '[.[] | select(.headRefName == "worker/TASK-20261212-091" or .title == "chore: Phase 2 proof TASK-20261212-091")] | first // empty')"
+          if [ -n "$OPEN_PR" ]; then echo "Open Phase 2 PR exists; refusing duplicate."; exit 1; fi
+          if git ls-remote --exit-code --heads origin worker/TASK-20261212-091 >/dev/null 2>&1; then
+            echo "Phase 2 branch exists; refusing overwrite."; exit 1
+          fi
+
+      - name: Checkout main and set up Python
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check required secret names (presence only)
+        env:
+          GROQ_API_KEY: \${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set -euo pipefail
+          missing=0
+          if [ -z "\${GROQ_API_KEY:-}" ]; then echo "::error::Missing Actions secret GROQ_API_KEY."; missing=1; fi
+          if [ -z "\${GEMINI_API_KEY:-}" ]; then echo "::error::Missing Actions secret GEMINI_API_KEY."; missing=1; fi
+          unset GROQ_API_KEY GEMINI_API_KEY
+          if [ "$missing" -ne 0 ]; then exit 1; fi
+          echo "Required secret names are present; values were not displayed or tested."
+
+      - name: Validate committed ledger
+        run: |
+          set -euo pipefail
+          test -f data/usage.json
+          PYTHONPATH=src python - <<'PY'
+          from pathlib import Path
+          from muso.budget import UsageBudget
+          ledger = Path("data/usage.json")
+          if not ledger.is_file():
+              raise SystemExit("versioned ledger missing")
+          UsageBudget(storage_path=ledger).snapshot()
+          print("Versioned ledger is readable and valid.")
+          PY
+
+      - name: Groq executor (only Groq secret is available)
+        env:
+          GROQ_API_KEY: \${{ secrets.GROQ_API_KEY }}
+          RUNNER_TEMP: \${{ runner.temp }}
+        run: PYTHONPATH=src python scripts/worker_phase2_task091.py generate
+
+      - name: Gemini independent reviewer (only Gemini secret is available)
+        env:
+          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
+          RUNNER_TEMP: \${{ runner.temp }}
+        run: PYTHONPATH=src python scripts/worker_phase2_task091.py review
+
+      - name: Publish reviewed proposal and open PR
+        env:
+          GH_TOKEN: \${{ github.token }}
+          RUNNER_TEMP: \${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          PYTHONPATH=src python scripts/worker_phase2_task091.py publish
+          EXPECTED="$(printf '%s\n' examples/worker_phase2/sample_records.json tests/test_worker_phase2_sample_records.py | sort)"
+          ACTUAL="$(git status --short | awk '{print $2}' | sort)"
+          if [ "$ACTUAL" != "$EXPECTED" ]; then echo "Unexpected generated paths; stopping."; exit 1; fi
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BRANCH="worker/TASK-20261212-091"
+          git switch -c "$BRANCH"
+          git add examples/worker_phase2/sample_records.json tests/test_worker_phase2_sample_records.py
+          git commit -m "chore: Phase 2 proof TASK-20261212-091"
+          HEAD_SHA="$(git rev-parse HEAD)"
+          git push origin "$BRANCH"
+          BODY="$RUNNER_TEMP/phase2-pr-body.md"
+          cat > "$BODY" <<EOF
+          ## Plano
+          TASK-20261212-091: três registros sintéticos; Groq executor; Gemini revisor sem blockers.
+          ## Diff
+          - examples/worker_phase2/sample_records.json
+          - tests/test_worker_phase2_sample_records.py
+          ## Testes
+          O workflow Tests é acionado pela abertura da PR e executa somente python -m pytest -q.
+          O worker não executa código gerado; validação estática precede a PR.
+          ## Evidências
+          Base: $GITHUB_SHA
+          Head: $HEAD_SHA
+          Revisão Gemini: aprovada sem blockers (resposta não armazenada).
+          Reserva pré-chamada: ledger versionado data/usage.json; nenhum prompt, resposta ou segredo anexado.
+          ## Limites
+          Somente workflow_dispatch; sem schedule; sem retry/fallback; parar após abrir PR; sem merge.
+          EOF
+          gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$BRANCH" \
+            --title "chore: Phase 2 proof TASK-20261212-091" --body-file "$BODY"
+          echo "PR opened; worker stops before integration."
