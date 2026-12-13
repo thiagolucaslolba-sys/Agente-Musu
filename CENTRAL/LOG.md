@@ -1687,3 +1687,16 @@
 - Diff da PR #292: 9 arquivos (+190/-14). CI pré-merge Tests #1024 / run 49150557845 pull_request/completed/success no head (278 testes); CI pós-merge Tests #1027 / run 49150952046 push/completed/success no merge SHA exato; job tests e etapa Run tests concluídos com sucesso (278 testes).
 - QUEUE TASK-20261213-003 marcada [x]; MEMORY M-20261213-137 atualizado com oito campos, uma linha cada; tamanho 50835 bytes (<51200).
 - Salvaguardas: nenhuma alteração direta em main; nenhuma integração nesta rodada; TASK-091 permanece pendente e não foi repetida; nenhum schedule ativado, segredo configurado/lido, dispatch ou chamada real a Groq/Gemini; nenhum código gerado executado.
+
+## TASK-20261213-004 — quarta falha Groq: recuperação do JSON gerado
+- Base confirmada: main a8881bfcf018006730e22301f699d15df98047b2; incidente run 49152930697, job phase2-proof, falha no passo Groq executor; Gemini e publicação skipped.
+- Evidência do run: Groq HTTP 200, modelo openai/gpt-oss-20b, finish_reason stop, 212 prompt tokens, 442 completion tokens e content-type application/json. A falha ocorreu depois do envelope externo, em validate_files()/sample_records.json: Expecting value, line 1, column 2, pos 1.
+- Causa confirmada pelo preview sanitizado: o texto do arquivo começa por '[' seguido dos caracteres literais backslash+n, não por whitespace real; por isso o parser JSON rejeita o caractere na posição 1. Não há evidência de BOM ou fence no preview. Dupla codificação permanece coberta como hipótese adicional, não como causa confirmada.
+- Correção na PR #294: remover BOM/whitespace externo/cercas Markdown; parsing JSON estrito com recuperação limitada de sequências backslash-n/r/t somente fora de strings; desembrulhar uma camada JSON dupla; preservar escapes válidos em valores string e manter validação estrutural/allowlist.
+- Diagnóstico persistente: registrar comprimento e dump hexadecimal UTF-8 completo do conteúdo original, após redação dos prompts, valores sensíveis e padrões de credenciais; não registrar prompts nem secrets.
+- Testes offline adicionados para escaped whitespace, BOM, fences, dupla codificação, preservação de escapes em strings, redaction do dump e rejeição de JSON inválido. Nenhuma chamada de rede/provedor ou execução de conteúdo gerado.
+- Governança: executor ChatGPT; revisão independente Muse pendente; nenhum AUTHORIZE_MERGE emitido nesta rodada. Qualquer merge exige NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago para PR/head/base/método exatos.
+- Salvaguardas: PR #294 aberta, merged=false; main não alterada diretamente; TASK-091 permanece [ ] e não foi repetida; nenhum dispatch, schedule, configuração/leitura de secrets, chamada real a Groq/Gemini ou execução de código gerado.
+
+- Validação CI da implementação: PR #294 head de código 45702ee4ec86011149bdd5ff87301ad3172d4777; Tests #1035 / run 49153891489 pull_request/completed/success; 285 testes passaram. A primeira execução Tests #1034 / run 49153796815 falhou em dois testes da dupla codificação; a correção passou na #1035.
+- Validação documental final: Tests #1036 / run 49154002489 pull_request/completed/success no head 9d7239034245862432432071205f6e71a32a1896; 285 testes passaram. PR #294 permanece open, merged=false e mergeable=true; main continua em a8881bfcf018006730e22301f699d15df98047b2.

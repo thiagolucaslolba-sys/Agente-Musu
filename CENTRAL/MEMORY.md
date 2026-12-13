@@ -356,16 +356,6 @@
 - Bloqueios: nenhum para TASK-092; sem secrets, provedores, dispatch, schedule ou execução da TASK-091.
 - Próximo passo: TASK-091 exige autorização própria e todos os gates da Fase 2; PR-only.
 
-## M-20261213-135 — Diagnóstico seguro de falha Groq na Fase 2
-- Data (UTC): 2026-12-13
-- Ciclo/Tarefa: TASK-20261213-001 — diagnóstico sanitizado do worker TASK-091.
-- Objetivo: preservar mensagem útil da exceção do provedor e status HTTP/API quando disponível, sem registrar credenciais.
-- Decisão: limitar e sanitizar detalhes; redigir segredo exato, tokens de autorização e formatos conhecidos; manter sem retries, sem alteração do fluxo e sem chamadas durante testes.
-- Status: PR #287 integrada por squash; TASK-20261213-001 concluída. TASK-091 permanece pendente e não foi repetida.
-- Evidências: PR #287 head d79b950948a5a2388d9ff15309bbd14b184338b5/base 6044f646852d865ac52b28558df5edafed4b7739; diff 6 arquivos (+134/-15); Tests #1003 run 49147311109 pull_request/success no head (268 testes); merge 8b24599cc92f2677f3e9ca211ae3961eda5fcb47; Tests #1005 run 49147587066 push/success no merge SHA exato (268 testes).
-- Bloqueios: causa específica do run 49146434227 não recuperável retroativamente; nenhuma nova execução do worker, configuração de segredos ou chamada real a provedor.
-- Próximo passo: manter TASK-091 pendente até autorização própria e gates aplicáveis; sem schedule, sem secrets novos e PR-only.
-
 ## M-20261213-137 — Diagnóstico da terceira falha Groq na Fase 2
 - Data (UTC): 2026-12-13
 - Ciclo/Tarefa: TASK-20261213-003 — fechamento após integração da PR #292.
@@ -375,3 +365,13 @@
 - Evidências: PR #292 head aceab813b319eb6a9b9c42a7833d7e59c3ca497d/base 03df6df2068faf6e0e543dc6ef3c90b3c2fb4a3e; diff 9 arquivos (+190/-14); Tests #1024 run 49150557845 pull_request/success (278 testes); merge 97fbeaf51ec1bcb3d7297025982d85b59c487e0d; Tests #1027 run 49150952046 push/completed/success no merge SHA exato (278 testes); incidente run 49149901077.
 - Bloqueios: nenhum para TASK-003; TASK-091 permanece pendente; sem novo dispatch, schedule, secrets, chamadas reais a Groq/Gemini ou execução de código gerado.
 - Próximo passo: manter TASK-091 pendente até autorização própria e gates aplicáveis; qualquer mudança segue PR-only.
+
+## M-20261213-138 — Recuperação do JSON gerado na quarta prova da Fase 2
+- Data (UTC): 2026-12-13
+- Ciclo/Tarefa: TASK-20261213-004 — corrigir parsing de examples/worker_phase2/sample_records.json após run 49152930697.
+- Objetivo: recuperar JSON com BOM, cercas, whitespace escapado ou dupla codificação sem enfraquecer a validação nem expor dados sensíveis.
+- Decisão: parsing estrito com recuperação limitada; decodificar \\n/\\r/\\t apenas fora de strings; registrar bytes UTF-8 sanitizados em hex somente após falha persistente.
+- Status: PR #294 aberta, merged=false, mergeable=true; Tests #1036 run 49154002489 success no head 9d7239034245862432432071205f6e71a32a1896 (285 testes); TASK-091 permanece pendente.
+- Evidências: incidente run 49152930697/job phase2-proof; Groq HTTP 200, openai/gpt-oss-20b, stop, 212/442 tokens; pos=1 por backslash+n literal; base a8881bfcf018006730e22301f699d15df98047b2; head 9d7239034245862432432071205f6e71a32a1896; Tests #1036 run 49154002489 success (285 testes).
+- Bloqueios: revisão independente Muse pendente; nenhum novo dispatch, schedule, secret configurado ou chamada real a provedor.
+- Próximo passo: aguardar revisão independente Muse; executor ChatGPT; nenhum merge sem NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago.

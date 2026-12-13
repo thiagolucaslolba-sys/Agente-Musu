@@ -1191,3 +1191,14 @@ Os registros históricos abaixo foram movidos integralmente para manter CENTRAL/
 - Evidências: incidente run 49148427579; PR #290 head 20bb816edce0fe3c4adc07607a8a0e2f1535930f/base 801d67b0ac401a08c3b1be3851870ef105e944c1; merge 1a1cb27263473e82e0bd8fb1dbd03373724ffbf2; Tests #1016 run 49149436915 push/success (274); modelo suportado na doc Groq.
 - Bloqueios: run 49148427579 não registrou status HTTP, finish_reason ou usage; hipótese de limite consumido por reasoning não pode ser confirmada retroativamente; chave antiga e timeout não são indicados pelo log.
 - Próximo passo: validar testes offline/CI na PR; revisão independente Muse e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago antes de qualquer integração.
+
+
+## M-20261213-135 — Diagnóstico seguro de falha Groq na Fase 2
+- Data (UTC): 2026-12-13
+- Ciclo/Tarefa: TASK-20261213-001 — diagnóstico sanitizado do worker TASK-091.
+- Objetivo: preservar mensagem útil da exceção do provedor e status HTTP/API quando disponível, sem registrar credenciais.
+- Decisão: limitar e sanitizar detalhes; redigir segredo exato, tokens de autorização e formatos conhecidos; manter sem retries, sem alteração do fluxo e sem chamadas durante testes.
+- Status: PR #287 integrada por squash; TASK-20261213-001 concluída. TASK-091 permanece pendente e não foi repetida.
+- Evidências: PR #287 head d79b950948a5a2388d9ff15309bbd14b184338b5/base 6044f646852d865ac52b28558df5edafed4b7739; diff 6 arquivos (+134/-15); Tests #1003 run 49147311109 pull_request/success no head (268 testes); merge 8b24599cc92f2677f3e9ca211ae3961eda5fcb47; Tests #1005 run 49147587066 push/success no merge SHA exato (268 testes).
+- Bloqueios: causa específica do run 49146434227 não recuperável retroativamente; nenhuma nova execução do worker, configuração de segredos ou chamada real a provedor.
+- Próximo passo: manter TASK-091 pendente até autorização própria e gates aplicáveis; sem schedule, sem secrets novos e PR-only.

@@ -6,7 +6,11 @@ from muso.budget import UsageBudget
 from muso.providers.base import GenerationRequest
 from muso.providers.groq import GroqProvider
 from muso.providers.gemini import GeminiProvider
-from muso.worker_phase2 import reserve_phase2_provider_call
+from muso.worker_phase2 import (
+    parse_generated_json,
+    reserve_phase2_provider_call,
+    sanitized_failed_bytes_hex,
+)
 
 TASK = "TASK-20261212-091"
 ALLOWED = {"examples/worker_phase2/sample_records.json", "tests/test_worker_phase2_sample_records.py"}
@@ -111,14 +115,18 @@ def validate_files(envelope, *, provider_metadata=None, secrets=()):
     if set(files) != ALLOWED: raise RuntimeError("exactly two allowlisted files required")
     records_text = files["examples/worker_phase2/sample_records.json"]
     try:
-        records = json.loads(records_text)
+        records = parse_generated_json(records_text)
     except json.JSONDecodeError as exc:
         preview = _safe_preview(records_text, *secrets, SYSTEM, TASK_PROMPT, REVIEW_SYSTEM)
+        byte_length, byte_hex = sanitized_failed_bytes_hex(
+            records_text, *secrets, SYSTEM, TASK_PROMPT, REVIEW_SYSTEM
+        )
         metadata = _provider_metadata_detail(provider_metadata)
         raise RuntimeError(
             "origin=generated_file_content; path=examples/worker_phase2/sample_records.json; "
             f"json_error={exc.msg}; line={exc.lineno}; column={exc.colno}; pos={exc.pos}; "
-            f"preview={json.dumps(preview, ensure_ascii=True)}; {metadata}"
+            f"preview={json.dumps(preview, ensure_ascii=True)}; "
+            f"failed_utf8_length={byte_length}; failed_utf8_hex={byte_hex}; {metadata}"
         ) from None
     ids = ["sample-001", "sample-002", "sample-003"]
     if not isinstance(records, list) or len(records) != 3: raise RuntimeError("exactly three records required")
