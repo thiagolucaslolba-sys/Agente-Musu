@@ -1699,3 +1699,4 @@
 - Salvaguardas: PR #294 aberta, merged=false; main não alterada diretamente; TASK-091 permanece [ ] e não foi repetida; nenhum dispatch, schedule, configuração/leitura de secrets, chamada real a Groq/Gemini ou execução de código gerado.
 
 - Validação CI da implementação: PR #294 head de código 45702ee4ec86011149bdd5ff87301ad3172d4777; Tests #1035 / run 49153891489 pull_request/completed/success; 285 testes passaram. A primeira execução Tests #1034 / run 49153796815 falhou em dois testes da dupla codificação; a correção passou na #1035.
+- Validação documental final: Tests #1036 / run 49154002489 pull_request/completed/success no head 9d7239034245862432432071205f6e71a32a1896; 285 testes passaram. PR #294 permanece open, merged=false e mergeable=true; main continua em a8881bfcf018006730e22301f699d15df98047b2.
