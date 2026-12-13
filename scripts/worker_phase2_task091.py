@@ -67,7 +67,37 @@ def validate_test_source(source):
         raise RuntimeError("generated pytest tests missing")
 
 
-def validate_files(envelope):
+def _safe_preview(value, *secrets):
+    """Return only a short, credential- and prompt-redacted prefix."""
+    preview = value[:96]
+    for secret in secrets:
+        if isinstance(secret, str) and secret:
+            preview = preview.replace(secret, "[REDACTED]")
+    preview = re.sub(r"(?i)\\bBearer\\s+[^\\s,;]+", "Bearer [REDACTED]", preview)
+    preview = re.sub(r"(?i)\\bgsk_[A-Za-z0-9_-]{8,}\\b", "[REDACTED]", preview)
+    preview = re.sub(r"(?i)\\bAIza[0-9A-Za-z_-]{20,}\\b", "[REDACTED]", preview)
+    preview = re.sub(r"(?i)(?:x-goog-api-key|api[_-]?key)\\s*[:=]\\s*['\\\"]?[^\\s,'\\\"]+", "[REDACTED]", preview)
+    return " ".join(preview.split())[:160]
+
+
+def _provider_metadata_detail(metadata):
+    if not isinstance(metadata, dict):
+        return "provider_http_status=unavailable; provider_metadata=unavailable"
+    fields = ("http_status", "model", "finish_reason", "prompt_tokens", "completion_tokens", "content_type")
+    parts = []
+    for field in fields:
+        value = metadata.get(field)
+        if value is None:
+            value = "unavailable"
+        elif isinstance(value, str):
+            value = re.sub(r"[^A-Za-z0-9_./:+ -]", "?", value)[:100]
+        elif isinstance(value, bool) or not isinstance(value, int):
+            value = "unavailable"
+        parts.append(f"provider_{field}={value}")
+    return "; ".join(parts)
+
+
+def validate_files(envelope, *, provider_metadata=None, secrets=()):
     if set(envelope) != {"files"} or not isinstance(envelope["files"], list):
         raise RuntimeError("file envelope invalid")
     files = {}
@@ -80,7 +110,17 @@ def validate_files(envelope):
         if len(content.encode("utf-8")) > 16000: raise RuntimeError("file too large")
         files[path] = content
     if set(files) != ALLOWED: raise RuntimeError("exactly two allowlisted files required")
-    records = json.loads(files["examples/worker_phase2/sample_records.json"])
+    records_text = files["examples/worker_phase2/sample_records.json"]
+    try:
+        records = json.loads(records_text)
+    except json.JSONDecodeError as exc:
+        preview = _safe_preview(records_text, *secrets, SYSTEM, TASK_PROMPT, REVIEW_SYSTEM)
+        metadata = _provider_metadata_detail(provider_metadata)
+        raise RuntimeError(
+            "origin=generated_file_content; path=examples/worker_phase2/sample_records.json; "
+            f"json_error={exc.msg}; line={exc.lineno}; column={exc.colno}; pos={exc.pos}; "
+            f"preview={json.dumps(preview, ensure_ascii=True)}; {metadata}"
+        ) from None
     ids = ["sample-001", "sample-002", "sample-003"]
     if not isinstance(records, list) or len(records) != 3: raise RuntimeError("exactly three records required")
     if any(not isinstance(r, dict) or set(r) != {"id", "category", "value"} for r in records):
@@ -128,7 +168,8 @@ def provider_call(name, system, prompt, key_name):
         result = adapter.generate(GenerationRequest(system_prompt=system, user_prompt=prompt,
             max_output_tokens=MAX_TOKENS))
         budget.record_result(reservation, input_tokens=result.input_tokens, output_tokens=result.output_tokens)
-        return parse_object(result.text)
+        envelope = parse_object(result.text)
+        return envelope, getattr(result, "response_metadata", None)
     except Exception as exc:
         try: budget.record_failure(reservation)
         except Exception: pass
@@ -138,7 +179,12 @@ def provider_call(name, system, prompt, key_name):
 
 def generate():
     pending_task()
-    candidate = validate_files(provider_call("groq", SYSTEM, TASK_PROMPT, "GROQ_API_KEY"))
+    envelope, metadata = provider_call("groq", SYSTEM, TASK_PROMPT, "GROQ_API_KEY")
+    candidate = validate_files(
+        envelope,
+        provider_metadata=metadata,
+        secrets=(os.environ.get("GROQ_API_KEY", ""), SYSTEM, TASK_PROMPT),
+    )
     (state_dir() / "candidate.json").write_text(json.dumps(candidate, ensure_ascii=False), encoding="utf-8")
     print("Groq proposal validated; response withheld.")
 
@@ -148,7 +194,7 @@ def review():
     if not path.is_file(): raise RuntimeError("candidate missing")
     files = validate_files(json.loads(path.read_text(encoding="utf-8")))
     prompt = json.dumps({"task": TASK, "allowed_paths": sorted(ALLOWED), "files": files}, ensure_ascii=False)
-    review = provider_call("gemini", REVIEW_SYSTEM, prompt, "GEMINI_API_KEY")
+    review, _metadata = provider_call("gemini", REVIEW_SYSTEM, prompt, "GEMINI_API_KEY")
     if set(review) != {"approved", "blockers", "summary"} or review["approved"] is not True or review["blockers"] != []:
         raise RuntimeError("Gemini did not approve without blockers")
     (state_dir() / "approved.json").write_text('{"approved":true,"blockers":[]}', encoding="utf-8")
