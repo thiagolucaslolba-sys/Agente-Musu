@@ -104,7 +104,7 @@ def _safe_exception_detail(exc, *secrets):
     message = re.sub(r"(?i)\bAIza[0-9A-Za-z_-]{20,}\b", "[REDACTED]", message)
     message = re.sub(
         r"(?i)(?:x-goog-api-key|api[_-]?key)\s*[:=]\s*['\"]?[^\s,'\"]+",
-        r"\1[REDACTED]",
+        r"[REDACTED]",
         message,
     )
     status = getattr(exc, "status_code", None) or getattr(exc, "code", None)
