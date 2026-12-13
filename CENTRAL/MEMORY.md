@@ -381,7 +381,7 @@
 - Ciclo/Tarefa: TASK-20261213-005; incidente run 49155159627.
 - Objetivo: tornar o bloqueio AST identificável sem expor dados sensíveis.
 - Decisão: allowlist fechada; prompt restrito; log inclui callable e nomes permitidos, sem argumentos.
-- Status: PR #296 aberta, merged=false; TASK-091 [ ]; chamada histórica exata irrecuperável.
-- Evidências: head e9898d359d2c1ae8cfbf8a0de5d7f5601e2f212c; base 10edf4ec45e4d6f90d613e43325ea791ae8a6ba9; 5 arquivos (+69/-4); Tests #1044 run 49155650491 success; 287 testes.
-- Bloqueios: Tests #1042 run 49155588914 falhou apenas pelo MEMORY >50 KiB; reduzido para menos de 51200 bytes antes da run #1044.
-- Próximo passo: Muse faz revisão independente; merge só com NO_BLOCKERS e AUTHORIZE_MERGE específico D-019/Thiago. Executor ChatGPT; PR-only; sem provedor, schedule, secrets ou execução gerada.
+- Status: concluída; PR #296 squash integrada; merge/main 377d4f4aff7be638df023d707880d97b8fffae73; TASK-091 [ ].
+- Evidências: head 4c284fac894c944a6640315417686dd94848e316; base 10edf4ec45e4d6f90d613e43325ea791ae8a6ba9; 5 arquivos (+86/-18); Tests #1046 run 49155747256 pull_request/success e #1047 run 49156575064 push/success no merge SHA; 287 testes.
+- Bloqueios: chamada concreta do run 49155159627 irrecuperável porque log original não registrou callable e não havia artifact; sem pendência para TASK-005.
+- Próximo passo: TASK-091 segue pendente, sem nova prova nesta rodada; executor ChatGPT, revisão Muse NO_BLOCKERS e AUTHORIZE_MERGE específico D-019/Thiago; PR-only, sem schedule, secrets, provedor ou execução gerada.
