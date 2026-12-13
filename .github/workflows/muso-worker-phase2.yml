@@ -35,6 +35,14 @@ jobs:
           ref: main
           fetch-depth: 0
 
+      - name: Refuse an existing remote worker branch
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --heads origin worker/TASK-20261212-091 >/dev/null 2>&1; then
+            echo "Phase 2 branch exists; refusing overwrite."
+            exit 1
+          fi
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
