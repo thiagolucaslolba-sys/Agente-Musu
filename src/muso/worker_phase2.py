@@ -113,7 +113,9 @@ def parse_generated_json(value: str):
             raise last_error
         if isinstance(parsed, str):
             nested = _strip_generated_wrappers(parsed)
-            if nested != parsed:
+            if nested != parsed or (
+                nested != candidate and nested.startswith(("{", "["))
+            ):
                 candidate = nested
                 continue
         return parsed
