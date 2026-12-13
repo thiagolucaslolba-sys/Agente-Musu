@@ -330,3 +330,24 @@ class EmptyResponse(FakeResponse):
         self.payload = b""
         self.status = 204
         self.headers = {"Content-Type": "application/json"}
+
+
+def test_successful_result_preserves_sanitized_http_response_metadata():
+    payload = completion_payload("{\\\"files\\\": []}")
+    payload["choices"][0]["finish_reason"] = "stop"
+    payload["usage"]["prompt_tokens"] = 17
+    payload["usage"]["completion_tokens"] = 29
+    provider = GroqProvider(
+        enabled=True,
+        api_key="test-secret",
+        transport=lambda *_args, **_kwargs: FakeResponse(payload, status=200),
+    )
+    result = provider.generate(GenerationRequest("system", "user", 512))
+    assert result.response_metadata == {
+        "http_status": 200,
+        "content_type": "application/json",
+        "model": "openai/gpt-oss-20b",
+        "finish_reason": "stop",
+        "prompt_tokens": 17,
+        "completion_tokens": 29,
+    }
