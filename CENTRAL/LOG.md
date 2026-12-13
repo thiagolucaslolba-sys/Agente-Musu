@@ -1607,3 +1607,14 @@
 - CI pré-merge Tests #981 / run 49002661495 pull_request/completed/success no head exato (262 testes); CI pós-merge Tests #982 / run 49002889357 push/completed/success no merge SHA exato (262 testes).
 - QUEUE TASK-092 atualizada para [x]; TASK-091 preservada como [ ] e não executada. MEMORY M-133 atualizado em oito campos, uma linha cada; tamanho 50888 bytes (<51200).
 - Salvaguardas: PR documental separada; nenhuma alteração direta em main; nenhum secret configurado/lido; nenhuma chamada a provedor; nenhum worker dispatch ou schedule ativado; sem merge nesta rodada.
+
+
+## TASK-20261212-093 — preparação do workflow manual da Fase 2
+- Base de trabalho: main 32ab544ac0021ceec170ba8f6bcc60c498e1ecaa; branch feat/phase2-manual-worker-TASK-20261212-091; PR #284 aberta, sem merge.
+- Escopo: novo .github/workflows/muso-worker-phase2.yml somente workflow_dispatch; scripts/worker_phase2_task091.py; teste offline tests/test_worker_phase2_workflow.py. Workflow Fase 1 permanece intocado.
+- Segredos: presença de GROQ_API_KEY e GEMINI_API_KEY verificada apenas em tempo de execução; valor não é exibido, registrado, validado ou persistido; cada chave fica disponível somente ao passo do provedor correspondente.
+- Preflight: exige data/usage.json versionado, valida estrutura via UsageBudget e chama reserve_phase2_provider_call imediatamente antes de cada chamada; falha fechada se ledger, segredo, orçamento ou resposta/revisão forem inválidos.
+- Execução futura: Groq executor e Gemini revisor sobre exatamente três registros sintéticos; somente dois caminhos permitidos; saída é texto não confiável, validada sem execução; publicação abre PR e para antes de merge.
+- Validação estática restringe imports e chamadas no teste gerado; código gerado não é executado pelo worker, somente pytest no CI padrão da PR.
+- CI da PR #284 será registrado após a execução automática no head final; nenhum worker workflow foi disparado nesta rodada.
+- Salvaguardas: nenhum secret configurado ou consultado nesta rodada; nenhuma chamada real a Groq/Gemini; sem dispatch, schedule, push direto em main, merge ou automerge. TASK-091 permanece pendente.
