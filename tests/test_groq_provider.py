@@ -15,8 +15,10 @@ from muso.providers.groq import (
 
 
 class FakeResponse:
-    def __init__(self, payload):
+    def __init__(self, payload, *, status=200, content_type="application/json"):
         self.payload = json.dumps(payload).encode("utf-8")
+        self.status = status
+        self.headers = {"Content-Type": content_type}
 
     def __enter__(self):
         return self
@@ -237,3 +239,95 @@ def test_bearer_token_in_json_error_body_is_redacted():
 
     assert "Bearer [REDACTED]" in str(caught.value)
     assert "unrelated-sensitive-token" not in str(caught.value)
+
+
+def test_gpt_oss_requests_low_reasoning_effort_within_bounded_budget():
+    captured = {}
+
+    def fake_transport(request, *, timeout):
+        captured.update(json.loads(request.data.decode("utf-8")))
+        return FakeResponse(completion_payload())
+
+    provider = GroqProvider(enabled=True, api_key="test-secret", transport=fake_transport)
+    provider.generate(GenerationRequest("system", "user", 512))
+
+    assert captured["model"] == "openai/gpt-oss-20b"
+    assert captured["reasoning_effort"] == "low"
+    assert captured["max_completion_tokens"] == 512
+
+
+def test_empty_content_reports_success_http_status_and_completion_metadata():
+    payload = completion_payload("")
+    payload["choices"][0]["finish_reason"] = "length"
+    payload["choices"][0]["message"]["reasoning"] = "raciocínio sintético"
+    payload["usage"]["completion_tokens"] = 512
+    payload["usage"]["completion_tokens_details"] = {"reasoning_tokens": 500}
+
+    provider = GroqProvider(
+        enabled=True,
+        api_key="test-secret",
+        transport=lambda *_args, **_kwargs: FakeResponse(payload, status=200),
+    )
+    with pytest.raises(GroqProviderError) as caught:
+        provider.generate(GenerationRequest("system", "user", 512))
+
+    message = str(caught.value)
+    assert "HTTP 200" in message
+    assert "message.content vazio" in message
+    assert "finish_reason=length" in message
+    assert "completion_tokens=512" in message
+    assert "reasoning_tokens=500" in message
+    assert "reasoning_chars=" in message
+
+
+def test_empty_http_body_is_distinct_from_empty_message_content():
+    provider = GroqProvider(
+        enabled=True,
+        api_key="test-secret",
+        transport=lambda *_args, **_kwargs: FakeResponse({}, status=204),
+    )
+    # FakeResponse({}) contains JSON bytes, so replace it with a genuinely empty body.
+    provider._transport = lambda *_args, **_kwargs: EmptyResponse()
+    with pytest.raises(GroqProviderError, match="corpo HTTP vazio.*HTTP 204"):
+        provider.generate(GenerationRequest("system", "user"))
+
+
+def test_timeout_is_not_reported_as_empty_content_or_authentication():
+    def timeout_transport(*_args, **_kwargs):
+        raise TimeoutError("synthetic timeout")
+
+    provider = GroqProvider(enabled=True, api_key="test-secret", transport=timeout_transport)
+    with pytest.raises(GroqProviderError, match="Timeout.*nenhuma resposta HTTP"):
+        provider.generate(GenerationRequest("system", "user"))
+
+
+def test_authentication_error_remains_distinct_and_includes_real_http_status():
+    def unauthorized(_request, *, timeout):
+        raise HTTPError(API_URL, 401, "Unauthorized", {}, io.BytesIO(b'{"error":{"message":"invalid key"}}'))
+
+    provider = GroqProvider(enabled=True, api_key="test-secret", transport=unauthorized)
+    with pytest.raises(GroqProviderError, match="não aceitou as credenciais.*HTTP 401"):
+        provider.generate(GenerationRequest("system", "user"))
+
+
+def test_invalid_json_reports_http_status_and_content_type():
+    class InvalidJsonResponse(FakeResponse):
+        def __init__(self):
+            self.payload = b"not-json"
+            self.status = 200
+            self.headers = {"Content-Type": "application/json"}
+
+    provider = GroqProvider(
+        enabled=True,
+        api_key="test-secret",
+        transport=lambda *_args, **_kwargs: InvalidJsonResponse(),
+    )
+    with pytest.raises(GroqProviderError, match="não é JSON UTF-8 válido.*HTTP 200"):
+        provider.generate(GenerationRequest("system", "user"))
+
+
+class EmptyResponse(FakeResponse):
+    def __init__(self):
+        self.payload = b""
+        self.status = 204
+        self.headers = {"Content-Type": "application/json"}
