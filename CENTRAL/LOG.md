@@ -1763,10 +1763,10 @@
 - Salvaguardas: branch isolada; main não alterada; TASK-091 permanece [ ]; nenhum novo dispatch, schedule ativado, secret configurado ou chamada real Groq/Gemini.
 
 ## Validação final da PR #300 — TASK-20261213-007
-- PR #300 aberta, merged=false, mergeable=true; base d81f74f990ad337ccebf49fce5b959dd1bf0e39e; head validado 7f8feebae4ffdf6cd9700fc026295689959c4eeb.
-- Diff: 5 arquivos, +176/-53. Mudanças de código em scripts/worker_phase2_task091.py e tests/test_worker_phase2_workflow.py; documentação em QUEUE/MEMORY/LOG.
-- CI final Tests #1069 / run 49160773123 pull_request/completed/success no head exato; job tests e Run tests success; 294 testes.
-- Tentativas anteriores: Tests #1065 run 49160510316 falhou pelo limite de MEMORY; #1068 run 49160676866 falhou por regressões de formato nos registros de memória; corrigido e validado no #1069.
+- PR #300 aberta, merged=false, mergeable=true; base d81f74f990ad337ccebf49fce5b959dd1bf0e39e; head validado 33ab58ad8d0fe0c9936ba2230535fa9594375a29.
+- Diff: 5 arquivos, +185/-52. Mudanças de código em scripts/worker_phase2_task091.py e tests/test_worker_phase2_workflow.py; documentação em QUEUE/MEMORY/LOG.
+- CI final Tests #1071 / run 49160926352 pull_request/completed/success no head exato; job tests e Run tests success; 294 testes.
+- Tentativas anteriores: Tests #1065 run 49160510316 falhou pelo limite de MEMORY; #1068 run 49160676866 falhou por regressões de formato nos registros de memória; corrigido e validado no #1071.
 - Memória medida abaixo de 51200 bytes; registros mantêm oito campos, uma linha por campo, com evidência run N sem crases.
 - Revisão independente Muse ainda pendente. D-019: somente Muse pode emitir NO_BLOCKERS e AUTHORIZE_MERGE específico para PR/head/base/método; nenhuma autorização de merge nesta rodada.
 - Salvaguardas: main permanece em d81f74f990ad337ccebf49fce5b959dd1bf0e39e; sem alteração direta, merge, novo dispatch, schedule, secrets, chamadas reais Groq/Gemini ou execução de código gerado.
