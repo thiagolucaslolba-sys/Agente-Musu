@@ -170,3 +170,54 @@ def test_safe_preview_redacts_known_prompt_prefixes():
     preview = worker._safe_preview(worker.TASK_PROMPT, worker.TASK_PROMPT)
     assert "[PROMPT REDACTED]" in preview
     assert "Create exactly two files" not in preview
+
+
+def test_generate_persists_the_same_file_envelope_that_review_consumes(monkeypatch, tmp_path):
+    expected_files = {
+        "examples/worker_phase2/sample_records.json": (
+            '[{"id":"sample-001","category":"demo","value":42},'
+            '{"id":"sample-002","category":"demo","value":7},'
+            '{"id":"sample-003","category":"demo","value":99}]'
+        ),
+        "tests/test_worker_phase2_sample_records.py": (
+            "import json\\nfrom pathlib import Path\\n\\n"
+            "def test_sample_records_are_valid():\\n"
+            "    records = json.loads(Path('examples/worker_phase2/sample_records.json').read_text(encoding='utf-8'))\\n"
+            "    assert len(records) == 3\\n"
+            "    for record in records:\\n"
+            "        assert record['category'] == 'demo'\\n"
+        ),
+    }
+    envelope = {"files": [
+        {"path": path, "content": content}
+        for path, content in expected_files.items()
+    ]}
+    monkeypatch.setattr(worker, "state_dir", lambda: tmp_path)
+    monkeypatch.setattr(worker, "pending_task", lambda: None)
+    monkeypatch.setattr(worker, "provider_call", lambda *args, **kwargs: (envelope, None))
+
+    worker.generate()
+    persisted = (tmp_path / "candidate.json").read_text(encoding="utf-8")
+    parsed = __import__("json").loads(persisted)
+
+    assert set(parsed) == {"files"}
+    assert worker.validate_files(parsed) == expected_files
+
+
+@pytest.mark.parametrize(
+    ("envelope", "expected"),
+    [
+        ({}, "missing_fields=files"),
+        ({"files": {}}, "field=files; expected=list"),
+        ({"files": [{"path": "x"}]}, "missing_fields=content"),
+        ({"files": [{"path": 7, "content": "safe"}]}, "field=files[0].path"),
+    ],
+)
+def test_file_envelope_errors_identify_invalid_file_or_field_without_content(envelope, expected):
+    with pytest.raises(RuntimeError) as caught:
+        worker.validate_files(envelope)
+    message = str(caught.value)
+    assert "candidate.json" in message
+    assert expected in message
+    assert "safe" not in message
+    assert worker.TASK_PROMPT not in message
