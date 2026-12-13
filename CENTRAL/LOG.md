@@ -1729,3 +1729,14 @@
 - CI pós-merge Tests #1047 / run 49156575064 push/completed/success no merge SHA exato; job tests e etapa Run tests success; 287 testes.
 - QUEUE TASK-20261213-005 passa a [x]; TASK-091 permanece [ ]. MEMORY M-139 atualizado em oito campos de uma linha; tamanho anterior 50926 bytes (<51200). Este PR documental registra o fechamento sem alterar main diretamente.
 - Salvaguardas: nenhum novo dispatch da TASK-091, schedule ativado, secret configurado ou chamada real a Groq/Gemini; nenhum código gerado executado.
+
+## TASK-20261213-006 — sexta falha de sintaxe pytest da TASK-091
+- Base: main ce2e155ba9c0946777f787858511da8254ccf69e; run 49157054617, job phase2-proof. Groq falhou em “generated pytest syntax invalid”; Gemini e publicação skipped.
+- Evidência: checkout no SHA esperado; presença de secrets e ledger passaram; falha logo após worker generate. O log antigo descartou SyntaxError e não há candidato/artifact; a construção concreta histórica é irrecuperável.
+- Causa no código: validate_test_source() descartava SyntaxError.msg/lineno/offset/text. O prompt anterior descrevia regras, mas não fornecia uma estrutura pytest concreta; passar na allowlist AST não garante sintaxe Python válida.
+- Correção PR #298: prompt inclui esqueleto mínimo válido com imports json/Path, função pytest simples, asserts diretos de uma linha e iteração; proíbe decorators, fixtures, parametrização, chamadas extras e expressões multilinha. Allowlist permanece fechada.
+- Diagnóstico: SyntaxError registra mensagem, linha e coluna; snippet preserva apenas pontuação, redigindo palavras, literais e comentários. Secrets/prompts conhecidos são encaminhados à validação e removidos.
+- Testes offline cobrem localização/redação e contrato do prompt; nenhum código gerado é executado e nenhuma chamada a provedor/rede ocorre.
+- Governança: executor ChatGPT; revisão independente Muse. D-019 é delegação limitada, não autorização automática; merge exige NO_BLOCKERS e AUTHORIZE_MERGE específico para PR/head/base/método. PR #298 não será integrada nesta rodada.
+- CI final: Tests #1054 / run 49157739412 pull_request/completed/success no head exato fb85dbbde69d5b0d7cc4e884ace693e7d8cb3580; job tests e etapa Run tests success; 289 testes. Diff PR #298: 5 arquivos (+101/-18); mergeable=true; merged=false.
+- Salvaguardas: PR-only; main intacta; TASK-091 [ ]; sem dispatch, schedule, configuração/leitura de secrets, chamada real Groq/Gemini ou execução gerada.
