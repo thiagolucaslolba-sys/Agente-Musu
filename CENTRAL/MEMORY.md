@@ -392,6 +392,6 @@
 - Objetivo: pytest inválido.
 - Decisão: prompt mínimo; allowlist fechada; SyntaxError com linha/coluna/snippet redigido.
 - Status: PR #298 squash; main 326f8e954a3ddae090fa040a5bc5f8aaf3fcdf78; TASK-091 [ ].
-- Evidências: head ceea6feddd8a11e3b00834989995ff4880d6abf3; base ce2e155ba9c0946777f787858511da8254ccf69e; merge 326f8e954a3ddae090fa040a5bc5f8aaf3fcdf78; run 49157904224; 5 arquivos (+102/-18), 289 testes.
-- Bloqueios: trecho histórico irrecuperável; CI pós-merge sem run.
-- Próximo passo: verificar CI pós-merge; TASK-091 pendente; D-019 limitado.
+- Evidências: head ceea6feddd8a11e3b00834989995ff4880d6abf3; base ce2e155ba9c0946777f787858511da8254ccf69e; merge 326f8e954a3ddae090fa040a5bc5f8aaf3fcdf78; run 49157904224 e run 49158411216; 5 arquivos (+102/-18), 289 testes.
+- Bloqueios: trecho histórico irrecuperável; CI pós-merge verde.
+- Próximo passo: revisão PR documental #299; TASK-091 pendente; D-019 limitado.
