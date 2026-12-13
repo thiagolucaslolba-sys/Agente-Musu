@@ -402,6 +402,6 @@
 - Objetivo: corrigir candidate.json entre generate e review.
 - Decisão: persistir files[]/path/content; erro identifica arquivo/campo sem conteúdo sensível.
 - Status: PR #300 aberta; mergeable=true; merged=false; TASK-091 [ ].
-- Evidências: base d81f74f990ad337ccebf49fce5b959dd1bf0e39e; head 7f8feebae4ffdf6cd9700fc026295689959c4eeb; diff 5 arquivos (+176/-53); Tests #1069 run 49160773123 pull_request/success; 294 testes.
+- Evidências: base d81f74f990ad337ccebf49fce5b959dd1bf0e39e; head 33ab58ad8d0fe0c9936ba2230535fa9594375a29; diff 5 arquivos (+185/-52); Tests #1071 run 49160926352 pull_request/success; 294 testes.
 - Bloqueios: revisão independente Muse pendente; sem merge nesta rodada.
 - Próximo passo: aguardar NO_BLOCKERS e AUTHORIZE_MERGE específico Muse sob D-019; executor ChatGPT; PR-only.
