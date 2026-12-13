@@ -44,7 +44,12 @@ def validate_test_source(source):
     allowed = {"json", "pathlib", "pytest"}
     banned = {"eval", "exec", "compile", "__import__", "open", "input", "subprocess",
               "socket", "requests", "urlopen", "Popen", "system"}
+    allowed_calls = {"Path", "loads", "len", "set", "sorted", "isinstance"}
     for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            target = node.func.id if isinstance(node.func, ast.Name) else node.func.attr if isinstance(node.func, ast.Attribute) else ""
+            if target not in allowed_calls:
+                raise RuntimeError("generated test call outside allowlist")
         if isinstance(node, ast.Import):
             if any(a.name.split(".")[0] not in allowed for a in node.names):
                 raise RuntimeError("generated test import blocked")
