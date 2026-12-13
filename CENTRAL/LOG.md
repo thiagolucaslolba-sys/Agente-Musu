@@ -1639,3 +1639,11 @@
 - Teste offline em tests/test_worker_phase2_workflow.py simula erro Groq HTTP 429 com chave sintética, verifica detalhe útil no stderr e confirma que a chave não aparece; teste adicional cobre status_code disponível. Nenhum provedor/rede é chamado.
 - PR #287 aberta sem merge; CI automático do PR pendente de validação no head final. TASK-091 permanece pendente.
 - Salvaguardas: sem push direto em main, sem alteração de workflow/schedule, sem configuração ou leitura de secrets, sem dispatch e sem chamada real a Groq/Gemini. Revisão independente Muse e autorização específica D-019 permanecem obrigatórias para merge.
+
+## Fechamento TASK-20261213-001 — PR #287
+- Revisão independente Muse: NO_BLOCKERS; AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago para PR #287, head d79b950948a5a2388d9ff15309bbd14b184338b5, base 6044f646852d865ac52b28558df5edafed4b7739, método squash.
+- Revalidação imediatamente antes do merge: PR aberta, mergeable true, head/base exatos; compare ahead 12/behind 0; main ainda idêntica à base; Tests #1003 run 49147311109 pull_request/success no head exato (268 testes).
+- Merge realizado com expected_head_sha d79b950948a5a2388d9ff15309bbd14b184338b5; GitHub confirmou merged=true, merge SHA 8b24599cc92f2677f3e9ca211ae3961eda5fcb47.
+- Main verificada no merge SHA exato. CI pós-merge Tests #1005 run 49147587066 push/completed/success no merge SHA (268 testes).
+- TASK-20261213-001 concluída; TASK-091 continua pendente e não foi repetida. Nenhum novo dispatch, schedule, configuração de segredos ou chamada real a provedor.
+- Atualização da fila e da MEMORY registrada em PR documental separada, sem alteração direta em main.
