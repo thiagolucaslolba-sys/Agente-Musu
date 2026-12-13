@@ -164,3 +164,9 @@ def test_provider_call_returns_success_response_metadata(monkeypatch, tmp_path):
     envelope, metadata = worker.provider_call("groq", "offline system", "offline prompt", "GROQ_API_KEY")
     assert envelope == {"files": []}
     assert metadata == {"http_status": 200, "finish_reason": "stop"}
+
+
+def test_safe_preview_redacts_known_prompt_prefixes():
+    preview = worker._safe_preview(worker.TASK_PROMPT, worker.TASK_PROMPT)
+    assert "[PROMPT REDACTED]" in preview
+    assert "Create exactly two files" not in preview
