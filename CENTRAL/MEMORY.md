@@ -402,6 +402,6 @@
 - Objetivo: corrigir a checagem Git após materializar os dois arquivos aprovados.
 - Decisão: status --untracked-files=all; divergências exibem caminhos esperados/reais; teste offline reproduz diretórios colapsados.
 - Status: PR #302 aberta, sem merge; TASK-091 pendente e não repetida.
-- Evidências: base f1eb6c5f3cf02d76a2c667a536773bc8d905e4f5; head inicial ad822f88343a294a91bc59dd5b5430ab3af6f014; diff 2 arquivos (+43/-2); run 49166496207 Groq/Gemini success e publish failure.
-- Bloqueios: log histórico não preservou caminhos reais; causa reproduzida offline; CI da PR em validação.
-- Próximo passo: CI verde e revisão independente Muse; somente Muse pode emitir AUTHORIZE_MERGE específico sob D-019 de Thiago; sem merge nesta rodada.
+- Evidências: base f1eb6c5f3cf02d76a2c667a536773bc8d905e4f5; head 065b1bf1125c93293ebd5460086c363e1b922706; diff 6 arquivos (+72/-11); run 49166496207; Tests #1080 run 49167039366 success, 295 testes.
+- Bloqueios: log histórico não preservou caminhos reais; causa reproduzida offline; patch sem bloqueios de CI.
+- Próximo passo: revisão independente Muse; merge só com NO_BLOCKERS e AUTHORIZE_MERGE específico D-019 para PR/head/base/método; Thiago mantém ações reservadas.
