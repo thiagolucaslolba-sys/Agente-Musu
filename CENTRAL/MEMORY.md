@@ -368,13 +368,13 @@
 
 ## M-20261213-138 — Fechamento TASK-20261213-004 / PR #294
 - Data (UTC): 2026-12-13
-- Ciclo/Tarefa: TASK-20261213-004; diagnóstico do incidente run 49152930697.
-- Objetivo: registrar correção do JSON gerado e fechamento após integração autorizada.
-- Decisão: PR #294 squash integrada; parsing recupera whitespace escapado fora de strings e preserva escapes internos.
-- Status: concluída; merge SHA a60e9d137e1880362d8d1c2380682360c0bfab48; main nesse SHA.
-- Evidências: head 30d6811090b3aede35be79db2477eafa85ce76c8/base a8881bfcf018006730e22301f699d15df98047b2; diff 7 arquivos (+199/-14); Tests #1038 run 49154173677 pull_request/success e #1039 run 49154386462 push/success no merge SHA; 285 testes.
-- Bloqueios: nenhum para TASK-004; TASK-091 segue pendente, sem novo dispatch, schedule, secrets ou chamada real a provedor.
-- Próximo passo: aguardar autorização própria para qualquer nova prova; revisão Muse NO_BLOCKERS e AUTHORIZE_MERGE específico sob D-019 de Thiago para PR #294.
+- Ciclo/Tarefa: TASK-20261213-004; incidente run 49152930697.
+- Objetivo: registrar a correção do JSON gerado e a integração.
+- Decisão: PR #294 squash; recuperação limitada de whitespace escapado fora de strings.
+- Status: concluída; merge/main a60e9d137e1880362d8d1c2380682360c0bfab48.
+- Evidências: head 30d6811090b3aede35be79db2477eafa85ce76c8; base a8881bfcf018006730e22301f699d15df98047b2; 7 arquivos (+199/-14); Tests #1038 run 49154173677 e #1039 run 49154386462; 285 testes.
+- Bloqueios: nenhum; TASK-091 segue pendente, sem novo dispatch, schedule, secrets ou provedor.
+- Próximo passo: qualquer nova prova requer autorização própria; atribuição Muse/D-019/Thiago; PR-only.
 
 ## M-20261213-139 — Diagnóstico do quinto bloqueio da TASK-091
 - Data (UTC): 2026-12-13
