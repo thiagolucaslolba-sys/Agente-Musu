@@ -370,7 +370,7 @@
 - Data (UTC): 2026-12-13
 - Ciclo/Tarefa: TASK-20261213-001 — diagnóstico sanitizado do worker TASK-091.
 - Objetivo: preservar mensagem útil da exceção do provedor e status HTTP/API quando disponível, sem registrar credenciais.
-- Decisão: limitar e sanitizar detalhes; redigir segredo exato, Bearer e formatos conhecidos; manter sem retries, sem alteração do fluxo e sem chamadas durante testes.
+- Decisão: limitar e sanitizar detalhes; redigir segredo exato, tokens de autorização e formatos conhecidos; manter sem retries, sem alteração do fluxo e sem chamadas durante testes.
 - Status: PR #287 aberta, sem merge; TASK-091 permanece pendente após falha do run 49146434227 no passo Groq executor; Gemini não executou.
 - Evidências: base main 6044f646852d865ac52b28558df5edafed4b7739; worker run 49146434227 workflow_dispatch/phase2-proof falhou; scripts/worker_phase2_task091.py preserva detalhe sanitizado; teste offline simula HTTP 429 e comprova redação da chave.
 - Bloqueios: causa específica do run 49146434227 não recuperável retroativamente; nenhuma nova execução do worker, leitura/configuração de segredos ou chamada real a provedor.
