@@ -1780,3 +1780,12 @@
 - CI pós-merge Tests #1074 / run 49161568303 push/completed/success no merge SHA exato; job tests e etapa Run tests success; 294 testes.
 - QUEUE TASK-20261213-007 marcada [x]; MEMORY M-141 atualizado em oito campos, uma linha cada; TASK-091 permanece [ ].
 - Salvaguardas: nenhuma alteração direta em main; nenhum novo dispatch, schedule ativado, secret configurado ou chamada real a Groq/Gemini; nenhum código gerado executado.
+ 
+## Diagnóstico 8 — TASK-091 / caminhos de publicação
+- Base: main f1eb6c5f3cf02d76a2c667a536773bc8d905e4f5; run 49166496207, job phase2-proof. Groq executor passou ("Groq proposal validated") e Gemini reviewer passou ("Gemini review approved"); falha no passo de publicação, antes da criação de branch/PR.
+- Evidência: o log mostra git status --short | awk '{print $2}', mas não preserva a saída real; os caminhos exatos daquela execução não são recuperáveis.
+- Causa técnica reproduzida: git status --short colapsa arquivos não rastreados em diretórios (ex.: ?? examples/ e ?? tests/), enquanto a allowlist compara caminhos completos. A diferença de granularidade explica o abort.
+- Correção PR #302: git status --short --untracked-files=all; em divergência, imprimir Expected paths e Actual paths sem conteúdo de arquivos, prompts ou segredos.
+- Teste offline: repositório temporário com os dois arquivos demonstra saída colapsada versus completa e valida o contrato do workflow.
+- Governança: executor ChatGPT; revisão independente Muse. D-019 é delegação limitada: somente Muse pode emitir NO_BLOCKERS e AUTHORIZE_MERGE específico para PR/head/base/método; Thiago mantém ações reservadas. Nenhuma autorização de merge nesta rodada.
+- Salvaguardas: PR #302 aberta; main não alterada diretamente; TASK-091 não repetida; sem novo dispatch, schedule, configuração/leitura de secrets, chamada real a provedores ou execução de código gerado.
