@@ -285,10 +285,8 @@ def test_empty_http_body_is_distinct_from_empty_message_content():
     provider = GroqProvider(
         enabled=True,
         api_key="test-secret",
-        transport=lambda *_args, **_kwargs: FakeResponse({}, status=204),
+        transport=lambda *_args, **_kwargs: EmptyResponse(),
     )
-    # FakeResponse({}) contains JSON bytes, so replace it with a genuinely empty body.
-    provider._transport = lambda *_args, **_kwargs: EmptyResponse()
     with pytest.raises(GroqProviderError, match="corpo HTTP vazio.*HTTP 204"):
         provider.generate(GenerationRequest("system", "user"))
 
