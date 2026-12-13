@@ -371,7 +371,7 @@
 - Ciclo/Tarefa: TASK-20261213-003 — JSON inválido no arquivo gerado pela prova TASK-091.
 - Objetivo: distinguir JSON da resposta HTTP, envelope do modelo e JSON do artefato gerado; preservar metadados HTTP sanitizados.
 - Decisão: transportar metadados de resposta bem-sucedida em GenerationResult; identificar origin=generated_file_content e emitir prefixo curto sanitizado com posição do parser.
-- Status: PR #292 aberta, sem merge; TASK-091 permanece pendente e não foi repetida.
-- Evidências: base 03df6df2068faf6e0e543dc6ef3c90b3c2fb4a3e; terceira prova run 49149901077, job phase2-proof; JSONDecodeError originado em validate_files(), ao decodificar sample_records.json.
+- Status: PR #292 aberta, mergeable true, sem merge; Tests #1024 run 49150557845 pull_request/success no head de código (278 testes); TASK-091 permanece pendente.
+- Evidências: base 03df6df2068faf6e0e543dc6ef3c90b3c2fb4a3e; PR #292 head e7d36e87837d9c52499375287ac8193a4e53942a; Tests #1024 run 49150557845 success (278); incidente run 49149901077, JSONDecodeError em validate_files()/sample_records.json.
 - Bloqueios: run 49149901077 não capturou metadados de sucesso; causa foi identificada estaticamente e logs da execução confirmam apenas JSONDecodeError, sem status HTTP retroativo.
 - Próximo passo: CI offline no head final, revisão independente Muse; qualquer merge exige AUTHORIZE_MERGE específico sob D-019 de Thiago. Sem novo dispatch, schedule, secrets ou chamadas reais.
