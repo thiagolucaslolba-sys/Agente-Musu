@@ -27,7 +27,7 @@ def test_recovers_one_layer_of_double_encoded_json():
 
 
 def test_does_not_unescape_sequences_inside_json_string_values():
-    value = r'[{"id":"sample-001","note":"literal \n sequence"}]'
+    value = r'[{"id":"sample-001","note":"literal \\n sequence"}]'
     parsed = parse_generated_json(value)
     assert parsed[0]["note"] == r"literal \n sequence"
 
