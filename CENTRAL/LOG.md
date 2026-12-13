@@ -1717,3 +1717,6 @@
 - Testes offline: aceitação de um teste sintético que usa apenas chamadas permitidas; rejeição de chamada não permitida com callable e allowlist no erro; nenhuma chamada de rede/provedor e nenhum código gerado é executado.
 - Governança: executor ChatGPT; revisão independente Muse. D-019 é delegação limitada para autorização de merge pelo Muse, não autorização automática: esta PR não será integrada nesta rodada e exige revisão NO_BLOCKERS e AUTHORIZE_MERGE específico para PR/head/base/método. Nenhum merge realizado.
 - Salvaguardas: branch e PR apenas; main não alterada diretamente; TASK-091 continua [ ]; nenhum dispatch novo, schedule ativado, secret configurado/lido, chamada real a Groq/Gemini ou execução de código gerado.
+
+- Validação da PR #296: primeira run Tests #1042 / run 49155588914 falhou porque MEMORY.md ficou em 51722 bytes; registros M-137/M-138/M-139 foram compactados preservando oito campos por registro. MEMORY.md medido em 50926 bytes (<51200) no commit documental intermediário.
+- Run final Tests #1044 / run 49155650491 pull_request/completed/success; job tests e etapa Run tests success; 287 testes passaram no head de código então vigente. PR #296 permaneceu aberta e sem merge; atualizar/revalidar CI no head documental final.
