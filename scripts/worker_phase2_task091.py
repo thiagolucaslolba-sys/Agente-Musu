@@ -75,11 +75,8 @@ def _safe_preview(value, *secrets):
             preview = preview.replace(secret, "[REDACTED]")
             if len(secret) > 24:
                 preview = preview.replace(secret[:96], "[PROMPT REDACTED]")
-    preview = re.sub(r"(?i)\\bBearer\\s+[^\\s,;]+", "Bearer [REDACTED]", preview)
-    preview = re.sub(r"(?i)\\bgsk_[A-Za-z0-9_-]{8,}\\b", "[REDACTED]", preview)
-    preview = re.sub(r"(?i)\\bAIza[0-9A-Za-z_-]{20,}\\b", "[REDACTED]", preview)
-    preview = re.sub(r"(?i)(?:x-goog-api-key|api[_-]?key)\\s*[:=]\\s*['\\\"]?[^\\s,'\\\"]+", "[REDACTED]", preview)
-    return " ".join(preview.split())[:160]
+    preview = _safe_exception_detail(RuntimeError(preview), *secrets)
+    return preview[:160]
 
 
 def _provider_metadata_detail(metadata):
