@@ -1,0 +1,145 @@
+"""Guarded manual Phase 2 worker. Provider output is never executed."""
+from __future__ import annotations
+import argparse, ast, json, os, sys
+from pathlib import Path
+from muso.budget import UsageBudget
+from muso.providers.base import GenerationRequest
+from muso.providers.groq import GroqProvider
+from muso.providers.gemini import GeminiProvider
+from muso.worker_phase2 import reserve_phase2_provider_call
+
+TASK = "TASK-20261212-091"
+ALLOWED = {"examples/worker_phase2/sample_records.json", "tests/test_worker_phase2_sample_records.py"}
+MAX_TOKENS = 512
+SYSTEM = 'Return only JSON: {"files":[{"path":"...","content":"..."}]}. No markdown or extra files.'
+TASK_PROMPT = """Create exactly two files for TASK-20261212-091, using only synthetic data.
+examples/worker_phase2/sample_records.json must be a JSON array of exactly three objects:
+sample-001, sample-002, sample-003; each object has only id, category='demo', value integer 0..100.
+tests/test_worker_phase2_sample_records.py must contain pytest tests validating exactly those
+three records, unique IDs, category and integer range. Return only the JSON envelope requested.
+Do not create other files, commands, scripts, credentials or external data."""
+REVIEW_SYSTEM = 'Review independently. Return only JSON {"approved":true|false,"blockers":[],"summary":"..."}. Approve only with zero blockers.'
+
+def state_dir():
+    root = os.environ.get("RUNNER_TEMP")
+    if not root: raise RuntimeError("runner temp unavailable")
+    path = Path(root) / "muso-phase2-091"
+    path.mkdir(mode=0o700, parents=True, exist_ok=True)
+    return path
+
+def pending_task():
+    lines = Path("CENTRAL/QUEUE.md").read_text(encoding="utf-8").splitlines()
+    matches = [line for line in lines if line.startswith(f"- [ ] [{TASK}]")]
+    if len(matches) != 1: raise RuntimeError("TASK-091 not uniquely pending")
+
+def parse_object(text):
+    try: result = json.loads(text)
+    except (TypeError, json.JSONDecodeError): raise RuntimeError("provider JSON invalid") from None
+    if not isinstance(result, dict): raise RuntimeError("provider envelope invalid")
+    return result
+
+def validate_test_source(source):
+    try: tree = ast.parse(source)
+    except SyntaxError: raise RuntimeError("generated pytest syntax invalid") from None
+    allowed = {"json", "pathlib", "pytest"}
+    banned = {"eval", "exec", "compile", "__import__", "open", "input", "subprocess",
+              "socket", "requests", "urlopen", "Popen", "system"}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            if any(a.name.split(".")[0] not in allowed for a in node.names):
+                raise RuntimeError("generated test import blocked")
+        if isinstance(node, ast.ImportFrom) and (node.module or "").split(".")[0] not in allowed:
+            raise RuntimeError("generated test import blocked")
+        if isinstance(node, ast.Name) and node.id in banned:
+            raise RuntimeError("generated test operation blocked")
+        if isinstance(node, ast.Attribute) and node.attr.startswith("__"):
+            raise RuntimeError("generated private attribute blocked")
+    if not any(isinstance(n, ast.FunctionDef) and n.name.startswith("test_") for n in tree.body):
+        raise RuntimeError("generated pytest tests missing")
+
+def validate_files(envelope):
+    if set(envelope) != {"files"} or not isinstance(envelope["files"], list):
+        raise RuntimeError("file envelope invalid")
+    files = {}
+    for item in envelope["files"]:
+        if not isinstance(item, dict) or set(item) != {"path", "content"}:
+            raise RuntimeError("file entry invalid")
+        path, content = item["path"], item["content"]
+        if path not in ALLOWED or path in files or not isinstance(content, str):
+            raise RuntimeError("file path outside allowlist")
+        if len(content.encode("utf-8")) > 16000: raise RuntimeError("file too large")
+        files[path] = content
+    if set(files) != ALLOWED: raise RuntimeError("exactly two allowlisted files required")
+    records = json.loads(files["examples/worker_phase2/sample_records.json"])
+    ids = ["sample-001", "sample-002", "sample-003"]
+    if not isinstance(records, list) or len(records) != 3: raise RuntimeError("exactly three records required")
+    if any(not isinstance(r, dict) or set(r) != {"id", "category", "value"} for r in records):
+        raise RuntimeError("record fields invalid")
+    if [r["id"] for r in records] != ids: raise RuntimeError("synthetic IDs invalid")
+    if any(r["category"] != "demo" for r in records): raise RuntimeError("category invalid")
+    if any(isinstance(r["value"], bool) or not isinstance(r["value"], int) or not 0 <= r["value"] <= 100 for r in records):
+        raise RuntimeError("synthetic value invalid")
+    validate_test_source(files["tests/test_worker_phase2_sample_records.py"])
+    return files
+
+def provider_call(name, system, prompt, key_name):
+    key = os.environ.get(key_name, "")
+    if not key: raise RuntimeError("required secret missing")
+    ledger = Path("data/usage.json")
+    if not ledger.is_file(): raise RuntimeError("versioned ledger missing")
+    budget = UsageBudget.from_environment(storage_path=ledger)
+    reservation = reserve_phase2_provider_call(budget, provider=name, system_prompt=system,
+        user_prompt=prompt, max_output_tokens=MAX_TOKENS)
+    try:
+        adapter = (GroqProvider(enabled=True, api_key=key) if name == "groq"
+                   else GeminiProvider(enabled=True, api_key=key))
+        result = adapter.generate(GenerationRequest(system_prompt=system, user_prompt=prompt,
+            max_output_tokens=MAX_TOKENS))
+        budget.record_result(reservation, input_tokens=result.input_tokens, output_tokens=result.output_tokens)
+        return parse_object(result.text)
+    except Exception:
+        try: budget.record_failure(reservation)
+        except Exception: pass
+        raise RuntimeError("provider call failed; details suppressed") from None
+
+def generate():
+    pending_task()
+    candidate = validate_files(provider_call("groq", SYSTEM, TASK_PROMPT, "GROQ_API_KEY"))
+    (state_dir() / "candidate.json").write_text(json.dumps(candidate, ensure_ascii=False), encoding="utf-8")
+    print("Groq proposal validated; response withheld.")
+
+def review():
+    path = state_dir() / "candidate.json"
+    if not path.is_file(): raise RuntimeError("candidate missing")
+    files = validate_files(json.loads(path.read_text(encoding="utf-8")))
+    prompt = json.dumps({"task": TASK, "allowed_paths": sorted(ALLOWED), "files": files}, ensure_ascii=False)
+    review = provider_call("gemini", REVIEW_SYSTEM, prompt, "GEMINI_API_KEY")
+    if set(review) != {"approved", "blockers", "summary"} or review["approved"] is not True or review["blockers"] != []:
+        raise RuntimeError("Gemini did not approve without blockers")
+    (state_dir() / "approved.json").write_text('{"approved":true,"blockers":[]}', encoding="utf-8")
+    print("Gemini review approved; response withheld.")
+
+def publish():
+    root = state_dir()
+    if not (root / "approved.json").is_file() or not (root / "candidate.json").is_file():
+        raise RuntimeError("approval evidence missing")
+    if json.loads((root / "approved.json").read_text()) != {"approved": True, "blockers": []}:
+        raise RuntimeError("approval invalid")
+    files = validate_files(json.loads((root / "candidate.json").read_text(encoding="utf-8")))
+    for relative, content in files.items():
+        path = Path(relative); path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+    print("Reviewed synthetic files materialized; no generated code executed.")
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("phase", choices=("generate", "review", "publish"))
+    try:
+        phase = parser.parse_args().phase
+        {"generate": generate, "review": review, "publish": publish}[phase]()
+    except Exception as exc:
+        print(f"Phase 2 stopped safely ({type(exc).__name__}).", file=sys.stderr)
+        return 1
+    return 0
+
+if __name__ == "__main__": raise SystemExit(main())
