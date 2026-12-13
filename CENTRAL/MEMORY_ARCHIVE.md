@@ -1151,3 +1151,13 @@ Os registros históricos abaixo foram movidos integralmente para manter CENTRAL/
 - Evidências: PR #268 head db2c5ea7bd3f3b423befda317196b3eacf31d9e4/base d290a52637eb43e3fbe17bffaebea25d291c4fce; diff 4 arquivos (+5/-3); Tests #945 run 48972222431 pull_request/success e Tests #946 run 48972590039 push/success no merge SHA (252 testes); posteriormente run 48972816794 workflow_dispatch chegou à publicação da branch e CI, mas a criação de PR foi bloqueada pela política do GITHUB_TOKEN; primeiro disparo manual completo bem-sucedido run 48975938322; Tests #954 run 48975952016 success no head fa59ebebd8ca2cecc43bf1d6b67467a5dafd8f08 (252 testes).
 - Bloqueios: nenhum na correção integrada; o bloqueio posterior de criação de PR foi tratado na TASK-087/PR #272; PR sintética #274 encerrada sem merge; sem tarefa real reivindicada, provedor, execução de código gerado ou schedule.
 - Próximo passo: manter workflow manual-only; PR #271 requer CI verde no novo head exato, revisão independente Muse NO_BLOCKERS e autorização específica D-019 antes de merge. Sem Grok; PR-only; nunca push direto em main.
+
+## M-20261212-132 — Especificação Fase 2
+- Data (UTC): 2026-12-12
+- Ciclo/Tarefa: TASK-090 especificou Fase 2; TASK-091 é a prova real proposta.
+- Objetivo: tarefa sintética reversível, Groq executor, Gemini revisor, ledger obrigatório e PR-only.
+- Decisão: contrato e suporte offline definidos; TASK-091 não executada.
+- Status: TASK-090 concluída pela PR #280; merge 619e562ff69997e21a0000b4bd0f291ff7643095; TASK-091 pendente.
+- Evidências: PR #280 head ee3005e71a7210a16221a1f781afdebae2fb2a1f/base 505fafc8417427990897d5dfe59741edc11aa050; Tests #973 run 48999614419 e #974 run 48999953725 success (261 testes).
+- Bloqueios: sem secrets, chamadas reais, dispatch, schedule ou execução da TASK-091.
+- Próximo passo: validar ledger e obter autorização específica antes da TASK-091; PR-only.
