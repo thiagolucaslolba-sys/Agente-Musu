@@ -16,8 +16,8 @@ def test_recovers_literal_escaped_whitespace_outside_json_strings():
 
 
 def test_strips_bom_whitespace_and_markdown_json_fence():
-    records = parse_generated_json("\\ufeff  \\n```json\\n[{\\"id\\":\\"sample-001\\"}]\\n```  ")
-    assert records == [{"id": "sample-001"}]
+    fenced = "\ufeff  \n" + chr(96) * 3 + 'json\n[{"id":"sample-001"}]\n' + chr(96) * 3 + "  "
+    assert parse_generated_json(fenced) == [{"id": "sample-001"}]
 
 
 def test_recovers_one_layer_of_double_encoded_json():
@@ -26,9 +26,9 @@ def test_recovers_one_layer_of_double_encoded_json():
 
 
 def test_does_not_unescape_sequences_inside_json_string_values():
-    value = r'[{"id":"sample-001","note":"literal \\n sequence"}]'
+    value = r'[{"id":"sample-001","note":"literal \n sequence"}]'
     parsed = parse_generated_json(value)
-    assert parsed[0]["note"] == r"literal \\n sequence"
+    assert parsed[0]["note"] == r"literal \n sequence"
 
 
 def test_failed_bytes_are_exact_after_prompt_and_secret_redaction():

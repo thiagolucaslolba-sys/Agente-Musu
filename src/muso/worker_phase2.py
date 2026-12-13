@@ -50,12 +50,13 @@ def reserve_phase2_provider_call(
     )
 
 
+
 def _strip_generated_wrappers(value: str) -> str:
     """Remove a BOM, surrounding whitespace, and one complete Markdown fence."""
     value = value.lstrip("\ufeff").strip()
-    if value.startswith("```"):
+    if value.startswith("\`\`\`"):
         lines = value.splitlines()
-        if len(lines) >= 3 and lines[-1].strip() == "```":
+        if len(lines) >= 3 and lines[-1].strip() == "\`\`\`":
             value = "\n".join(lines[1:-1]).strip()
     return value.lstrip("\ufeff").strip()
 
@@ -73,7 +74,7 @@ def _unescape_json_whitespace_outside_strings(value: str) -> str:
             output.append(char)
             if escaped:
                 escaped = False
-            elif char == "\\\\":
+            elif char == "\\":
                 escaped = True
             elif char == '"':
                 in_string = False
@@ -84,7 +85,7 @@ def _unescape_json_whitespace_outside_strings(value: str) -> str:
             output.append(char)
             index += 1
             continue
-        if char == "\\\\" and index + 1 < len(value) and value[index + 1] in replacements:
+        if char == "\\" and index + 1 < len(value) and value[index + 1] in replacements:
             output.append(replacements[value[index + 1]])
             index += 2
             continue
@@ -123,11 +124,11 @@ def sanitized_failed_bytes_hex(value: str, *sensitive_values: str) -> tuple[int,
     for sensitive in sensitive_values:
         if isinstance(sensitive, str) and sensitive:
             sanitized = sanitized.replace(sensitive, "[REDACTED]")
-    sanitized = re.sub(r"(?i)\\bBearer\\s+[^\\s,;]+", "Bearer [REDACTED]", sanitized)
-    sanitized = re.sub(r"(?i)\\bgsk_[A-Za-z0-9_-]{8,}\\b", "[REDACTED]", sanitized)
-    sanitized = re.sub(r"(?i)\\bAIza[0-9A-Za-z_-]{20,}\\b", "[REDACTED]", sanitized)
+    sanitized = re.sub(r"(?i)\bBearer\s+[^\s,;]+", "Bearer [REDACTED]", sanitized)
+    sanitized = re.sub(r"(?i)\bgsk_[A-Za-z0-9_-]{8,}\b", "[REDACTED]", sanitized)
+    sanitized = re.sub(r"(?i)\bAIza[0-9A-Za-z_-]{20,}\b", "[REDACTED]", sanitized)
     sanitized = re.sub(
-        r"(?i)(?:x-goog-api-key|api[_-]?key)\\s*[:=]\\s*['\\"]?[^\\s,'\\"]+",
+        r"(?i)(?:x-goog-api-key|api[_-]?key)\s*[:=]\s*['\"]?[^\s,'\"]+",
         "[REDACTED]",
         sanitized,
     )
