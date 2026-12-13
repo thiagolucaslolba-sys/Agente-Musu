@@ -368,10 +368,10 @@
 
 ## M-20261213-137 — Diagnóstico da terceira falha Groq na Fase 2
 - Data (UTC): 2026-12-13
-- Ciclo/Tarefa: TASK-20261213-003 — JSON inválido no arquivo gerado pela prova TASK-091.
-- Objetivo: distinguir JSON da resposta HTTP, envelope do modelo e JSON do artefato gerado; preservar metadados HTTP sanitizados.
-- Decisão: transportar metadados de resposta bem-sucedida em GenerationResult; identificar origin=generated_file_content e emitir prefixo curto sanitizado com posição do parser.
-- Status: PR #292 aberta, mergeable true, sem merge; Tests #1024 run 49150557845 pull_request/success no head de código (278 testes); TASK-091 permanece pendente.
-- Evidências: base 03df6df2068faf6e0e543dc6ef3c90b3c2fb4a3e; PR #292 head e7d36e87837d9c52499375287ac8193a4e53942a; Tests #1024 run 49150557845 success (278); incidente run 49149901077, JSONDecodeError em validate_files()/sample_records.json.
-- Bloqueios: run 49149901077 não capturou metadados de sucesso; causa foi identificada estaticamente e logs da execução confirmam apenas JSONDecodeError, sem status HTTP retroativo.
-- Próximo passo: CI offline no head final, revisão independente Muse; qualquer merge exige AUTHORIZE_MERGE específico sob D-019 de Thiago. Sem novo dispatch, schedule, secrets ou chamadas reais.
+- Ciclo/Tarefa: TASK-20261213-003 — fechamento após integração da PR #292.
+- Objetivo: concluir o registro do diagnóstico do JSON inválido no arquivo gerado e da preservação dos metadados HTTP sanitizados.
+- Decisão: PR #292 integrada por squash; TASK-003 concluída; TASK-091 permanece pendente e não foi repetida.
+- Status: merge SHA 97fbeaf51ec1bcb3d7297025982d85b59c487e0d; main confirmada nesse SHA; PR #292 merged=true.
+- Evidências: PR #292 head aceab813b319eb6a9b9c42a7833d7e59c3ca497d/base 03df6df2068faf6e0e543dc6ef3c90b3c2fb4a3e; diff 9 arquivos (+190/-14); Tests #1024 run 49150557845 pull_request/success (278 testes); merge 97fbeaf51ec1bcb3d7297025982d85b59c487e0d; Tests #1027 run 49150952046 push/completed/success no merge SHA exato (278 testes); incidente run 49149901077.
+- Bloqueios: nenhum para TASK-003; TASK-091 permanece pendente; sem novo dispatch, schedule, secrets, chamadas reais a Groq/Gemini ou execução de código gerado.
+- Próximo passo: manter TASK-091 pendente até autorização própria e gates aplicáveis; qualquer mudança segue PR-only.
