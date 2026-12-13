@@ -73,6 +73,8 @@ def _safe_preview(value, *secrets):
     for secret in secrets:
         if isinstance(secret, str) and secret:
             preview = preview.replace(secret, "[REDACTED]")
+            if len(secret) > 24:
+                preview = preview.replace(secret[:96], "[PROMPT REDACTED]")
     preview = re.sub(r"(?i)\\bBearer\\s+[^\\s,;]+", "Bearer [REDACTED]", preview)
     preview = re.sub(r"(?i)\\bgsk_[A-Za-z0-9_-]{8,}\\b", "[REDACTED]", preview)
     preview = re.sub(r"(?i)\\bAIza[0-9A-Za-z_-]{20,}\\b", "[REDACTED]", preview)
