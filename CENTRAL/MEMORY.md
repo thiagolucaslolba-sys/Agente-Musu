@@ -366,12 +366,12 @@
 - Bloqueios: nenhum para TASK-003; TASK-091 permanece pendente; sem novo dispatch, schedule, secrets, chamadas reais a Groq/Gemini ou execução de código gerado.
 - Próximo passo: manter TASK-091 pendente até autorização própria e gates aplicáveis; qualquer mudança segue PR-only.
 
-## M-20261213-138 — Recuperação do JSON gerado na quarta prova da Fase 2
+## M-20261213-138 — Fechamento TASK-20261213-004 / PR #294
 - Data (UTC): 2026-12-13
-- Ciclo/Tarefa: TASK-20261213-004 — corrigir parsing de examples/worker_phase2/sample_records.json após run 49152930697.
-- Objetivo: recuperar JSON com BOM, cercas, whitespace escapado ou dupla codificação sem enfraquecer a validação nem expor dados sensíveis.
-- Decisão: parsing estrito com recuperação limitada; decodificar \\n/\\r/\\t apenas fora de strings; registrar bytes UTF-8 sanitizados em hex somente após falha persistente.
-- Status: PR #294 aberta, merged=false, mergeable=true; Tests #1036 run 49154002489 success no head 9d7239034245862432432071205f6e71a32a1896 (285 testes); TASK-091 permanece pendente.
-- Evidências: incidente run 49152930697/job phase2-proof; Groq HTTP 200, openai/gpt-oss-20b, stop, 212/442 tokens; pos=1 por backslash+n literal; base a8881bfcf018006730e22301f699d15df98047b2; head 9d7239034245862432432071205f6e71a32a1896; Tests #1036 run 49154002489 success (285 testes).
-- Bloqueios: revisão independente Muse pendente; nenhum novo dispatch, schedule, secret configurado ou chamada real a provedor.
-- Próximo passo: aguardar revisão independente Muse; executor ChatGPT; nenhum merge sem NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago.
+- Ciclo/Tarefa: TASK-20261213-004; diagnóstico do incidente run 49152930697.
+- Objetivo: registrar correção do JSON gerado e fechamento após integração autorizada.
+- Decisão: PR #294 squash integrada; parsing recupera whitespace escapado fora de strings e preserva escapes internos.
+- Status: concluída; merge SHA a60e9d137e1880362d8d1c2380682360c0bfab48; main nesse SHA.
+- Evidências: head 30d6811090b3aede35be79db2477eafa85ce76c8/base a8881bfcf018006730e22301f699d15df98047b2; diff 7 arquivos (+199/-14); Tests #1038 run 49154173677 pull_request/success e #1039 run 49154386462 push/success no merge SHA; 285 testes.
+- Bloqueios: nenhum para TASK-004; TASK-091 segue pendente, sem novo dispatch, schedule, secrets ou chamada real a provedor.
+- Próximo passo: aguardar autorização própria para qualquer nova prova; revisão Muse NO_BLOCKERS e AUTHORIZE_MERGE específico sob D-019 de Thiago para PR #294.
