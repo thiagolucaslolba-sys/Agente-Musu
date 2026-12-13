@@ -1700,3 +1700,10 @@
 
 - Validação CI da implementação: PR #294 head de código 45702ee4ec86011149bdd5ff87301ad3172d4777; Tests #1035 / run 49153891489 pull_request/completed/success; 285 testes passaram. A primeira execução Tests #1034 / run 49153796815 falhou em dois testes da dupla codificação; a correção passou na #1035.
 - Validação documental final: Tests #1036 / run 49154002489 pull_request/completed/success no head 9d7239034245862432432071205f6e71a32a1896; 285 testes passaram. PR #294 permanece open, merged=false e mergeable=true; main continua em a8881bfcf018006730e22301f699d15df98047b2.
+
+## Fechamento documental TASK-20261213-004 — PR #294
+- PR #294 integrada por squash após revisão independente Muse NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago.
+- Head 30d6811090b3aede35be79db2477eafa85ce76c8; base a8881bfcf018006730e22301f699d15df98047b2; merge SHA a60e9d137e1880362d8d1c2380682360c0bfab48; diff 7 arquivos (+199/-14).
+- CI pré-merge Tests #1038 / run 49154173677 pull_request/completed/success no head exato; CI pós-merge Tests #1039 / run 49154386462 push/completed/success no merge SHA exato; 285 testes.
+- QUEUE TASK-20261213-004 marcada [x]; MEMORY M-138 atualizado em oito campos de uma linha cada; tamanho 50587 bytes (<51200).
+- TASK-091 permanece [ ] e não foi repetida. Sem alteração direta em main, novo dispatch, schedule, configuração de secrets ou chamada real a Groq/Gemini.
