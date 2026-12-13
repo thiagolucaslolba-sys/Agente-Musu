@@ -1680,3 +1680,10 @@
 - Governança: executor ChatGPT; revisão independente Muse; qualquer merge somente após NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago para PR/head/base/método exatos. Nesta rodada não integrar.
 - Salvaguardas: main não alterada diretamente; PR #292 aberta; TASK-091 permanece [ ]; nenhum novo dispatch, schedule, configuração/leitura de secrets, chamada real a Groq/Gemini ou execução de código gerado.
 - Validação PR #292: head de código e7d36e87837d9c52499375287ac8193a4e53942a, base 03df6df2068faf6e0e543dc6ef3c90b3c2fb4a3e; diff 9 arquivos (+189/-14); PR aberta, merged=false, mergeable=true. Tests #1024 / run 49150557845 pull_request/completed/success no head exato; 278 testes passaram. Atualização documental posterior mantém o mesmo escopo e não altera o código; validar CI novamente no head documental final.
+
+## Fechamento TASK-20261213-003 — PR #292
+- PR #292 confirmada closed/merged=true; head aceab813b319eb6a9b9c42a7833d7e59c3ca497d; base 03df6df2068faf6e0e543dc6ef3c90b3c2fb4a3e; merge SHA 97fbeaf51ec1bcb3d7297025982d85b59c487e0d.
+- Squash confirmado pelo GitHub; main comparada ao merge SHA: identical, ahead_by=0, behind_by=0.
+- Diff da PR #292: 9 arquivos (+190/-14). CI pré-merge Tests #1024 / run 49150557845 pull_request/completed/success no head (278 testes); CI pós-merge Tests #1027 / run 49150952046 push/completed/success no merge SHA exato; job tests e etapa Run tests concluídos com sucesso (278 testes).
+- QUEUE TASK-20261213-003 marcada [x]; MEMORY M-20261213-137 atualizado com oito campos, uma linha cada; tamanho 50835 bytes (<51200).
+- Salvaguardas: nenhuma alteração direta em main; nenhuma integração nesta rodada; TASK-091 permanece pendente e não foi repetida; nenhum schedule ativado, segredo configurado/lido, dispatch ou chamada real a Groq/Gemini; nenhum código gerado executado.
