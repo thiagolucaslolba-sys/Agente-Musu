@@ -54,9 +54,10 @@ def reserve_phase2_provider_call(
 def _strip_generated_wrappers(value: str) -> str:
     """Remove a BOM, surrounding whitespace, and one complete Markdown fence."""
     value = value.lstrip("\ufeff").strip()
-    if value.startswith("\`\`\`"):
+    fence = chr(96) * 3
+    if value.startswith(fence):
         lines = value.splitlines()
-        if len(lines) >= 3 and lines[-1].strip() == "\`\`\`":
+        if len(lines) >= 3 and lines[-1].strip() == fence:
             value = "\n".join(lines[1:-1]).strip()
     return value.lstrip("\ufeff").strip()
 
