@@ -356,16 +356,6 @@
 - Bloqueios: nenhum para TASK-092; sem secrets, provedores, dispatch, schedule ou execução da TASK-091.
 - Próximo passo: TASK-091 exige autorização própria e todos os gates da Fase 2; PR-only.
 
-## M-20261212-134 — Fechamento documental TASK-093
-- Data (UTC): 2026-12-13
-- Ciclo/Tarefa: TASK-20261212-093 — fechamento da PR #284.
-- Objetivo: registrar integração e CI pós-merge; concluir TASK-093.
-- Decisão: squash após Muse NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago.
-- Status: TASK-093 [x]; workflow manual-only integrado; TASK-091 segue pendente e não executada.
-- Evidências: PR #284 head f291c7b3df0027f41e1a7791d312bd04713098d5/base 32ab544ac0021ceec170ba8f6bcc60c498e1ecaa; diff 7 (+381/-10); Tests #995 run 49050948895 pull_request/success (266); merge 9ff287f7d3381e4a12e9e155e8f7be5d1cf90b99; Tests #996 run 49051160888 push/success no merge SHA exato (266).
-- Bloqueios: nenhum para TASK-093; TASK-091 requer autorização de execução própria; sem secrets, provedores ou schedule.
-- Próximo passo: manter TASK-091 pendente até autorização e gates próprios; PR-only, revisão Muse e D-019 específico.
-
 ## M-20261213-135 — Diagnóstico seguro de falha Groq na Fase 2
 - Data (UTC): 2026-12-13
 - Ciclo/Tarefa: TASK-20261213-001 — diagnóstico sanitizado do worker TASK-091.
@@ -375,3 +365,13 @@
 - Evidências: PR #287 head d79b950948a5a2388d9ff15309bbd14b184338b5/base 6044f646852d865ac52b28558df5edafed4b7739; diff 6 arquivos (+134/-15); Tests #1003 run 49147311109 pull_request/success no head (268 testes); merge 8b24599cc92f2677f3e9ca211ae3961eda5fcb47; Tests #1005 run 49147587066 push/success no merge SHA exato (268 testes).
 - Bloqueios: causa específica do run 49146434227 não recuperável retroativamente; nenhuma nova execução do worker, configuração de segredos ou chamada real a provedor.
 - Próximo passo: manter TASK-091 pendente até autorização própria e gates aplicáveis; sem schedule, sem secrets novos e PR-only.
+
+## M-20261213-136 — Diagnóstico da segunda falha Groq na Fase 2
+- Data (UTC): 2026-12-13
+- Ciclo/Tarefa: TASK-20261213-002 — resposta vazia no segundo run da TASK-091.
+- Objetivo: separar resposta HTTP vazia, JSON inválido, content ausente/nulo/vazio, autenticação e timeout com evidência sanitizada.
+- Decisão: capturar status HTTP e metadados da escolha; GPT-OSS recebe reasoning_effort low; não usar reasoning como resposta final; sem retry.
+- Status: correção em branch e PR pendente de CI; TASK-091 permanece pendente; nenhuma nova execução real.
+- Evidências: base main 801d67b0ac401a08c3b1be3851870ef105e944c1; run 49148427579 falhou após HTTP responder e parser detectar message.content vazio; default openai/gpt-oss-20b consta como suportado na documentação Groq consultada.
+- Bloqueios: run 49148427579 não registrou status HTTP, finish_reason ou usage; hipótese de limite consumido por reasoning não pode ser confirmada retroativamente; chave antiga e timeout não são indicados pelo log.
+- Próximo passo: validar testes offline/CI na PR; revisão independente Muse e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago antes de qualquer integração.
