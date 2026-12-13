@@ -1707,3 +1707,13 @@
 - CI pré-merge Tests #1038 / run 49154173677 pull_request/completed/success no head exato; CI pós-merge Tests #1039 / run 49154386462 push/completed/success no merge SHA exato; 285 testes.
 - QUEUE TASK-20261213-004 marcada [x]; MEMORY M-138 atualizado em oito campos de uma linha cada; tamanho 50587 bytes (<51200).
 - TASK-091 permanece [ ] e não foi repetida. Sem alteração direta em main, novo dispatch, schedule, configuração de secrets ou chamada real a Groq/Gemini.
+
+
+## TASK-20261213-005 — quinto bloqueio AST da TASK-091
+- Base confirmada: main 10edf4ec45e4d6f90d613e43325ea791ae8a6ba9; incidente run 49155159627, job phase2-proof; falha no passo Groq executor; Gemini e publicação skipped.
+- Evidência: o log termina em “generated test call outside allowlist”. O job não registrou o callable nem a allowlist; a execução não publicou artefatos (lista de artifacts vazia). Portanto, a chamada concreta produzida pelo modelo não pode ser reconstruída a partir das evidências preservadas. Não atribuir `pytest.raises`, `parametrize` ou outro callable como fato; são apenas exemplos plausíveis de chamadas fora do conjunto atual.
+- Causa confirmada no código: validate_test_source() percorre ast.Call e aceita apenas Path, loads, len, set, sorted, isinstance, resolve e read_text; qualquer outro nome final de chamada é rejeitado, mas a exceção anterior descartava o nome e a lista. Imports permitidos: json, pathlib e pytest. A allowlist não foi ampliada, pois não há evidência de que a chamada bloqueada fosse necessária/legítima.
+- Correção nesta PR: prompt limita explicitamente chamadas a oito nomes já permitidos e recomenda asserts simples; bloqueio informa callable sanitizado e allowlist ordenada, sem registrar argumentos, linha de código, prompts ou valores.
+- Testes offline: aceitação de um teste sintético que usa apenas chamadas permitidas; rejeição de chamada não permitida com callable e allowlist no erro; nenhuma chamada de rede/provedor e nenhum código gerado é executado.
+- Governança: executor ChatGPT; revisão independente Muse. D-019 é delegação limitada para autorização de merge pelo Muse, não autorização automática: esta PR não será integrada nesta rodada e exige revisão NO_BLOCKERS e AUTHORIZE_MERGE específico para PR/head/base/método. Nenhum merge realizado.
+- Salvaguardas: branch e PR apenas; main não alterada diretamente; TASK-091 continua [ ]; nenhum dispatch novo, schedule ativado, secret configurado/lido, chamada real a Groq/Gemini ou execução de código gerado.
