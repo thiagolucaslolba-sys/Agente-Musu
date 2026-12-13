@@ -382,7 +382,7 @@
 - Objetivo: falha AST.
 - Decisão: allowlist fechada; log callable/lista sem args.
 - Status: PR #296 integrada; main 377d4f4aff7be638df023d707880d97b8fffae73; TASK-091 [ ].
-- Evidências: head 4c284fac894c944a6640315417686dd94848e316; runs 49155747256/49156575064; 287 testes.
+- Evidências: head 4c284fac894c944a6640315417686dd94848e; run 49155747256 e run 49156575064; 287 testes.
 - Bloqueios: callable histórico irrecuperável; sem artefato.
 - Próximo passo: TASK-091 pendente; D-019 limitado; PR-only.
 
