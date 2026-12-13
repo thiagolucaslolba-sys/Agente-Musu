@@ -366,12 +366,12 @@
 - Bloqueios: causa específica do run 49146434227 não recuperável retroativamente; nenhuma nova execução do worker, configuração de segredos ou chamada real a provedor.
 - Próximo passo: manter TASK-091 pendente até autorização própria e gates aplicáveis; sem schedule, sem secrets novos e PR-only.
 
-## M-20261213-136 — Diagnóstico da segunda falha Groq na Fase 2
+## M-20261213-137 — Diagnóstico da terceira falha Groq na Fase 2
 - Data (UTC): 2026-12-13
-- Ciclo/Tarefa: TASK-20261213-002 — resposta vazia no segundo run da TASK-091.
-- Objetivo: separar resposta HTTP vazia, JSON inválido, content ausente/nulo/vazio, autenticação e timeout com evidência sanitizada.
-- Decisão: capturar status HTTP e metadados da escolha; GPT-OSS recebe reasoning_effort low; não usar reasoning como resposta final; sem retry.
-- Status: PR #290 aberta, mergeable true, sem merge; Tests #1012 run 49149072851 pull_request/success no head 648f65dae5fa545e4fe6ffd22f1190911a4f00da (274 testes); TASK-091 pendente.
-- Evidências: incidente run 49148427579; PR #290 head 20bb816edce0fe3c4adc07607a8a0e2f1535930f/base 801d67b0ac401a08c3b1be3851870ef105e944c1; merge 1a1cb27263473e82e0bd8fb1dbd03373724ffbf2; Tests #1016 run 49149436915 push/success (274); modelo suportado na doc Groq.
-- Bloqueios: run 49148427579 não registrou status HTTP, finish_reason ou usage; hipótese de limite consumido por reasoning não pode ser confirmada retroativamente; chave antiga e timeout não são indicados pelo log.
-- Próximo passo: validar testes offline/CI na PR; revisão independente Muse e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago antes de qualquer integração.
+- Ciclo/Tarefa: TASK-20261213-003 — JSON inválido no arquivo gerado pela prova TASK-091.
+- Objetivo: distinguir JSON da resposta HTTP, envelope do modelo e JSON do artefato gerado; preservar metadados HTTP sanitizados.
+- Decisão: transportar metadados de resposta bem-sucedida em GenerationResult; identificar origin=generated_file_content e emitir prefixo curto sanitizado com posição do parser.
+- Status: PR #292 aberta, mergeable true, sem merge; Tests #1024 run 49150557845 pull_request/success no head de código (278 testes); TASK-091 permanece pendente.
+- Evidências: base 03df6df2068faf6e0e543dc6ef3c90b3c2fb4a3e; PR #292 head e7d36e87837d9c52499375287ac8193a4e53942a; Tests #1024 run 49150557845 success (278); incidente run 49149901077, JSONDecodeError em validate_files()/sample_records.json.
+- Bloqueios: run 49149901077 não capturou metadados de sucesso; causa foi identificada estaticamente e logs da execução confirmam apenas JSONDecodeError, sem status HTTP retroativo.
+- Próximo passo: CI offline no head final, revisão independente Muse; qualquer merge exige AUTHORIZE_MERGE específico sob D-019 de Thiago. Sem novo dispatch, schedule, secrets ou chamadas reais.

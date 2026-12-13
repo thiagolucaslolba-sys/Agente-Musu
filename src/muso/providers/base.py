@@ -48,6 +48,7 @@ class GenerationResult:
     text: str
     input_tokens: int | None = None
     output_tokens: int | None = None
+    response_metadata: dict[str, str | int | None] | None = None
 
     def __post_init__(self) -> None:
         if not self.provider.strip():
@@ -64,6 +65,15 @@ class GenerationResult:
                 raise ValueError(
                     f"{field_name} deve ser um inteiro não negativo ou None."
                 )
+        if self.response_metadata is not None:
+            if not isinstance(self.response_metadata, dict) or any(
+                not isinstance(key, str)
+                or value is not None and (
+                    isinstance(value, bool) or not isinstance(value, (str, int))
+                )
+                for key, value in self.response_metadata.items()
+            ):
+                raise ValueError("response_metadata deve conter somente valores escalares seguros.")
 
 
 @runtime_checkable

@@ -1181,3 +1181,13 @@ Os registros históricos abaixo foram movidos integralmente para manter CENTRAL/
 - Evidências: PR #284 head f291c7b3df0027f41e1a7791d312bd04713098d5/base 32ab544ac0021ceec170ba8f6bcc60c498e1ecaa; diff 7 (+381/-10); Tests #995 run 49050948895 pull_request/success (266); merge 9ff287f7d3381e4a12e9e155e8f7be5d1cf90b99; Tests #996 run 49051160888 push/success no merge SHA exato (266).
 - Bloqueios: nenhum para TASK-093; TASK-091 requer autorização de execução própria; sem secrets, provedores ou schedule.
 - Próximo passo: manter TASK-091 pendente até autorização e gates próprios; PR-only, revisão Muse e D-019 específico.
+
+## M-20261213-136 — Diagnóstico da segunda falha Groq na Fase 2
+- Data (UTC): 2026-12-13
+- Ciclo/Tarefa: TASK-20261213-002 — resposta vazia no segundo run da TASK-091.
+- Objetivo: separar resposta HTTP vazia, JSON inválido, content ausente/nulo/vazio, autenticação e timeout com evidência sanitizada.
+- Decisão: capturar status HTTP e metadados da escolha; GPT-OSS recebe reasoning_effort low; não usar reasoning como resposta final; sem retry.
+- Status: PR #290 aberta, mergeable true, sem merge; Tests #1012 run 49149072851 pull_request/success no head 648f65dae5fa545e4fe6ffd22f1190911a4f00da (274 testes); TASK-091 pendente.
+- Evidências: incidente run 49148427579; PR #290 head 20bb816edce0fe3c4adc07607a8a0e2f1535930f/base 801d67b0ac401a08c3b1be3851870ef105e944c1; merge 1a1cb27263473e82e0bd8fb1dbd03373724ffbf2; Tests #1016 run 49149436915 push/success (274); modelo suportado na doc Groq.
+- Bloqueios: run 49148427579 não registrou status HTTP, finish_reason ou usage; hipótese de limite consumido por reasoning não pode ser confirmada retroativamente; chave antiga e timeout não são indicados pelo log.
+- Próximo passo: validar testes offline/CI na PR; revisão independente Muse e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago antes de qualquer integração.

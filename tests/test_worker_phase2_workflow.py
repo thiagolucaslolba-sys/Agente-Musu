@@ -103,3 +103,70 @@ def test_safe_exception_detail_extracts_status_code_when_available():
     error = RuntimeError("upstream quota exhausted")
     error.status_code = 503
     assert worker._safe_exception_detail(error) == "upstream quota exhausted (HTTP 503)"
+
+
+def test_generated_file_json_failure_identifies_origin_and_logs_sanitized_preview_and_provider_metadata():
+    secret = "gsk_synthetic_test_secret_123456789"
+    malformed = '{"records": [Bearer ' + secret + ', "prompt": "' + worker.TASK_PROMPT + '"}'
+    envelope = {"files": [
+        {"path": "examples/worker_phase2/sample_records.json", "content": malformed},
+        {"path": "tests/test_worker_phase2_sample_records.py", "content": "def test_placeholder():\\n    assert True\\n"},
+    ]}
+    with pytest.raises(RuntimeError) as caught:
+        worker.validate_files(
+            envelope,
+            provider_metadata={
+                "http_status": 200,
+                "model": "openai/gpt-oss-20b",
+                "finish_reason": "stop",
+                "prompt_tokens": 123,
+                "completion_tokens": 256,
+                "content_type": "application/json",
+            },
+            secrets=(secret, worker.TASK_PROMPT),
+        )
+    message = str(caught.value)
+    assert "origin=generated_file_content" in message
+    assert "path=examples/worker_phase2/sample_records.json" in message
+    assert "provider_http_status=200" in message
+    assert "provider_model=openai/gpt-oss-20b" in message
+    assert "provider_finish_reason=stop" in message
+    assert "provider_completion_tokens=256" in message
+    assert "preview=" in message
+    assert secret not in message
+    assert worker.TASK_PROMPT not in message
+
+
+def test_provider_call_returns_success_response_metadata(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("GROQ_API_KEY", "synthetic-key")
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "usage.json").write_text('{"version":1,"days":{}}', encoding="utf-8")
+
+    class FakeBudget:
+        def __init__(self, storage_path): pass
+        def record_result(self, *args, **kwargs): pass
+        def record_failure(self, reservation): raise AssertionError("unexpected failure")
+
+    class FakeGroq:
+        def __init__(self, **kwargs): pass
+        def generate(self, request):
+            from muso.providers.base import GenerationResult
+            return GenerationResult(
+                provider="groq", model="openai/gpt-oss-20b", text='{"files": []}',
+                input_tokens=10, output_tokens=20,
+                response_metadata={"http_status": 200, "finish_reason": "stop"},
+            )
+
+    monkeypatch.setattr(worker, "UsageBudget", FakeBudget)
+    monkeypatch.setattr(worker, "reserve_phase2_provider_call", lambda *a, **k: "reservation")
+    monkeypatch.setattr(worker, "GroqProvider", FakeGroq)
+    envelope, metadata = worker.provider_call("groq", "offline system", "offline prompt", "GROQ_API_KEY")
+    assert envelope == {"files": []}
+    assert metadata == {"http_status": 200, "finish_reason": "stop"}
+
+
+def test_safe_preview_redacts_known_prompt_prefixes():
+    preview = worker._safe_preview(worker.TASK_PROMPT, worker.TASK_PROMPT)
+    assert "[PROMPT REDACTED]" in preview
+    assert "Create exactly two files" not in preview
