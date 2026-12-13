@@ -124,7 +124,7 @@ def test_invalid_provider_response_is_rejected():
         api_key="test-secret",
         transport=lambda *_args, **_kwargs: FakeResponse({"choices": []}),
     )
-    with pytest.raises(GroqProviderError, match="Resposta do Groq inválida"):
+    with pytest.raises(GroqProviderError, match="sem choices válidas"):
         provider.generate(GenerationRequest("system", "user"))
 
 
@@ -134,7 +134,7 @@ def test_empty_provider_response_is_rejected():
         api_key="test-secret",
         transport=lambda *_args, **_kwargs: FakeResponse(completion_payload("  ")),
     )
-    with pytest.raises(GroqProviderError, match="resposta vazia"):
+    with pytest.raises(GroqProviderError, match="message.content vazio"):
         provider.generate(GenerationRequest("system", "user"))
 
 
