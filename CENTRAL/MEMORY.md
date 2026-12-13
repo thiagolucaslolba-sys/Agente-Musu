@@ -379,19 +379,19 @@
 ## M-20261213-139 — TASK-005
 - Data (UTC): 2026-12-13
 - Ciclo/Tarefa: TASK-20261213-005; run 49155159627.
-- Objetivo: bloqueio AST.
-- Decisão: allowlist fechada; log callable/lista, sem args.
+- Objetivo: falha AST.
+- Decisão: allowlist fechada; log callable/lista sem args.
 - Status: PR #296 integrada; main 377d4f4aff7be638df023d707880d97b8fffae73; TASK-091 [ ].
-- Evidências: head 4c284fac894c944a6640315417686dd94848e316; run 49155747256 e run 49156575064; 287 testes.
+- Evidências: head 4c284fac894c944a6640315417686dd94848e316; runs 49155747256/49156575064; 287 testes.
 - Bloqueios: callable histórico irrecuperável; sem artefato.
-- Próximo passo: TASK-091 pendente; D-019 limitado; PR-only; sem schedule/secrets/provedor/execução.
+- Próximo passo: TASK-091 pendente; D-019 limitado; PR-only.
 
 ## M-20261213-140 — TASK-006
 - Data (UTC): 2026-12-13
 - Ciclo/Tarefa: TASK-20261213-006; run 49157054617.
-- Objetivo: sintaxe pytest inválida.
-- Decisão: prompt mínimo; allowlist fechada; SyntaxError com msg/linha/coluna/snippet redigido.
+- Objetivo: pytest inválido.
+- Decisão: prompt pytest mínimo; allowlist fechada; SyntaxError com msg/linha/coluna/snippet redigido.
 - Status: PR #298 aberta, sem merge; TASK-091 [ ].
-- Evidências: base ce2e155ba9c0946777f787858511da8254ccf69e; run 49157054617, job phase2-proof; candidato ausente.
+- Evidências: head fb85dbbde69d5b0d7cc4e884ace693e7d8cb3580; base ce2e155ba9c0946777f787858511da8254ccf69e; run 49157054617; CI run 49157739412 success; 5 arquivos (+101/-18); 289 testes.
 - Bloqueios: trecho histórico irrecuperável.
 - Próximo passo: revisão Muse; merge exige NO_BLOCKERS + AUTHORIZE_MERGE D-019 específico.
