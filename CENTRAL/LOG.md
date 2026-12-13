@@ -1750,3 +1750,23 @@
 - QUEUE: TASK-006 concluída; TASK-091 [ ]; sem novo dispatch.
 - Governança: executor ChatGPT; revisão Muse; D-019 restrito ao PR/head/base/método autorizado.
 - Salvaguardas: sem push direto à main, schedule, secrets, chamadas Groq/Gemini ou execução gerada.
+ 
+
+
+## TASK-20261213-007 — sétima falha da TASK-091: envelope entre generate e review
+- Base confirmada: main d81f74f990ad337ccebf49fce5b959dd1bf0e39e; incidente run 49159932935, job phase2-proof.
+- Evidência no log do job: Groq executor terminou success com “Groq proposal validated; response withheld.”; Gemini independent reviewer falhou imediatamente com “Phase 2 stopped safely (RuntimeError): file envelope invalid”; publicação foi skipped.
+- Causa confirmada no código: generate() chama validate_files(), que retorna um dicionário interno path→content, e grava esse dicionário diretamente em candidate.json. review() lê candidate.json e passa o objeto novamente a validate_files(), que exige envelope {"files":[{"path","content"}]}. A representação persistida não corresponde ao contrato esperado pelo consumidor.
+- Correção proposta nesta PR: persistir candidate.json como envelope canônico files[] com path/content; review lê JSON e valida o mesmo formato. Erros estruturais passam a indicar candidate.json, índice/campo esperado e motivo, sem valores de conteúdo, nomes de chaves arbitrários, prompts ou secrets.
+- Testes offline: round-trip generate→candidate.json→validate_files; envelope ausente, files com tipo incorreto, campo content ausente e path de tipo inválido; nenhum provider/network, segredo ou código gerado executado.
+- Governança: executor ChatGPT; revisão independente Muse pendente. D-019 é delegação limitada, não autorização automática. PR será aberta para main e não será integrada nesta rodada.
+- Salvaguardas: branch isolada; main não alterada; TASK-091 permanece [ ]; nenhum novo dispatch, schedule ativado, secret configurado ou chamada real Groq/Gemini.
+
+## Validação final da PR #300 — TASK-20261213-007
+- PR #300 aberta, merged=false, mergeable=true; base d81f74f990ad337ccebf49fce5b959dd1bf0e39e; head validado 33ab58ad8d0fe0c9936ba2230535fa9594375a29.
+- Diff: 5 arquivos, +185/-52. Mudanças de código em scripts/worker_phase2_task091.py e tests/test_worker_phase2_workflow.py; documentação em QUEUE/MEMORY/LOG.
+- CI final Tests #1071 / run 49160926352 pull_request/completed/success no head exato; job tests e Run tests success; 294 testes.
+- Tentativas anteriores: Tests #1065 run 49160510316 falhou pelo limite de MEMORY; #1068 run 49160676866 falhou por regressões de formato nos registros de memória; corrigido e validado no #1071.
+- Memória medida abaixo de 51200 bytes; registros mantêm oito campos, uma linha por campo, com evidência run N sem crases.
+- Revisão independente Muse ainda pendente. D-019: somente Muse pode emitir NO_BLOCKERS e AUTHORIZE_MERGE específico para PR/head/base/método; nenhuma autorização de merge nesta rodada.
+- Salvaguardas: main permanece em d81f74f990ad337ccebf49fce5b959dd1bf0e39e; sem alteração direta, merge, novo dispatch, schedule, secrets, chamadas reais Groq/Gemini ou execução de código gerado.
