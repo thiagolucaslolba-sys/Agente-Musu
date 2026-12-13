@@ -92,7 +92,7 @@ def provider_call(name, system, prompt, key_name):
     if not key: raise RuntimeError("required secret missing")
     ledger = Path("data/usage.json")
     if not ledger.is_file(): raise RuntimeError("versioned ledger missing")
-    budget = UsageBudget.from_environment(storage_path=ledger)
+    budget = UsageBudget(storage_path=ledger)
     reservation = reserve_phase2_provider_call(budget, provider=name, system_prompt=system,
         user_prompt=prompt, max_output_tokens=MAX_TOKENS)
     try:
