@@ -403,4 +403,5 @@
 - Decisão: PR #302 integrada por squash; comparação de caminhos usa --untracked-files=all.
 - Status: merge SHA 7d47cd3ab6a7666cf56dff4cafd84a8807f73d7e; TASK-008 [x]; TASK-091 [ ].
 - Evidências: PR #302 head 065b1bf1125c93293ebd5460086c363e1b922706; base f1eb6c5f3cf02d76a2c667a536773bc8d905e4f5; run 49167039366; CI #1083 run 49168148949 push/success no merge SHA; 295 testes.
-- Salvaguardas: PR documental separada; sem alteração direta em main, dispatch, schedule, secrets, chamadas reais a provedores ou execução gerada.
+- Bloqueios: nenhum na correção integrada; TASK-091 não foi repetida.
+- Próximo passo: revisão da PR documental #303; não integrar sem novo NO_BLOCKERS e autorização específica D-019.
