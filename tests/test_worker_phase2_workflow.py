@@ -1,4 +1,9 @@
+import sys
 from pathlib import Path
+
+import pytest
+
+from scripts import worker_phase2_task091 as worker
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -38,7 +43,62 @@ def test_runner_uses_preflight_and_exact_allowlist_without_execution():
 
 def test_runner_opens_pr_but_never_merges():
     text = (ROOT / ".github/workflows/muso-worker-phase2.yml").read_text(encoding="utf-8")
-    assert "gh workflow run tests.yml --ref \"$BRANCH\"" in text
+    assert 'gh workflow run tests.yml --ref "$BRANCH"' in text
     assert "gh pr create" in text
     assert "Exact-head pytest CI failed" in text
     assert "gh pr merge" not in text
+
+
+def test_groq_failure_log_preserves_detail_and_http_status_but_redacts_secret(
+    monkeypatch, tmp_path, capsys
+):
+    secret = "gsk_synthetic_test_secret_123456789"
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("GROQ_API_KEY", secret)
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "usage.json").write_text(
+        '{"version":1,"days":{}}', encoding="utf-8"
+    )
+
+    class FakeBudget:
+        def __init__(self, storage_path):
+            self.failed = False
+
+        def record_failure(self, reservation):
+            self.failed = True
+
+        def record_result(self, *args, **kwargs):
+            raise AssertionError("failure fixture must not record a result")
+
+    class FakeGroq:
+        def __init__(self, **kwargs):
+            pass
+
+        def generate(self, request):
+            raise RuntimeError(
+                f"HTTP 429: synthetic quota diagnostic; credential={secret}"
+            )
+
+    monkeypatch.setattr(worker, "UsageBudget", FakeBudget)
+    monkeypatch.setattr(worker, "reserve_phase2_provider_call", lambda *a, **k: "reservation")
+    monkeypatch.setattr(worker, "GroqProvider", FakeGroq)
+    monkeypatch.setattr(
+        worker,
+        "generate",
+        lambda: worker.provider_call("groq", "offline system", "offline prompt", "GROQ_API_KEY"),
+    )
+    monkeypatch.setattr(sys, "argv", ["worker_phase2_task091.py", "generate"])
+
+    assert worker.main() == 1
+    logged = capsys.readouterr().err
+    assert "RuntimeError" in logged
+    assert "HTTP 429" in logged
+    assert "synthetic quota diagnostic" in logged
+    assert "[REDACTED]" in logged
+    assert secret not in logged
+
+
+def test_safe_exception_detail_extracts_status_code_when_available():
+    error = RuntimeError("upstream quota exhausted")
+    error.status_code = 503
+    assert worker._safe_exception_detail(error) == "upstream quota exhausted (HTTP 503)"

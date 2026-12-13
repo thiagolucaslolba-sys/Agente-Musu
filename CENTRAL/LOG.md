@@ -1630,3 +1630,12 @@
 - CI pré-merge Tests #995 / run 49050948895 pull_request/completed/success no head exato (266 testes); CI pós-merge Tests #996 / run 49051160888 push/completed/success no merge SHA exato (266 testes).
 - TASK-093 marcada [x], M-134 atualizado; TASK-091 permanece [ ] e não executada.
 - Salvaguardas: workflow_dispatch exclusivo, sem schedule; nenhum segredo configurado, chamada real a Groq/Gemini ou dispatch do worker.
+
+## TASK-20261213-001 — diagnóstico seguro da falha Groq na Fase 2
+- Main de referência: 6044f646852d865ac52b28558df5edafed4b7739; compare confirmou main idêntica a essa base antes da branch.
+- Run informado e registrado: 49146434227, workflow_dispatch, job phase2-proof; falha no passo Groq executor. O log original só reportou RuntimeError sem detalhe; Gemini não executou. Não foi repetido.
+- Causa no código: provider_call capturava a exceção e substituía por “provider call failed; details suppressed”; main imprimia somente o tipo. O adaptador Groq já compunha mensagens sanitizadas com status HTTP/API, mas o worker as descartava.
+- Correção proposta na branch fix/phase2-provider-error-diagnostics: propagar mensagem limitada e sanitizada; incluir status HTTP disponível; remover segredo exato, Bearer e padrões conhecidos de chave; manter registro de falha no orçamento e sem retry.
+- Teste offline em tests/test_worker_phase2_workflow.py simula erro Groq HTTP 429 com chave sintética, verifica detalhe útil no stderr e confirma que a chave não aparece; teste adicional cobre status_code disponível. Nenhum provedor/rede é chamado.
+- PR #287 aberta sem merge; CI automático do PR pendente de validação no head final. TASK-091 permanece pendente.
+- Salvaguardas: sem push direto em main, sem alteração de workflow/schedule, sem configuração ou leitura de secrets, sem dispatch e sem chamada real a Groq/Gemini. Revisão independente Muse e autorização específica D-019 permanecem obrigatórias para merge.

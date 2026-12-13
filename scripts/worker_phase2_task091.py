@@ -1,6 +1,6 @@
 """Guarded manual Phase 2 worker. Provider output is never executed."""
 from __future__ import annotations
-import argparse, ast, json, os, sys
+import argparse, ast, json, os, re, sys
 from pathlib import Path
 from muso.budget import UsageBudget
 from muso.providers.base import GenerationRequest
@@ -20,6 +20,7 @@ three records, unique IDs, category and integer range. Return only the JSON enve
 Do not create other files, commands, scripts, credentials or external data."""
 REVIEW_SYSTEM = 'Review independently. Return only JSON {"approved":true|false,"blockers":[],"summary":"..."}. Approve only with zero blockers.'
 
+
 def state_dir():
     root = os.environ.get("RUNNER_TEMP")
     if not root: raise RuntimeError("runner temp unavailable")
@@ -27,16 +28,19 @@ def state_dir():
     path.mkdir(mode=0o700, parents=True, exist_ok=True)
     return path
 
+
 def pending_task():
     lines = Path("CENTRAL/QUEUE.md").read_text(encoding="utf-8").splitlines()
     matches = [line for line in lines if line.startswith(f"- [ ] [{TASK}]")]
     if len(matches) != 1: raise RuntimeError("TASK-091 not uniquely pending")
+
 
 def parse_object(text):
     try: result = json.loads(text)
     except (TypeError, json.JSONDecodeError): raise RuntimeError("provider JSON invalid") from None
     if not isinstance(result, dict): raise RuntimeError("provider envelope invalid")
     return result
+
 
 def validate_test_source(source):
     try: tree = ast.parse(source)
@@ -61,6 +65,7 @@ def validate_test_source(source):
             raise RuntimeError("generated private attribute blocked")
     if not any(isinstance(n, ast.FunctionDef) and n.name.startswith("test_") for n in tree.body):
         raise RuntimeError("generated pytest tests missing")
+
 
 def validate_files(envelope):
     if set(envelope) != {"files"} or not isinstance(envelope["files"], list):
@@ -87,6 +92,28 @@ def validate_files(envelope):
     validate_test_source(files["tests/test_worker_phase2_sample_records.py"])
     return files
 
+
+def _safe_exception_detail(exc, *secrets):
+    """Return a bounded diagnostic message with credential-like values redacted."""
+    message = str(exc).strip() or type(exc).__name__
+    for secret in secrets:
+        if isinstance(secret, str) and secret:
+            message = message.replace(secret, "[REDACTED]")
+    message = re.sub(r"(?i)\bBearer\s+[^\s,;]+", "Bearer [REDACTED]", message)
+    message = re.sub(r"(?i)\bgsk_[A-Za-z0-9_-]{8,}\b", "[REDACTED]", message)
+    message = re.sub(r"(?i)\bAIza[0-9A-Za-z_-]{20,}\b", "[REDACTED]", message)
+    message = re.sub(
+        r"(?i)(?:x-goog-api-key|api[_-]?key)\s*[:=]\s*['\"]?[^\s,'\"]+",
+        r"[REDACTED]",
+        message,
+    )
+    status = getattr(exc, "status_code", None) or getattr(exc, "code", None)
+    if isinstance(status, int) and not isinstance(status, bool) and 100 <= status <= 599:
+        if not re.search(rf"(?i)\bHTTP\s+{status}\b|\bstatus\s+{status}\b", message):
+            message = f"{message} (HTTP {status})"
+    return " ".join(message.split())[:600]
+
+
 def provider_call(name, system, prompt, key_name):
     key = os.environ.get(key_name, "")
     if not key: raise RuntimeError("required secret missing")
@@ -102,16 +129,19 @@ def provider_call(name, system, prompt, key_name):
             max_output_tokens=MAX_TOKENS))
         budget.record_result(reservation, input_tokens=result.input_tokens, output_tokens=result.output_tokens)
         return parse_object(result.text)
-    except Exception:
+    except Exception as exc:
         try: budget.record_failure(reservation)
         except Exception: pass
-        raise RuntimeError("provider call failed; details suppressed") from None
+        detail = _safe_exception_detail(exc, key)
+        raise RuntimeError(f"{name} provider call failed: {detail}") from None
+
 
 def generate():
     pending_task()
     candidate = validate_files(provider_call("groq", SYSTEM, TASK_PROMPT, "GROQ_API_KEY"))
     (state_dir() / "candidate.json").write_text(json.dumps(candidate, ensure_ascii=False), encoding="utf-8")
     print("Groq proposal validated; response withheld.")
+
 
 def review():
     path = state_dir() / "candidate.json"
@@ -123,6 +153,7 @@ def review():
         raise RuntimeError("Gemini did not approve without blockers")
     (state_dir() / "approved.json").write_text('{"approved":true,"blockers":[]}', encoding="utf-8")
     print("Gemini review approved; response withheld.")
+
 
 def publish():
     root = state_dir()
@@ -136,6 +167,7 @@ def publish():
         path.write_text(content, encoding="utf-8")
     print("Reviewed synthetic files materialized; no generated code executed.")
 
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("phase", choices=("generate", "review", "publish"))
@@ -143,8 +175,15 @@ def main():
         phase = parser.parse_args().phase
         {"generate": generate, "review": review, "publish": publish}[phase]()
     except Exception as exc:
-        print(f"Phase 2 stopped safely ({type(exc).__name__}).", file=sys.stderr)
+        detail = _safe_exception_detail(
+            exc,
+            os.environ.get("GROQ_API_KEY", ""),
+            os.environ.get("GEMINI_API_KEY", ""),
+            os.environ.get("GOOGLE_API_KEY", ""),
+        )
+        print(f"Phase 2 stopped safely ({type(exc).__name__}): {detail}", file=sys.stderr)
         return 1
     return 0
+
 
 if __name__ == "__main__": raise SystemExit(main())
