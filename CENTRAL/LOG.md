@@ -1618,3 +1618,5 @@
 - Validação estática restringe imports e chamadas no teste gerado; código gerado não é executado pelo worker, somente pytest no CI padrão da PR.
 - CI da PR #284 será registrado após a execução automática no head final; nenhum worker workflow foi disparado nesta rodada.
 - Salvaguardas: nenhum secret configurado ou consultado nesta rodada; nenhuma chamada real a Groq/Gemini; sem dispatch, schedule, push direto em main, merge ou automerge. TASK-091 permanece pendente.
+
+- Diagnóstico de CI durante a preparação: Tests #985 / run 49050520349 e Tests #988 / run 49050595016 falharam porque o novo registro M-134 ainda continha marcador provisório sem número de run; o teste test_each_memory_record_references_verifiable_evidence bloqueou corretamente. O marcador foi substituído por evidência de baseline verificável; CI deve ser repetido no head atualizado.
