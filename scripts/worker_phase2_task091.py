@@ -44,7 +44,7 @@ def validate_test_source(source):
     allowed = {"json", "pathlib", "pytest"}
     banned = {"eval", "exec", "compile", "__import__", "open", "input", "subprocess",
               "socket", "requests", "urlopen", "Popen", "system"}
-    allowed_calls = {"Path", "loads", "len", "set", "sorted", "isinstance"}
+    allowed_calls = {"Path", "loads", "len", "set", "sorted", "isinstance", "resolve", "read_text"}
     for node in ast.walk(tree):
         if isinstance(node, ast.Call):
             target = node.func.id if isinstance(node.func, ast.Name) else node.func.attr if isinstance(node.func, ast.Attribute) else ""
