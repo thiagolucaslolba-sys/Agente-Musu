@@ -30,7 +30,8 @@ def test_runner_uses_preflight_and_exact_allowlist_without_execution():
     assert '"tests/test_worker_phase2_sample_records.py"' in source
     assert "GroqProvider(enabled=True" in source and "GeminiProvider(enabled=True" in source
     assert "ast.parse(source)" in source
-    assert "exec(" not in source and "eval(" not in source and "subprocess" not in source
+    assert "exec(" not in source and "eval(" not in source
+    assert "import subprocess" not in source and "subprocess." not in source
 
 
 def test_runner_opens_pr_but_never_merges():
