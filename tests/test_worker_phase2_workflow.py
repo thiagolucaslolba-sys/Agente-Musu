@@ -35,5 +35,7 @@ def test_runner_uses_preflight_and_exact_allowlist_without_execution():
 
 def test_runner_opens_pr_but_never_merges():
     text = (ROOT / ".github/workflows/muso-worker-phase2.yml").read_text(encoding="utf-8")
+    assert "gh workflow run tests.yml --ref \"$BRANCH\"" in text
     assert "gh pr create" in text
+    assert "Exact-head pytest CI failed" in text
     assert "gh pr merge" not in text
