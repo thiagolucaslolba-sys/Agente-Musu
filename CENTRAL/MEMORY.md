@@ -394,4 +394,13 @@
 - Status: PR #298 squash; main 326f8e954a3ddae090fa040a5bc5f8aaf3fcdf78; TASK-091 [ ].
 - Evidências: head ceea6feddd8a11e3b00834989995ff4880d6abf3; base ce2e155ba9c0946777f787858511da8254ccf69e; merge 326f8e954a3ddae090fa040a5bc5f8aaf3fcdf78; run 49157904224 e run 49158411216; 5 arquivos (+102/-18), 289 testes.
 - Bloqueios: trecho histórico irrecuperável; CI pós-merge verde.
-- Próximo passo: revisão PR documental #299; TASK-091 pendente; D-019 limitado.\n## M-20261213-141 — Diagnóstico 7 / envelope generate-review\n- Data (UTC): 2026-12-13\n- Ciclo/Tarefa: TASK-20261213-007; incidente run 49159932935, job phase2-proof.\n- Objetivo: corrigir persistência do envelope entre generate e review e identificar arquivo/campo inválido sem conteúdo sensível.\n- Decisão: generate deve persistir o envelope {"files":[{"path","content"}]}; review consome o mesmo contrato; erros indicam arquivo/campo e motivo estrutural sanitizado.\n- Status: implementação em branch fix/phase2-review-envelope-20261213; PR ainda não aberta; main permanece d81f74f990ad337ccebf49fce5b959dd1bf0e39e; TASK-091 [ ].\n- Evidências: run 49159932935; Groq executor success com proposta validada; Gemini reviewer falhou com file envelope invalid antes da revisão; diagnóstico no scripts/worker_phase2_task091.py.\n- Bloqueios: CI e revisão independente pendentes; nenhum merge autorizado nesta rodada.\n- Próximo passo: validar testes offline, abrir PR para main, obter CI no head exato e aguardar revisão Muse; D-019 não é autorização automática. Executor ChatGPT; revisão Muse independente; PR-only.\n
+- Próximo passo: revisão PR documental #299; TASK-091 pendente; D-019 limitado.
+## M-20261213-141 — Diagnóstico 7 / envelope generate-review
+- Data (UTC): 2026-12-13
+- Ciclo/Tarefa: TASK-20261213-007; incidente run 49159932935, job phase2-proof.
+- Objetivo: corrigir persistência do envelope entre generate e review e identificar arquivo/campo inválido sem conteúdo sensível.
+- Decisão: generate deve persistir o envelope {"files":[{"path","content"}]}; review consome o mesmo contrato; erros indicam arquivo/campo e motivo estrutural sanitizado.
+- Status: implementação em branch fix/phase2-review-envelope-20261213; PR ainda não aberta; main permanece d81f74f990ad337ccebf49fce5b959dd1bf0e39e; TASK-091 [ ].
+- Evidências: run 49159932935; Groq executor success com proposta validada; Gemini reviewer falhou com file envelope invalid antes da revisão; diagnóstico no scripts/worker_phase2_task091.py.
+- Bloqueios: CI e revisão independente pendentes; nenhum merge autorizado nesta rodada.
+- Próximo passo: validar testes offline, abrir PR para main, obter CI no head exato e aguardar revisão Muse; D-019 não é autorização automática. Executor ChatGPT; revisão Muse independente; PR-only.
