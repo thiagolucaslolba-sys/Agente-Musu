@@ -376,12 +376,22 @@
 - Bloqueios: nenhum; TASK-091 segue pendente, sem novo dispatch, schedule, secrets ou provedor.
 - Próximo passo: qualquer nova prova requer autorização própria; atribuição Muse/D-019/Thiago; PR-only.
 
-## M-20261213-139 — Diagnóstico do quinto bloqueio da TASK-091
-- Data (UTC): 2026-12-13
-- Ciclo/Tarefa: TASK-20261213-005; incidente run 49155159627.
-- Objetivo: tornar o bloqueio AST identificável sem expor dados sensíveis.
-- Decisão: allowlist fechada; prompt restrito; log inclui callable e nomes permitidos, sem argumentos.
-- Status: concluída; PR #296 squash integrada; merge/main 377d4f4aff7be638df023d707880d97b8fffae73; TASK-091 [ ].
-- Evidências: head 4c284fac894c944a6640315417686dd94848e316; base 10edf4ec45e4d6f90d613e43325ea791ae8a6ba9; 5 arquivos (+86/-18); Tests #1046 run 49155747256 pull_request/success e #1047 run 49156575064 push/success no merge SHA; 287 testes.
-- Bloqueios: chamada concreta do run 49155159627 irrecuperável porque log original não registrou callable e não havia artifact; sem pendência para TASK-005.
-- Próximo passo: TASK-091 segue pendente, sem nova prova nesta rodada; executor ChatGPT, revisão Muse NO_BLOCKERS e AUTHORIZE_MERGE específico D-019/Thiago; PR-only, sem schedule, secrets, provedor ou execução gerada.
+## M-20261213-139 — TASK-005
+- Data: 2026-12-13
+- Ciclo: TASK-20261213-005; run 49155159627.
+- Objetivo: diagnosticar bloqueio AST sem vazamento.
+- Decisão: manter allowlist; logar callable/permitidos, sem args.
+- Status: PR #296 integrada; main 377d4f4aff7be638df023d707880d97b8fffae73; TASK-091 [ ].
+- Evidências: head 4c284fac894c944a6640315417686dd94848e316; merge 377d4f4aff7be638df023d707880d97b8fffae73; CI 49155747256/49156575064; 287 testes.
+- Bloqueios: callable original irrecuperável; sem artefato.
+- Próximo passo: TASK-091 pendente; D-019 limitado; PR-only; sem schedule, secrets, provedor ou execução.
+
+## M-20261213-140 — TASK-006
+- Data: 2026-12-13
+- Ciclo: TASK-20261213-006; run 49157054617.
+- Objetivo: diagnosticar pytest inválido.
+- Decisão: prompt com esqueleto mínimo; allowlist fechada; SyntaxError com msg/linha/coluna/snippet redigido.
+- Status: PR #298 aberta, sem merge; TASK-091 [ ].
+- Evidências: base ce2e155ba9c0946777f787858511da8254ccf69e; candidato não preservado.
+- Bloqueios: sintaxe original irrecuperável; correção coberta offline.
+- Próximo passo: Muse revisa; merge exige NO_BLOCKERS + AUTHORIZE_MERGE D-019 específico.
