@@ -1647,3 +1647,14 @@
 - Main verificada no merge SHA exato. CI pós-merge Tests #1005 run 49147587066 push/completed/success no merge SHA (268 testes).
 - TASK-20261213-001 concluída; TASK-091 continua pendente e não foi repetida. Nenhum novo dispatch, schedule, configuração de segredos ou chamada real a provedor.
 - Atualização da fila e da MEMORY registrada em PR documental separada, sem alteração direta em main.
+
+
+## TASK-20261213-002 — segunda falha de resposta vazia Groq
+- Base de investigação: main 801d67b0ac401a08c3b1be3851870ef105e944c1.
+- Run 49148427579, job phase2-proof: checagem de presença de secrets e validação do ledger passaram; etapa Groq falhou; Gemini e publicação foram skipped. Log: “groq provider call failed: O Groq retornou uma resposta vazia.”
+- Diagnóstico do fluxo: GroqProvider recebeu resposta de transporte, decodificou JSON e encontrou choices[0].message.content ausente/nulo/em branco; se fosse HTTP 401, adapter produziria erro explícito de credencial; timeout/URLError cai em ramo separado. O run não registrou status HTTP nem metadados da choice, portanto não é possível confirmar retrospectivamente finish_reason ou uso de tokens.
+- Modelo default openai/gpt-oss-20b não está deprecado na documentação oficial consultada; aparece como modelo suportado. GPT-OSS aceita reasoning_effort low/medium/high. A hipótese técnica é o limite de 512 max_completion_tokens ter sido consumido em parte pelo reasoning antes da resposta final; não é fato provado pelo log.
+- Correção proposta em src/muso/providers/groq.py: usar reasoning_effort=low somente para GPT-OSS; capturar status HTTP de respostas bem-sucedidas; separar corpo HTTP vazio, JSON inválido, estrutura inválida e content missing/null/blank/type; registrar status, model, finish_reason, completion_tokens, reasoning_tokens, reasoning_chars, refusal e tool_calls sem gravar corpo, prompt ou credenciais. Timeout e falha de rede passam a mensagens distintas sem status HTTP.
+- Testes offline adicionados em tests/test_groq_provider.py para reasoning_effort, HTTP 200 + finish_reason/usage, corpo vazio, timeout, HTTP 401 e JSON inválido; teste do worker verifica propagação de status e metadados e sanitização da chave sintética.
+- Salvaguardas: testes usam transporte sintético; nenhum request real, segredo consultado/configurado, worker dispatch, schedule, alteração direta em main ou execução de código gerado. TASK-091 permanece [ ] e não será repetida nesta rodada.
+- Governança: ChatGPT executor; revisão independente Muse; eventual merge exige NO_BLOCKERS e AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago para PR/head/base/método exatos.
