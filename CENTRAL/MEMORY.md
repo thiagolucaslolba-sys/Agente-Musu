@@ -372,6 +372,6 @@
 - Objetivo: adicionar worker manual-only com Groq executor, Gemini revisor e preflight fail-closed.
 - Decisão: PR #284 aberta sem merge; TASK-091 continua pendente e não executada.
 - Status: workflow separado, secrets por presença em runtime, ledger versionado obrigatório.
-- Evidências: PR #284 base 32ab544ac0021ceec170ba8f6bcc60c498e1ecaa; head f97832ca11e512d289a721b1b94121fe498655b3; diff provisório 3 arquivos; CI pendente, run N ainda não disponível.
+- Evidências: PR #284 base 32ab544ac0021ceec170ba8f6bcc60c498e1ecaa; Tests #984 run 49003749718 push/success na base (262 testes); CI da PR será validado no head final.
 - Bloqueios: nenhuma chamada real, segredo configurado/lido ou dispatch; schedule ausente; integração proibida nesta rodada.
 - Próximo passo: validar CI no head final, revisar independentemente e aguardar autorização específica D-019; TASK-091 exige autorização de execução separada.
