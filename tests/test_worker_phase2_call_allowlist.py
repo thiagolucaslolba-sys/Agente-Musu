@@ -37,8 +37,8 @@ def test_records():
 def test_invalid_syntax_reports_line_column_and_redacted_single_line_snippet():
     secret = "gsk_synthetic_syntax_secret_123456789"
     source = (
-        "def test_records():\\n"
-        + "    assert \"private prompt text\" == )  # " + secret + "\\n"
+        "def test_records():\n"
+        + "    assert \"private prompt text\" == )  # " + secret + "\n"
     )
     with pytest.raises(RuntimeError) as caught:
         validate_test_source(source, secrets=(secret, "private prompt text"))
