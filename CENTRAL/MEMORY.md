@@ -358,13 +358,13 @@
 
 ## M-20261213-137 — Diagnóstico da terceira falha Groq na Fase 2
 - Data (UTC): 2026-12-13
-- Ciclo/Tarefa: TASK-20261213-003 — fechamento após integração da PR #292.
-- Objetivo: concluir o registro do diagnóstico do JSON inválido no arquivo gerado e da preservação dos metadados HTTP sanitizados.
-- Decisão: PR #292 integrada por squash; TASK-003 concluída; TASK-091 permanece pendente e não foi repetida.
-- Status: merge SHA 97fbeaf51ec1bcb3d7297025982d85b59c487e0d; main confirmada nesse SHA; PR #292 merged=true.
-- Evidências: PR #292 head aceab813b319eb6a9b9c42a7833d7e59c3ca497d/base 03df6df2068faf6e0e543dc6ef3c90b3c2fb4a3e; diff 9 arquivos (+190/-14); Tests #1024 run 49150557845 pull_request/success (278 testes); merge 97fbeaf51ec1bcb3d7297025982d85b59c487e0d; Tests #1027 run 49150952046 push/completed/success no merge SHA exato (278 testes); incidente run 49149901077.
-- Bloqueios: nenhum para TASK-003; TASK-091 permanece pendente; sem novo dispatch, schedule, secrets, chamadas reais a Groq/Gemini ou execução de código gerado.
-- Próximo passo: manter TASK-091 pendente até autorização própria e gates aplicáveis; qualquer mudança segue PR-only.
+- Ciclo/Tarefa: TASK-20261213-003; fechamento da PR #292.
+- Objetivo: registrar origem do JSON inválido e metadados HTTP sanitizados.
+- Decisão: PR #292 squash; parser distingue falha no arquivo gerado da resposta HTTP.
+- Status: concluída; merge/main 97fbeaf51ec1bcb3d7297025982d85b59c487e0d; TASK-091 pendente.
+- Evidências: head aceab813b319eb6a9b9c42a7833d7e59c3ca497d; base 03df6df2068faf6e0e543dc6ef3c90b3c2fb4a3e; 9 arquivos (+190/-14); Tests #1024 run 49150557845 e #1027 run 49150952046; 278 testes; incidente 49149901077.
+- Bloqueios: nenhum para TASK-003; sem dispatch, schedule, secrets, provedor ou execução gerada.
+- Próximo passo: TASK-091 exige autorização e gates próprios; PR-only.
 
 ## M-20261213-138 — Fechamento TASK-20261213-004 / PR #294
 - Data (UTC): 2026-12-13
@@ -378,10 +378,10 @@
 
 ## M-20261213-139 — Diagnóstico do quinto bloqueio da TASK-091
 - Data (UTC): 2026-12-13
-- Ciclo/Tarefa: TASK-20261213-005; incidente 49155159627/phase2-proof.
-- Objetivo: diagnosticar o bloqueio AST e melhorar sua evidência segura.
-- Decisão: manter allowlist; restringir instrução e registrar callable + lista, sem argumentos.
-- Status: PR #296 aberta, sem merge; TASK-091 [ ]; chamada histórica exata irrecuperável.
-- Evidências: base 10edf4ec45e4d6f90d613e43325ea791ae8a6ba9; run 49155159627; sem artifacts.
-- Bloqueios: CI inicial falhou apenas pelo MEMORY acima de 50 KiB; correção documental em andamento.
-- Próximo passo: revisão Muse; merge exige NO_BLOCKERS + AUTHORIZE_MERGE específico D-019/Thiago. Executor ChatGPT; PR-only; sem provedor, schedule, secrets ou execução gerada.
+- Ciclo/Tarefa: TASK-20261213-005; incidente run 49155159627.
+- Objetivo: tornar o bloqueio AST identificável sem expor dados sensíveis.
+- Decisão: allowlist fechada; prompt restrito; log inclui callable e nomes permitidos, sem argumentos.
+- Status: PR #296 aberta, merged=false; TASK-091 [ ]; chamada histórica exata irrecuperável.
+- Evidências: head e9898d359d2c1ae8cfbf8a0de5d7f5601e2f212c; base 10edf4ec45e4d6f90d613e43325ea791ae8a6ba9; 5 arquivos (+69/-4); Tests #1044 run 49155650491 success; 287 testes.
+- Bloqueios: Tests #1042 run 49155588914 falhou apenas pelo MEMORY >50 KiB; reduzido para menos de 51200 bytes antes da run #1044.
+- Próximo passo: Muse faz revisão independente; merge só com NO_BLOCKERS e AUTHORIZE_MERGE específico D-019/Thiago. Executor ChatGPT; PR-only; sem provedor, schedule, secrets ou execução gerada.
