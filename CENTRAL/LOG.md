@@ -1789,3 +1789,5 @@
 - Teste offline: repositório temporário com os dois arquivos demonstra saída colapsada versus completa e valida o contrato do workflow.
 - Governança: executor ChatGPT; revisão independente Muse. D-019 é delegação limitada: somente Muse pode emitir NO_BLOCKERS e AUTHORIZE_MERGE específico para PR/head/base/método; Thiago mantém ações reservadas. Nenhuma autorização de merge nesta rodada.
 - Salvaguardas: PR #302 aberta; main não alterada diretamente; TASK-091 não repetida; sem novo dispatch, schedule, configuração/leitura de secrets, chamada real a provedores ou execução de código gerado.
+
+- Validação PR #302: head 065b1bf1125c93293ebd5460086c363e1b922706, base f1eb6c5f3cf02d76a2c667a536773bc8d905e4f5; diff 6 arquivos (+72/-11); Tests #1080 / run 49167039366 pull_request/completed/success no head exato; 295 testes. PR aberta, merged=false, mergeable=true; main permanece na base. Nenhuma integração nesta rodada.
