@@ -100,18 +100,21 @@ def parse_generated_json(value: str):
         raise TypeError("generated JSON must be text")
     candidate = _strip_generated_wrappers(value)
     last_error = None
-    for attempt in range(3):
+    for _attempt in range(4):
         try:
             parsed = json.loads(candidate)
         except json.JSONDecodeError as exc:
             last_error = exc
-            if attempt == 0:
-                candidate = _unescape_json_whitespace_outside_strings(candidate)
+            recovered = _unescape_json_whitespace_outside_strings(candidate)
+            if recovered != candidate:
+                candidate = recovered
                 continue
             raise last_error
         if isinstance(parsed, str):
-            candidate = _strip_generated_wrappers(parsed)
-            continue
+            nested = _strip_generated_wrappers(parsed)
+            if nested != parsed:
+                candidate = nested
+                continue
         return parsed
     if last_error is not None:
         raise last_error
