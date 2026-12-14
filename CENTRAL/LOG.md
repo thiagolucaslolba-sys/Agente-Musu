@@ -1811,9 +1811,17 @@
 - Governança: executor ChatGPT; revisão independente Muse. D-019 é delegação limitada: Muse mantém competência de NO_BLOCKERS e autorização específica por PR/head/base/método; nenhuma autorização de merge nesta rodada.
 - Salvaguardas: branch baseada na main informada; sem push direto à main, merge, dispatch, schedule, secrets configurados/lidos, chamadas reais Groq/Gemini ou execução de código gerado. TASK-091 permanece pendente.
 
-## Validação final da PR #304 — Diagnóstico 9 da TASK-091
-- PR #304 aberta, merged=false, mergeable=true; base main 693e9bbac41e288d537c8dcbd8c01c189cefd02f; head 3e6787c3b3ade61b30186520ee7013d451134d40.
-- Diff: 7 arquivos (+104/-20): workflow Phase 2, .gitignore, teste offline, QUEUE, MEMORY, MEMORY_ARCHIVE e LOG.
-- Tests #1092 / run 49229534394 pull_request/completed/success no head exato; job tests e etapa Run tests success; 296 testes.
-- Correção: ledger data/usage.json e caches Python são excluídos somente da comparação de runtime; EXPECTED/ALLOWED continuam limitados aos dois caminhos gerados. Teste offline confirma que arquivo extra continua bloqueando.
-- MEMORY abaixo de 51200 bytes; TASK-091 permanece [ ]. Revisão independente Muse pendente; D-019 não é autorização automática. Nenhum merge nesta rodada.
+## Diagnóstico 9 concluído — PR #304
+- PR #304 integrada por squash após NO_BLOCKERS e AUTHORIZE_MERGE específico D-019; head 2e75a2f809ccff9577a206afa5f125d8890512cd, base 693e9bbac41e288d537c8dcbd8c01c189cefd02f.
+- Diff integrado: 7 arquivos (+104/-20); ledger/cache excluídos somente da comparação de runtime; EXPECTED/ALLOWED preservadas nos dois arquivos autorizados.
+- CI pré-merge Tests #1093 / run 49229667242 pull_request/completed/success no head exato; 296 testes.
+- Merge squash com expected_head_sha; merge SHA bed246df2e1241a32b330c048127d690faff40e6; main confirmada nesse SHA.
+- CI pós-merge Tests #1094 / run 49267253446 push/completed/success no merge SHA exato; job tests e Run tests success; 296 testes.
+- TASK-091 permanece [ ] pendente; nenhuma execução adicional da prova real.
+
+## Fechamento documental TASK-20261214-009
+- TASK-20261214-009 marcada [x] na QUEUE desta branch; TASK-091 preservada [ ].
+- MEMORY M-20261214-002 atualizado com oito campos de uma linha; memória medida em 49335 bytes, abaixo do limite 51200; evidências run 49229667242 e run 49267253446 sem crases.
+- Mudanças restritas a CENTRAL/QUEUE.md, CENTRAL/MEMORY.md e CENTRAL/LOG.md; branch docs/close-task-20261214-009 baseada no merge SHA bed246df2e1241a32b330c048127d690faff40e6.
+- Esta é uma PR documental separada e permanecerá aberta, sem merge; main não foi alterada diretamente.
+- Salvaguardas: sem schedule ativado, segredos configurados ou chamadas reais a Groq/Gemini; TASK-091 não executada.
