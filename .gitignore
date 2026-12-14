@@ -6,3 +6,7 @@
 # Local queue and privacy-preserving usage ledger
 data/*.json
 data/collaboration_reports/
+
+# Python bytecode/cache generated during worker imports
+__pycache__/
+*.py[cod]

@@ -366,25 +366,7 @@
 - Bloqueios: nenhum na correção; TASK-091 pendente.
 - Próximo passo: TASK-091 exige gates/autorização; PR-only.
 
-## M-20261213-138 — TASK-004 / PR #294
-- Data (UTC): 2026-12-13
-- Ciclo/Tarefa: TASK-004; run 49152930697.
-- Objetivo: recuperar whitespace JSON escapado.
-- Decisão: recuperação limitada fora de strings.
-- Status: PR #294 integrada; main a60e9d137e1880362d8d1c2380682360c0bfab48.
-- Evidências: head 30d6811090b3aede35be79db2477eafa85ce76c8; run 49154173677; run 49154386462; 285 testes.
-- Bloqueios: nenhum; TASK-091 pendente.
-- Próximo passo: novas provas exigem autorização própria; D-019 limitado; PR-only.
 
-## M-20261213-139 — TASK-005 / PR #296
-- Data (UTC): 2026-12-13
-- Ciclo/Tarefa: TASK-005; run 49155159627.
-- Objetivo: diagnosticar chamada bloqueada pelo AST.
-- Decisão: allowlist fechada; log callable sem argumentos.
-- Status: PR #296 integrada; main 377d4f4aff7be638df023d707880d97b8fffae73.
-- Evidências: head 4c284fac894c944a6640315417686dd94848e; run 49155747256; run 49156575064; 287 testes.
-- Bloqueios: callable histórico não preservado.
-- Próximo passo: TASK-091 pendente; Muse revisa; D-019 limitado; PR-only.
 
 ## M-20261213-140 — TASK-006 / PR #298
 - Data (UTC): 2026-12-13
@@ -405,3 +387,14 @@
 - Evidências: PR #302 head 065b1bf1125c93293ebd5460086c363e1b922706; base f1eb6c5f3cf02d76a2c667a536773bc8d905e4f5; run 49167039366; CI #1083 run 49168148949 push/success no merge SHA; 295 testes.
 - Bloqueios: nenhum na correção integrada; TASK-091 não foi repetida.
 - Próximo passo: revisão da PR documental #303; não integrar sem novo NO_BLOCKERS e autorização específica D-019.
+
+
+## M-20261214-001 — Diagnóstico 9 da TASK-091
+- Data (UTC): 2026-12-14
+- Ciclo/Tarefa: TASK-091; diagnóstico run 49191164832, job phase2-proof.
+- Objetivo: corrigir a comparação de caminhos sem ampliar os dois arquivos gerados permitidos.
+- Decisão: ignorar somente data/usage.json atualizado pela reserva e caches __pycache__/ e *.py[cod]; manter allowlist exata.
+- Status: PR #304 aberta, merged=false; Tests #1092 success; TASK-091 permanece [ ].
+- Evidências: run 49191164832; PR #304 head 3e6787c3b3ade61b30186520ee7013d451134d40/base 693e9bbac41e288d537c8dcbd8c01c189cefd02f; diff 7 arquivos (+104/-20); Tests #1092 run 49229534394 success (296 testes).
+- Bloqueios: revisão independente Muse pendente; sem autorização de merge.
+- Próximo passo: Muse revisar; D-019 exige NO_BLOCKERS e autorização específica para merge. Executor ChatGPT; sem merge nesta rodada.

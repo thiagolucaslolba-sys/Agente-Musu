@@ -1800,3 +1800,20 @@
 - MEMORY M-142 atualizado em oito campos de uma linha cada; tamanho final 50984 bytes (<51200); evidências incluem run 49166496207 e run 49168148949 sem crases.
 - Esta PR contém somente atualização de CENTRAL/QUEUE.md, CENTRAL/MEMORY.md e CENTRAL/LOG.md; branch docs/close-task-20261213-008 baseada no merge SHA.
 - Salvaguardas: nenhuma alteração direta em main ou merge desta PR; nenhum schedule/dispatch ativado, secret configurado/lido, chamada real a Groq/Gemini ou execução de código gerado.
+
+
+## Diagnóstico 9 — TASK-091 / arquivos de runtime na guarda de publicação
+- Base: main 693e9bbac41e288d537c8dcbd8c01c189cefd02f; incidente run 49191164832, job phase2-proof. Groq executor e Gemini reviewer concluíram; falha somente em “Publish reviewed proposal and open PR”.
+- Diagnóstico do run: 11 caminhos contra dois esperados. Extras: data/usage.json, atualizado pela reserva de orçamento, e oito arquivos .pyc em src/muso/__pycache__/ e src/muso/providers/__pycache__/.
+- Correção proposta nesta PR: excluir da comparação somente data/usage.json e artefatos __pycache__/ e *.py[cod]; EXPECTED permanece exatamente nos dois caminhos allowlisted. ALLOWED não foi ampliada.
+- Higiene: .gitignore ignora __pycache__/ e *.py[cod]. O ledger versionado continua validado e atualizado pela reserva, mas não entra no commit dos arquivos gerados.
+- Teste offline: repositório temporário com ledger rastreado/modificado, cache Python, dois caminhos esperados e arquivo extra; prova que ledger/cache são filtrados e que arquivo extra continua bloqueando.
+- Governança: executor ChatGPT; revisão independente Muse. D-019 é delegação limitada: Muse mantém competência de NO_BLOCKERS e autorização específica por PR/head/base/método; nenhuma autorização de merge nesta rodada.
+- Salvaguardas: branch baseada na main informada; sem push direto à main, merge, dispatch, schedule, secrets configurados/lidos, chamadas reais Groq/Gemini ou execução de código gerado. TASK-091 permanece pendente.
+
+## Validação final da PR #304 — Diagnóstico 9 da TASK-091
+- PR #304 aberta, merged=false, mergeable=true; base main 693e9bbac41e288d537c8dcbd8c01c189cefd02f; head 3e6787c3b3ade61b30186520ee7013d451134d40.
+- Diff: 7 arquivos (+104/-20): workflow Phase 2, .gitignore, teste offline, QUEUE, MEMORY, MEMORY_ARCHIVE e LOG.
+- Tests #1092 / run 49229534394 pull_request/completed/success no head exato; job tests e etapa Run tests success; 296 testes.
+- Correção: ledger data/usage.json e caches Python são excluídos somente da comparação de runtime; EXPECTED/ALLOWED continuam limitados aos dois caminhos gerados. Teste offline confirma que arquivo extra continua bloqueando.
+- MEMORY abaixo de 51200 bytes; TASK-091 permanece [ ]. Revisão independente Muse pendente; D-019 não é autorização automática. Nenhum merge nesta rodada.
