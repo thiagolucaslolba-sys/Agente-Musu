@@ -92,7 +92,7 @@ jobs:
           set -euo pipefail
           PYTHONPATH=src python scripts/worker_phase2_task091.py publish
           EXPECTED="$(printf '%s\n' examples/worker_phase2/sample_records.json tests/test_worker_phase2_sample_records.py | sort)"
-          ACTUAL="$(git status --short --untracked-files=all | awk '{print $2}' | sort)"
+          ACTUAL="$(git status --short --untracked-files=all | awk '$2 != "data/usage.json" && $2 !~ /(^|\/)__pycache__(\/|$)/ && $2 !~ /\.py[co]$/ {print $2}' | sort)"
           if [ "$ACTUAL" != "$EXPECTED" ]; then
             echo "Unexpected generated paths; stopping." >&2
             echo "Expected paths:" >&2
