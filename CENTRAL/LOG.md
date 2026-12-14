@@ -1810,3 +1810,10 @@
 - Teste offline: repositório temporário com ledger rastreado/modificado, cache Python, dois caminhos esperados e arquivo extra; prova que ledger/cache são filtrados e que arquivo extra continua bloqueando.
 - Governança: executor ChatGPT; revisão independente Muse. D-019 é delegação limitada: Muse mantém competência de NO_BLOCKERS e autorização específica por PR/head/base/método; nenhuma autorização de merge nesta rodada.
 - Salvaguardas: branch baseada na main informada; sem push direto à main, merge, dispatch, schedule, secrets configurados/lidos, chamadas reais Groq/Gemini ou execução de código gerado. TASK-091 permanece pendente.
+
+## Validação final da PR #304 — Diagnóstico 9 da TASK-091
+- PR #304 aberta, merged=false, mergeable=true; base main 693e9bbac41e288d537c8dcbd8c01c189cefd02f; head 3e6787c3b3ade61b30186520ee7013d451134d40.
+- Diff: 7 arquivos (+104/-20): workflow Phase 2, .gitignore, teste offline, QUEUE, MEMORY, MEMORY_ARCHIVE e LOG.
+- Tests #1092 / run 49229534394 pull_request/completed/success no head exato; job tests e etapa Run tests success; 296 testes.
+- Correção: ledger data/usage.json e caches Python são excluídos somente da comparação de runtime; EXPECTED/ALLOWED continuam limitados aos dois caminhos gerados. Teste offline confirma que arquivo extra continua bloqueando.
+- MEMORY abaixo de 51200 bytes; TASK-091 permanece [ ]. Revisão independente Muse pendente; D-019 não é autorização automática. Nenhum merge nesta rodada.
