@@ -283,8 +283,8 @@ def test_publish_guard_ignores_runtime_ledger_and_python_cache_but_rejects_extra
     cache.write_bytes(b"offline-cache")
     command = (
         "git status --short --untracked-files=all | "
-        "awk '$2 != \\\"data/usage.json\\\" && $2 !~ /(^|\\\\/)__pycache__(\\\\/|$)/ "
-        "&& $2 !~ /\\\\.py[co]$/ {print $2}' | sort"
+        "awk '$2 != \"data/usage.json\" && $2 !~ /(^|\\/)__pycache__(\\/|$)/ "
+        "&& $2 !~ /\\.py[co]$/ {print $2}' | sort"
     )
     actual = subprocess.run(
         ["bash", "-o", "pipefail", "-c", command],
