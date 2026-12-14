@@ -405,3 +405,14 @@
 - Evidências: PR #302 head 065b1bf1125c93293ebd5460086c363e1b922706; base f1eb6c5f3cf02d76a2c667a536773bc8d905e4f5; run 49167039366; CI #1083 run 49168148949 push/success no merge SHA; 295 testes.
 - Bloqueios: nenhum na correção integrada; TASK-091 não foi repetida.
 - Próximo passo: revisão da PR documental #303; não integrar sem novo NO_BLOCKERS e autorização específica D-019.
+
+
+## M-20261214-001 — Diagnóstico 9 da TASK-091
+- Data (UTC): 2026-12-14
+- Ciclo/Tarefa: TASK-091; diagnóstico run 49191164832, job phase2-proof.
+- Objetivo: corrigir a comparação de caminhos sem ampliar os dois arquivos gerados permitidos.
+- Decisão: ignorar somente data/usage.json atualizado pela reserva e caches __pycache__/ e *.py[cod]; manter allowlist exata.
+- Status: correção em PR separada, sem merge; TASK-091 permanece [ ].
+- Evidências: run 49191164832; teste offline cobre ledger modificado, bytecode ignorado e rejeição de arquivo extra.
+- Bloqueios: CI da PR e revisão independente pendentes.
+- Próximo passo: Muse revisar; D-019 exige NO_BLOCKERS e autorização específica para merge. Executor ChatGPT; sem merge nesta rodada.
