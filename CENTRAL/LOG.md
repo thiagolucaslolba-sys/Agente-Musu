@@ -1800,3 +1800,13 @@
 - MEMORY M-142 atualizado em oito campos de uma linha cada; tamanho final 50984 bytes (<51200); evidências incluem run 49166496207 e run 49168148949 sem crases.
 - Esta PR contém somente atualização de CENTRAL/QUEUE.md, CENTRAL/MEMORY.md e CENTRAL/LOG.md; branch docs/close-task-20261213-008 baseada no merge SHA.
 - Salvaguardas: nenhuma alteração direta em main ou merge desta PR; nenhum schedule/dispatch ativado, secret configurado/lido, chamada real a Groq/Gemini ou execução de código gerado.
+
+
+## Diagnóstico 9 — TASK-091 / arquivos de runtime na guarda de publicação
+- Base: main 693e9bbac41e288d537c8dcbd8c01c189cefd02f; incidente run 49191164832, job phase2-proof. Groq executor e Gemini reviewer concluíram; falha somente em “Publish reviewed proposal and open PR”.
+- Diagnóstico do run: 11 caminhos contra dois esperados. Extras: data/usage.json, atualizado pela reserva de orçamento, e oito arquivos .pyc em src/muso/__pycache__/ e src/muso/providers/__pycache__/.
+- Correção proposta nesta PR: excluir da comparação somente data/usage.json e artefatos __pycache__/ e *.py[cod]; EXPECTED permanece exatamente nos dois caminhos allowlisted. ALLOWED não foi ampliada.
+- Higiene: .gitignore ignora __pycache__/ e *.py[cod]. O ledger versionado continua validado e atualizado pela reserva, mas não entra no commit dos arquivos gerados.
+- Teste offline: repositório temporário com ledger rastreado/modificado, cache Python, dois caminhos esperados e arquivo extra; prova que ledger/cache são filtrados e que arquivo extra continua bloqueando.
+- Governança: executor ChatGPT; revisão independente Muse. D-019 é delegação limitada: Muse mantém competência de NO_BLOCKERS e autorização específica por PR/head/base/método; nenhuma autorização de merge nesta rodada.
+- Salvaguardas: branch baseada na main informada; sem push direto à main, merge, dispatch, schedule, secrets configurados/lidos, chamadas reais Groq/Gemini ou execução de código gerado. TASK-091 permanece pendente.
