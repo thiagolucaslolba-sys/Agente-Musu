@@ -300,7 +300,7 @@ def test_publish_guard_ignores_runtime_ledger_and_python_cache_but_rejects_extra
     assert actual_with_extra != sorted(expected)
     workflow = (ROOT / ".github/workflows/muso-worker-phase2.yml").read_text(encoding="utf-8")
     assert '$2 != "data/usage.json"' in workflow
-    assert "__pycache__" in workflow and r"\\.py[co]$" in workflow
+    assert "__pycache__" in workflow and r"\.py[co]$" in workflow
     assert '"examples/worker_phase2/sample_records.json"' in workflow
     assert '"tests/test_worker_phase2_sample_records.py"' in workflow
 
