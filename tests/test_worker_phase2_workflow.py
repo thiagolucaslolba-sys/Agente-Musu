@@ -255,3 +255,51 @@ def test_publish_path_check_lists_untracked_files_and_reports_both_sides(tmp_pat
     assert "git status --short --untracked-files=all" in workflow
     assert 'echo "Expected paths:"' in workflow
     assert 'echo "Actual paths:"' in workflow
+
+
+def test_publish_guard_ignores_runtime_ledger_and_python_cache_but_rejects_extras(tmp_path):
+    import subprocess
+
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    subprocess.run(["git", "config", "user.email", "test@example.invalid"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "config", "user.name", "Offline Test"], cwd=tmp_path, check=True)
+    (tmp_path / ".gitignore").write_text("__pycache__/\\n*.py[cod]\\n", encoding="utf-8")
+    ledger = tmp_path / "data" / "usage.json"
+    ledger.parent.mkdir()
+    ledger.write_text('{"version":1,"days":{}}', encoding="utf-8")
+    subprocess.run(["git", "add", ".gitignore", "data/usage.json"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "commit", "-qm", "baseline"], cwd=tmp_path, check=True)
+    ledger.write_text('{"version":1,"days":{"2026-12-14":{"calls":1}}}', encoding="utf-8")
+    expected = [
+        "examples/worker_phase2/sample_records.json",
+        "tests/test_worker_phase2_sample_records.py",
+    ]
+    for relative in expected:
+        path = tmp_path / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("synthetic\\n", encoding="utf-8")
+    cache = tmp_path / "src" / "muso" / "__pycache__" / "worker.cpython-312.pyc"
+    cache.parent.mkdir(parents=True)
+    cache.write_bytes(b"offline-cache")
+    command = (
+        "git status --short --untracked-files=all | "
+        "awk '$2 != \\\"data/usage.json\\\" && $2 !~ /(^|\\\\/)__pycache__(\\\\/|$)/ "
+        "&& $2 !~ /\\\\.py[co]$/ {print $2}' | sort"
+    )
+    actual = subprocess.run(
+        ["bash", "-o", "pipefail", "-c", command],
+        cwd=tmp_path, check=True, capture_output=True, text=True,
+    ).stdout.splitlines()
+    assert actual == expected
+    (tmp_path / "unexpected.txt").write_text("must remain visible\\n", encoding="utf-8")
+    actual_with_extra = subprocess.run(
+        ["bash", "-o", "pipefail", "-c", command],
+        cwd=tmp_path, check=True, capture_output=True, text=True,
+    ).stdout.splitlines()
+    assert actual_with_extra == sorted(expected + ["unexpected.txt"])
+    assert actual_with_extra != sorted(expected)
+    workflow = (ROOT / ".github/workflows/muso-worker-phase2.yml").read_text(encoding="utf-8")
+    assert '$2 != "data/usage.json"' in workflow
+    assert "__pycache__" in workflow and r"\\.py[co]$" in workflow
+    assert '"examples/worker_phase2/sample_records.json"' in workflow
+    assert '"tests/test_worker_phase2_sample_records.py"' in workflow
