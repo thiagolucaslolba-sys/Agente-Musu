@@ -366,25 +366,7 @@
 - Bloqueios: nenhum na correção; TASK-091 pendente.
 - Próximo passo: TASK-091 exige gates/autorização; PR-only.
 
-## M-20261213-138 — TASK-004 / PR #294
-- Data (UTC): 2026-12-13
-- Ciclo/Tarefa: TASK-004; run 49152930697.
-- Objetivo: recuperar whitespace JSON escapado.
-- Decisão: recuperação limitada fora de strings.
-- Status: PR #294 integrada; main a60e9d137e1880362d8d1c2380682360c0bfab48.
-- Evidências: head 30d6811090b3aede35be79db2477eafa85ce76c8; run 49154173677; run 49154386462; 285 testes.
-- Bloqueios: nenhum; TASK-091 pendente.
-- Próximo passo: novas provas exigem autorização própria; D-019 limitado; PR-only.
 
-## M-20261213-139 — TASK-005 / PR #296
-- Data (UTC): 2026-12-13
-- Ciclo/Tarefa: TASK-005; run 49155159627.
-- Objetivo: diagnosticar chamada bloqueada pelo AST.
-- Decisão: allowlist fechada; log callable sem argumentos.
-- Status: PR #296 integrada; main 377d4f4aff7be638df023d707880d97b8fffae73.
-- Evidências: head 4c284fac894c944a6640315417686dd94848e; run 49155747256; run 49156575064; 287 testes.
-- Bloqueios: callable histórico não preservado.
-- Próximo passo: TASK-091 pendente; Muse revisa; D-019 limitado; PR-only.
 
 ## M-20261213-140 — TASK-006 / PR #298
 - Data (UTC): 2026-12-13
