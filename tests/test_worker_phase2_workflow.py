@@ -263,7 +263,7 @@ def test_publish_guard_ignores_runtime_ledger_and_python_cache_but_rejects_extra
     subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
     subprocess.run(["git", "config", "user.email", "test@example.invalid"], cwd=tmp_path, check=True)
     subprocess.run(["git", "config", "user.name", "Offline Test"], cwd=tmp_path, check=True)
-    (tmp_path / ".gitignore").write_text("__pycache__/\\n*.py[cod]\\n", encoding="utf-8")
+    (tmp_path / ".gitignore").write_text("__pycache__/\n*.py[cod]\n", encoding="utf-8")
     ledger = tmp_path / "data" / "usage.json"
     ledger.parent.mkdir()
     ledger.write_text('{"version":1,"days":{}}', encoding="utf-8")
@@ -303,3 +303,6 @@ def test_publish_guard_ignores_runtime_ledger_and_python_cache_but_rejects_extra
     assert "__pycache__" in workflow and r"\\.py[co]$" in workflow
     assert '"examples/worker_phase2/sample_records.json"' in workflow
     assert '"tests/test_worker_phase2_sample_records.py"' in workflow
+
+    ignore_rules = (ROOT / ".gitignore").read_text(encoding="utf-8")
+    assert "__pycache__/" in ignore_rules and "*.py[cod]" in ignore_rules
