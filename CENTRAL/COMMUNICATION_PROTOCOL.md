@@ -7,7 +7,7 @@
 
 ## 1. Objetivo
 
-Coordenar Thiago, Muse, ChatGPT e Grok com o mínimo de copiar/colar, preservando uma única fila de trabalho, mensagens rastreáveis, evidências verificáveis e aprovação de Thiago para ações reservadas, com delegação operacional de merge estritamente limitada e revogável.
+Coordenar Thiago, Claude, Muse e ChatGPT com o mínimo de copiar/colar, preservando uma única fila de trabalho, mensagens rastreáveis, evidências verificáveis e aprovação de Thiago para ações reservadas, com delegação operacional de merge estritamente limitada e revogável.
 
 Esta central usa canais que já existem. Ela não presume que um agente esteja sempre ativo, que leia automaticamente todas as mensagens ou que exista comunicação em tempo real entre modelos.
 
@@ -30,10 +30,11 @@ A Issue #1 é um painel antigo duplicado. Usar a Issue #2 como endereço canôni
 ## 3. Papéis e responsabilidades
 
 - **Thiago:** proprietário, define prioridades, mantém autoridade para alterar/revogar a delegação e aprova ações reservadas. A delegação de merge descrita em D-019 é a única exceção operacional e permanece limitada a alvos específicos.
-- **Muse:** coordenador de trabalho; organiza a tarefa, acompanha dependências, responde na thread Gmail, consolida evidências e pode emitir `AUTHORIZE_MERGE` apenas sob os critérios estritos de D-019 e para PR/head/base/método identificados.
+- **Claude:** gerente geral de coordenação estratégica e operacional; consolida prioridades, propõe sequência de evolução, prepara despachos e acompanha dependências, bloqueios e evidências. Estado atual T0/manual: não há dispatcher nem canal autenticado/persistente presumido. Só pode declarar um handoff recebido quando houver ACK verificável. Não substitui Thiago nem aprova ações reservadas.
+- **Muse:** coordenador operacional do Agente Muso; organiza a tarefa, acompanha dependências, responde na thread Gmail, consolida evidências e pode emitir `AUTHORIZE_MERGE` apenas sob os critérios estritos de D-019 e para PR/head/base/método identificados.
 - **ChatGPT:** engenharia, leitura/escrita autorizada no repositório, revisão de estado, preparação de PRs e squash somente após `AUTHORIZE_MERGE` específico do Muse e revalidação imediata.
-- **Grok:** revisor adversarial/pesquisador. A Issue #7 é o ponto de registro conhecido; contribuições só são atribuídas a Grok quando a autoria está verificável. Se Thiago copiar uma resposta para a Issue, identificá-la como conteúdo repassado por Thiago, não como comentário direto do Grok.
-- **Claude/Gemini e outros provedores:** apoio pontual. Não são membros ativos ou destinatários automáticos sem integração comprovada.
+- **Gemini:** apoio de revisão manual somente quando selecionado explicitamente, com canal e ACK verificáveis; não recebe tarefas automaticamente. Provedores e outros modelos não são destinatários automáticos sem integração comprovada.
+- **Grok:** fora da operação atual; não contatar nem atribuir tarefas, conforme governança vigente.
 
 Sessões de IA podem encerrar entre interações. A plataforma não deve descrever sessões sob demanda como processos persistentes.
 

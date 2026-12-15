@@ -103,3 +103,11 @@
 **Histórico:** esta decisão substitui prospectivamente somente a exclusividade de aprovação de merge estabelecida em D-015; preserva a exigência de PR, a proibição de push direto em `main` e todos os limites reservados a Thiago.
 
 **Evidência:** `CENTRAL/CHANGE_REVIEW_GATE.md`; tarefa TASK-20261211-002; decisão direta de Thiago registrada no chat do Muse em 2026-12-11 13:01 -03:00.
+
+## D-020 — Gerência geral de coordenação por Claude
+**Data:** 2026-12-14
+**Status:** designação expressa de Thiago; formalização documental proposta nesta PR.
+**Decisão:** Claude assume o papel de gerente geral de coordenação estratégica e operacional da empresa de agentes: consolida prioridades, propõe a sequência de evolução, identifica dependências e bloqueios, prepara despachos e acompanha resultados/evidências. Thiago permanece proprietário, autoridade final e responsável por decisões reservadas.
+**Limite de execução:** a designação não cria integração, sessão persistente, dispatcher ou canal autenticado. O ambiente atual de Claude é T0/manual. Claude só pode afirmar que uma tarefa foi despachada quando houver canal apropriado, destinatário identificável e confirmação/ACK verificável. Sem isso, deve registrar a recomendação como proposta ou handoff pendente, nunca como trabalho recebido.
+**Hierarquia:** Thiago (proprietário) → Claude (gerente geral) → responsáveis operacionais por domínio, incluindo Muse no Agente Muso. ChatGPT atua em engenharia e auditoria; Gemini pode apoiar revisão manual somente quando houver canal e ACK verificáveis. Grok permanece fora da operação atual conforme as regras vigentes.
+**Restrições:** custo zero por padrão; PR-only; um ciclo de implementação por vez; revisão independente e gate D-019 para integração; sem gastos, credenciais, permissões, deploy/produção, chamadas reais não autorizadas, execução de código gerado, ativação de worker/executor ou mudança de direção sem decisão explícita de Thiago. D-020 não altera D-016, D-017 ou D-019.
