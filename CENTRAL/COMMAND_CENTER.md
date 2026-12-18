@@ -2,7 +2,7 @@
 
 **Dono da direção e autoridade final:** Thiago  
 **Metadados declarativos do painel:** `owner=Agente Muso`, `creator=Agente Muso`, `publisher=Agente Muso`, `contributor=Agente Muso`, `sponsor=Agente Muso`, `funding=Agente Muso`, `coverage=Brasil` e `audience=Brasil` no HTML local; são declarações estáticas e não representam autenticação, comprovação de autoria ou propriedade legal, segmentação efetiva, alcance, tráfego ou atendimento nacional  
-**Gerente de trabalho:** Muse (orquestração)  
+**Finalidade atual:** infraestrutura técnica reutilizável para colaboração entre agentes; Muse/Muso não exerce gestão empresarial nem coordenação operacional  
 **Projeto:** Agente Muso  
 **Repositório oficial:** https://github.com/thiagolucaslolba-sys/Agente-Musu  
 **Prioridade permanente:** custo zero, segurança, evidência e avanço incremental.
@@ -21,17 +21,18 @@ O protocolo de canais, IDs, handoffs, deduplicação e evidências está em [CEN
 |---|---|---|
 | Thiago (humano) | Fundador e dono da direção; define prioridades e mantém autoridade para alterar/revogar a delegação; aprova ações reservadas | A delegação de merge é limitada, específica por PR/SHA/base/método e revogável a qualquer momento |
 | `muso` (programa CLI) | Executa comandos locais de fila JSON, orçamento, ask/plan/collab/report | Não lê Issues, não despacha agentes e não é um processo persistente |
-| Muse (sessão de agente) | Pode iniciar ciclos de forma autônoma, selecionar uma tarefa pendente/desbloqueada da fila oficial, trabalhar incrementalmente e abrir PR; pode emitir `AUTHORIZE_MERGE` somente dentro da delegação limitada D-019 | Não é daemon 24/7 nem tem execução garantida quando a sessão/ambiente não está ativo; não faz push direto em `main`; ações reservadas continuam com Thiago |
+| Muso (software/repositório) | Fornece CLI, orçamento local, adaptadores opt-in, relatórios e experimentos de worker controlado | Não é agente gestor, não é dispatcher, não é daemon persistente e não possui autoridade de aprovação; workers permanecem sujeitos a gates específicos |
 | ChatGPT (sessão de agente) | Engenharia, revisão de estado e execução de squash após `AUTHORIZE_MERGE` específico do Muse e revalidação imediata | Não é dispatcher; não faz push direto em `main`; não integra sem autorização válida |
 | Grok (histórico) | Referência histórica de revisões anteriores | Fora da operação atual; tokens expirados em 2026-12-11; não contatar nem atribuir tarefas |
-| Claude (sessão de agente) | Apoio de arquitetura/revisão quando solicitado | Sem autoridade de merge ou execução persistente |
+| Claude (papel de Diretor de Operações da THIAGO HQ) | Coordenação estratégica conforme integração/canal efetivamente disponível | Papel organizacional não comprova sessão conectada, ACK, execução persistente ou autoridade de merge |
+| REGENTE (papel de gestão operacional da THIAGO HQ) | Acompanhar fila, missões, prazos e evidências conforme runtime disponível | Papel organizacional não comprova agente ativo neste repositório nem concede autoridade reservada |
 | Gemini (adaptador de provedor) | Provedor opt-in acessado pelo CLI para inferência explicitamente solicitada | Não é, por si só, um papel de pesquisa nem recebe código privado/dados pessoais no Free Tier |
 
-Os agentes continuam sendo sessões, não serviços persistentes 24/7; a autonomia concedida ao Muse permite iniciar ciclos quando a sessão e o ambiente de execução estiverem disponíveis, sem depender de novo comando manual para cada ciclo. Isso não promete execução contínua nem comunicação instantânea entre modelos. Agentes externos não têm acesso automático uns aos outros. A Issue #7 e os artefatos versionados servem como registro assíncrono. Grok está fora da operação atual: não contatar, solicitar ou atribuir tarefas; manter somente como histórico.
+Os agentes externos continuam sendo sessões e não serviços persistentes 24/7. O Muso é software de apoio e não inicia ciclos empresariais nem despacha agentes. Não há comunicação automática entre modelos sem integração, canal e ACK verificáveis. A Issue #7 e os artefatos versionados são registros assíncronos históricos. Grok está fora da operação atual: não contatar, solicitar ou atribuir tarefas; manter somente como histórico.
 
 ## 3. Ciclo de trabalho
 
-Um ciclo pode ser iniciado manualmente por Thiago ou autonomamente pelo Muse, conforme a autonomia operacional concedida. Ao iniciar, o Muse seleciona uma única tarefa pendente e desbloqueada de `CENTRAL/QUEUE.md`, registra a escolha e sua justificativa e trabalha somente dentro do escopo dessa tarefa. A autonomia de iniciar ciclos não transfere decisões reservadas nem cria execução 24/7 garantida. A sessão deve:
+Um ciclo neste repositório é iniciado manualmente por Thiago ou por automação externa explicitamente configurada e autorizada. O Muso não seleciona nem despacha tarefas por conta própria. O executor designado trabalha em uma única tarefa pendente e desbloqueada de `CENTRAL/QUEUE.md`, registra a escolha e atua somente no escopo autorizado. Isso não cria execução 24/7. A sessão executora deve:
 
 1. Ler este documento, a fila, as decisões e o estado mais recente do repositório.
 2. Executar uma única tarefa por ciclo, selecionada da fila oficial conforme prioridade, dependências e estado; não pedir confirmação repetida para passos reversíveis já incluídos no escopo concedido.
