@@ -103,3 +103,13 @@
 **Histórico:** esta decisão substitui prospectivamente somente a exclusividade de aprovação de merge estabelecida em D-015; preserva a exigência de PR, a proibição de push direto em `main` e todos os limites reservados a Thiago.
 
 **Evidência:** `CENTRAL/CHANGE_REVIEW_GATE.md`; tarefa TASK-20261211-002; decisão direta de Thiago registrada no chat do Muse em 2026-12-11 13:01 -03:00.
+
+## D-021 — Muso como infraestrutura técnica, sem papel gerencial
+**Data:** 2026-12-17  
+**Status:** decisão do fundador registrada no contexto do projeto e submetida à revisão por PR.
+
+**Decisão:** Muse/Muso deixa de exercer função de gerente, coordenador operacional ou autoridade de aprovação na THIAGO HQ. O repositório Agente-Musu será preservado como base técnica reutilizável para CLI, orçamento local, adaptadores opt-in, relatórios e experimentos controlados de colaboração entre agentes. A gestão empresarial segue os papéis definidos por Thiago (Claude como Diretor de Operações e REGENTE como gestão operacional), sem presumir que esses papéis estejam conectados ou ativos neste runtime.
+
+**Limites:** esta decisão não autoriza chamadas reais a provedores, criação/uso de credenciais, billing, execução de código gerado, ativação de worker/schedule, deploy, alteração de permissões ou merge. A fila oficial única, PR-only, gates de segurança e D-019 permanecem. A TASK-091 continua pendente e exige seus gates e autorização próprios.
+
+**Evidência:** instrução de Thiago para retirar Muse/Muso do organograma operacional e reaproveitar o código como infraestrutura técnica; plano `CENTRAL/MUSO_REPURPOSE_PLAN.md`.
