@@ -2,7 +2,7 @@
 
 **Dono da direção e autoridade final:** Thiago  
 **Metadados declarativos do painel:** `owner=Agente Muso`, `creator=Agente Muso`, `publisher=Agente Muso`, `contributor=Agente Muso`, `sponsor=Agente Muso`, `funding=Agente Muso`, `coverage=Brasil` e `audience=Brasil` no HTML local; são declarações estáticas e não representam autenticação, comprovação de autoria ou propriedade legal, segmentação efetiva, alcance, tráfego ou atendimento nacional  
-**Gerente de trabalho:** Muse (orquestração)  
+**Finalidade atual:** infraestrutura técnica reutilizável para colaboração entre agentes; Muse/Muso não exerce gestão empresarial nem coordenação operacional  
 **Projeto:** Agente Muso  
 **Repositório oficial:** https://github.com/thiagolucaslolba-sys/Agente-Musu  
 **Prioridade permanente:** custo zero, segurança, evidência e avanço incremental.
@@ -19,19 +19,20 @@ O protocolo de canais, IDs, handoffs, deduplicação e evidências está em [CEN
 
 | Componente/papel | Responsabilidade | Limite |
 |---|---|---|
-| Thiago (humano) | Fundador e dono da direção; define prioridades e mantém autoridade para alterar/revogar a delegação; aprova ações reservadas | A delegação de merge é limitada, específica por PR/SHA/base/método e revogável a qualquer momento |
+| Thiago (humano) | Fundador e autoridade final; define prioridades, aprova ações reservadas e autoriza merges explicitamente | Toda autorização é específica por PR/head SHA/base SHA/método e pode ser revogada |
 | `muso` (programa CLI) | Executa comandos locais de fila JSON, orçamento, ask/plan/collab/report | Não lê Issues, não despacha agentes e não é um processo persistente |
-| Muse (sessão de agente) | Pode iniciar ciclos de forma autônoma, selecionar uma tarefa pendente/desbloqueada da fila oficial, trabalhar incrementalmente e abrir PR; pode emitir `AUTHORIZE_MERGE` somente dentro da delegação limitada D-019 | Não é daemon 24/7 nem tem execução garantida quando a sessão/ambiente não está ativo; não faz push direto em `main`; ações reservadas continuam com Thiago |
-| ChatGPT (sessão de agente) | Engenharia, revisão de estado e execução de squash após `AUTHORIZE_MERGE` específico do Muse e revalidação imediata | Não é dispatcher; não faz push direto em `main`; não integra sem autorização válida |
+| Muso (software/repositório) | Fornece CLI, orçamento local, adaptadores opt-in, relatórios e experimentos de worker controlado | Não é agente gestor, não é dispatcher, não é daemon persistente e não possui autoridade de aprovação; workers permanecem sujeitos a gates específicos |
+| ChatGPT (sessão de agente) | Engenharia, pesquisa, revisão técnica e preparação de PRs | Não é dispatcher; não faz push direto em `main`; não integra sem autorização explícita e vigente de Thiago |
 | Grok (histórico) | Referência histórica de revisões anteriores | Fora da operação atual; tokens expirados em 2026-12-11; não contatar nem atribuir tarefas |
-| Claude (sessão de agente) | Apoio de arquitetura/revisão quando solicitado | Sem autoridade de merge ou execução persistente |
+| Claude (papel de Diretor de Operações da THIAGO HQ) | Coordenação estratégica conforme integração/canal efetivamente disponível | Papel organizacional não comprova sessão conectada, ACK, execução persistente ou autoridade de merge |
+| REGENTE (papel de gestão operacional da THIAGO HQ) | Acompanhar fila, missões, prazos e evidências conforme runtime disponível | Papel organizacional não comprova agente ativo neste repositório nem concede autoridade reservada |
 | Gemini (adaptador de provedor) | Provedor opt-in acessado pelo CLI para inferência explicitamente solicitada | Não é, por si só, um papel de pesquisa nem recebe código privado/dados pessoais no Free Tier |
 
-Os agentes continuam sendo sessões, não serviços persistentes 24/7; a autonomia concedida ao Muse permite iniciar ciclos quando a sessão e o ambiente de execução estiverem disponíveis, sem depender de novo comando manual para cada ciclo. Isso não promete execução contínua nem comunicação instantânea entre modelos. Agentes externos não têm acesso automático uns aos outros. A Issue #7 e os artefatos versionados servem como registro assíncrono. Grok está fora da operação atual: não contatar, solicitar ou atribuir tarefas; manter somente como histórico.
+Os agentes externos continuam sendo sessões e não serviços persistentes 24/7. O Muso é software de apoio e não inicia ciclos empresariais nem despacha agentes. Não há comunicação automática entre modelos sem integração, canal e ACK verificáveis. A Issue #7 e os artefatos versionados são registros assíncronos históricos. Grok está fora da operação atual: não contatar, solicitar ou atribuir tarefas; manter somente como histórico.
 
 ## 3. Ciclo de trabalho
 
-Um ciclo pode ser iniciado manualmente por Thiago ou autonomamente pelo Muse, conforme a autonomia operacional concedida. Ao iniciar, o Muse seleciona uma única tarefa pendente e desbloqueada de `CENTRAL/QUEUE.md`, registra a escolha e sua justificativa e trabalha somente dentro do escopo dessa tarefa. A autonomia de iniciar ciclos não transfere decisões reservadas nem cria execução 24/7 garantida. A sessão deve:
+Um ciclo neste repositório é iniciado manualmente por Thiago ou por automação externa explicitamente configurada e autorizada. O Muso não seleciona nem despacha tarefas por conta própria. O executor designado trabalha em uma única tarefa pendente e desbloqueada de `CENTRAL/QUEUE.md`, registra a escolha e atua somente no escopo autorizado. Isso não cria execução 24/7. A sessão executora deve:
 
 1. Ler este documento, a fila, as decisões e o estado mais recente do repositório.
 2. Executar uma única tarefa por ciclo, selecionada da fila oficial conforme prioridade, dependências e estado; não pedir confirmação repetida para passos reversíveis já incluídos no escopo concedido.
@@ -52,10 +53,10 @@ O programa `muso` não lê `CENTRAL/QUEUE.md`, não despacha agentes e não conv
 - Criar branch de trabalho e preparar alterações no escopo de uma tarefa já autorizada.
 - Adicionar testes sem efeitos colaterais.
 - Corrigir falhas de lint e testes dentro do escopo aprovado.
-- Iniciar ciclos autonomamente, um por vez, selecionando tarefas pendentes e desbloqueadas da fila oficial; abrir PRs e registrar bloqueios. O Muse pode emitir `AUTHORIZE_MERGE` somente após cumprir integralmente o gate SHA-bound e dentro da delegação vigente.
+- Executar um ciclo por vez, quando solicitado por Thiago ou por automação externa explicitamente autorizada; abrir PRs e registrar bloqueios. O Muso não inicia ciclos nem emite autorizações.
 - Pesquisar ferramentas gratuitas e documentação oficial.
 
-Toda alteração de código ou de `CENTRAL/*` deve entrar por pull request. Push direto em `main` é proibido. Sob a delegação limitada vigente, Muse pode emitir `AUTHORIZE_MERGE` somente após revisão independente sem bloqueadores e CI verde no head exato, com base atualizada, mergeability limpa, diff dentro do escopo e sem segredos. A autorização identifica PR, head SHA, base SHA e método; qualquer mudança invalida-a. ChatGPT pode executar squash com `expected_head_sha` somente após autorização específica e revalidação imediata; depois confirma `merged=true`, merge SHA e CI pós-merge. Sem autorização específica, HOLD. Thiago permanece dono e pode alterar ou revogar a delegação a qualquer momento. Esta delegação não cobre gastos/billing, credenciais/chaves, permissões/configurações administrativas, publicação/deploy, chamadas reais a provedores não aprovadas, execução de código gerado, sandbox/executor/worker, exclusões destrutivas ou mudança de direção; esses atos continuam exigindo decisão de Thiago. Até que proteção de branch e required check sejam habilitados administrativamente, a regra é disciplina operacional, não barreira técnica contra credenciais com permissão de escrita.
+Toda alteração de código ou de `CENTRAL/*` deve entrar por pull request. Push direto em `main` é proibido. A delegação histórica de D-019 ao Muse foi revogada prospectivamente por D-021. Nenhum agente do Muso pode emitir `AUTHORIZE_MERGE`. Toda integração exige autorização explícita e vigente de Thiago, vinculada à PR, head SHA, base SHA e método, além de CI verde no head exato, revisão independente e revalidação imediata. Sem autorização específica de Thiago, HOLD. Nunca usar `expected_head_sha` para contornar a ausência dessa autorização. Esta delegação não cobre gastos/billing, credenciais/chaves, permissões/configurações administrativas, publicação/deploy, chamadas reais a provedores não aprovadas, execução de código gerado, sandbox/executor/worker, exclusões destrutivas ou mudança de direção; esses atos continuam exigindo decisão de Thiago. Até que proteção de branch e required check sejam habilitados administrativamente, a regra é disciplina operacional, não barreira técnica contra credenciais com permissão de escrita.
 
 ### Exige aprovação de Thiago
 - Qualquer contratação, assinatura, crédito pago ou consumo de API além de cotas Free já autorizadas.
@@ -119,24 +120,24 @@ O fundador pode registrar uma nova solicitação:
 
 Não existe consulta automática ou rotina horária no repositório. Issues com título iniciado por [TAREFA] não entram automaticamente na fila: uma pessoa deve revisar a solicitação e copiá-la para o fim de `CENTRAL/QUEUE.md`, com critério de pronto e dependências. A única fila operacional é `CENTRAL/QUEUE.md`; `data/queue.json` é estado local auxiliar do CLI e não autoriza trabalho.
 
-A central deve pedir aprovação nos limites definidos na seção 4. Nenhum agente fecha uma tarefa oficial ou uma Issue como concluída; a conclusão é registrada após integração autorizada conforme D-019 e CI verde no commit de merge.
+A central deve pedir aprovação nos limites definidos na seção 4. Nenhum agente fecha uma tarefa oficial ou uma Issue como concluída; a conclusão é registrada após integração autorizada por Thiago conforme D-021 e CI verde no commit de merge.
 
 ## 9. Estado operacional — snapshot histórico de 11/12/2026
 
 ### Entregas verificadas e integradas
 - **Groq corrigido:** PR #21 integrou o User-Agent explícito `Agente-Muso/1.0` no adaptador e o teste de regressão offline. Tests #176 / run 48809176170 passou no head; merge `bff5f41d6d762418541482d844cc034c520fe041`; Tests #177 / run 48818416945 passou pós-merge. O reteste no Windows foi relatado por Thiago/Muse como HTTP 200 e `CONEXAO_GROQ_OK` (106 tokens de entrada/58 de saída); é evidência reportada, não reproduzida por esta sessão. Billing/cota não foi auditado; custo financeiro não confirmado.
-- **Gate SHA-bound e delegação D-019 ativos:** PR #20 integrou o gate de revisão independente e aprovação vinculada a PR, head SHA, base SHA e método. Tests #184 / run 48820738608 passou no head; merge `454f6c6af6aa177ffd799a7108e6f70e9cafc509`; Tests #185 / run 48821040571 passou pós-merge. A delegação é limitada, específica e revogável: Muse pode emitir `AUTHORIZE_MERGE` após cumprir o gate; ChatGPT só executa squash com `expected_head_sha` após revalidação imediata. A atribuição correta é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**.
+- **Gate SHA-bound (histórico):** PR #20 integrou o gate de revisão independente e aprovação vinculada a PR, head SHA, base SHA e método. Tests #184 / run 48820738608 passou no head; merge `454f6c6af6aa177ffd799a7108e6f70e9cafc509`; Tests #185 / run 48821040571 passou pós-merge. A delegação histórica D-019 ao Muse foi revogada prospectivamente por D-021; a regra vigente exige autorização explícita de Thiago para PR/head/base/método exatos. ChatGPT só executa squash após revalidar todos os critérios e a autorização vigente.
 - **Colaboração Groq + Gemini validada com dado sintético:** PR #24 integrada; head `5a59bce239d5f68671c5ee96dacfb4577961b3de`; merge `3642090d88c41b98619c6d2f3504353125faf0ae`; Tests #197 / run 48836016784 no head e Tests #198 / run 48836214989 pós-merge passaram. O relatório sanitizado `collab-20261211T172133Z-3c6f45837c05` foi recebido do Muse/Windows: Groq e Gemini retornaram `COLAB_OK` em uma execução autorizada com dados sintéticos e sem persistir prompt/conteúdo. Evidência recebida, não reproduzida nesta sessão. Gemini observado no Free Tier e sem pré-pagamento configurado; **billing não foi auditado e custo zero não está comprovado**.
 - **Command Center local somente leitura:** PR #25 integrou `muso central` em texto (fila/memória; merge `49c73b8eab3484c83f09684dc40e0cb40a862457`, Tests #200/run 48836942411 no head e #201/run 48837218743 pós-merge); PR #27 adicionou resumo do orçamento diário e metadados do relatório de colaboração (merge `6439d5de2b2c9256780875c121d750b59b78b6f9`, Tests #206/run 48839342825 no head e #207/run 48839596744 pós-merge); PR #29 adicionou `muso central --json` com schema estável, preservando saída textual (merge `7efc319e3dba4e24fc897406a0913f6660ffa2cd`, Tests #213/run 48841124038 no head e #214/run 48841365427 pós-merge); PR #37 adicionou `muso central --html` estático e autocontido (merge `133a829e6d8e0f0c22b385b408ab5baf361b61f4`, Tests #252/run 48851573677 no head e #253/run 48851919618 pós-merge). O painel oferece formatos texto, JSON e HTML; os três são locais e somente leitura: sem rede/provedores, escrita em runtime, execução de código ou despacho de agentes.
 - **Fila oficial (registro histórico):** no snapshot da `main` em `f234a4cdf7a98876571ec7d88db06035e32a56bf`, não havia itens pendentes nem bloqueados. O status [~] descrito naquele ciclo era temporário; o estado vigente deve ser lido exclusivamente em `CENTRAL/QUEUE.md`.
 
 ### Limites operacionais vigentes
-- Nenhum executor, sandbox ou worker foi implementado/habilitado; código gerado permanece inerte e não é executado. A autonomia do Muse cobre iniciar ciclos e executar trabalho dentro dos limites aprovados, não executar código arbitrário nem despachar outros agentes em segundo plano.
+- Nenhum executor, sandbox ou worker foi implementado/habilitado; código gerado permanece inerte e não é executado. O Muso não possui autonomia de agente nem inicia ciclos; é uma base de software para ferramentas locais e experimentos controlados.
 - Provedores permanecem opt-in e selecionados explicitamente; sem fallback automático ou chamadas em segundo plano. Chamadas reais só podem ocorrer com autorização específica de Thiago e dentro do escopo autorizado, usando dados sintéticos/públicos quando aplicável.
 - Nenhuma chamada real adicional é autorizada por esta atualização documental. Não alterar credenciais, billing, permissões, configurações administrativas ou produção; não fazer deploy.
 - Não declarar custo zero sem evidência de billing. Não registrar nem compartilhar segredos, chaves, prompts privados ou dados pessoais.
 - O CLI `muso central` é um leitor local de arquivos/ledger; não lê Issues, GitHub ou Gmail, não altera a fila oficial e não inicia trabalho. A fila oficial continua sendo `CENTRAL/QUEUE.md`.
-- Muse tem autonomia para iniciar ciclos quando a sessão/ambiente estiver disponível; isso não equivale a serviço persistente 24/7. ChatGPT/Claude/Gemini continuam sob demanda. Grok está fora da operação atual e permanece apenas no histórico. Não há comunicação universal em tempo real.
+- Muse/Muso não exerce mais papel operacional. ChatGPT/Claude/Gemini continuam sob demanda, conforme disponibilidade e integração verificável. Grok está fora da operação atual e permanece apenas no histórico. Não há comunicação universal em tempo real.
 
 
 ### Atualização operacional verificada em 12/12/2026 — TASK-20261212-079
@@ -187,14 +188,14 @@ As metas `coverage=Brasil` e `audience=Brasil` são valores declarativos no HTML
 
 ## Gate de revisão de mudanças
 
-O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW_GATE.md](CHANGE_REVIEW_GATE.md). Toda mudança permanece em branch e PR; revisão e CI valem somente para o head exato. A integração por agente só ocorre com autorização específica do Muse para PR/head/base exatos e revalidação imediata; nunca há push direto em `main`. Os limites não delegados permanecem inalterados.
+O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW_GATE.md](CHANGE_REVIEW_GATE.md). Toda mudança permanece em branch e PR; revisão e CI valem somente para o head exato. A integração exige autorização específica e vigente de Thiago para PR/head/base/método exatos e revalidação imediata; nunca há push direto em `main`. Os limites não delegados permanecem inalterados.
 
 
 ## Atualização operacional — 11/12/2026 (estado após PR #39)
 
 - Grok está fora da operação atual porque os tokens expiraram em 2026-12-11. Não enviar mensagens, tarefas ou solicitações; manter suas contribuições anteriores exclusivamente como histórico.
 - O painel `muso central` possui três saídas locais somente leitura: texto (padrão), `--json` e `--html` (HTML estático autocontido). As saídas preservam a separação entre fila oficial e fila local e não executam código, acessam rede/provedores ou alteram arquivos.
-- A trava offline de atribuição D-019 está integrada: novos registros e fechamentos em MEMORY.md, QUEUE.md e LOG.md exigem a atribuição canônica. A formulação correta é **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. A aprovação de Thiago para uma tarefa não substitui a autorização específica de merge.
+- A trava offline de atribuição D-019 permanece como histórico; novos registros e integrações devem seguir D-021 e identificar a autorização explícita de Thiago para a PR/head/base/método exatos.
 - Estado-base desta atualização: `main` em `1feb48755caefca80f71b16473c00c38b21e0145`; CI pós-merge Tests #262 verde, 155 testes; fila oficial sem pendências antes do registro desta tarefa.
 ## 13. Atualização operacional — 11/12/2026 (main fe3d37f)
 
@@ -208,7 +209,7 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 ### Autonomia e autoridade
 - Muse pode iniciar ciclos autonomamente, sem aguardar novo comando manual para cada ciclo, selecionando uma única tarefa pendente e desbloqueada por vez em `CENTRAL/QUEUE.md` e trabalhando incrementalmente.
 - Essa autonomia não significa daemon/execução 24/7 garantida, nem concede autoridade para ações reservadas. Permanecem com Thiago: gastos/billing, credenciais e segredos, permissões/configurações administrativas, integrações, outros repositórios, publicação/deploy, chamadas reais a provedores fora de autorização específica, execução de código gerado com acesso amplo, sandbox/executor/worker, exclusões destrutivas e mudança de direção.
-- Toda alteração segue branch + PR; sem push direto em `main`. Merge exige revisão independente, CI verde no head exato, revalidação e `AUTHORIZE_MERGE` específico conforme D-019. A atribuição canônica permanece: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**.
+- Toda alteração segue branch + PR; sem push direto em `main`. Merge exige revisão independente, CI verde no head exato, revalidação e autorização explícita de Thiago conforme D-021. A atribuição vigente é: **“autorização explícita de Thiago, vinculada à PR/head/base/método”**.
 
 ### Evidência do estado-base
 - `main`: `fe3d37fb204b37be723e5e82208723816aaf61bf`; PR #56 integrada e CI pós-merge Tests #318 / run `48873714354` completed/success.
@@ -293,7 +294,7 @@ O procedimento obrigatório de revisão vinculada ao SHA está em [CHANGE_REVIEW
 - A suíte offline reportou **202 testes aprovados** no estado-base. Esse número é evidência dessa execução, não promessa de resultado futuro.
 - Esta PR é documental: não declara que novos testes de produto foram executados por esta atualização. O CI desta própria PR deve ser avaliado separadamente no head exato.
 - Grok permanece fora da operação; não contatar nem atribuir tarefas. Toda alteração segue branch + PR, sem push direto em `main`; integração exige revisão, CI verde no head exato, revalidação e `AUTHORIZE_MERGE` específico conforme D-019.
-- A atribuição canônica é: **“AUTHORIZE_MERGE específico do Muse sob delegação limitada D-019 de Thiago”**. O fechamento documental deste registro foi integrado pela PR #96, merge SHA `e377b35789f1af6876d70f7f8909a6ba63dfac73`.
+- A atribuição vigente é: **“autorização explícita de Thiago, vinculada à PR/head/base/método”**. O fechamento documental deste registro foi integrado pela PR #96, merge SHA `e377b35789f1af6876d70f7f8909a6ba63dfac73`.
 
 
 ## Atualização operacional — 12/12/2026 (main a74d79ee99df; estado após Tests #474)
