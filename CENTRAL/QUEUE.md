@@ -11,6 +11,10 @@ Estados:
 - `[!]` bloqueada; explicar o motivo
 
 
+## Retomada técnica como infraestrutura de agentes
+
+- [ ] [TASK-20261217-001] Retomada técnica do Muso — inventário e prova offline de CLI, orçamento, planejamento, relatórios e colaboração simulada. Escopo inicial: somente testes offline, sem chaves, rede, dispatch, worker, alteração de workflows ou chamadas a provedores; registrar resultados e limitações em PR própria. Não executar TASK-091 nem alterar seus gates.
+
 ## Fundação da central
 
 - [x] Criar o repositório e estabelecer este documento como fila oficial.
